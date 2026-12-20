@@ -256,6 +256,17 @@
     color: var(--muted);
     text-transform: uppercase;
   }
+  .mod-tab-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mod-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
   .mod-tab.active .mod-tab-head {
     color: var(--rust);
   }
@@ -940,7 +951,7 @@
         {
           q: { plain: "Why can't we just answer 1,000 users at once on one chip?", tech: "What caps maximum batch size before compute saturation?" },
           a: {
-            plain: "Every active user also needs space in that same 80-billion-byte (80 GB) stacked side memory to hold saved notes from earlier in their chat. Long chats fill the 80 GB of stacked side memory completely long before 148 or 1,000 users can fit on one chip.",
+            plain: "Every active user also needs space in that same 80-gigabyte (80 billion bytes) stacked side memory to hold saved notes from earlier in their chat. Long chats fill the 80 gigabytes of stacked side memory completely long before 148 or 1,000 users can fit on one chip.",
             tech: "Per-sequence KV-Cache grows linearly with batch size and context length, exhausting 80 GB HBM capacity and keeping attention reads bandwidth-bound even when FFN layers saturate."
           }
         }
@@ -1001,7 +1012,7 @@
         {
           q: { plain: "Why connect 2 large-memory chips (NVIDIA H100) to 24 fast-memory chips (d-Matrix Corsair)?", tech: "What is the physics and economic logic of a 2x H100 + 24x Corsair SRAM ratio?" },
           a: {
-            plain: "Because fast on-chip memory takes 20× more silicon area per bit than stacked side memory, you spread the AI's saved numbers across 24 low-power fast-memory chips (d-Matrix Corsair) so every saved number stays right next to a math circuit. Meanwhile, just 2 large-memory chips (NVIDIA H100) give 160 GB of stacked side memory strictly for checking earlier chat words. Together, this split reaches 2× the speed at 42% lower cost than buying a uniform bank of large-memory chips.",
+            plain: "Because fast on-chip memory takes 20× more silicon area per bit than stacked side memory, you spread the AI's saved numbers across 24 low-power fast-memory chips (d-Matrix Corsair) so every saved number stays right next to a math circuit. Meanwhile, just 2 large-memory chips (NVIDIA H100) give 160 gigabytes of stacked side memory strictly for checking earlier chat words. Together, this split reaches 2× the speed at 42% lower cost than buying a uniform bank of large-memory chips.",
             tech: "2x H100s supply 160 GB of pooled HBM for Attention/KV state, while 24x Corsair SRAM chips keep FFN weights resident on-die (compensating for 20x larger 6T SRAM cell area via chiplet count), delivering ~2x speed and ~42% lower $/token."
           }
         },
@@ -1027,7 +1038,7 @@
         },
         options: [
           {
-            plain: "Because the 2 large-memory chips hold 160 GB of growing per-user chat notes in stacked side memory, while the 24 fast-memory chips hold the AI's saved numbers right next to their math circuits—reaching 2× speed at 42% lower cost.",
+            plain: "Because the 2 large-memory chips hold 160 gigabytes of growing per-user chat notes in stacked side memory, while the 24 fast-memory chips hold the AI's saved numbers right next to their math circuits—reaching 2× speed at 42% lower cost.",
             tech: "H100 HBM provides large capacity for per-sequence KV-Cache, while 24x SRAM chips deliver high on-die bandwidth for shared FFN weights (~2x speed, ~42% lower cost)."
           },
           {
@@ -1067,37 +1078,37 @@
           }
         },
         {
-          q: { plain: "Why do uncompressed saved chat notes fill an 80 GB chip so quickly?", tech: "What drives KV-Cache capacity exhaustion at long contexts?" },
+          q: { plain: "Why do uncompressed saved chat notes fill an 80-gigabyte chip so quickly?", tech: "What drives KV-Cache capacity exhaustion at long contexts?" },
           a: {
-            plain: "Without compression, a 70-billion-number AI stores about 320,000 bytes (0.32 MB) of saved chat notes for every single word. One 128,000-word long reading session takes ~41 GB—meaning just 2 long sessions completely fill an 80 GB large-memory chip before leaving room for the AI's saved numbers.",
+            plain: "Without compression, a 70-billion-number AI stores about 320,000 bytes (0.32 megabytes) of saved chat notes for every single word. One 128,000-word long reading session takes ~41 gigabytes—meaning just 2 long sessions completely fill an 80-gigabyte large-memory chip before leaving room for the AI's saved numbers.",
             tech: "Standard MHA/GQA caches store 2 * layers * kv_heads * head_dim * bytes per token—reaching 10–41 GB per 128K sequence before compression."
           }
         },
         {
           q: { plain: "How does compact math shrink saved chat notes by 93–96% without hurting answer quality?", tech: "How does Multi-Head Latent Attention (MLA) compress KV state by 93–96%?" },
           a: {
-            plain: "Normally the AI saves dozens of separate lists of numbers for every word. Instead, it compresses each word into one shared compact list of numbers (~22,000 bytes per word instead of 320,000 bytes) and expands it on the fly during multiplication. That shrinks saved notes from earlier in the chat by 93–96%: a 128,000-word session drops from ~41 GB down to ~2.8 GB.",
+            plain: "Normally the AI saves dozens of separate lists of numbers for every word. Instead, it compresses each word into one shared compact list of numbers (~22,000 bytes per word instead of 320,000 bytes) and expands it on the fly during multiplication. That shrinks saved notes from earlier in the chat by 93–96%: a 128,000-word session drops from ~41 gigabytes down to ~2.8 gigabytes.",
             tech: "MLA projects Keys and Values jointly into a low-rank latent vector (c_KV) and absorbs up-projection matrices into attention weights, cutting KV footprint by 93–96% (41 GB -> ~2.8 GB at 128K)."
           }
         },
         {
           q: { plain: "Why move paused chat notes to server memory or storage drives instead of deleting them?", tech: "Why offload inactive KV prefixes to CPU DRAM and NVMe?" },
           a: {
-            plain: "Stacked side memory on an AI chip costs $350+ per GB, while regular server main memory costs ~$4/GB (55 GB/s copper link) and storage drives cost ~$0.08/GB (10 GB/s link). Moving paused chats or repeated company documents to cheaper memory avoids wasting math circuits re-reading them when the user sends a follow-up.",
+            plain: "Stacked side memory on an AI chip costs $350+ per gigabyte, while regular server main memory costs ~$4 per gigabyte (55 gigabytes/sec copper link) and storage drives cost ~$0.08 per gigabyte (10 gigabytes/sec link). Moving paused chats or repeated company documents to cheaper memory avoids wasting math circuits re-reading them when the user sends a follow-up.",
             tech: "Prefix caching in CPU DRAM (~55–64 GB/s PCIe Gen5) or NVMe (~10–12 GB/s) preserves warm KV state at 10x–100x lower $/GB than HBM."
           }
         },
         {
           q: { plain: "When is it faster to throw away saved chat notes and re-read the input text from scratch?", tech: "Where is the Recompute-vs-Fetch crossover point?" },
           a: {
-            plain: "Compare two exact times in milliseconds (thousandths of a second): loading saved bytes (`saved GB ÷ cable speed in GB/s`) versus re-running the words through the chip's math circuits. If loading 30 GB from a 10 GB/s storage drive takes 3,000 ms while re-reading takes 1,500 ms, re-reading is 2× faster.",
+            plain: "Compare two exact times in milliseconds (thousandths of a second): loading saved bytes (`saved gigabytes ÷ cable speed in gigabytes/sec`) versus re-running the words through the chip's math circuits. If loading 30 gigabytes from a 10 gigabytes/sec storage drive takes 3,000 milliseconds while re-reading takes 1,500 milliseconds, re-reading is 2× faster.",
             tech: "When KV transfer time (KV_bytes / link_BW) exceeds prefill compute time (2 * N * params / TFLOPS), recomputation beats remote fetch—making context length, MLA ratio, and hit rate decisive."
           }
         }
       ],
       quiz: {
         question: {
-          plain: "Saved notes from earlier in the chat sit on a 10 GB/s storage drive. When should the system re-read the user's input text instead of loading those saved notes?",
+          plain: "Saved notes from earlier in the chat sit on a 10 gigabytes/sec storage drive. When should the system re-read the user's input text instead of loading those saved notes?",
           tech: "Under what condition should an inference router choose prefill recomputation over fetching offloaded KV-Cache from NVMe?"
         },
         options: [
@@ -1137,7 +1148,7 @@
         {
           q: { plain: "Why doesn't storing each number with fewer digits (half a byte instead of 2 bytes) ruin the AI's answers?", tech: "How does NVFP4 preserve model quality at 4 bits per weight?" },
           a: {
-            plain: "Shrinking a 70-billion-number AI from 2 bytes per number (140 GB) to half a byte per number (~35 GB) cuts the bytes carried across copper memory wires by 4×. To avoid rounding tiny numbers to zero next to large ones, the chip stores one shared scale number for every 16 saved numbers so each small group keeps its accuracy.",
+            plain: "Shrinking a 70-billion-number AI from 2 bytes per number (140 gigabytes) to half a byte per number (~35 gigabytes) cuts the bytes carried across copper memory wires by 4×. To avoid rounding tiny numbers to zero next to large ones, the chip stores one shared scale number for every 16 saved numbers so each small group keeps its accuracy.",
             tech: "NVFP4 uses fine-grained block scaling (FP8 E4M3 scale per 16-element micro-block plus a tensor-level FP32 scale), preventing outlier clipping that breaks naive INT4."
           }
         },
@@ -1375,7 +1386,7 @@
       cat: { plain: "Chip Challenger", tech: "Silicon Challenger" },
       name: "Cerebras",
       tag: { plain: "Full Silicon Disc", tech: "Wafer-Scale SRAM" },
-      plain: "Builds one single processor across an entire unbroken round disc of silicon with 44 GB of fast on-chip memory and 21,000 TB/s internal wire speed, writing 2,000+ words/sec for 1 user.",
+      plain: "Builds one single processor across an entire unbroken round disc of silicon with 44 gigabytes of fast on-chip memory and 21,000 trillion bytes/sec internal wire speed, writing 2,000+ words/sec for 1 user.",
       tech: "WSE-3 wafer-scale engine with 44 GB on-wafer SRAM and 21 PB/s internal bandwidth, achieving >2,000 tok/s single-stream decode.",
       lockin: {
         plain: "Fastest single-user word speed; needs neutral routing to pair with large-memory chips for very long saved chat notes.",
@@ -1481,6 +1492,15 @@
     }).join("");
   }
 
+  const MODULE_ICONS = [
+    '<svg class="mod-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="9" height="9" rx="1.2"/><path d="M7 2v2.5M11 2v2.5M7 13.5V16M11 13.5V16M2 7h2.5M2 11h2.5M13.5 7H16M13.5 11H16"/></svg>',
+    '<svg class="mod-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="5" height="12" rx="1"/><rect x="11" y="3" width="5" height="5" rx="1"/><rect x="11" y="10" width="5" height="5" rx="1"/><path d="M7 6.5h4M7 12.5h4"/></svg>',
+    '<svg class="mod-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="9 2.5 16 6 9 9.5 2 6 9 2.5"/><polyline points="2 9.5 9 13 16 9.5"/><polyline points="2 13 9 16.5 16 13"/></svg>',
+    '<svg class="mod-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 5.5 6 9 2.5 12.5"/><polyline points="7.5 5.5 11 9 7.5 12.5"/><path d="M13.5 4.5v9M15.5 9h-2"/></svg>',
+    '<svg class="mod-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5.5 5.5 2 9 5.5 12.5"/><polyline points="12.5 5.5 16 9 12.5 12.5"/><line x1="10.2" y1="3.8" x2="7.8" y2="14.2"/></svg>',
+    '<svg class="mod-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="2.2"/><circle cx="3.5" cy="3.5" r="1.5"/><circle cx="14.5" cy="3.5" r="1.5"/><circle cx="3.5" cy="14.5" r="1.5"/><circle cx="14.5" cy="14.5" r="1.5"/><path d="M4.8 4.8L7.4 7.4M13.2 4.8L10.6 7.4M4.8 13.2L7.4 10.6M13.2 13.2L10.6 10.6"/></svg>'
+  ];
+
   function renderModuleTabs() {
     const strip = document.getElementById("moduleStrip");
     strip.innerHTML = MODULES.map((m, idx) => {
@@ -1491,7 +1511,7 @@
       if (isMastered) cls.push("mastered");
       return (
         '<button type="button" class="' + cls.join(" ") + '" data-mod="' + idx + '">' +
-          '<div class="mod-tab-head"><span>MOD 0' + (idx + 1) + '</span><span class="mod-key">' + (idx + 1) + '</span></div>' +
+          '<div class="mod-tab-head"><span class="mod-tab-id">' + MODULE_ICONS[idx] + '<span>MOD 0' + (idx + 1) + '</span></span><span class="mod-key">' + (idx + 1) + '</span></div>' +
           '<div class="mod-tab-title">' + escapeHtml(t(m.short)) + '</div>' +
           '<div class="mod-status-stamp">' + (isMastered ? "■ MASTERED" : "◌ OPEN") + '</div>' +
         '</button>'
@@ -1640,7 +1660,7 @@
     const memLine1 = state.mode === "tech" ? "HBM3e STACK (80 GB)" : "AI SAVED NUMBERS (70B–400B)";
     const memLine2 = state.mode === "tech" ? "Stacked Side Memory" : "Stored in stacked side memory";
     const wireLine1 = state.mode === "tech" ? "HBM3e BUS" : "MEMORY WIRES";
-    const wireLine2 = "3.35 TB/s";
+    const wireLine2 = state.mode === "tech" ? "3.35 TB/s" : "3.35 trillion bytes/s";
     const circuitsLabel = state.mode === "tech"
       ? "TENSOR CORE ARRAY (989 TFLOPS FP8)"
       : "MATH CIRCUITS (989 trillion multiplies/sec)";
@@ -1674,7 +1694,9 @@
         </div>
       </div>
       <div class="svg-frame">
-        <svg viewBox="0 0 760 290" role="img" aria-label="Isometric comparison of AI saved numbers in stacked side memory, 3.35 TB/s memory wires, and math circuits">
+        <svg viewBox="0 0 760 290" role="img" aria-label="Isometric comparison of AI saved numbers in stacked side memory, 3.35 trillion bytes per second memory wires, and math circuits">
+          <line x1="24" y1="88" x2="736" y2="88" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.65"/>
+          <line x1="24" y1="244" x2="736" y2="244" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.65"/>
           <!-- Left: AI Saved Numbers in Stacked Side Memory Isometric Block -->
           <polygon points="120,92 205,134 120,176 35,134" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.6"/>
           <polygon points="35,134 120,176 120,234 35,192" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.6"/>
@@ -1788,7 +1810,7 @@
 
     const h100Fill = p.h100Load > 80 ? "var(--rust)" : "var(--ochre)";
     const leftTitle = state.mode === "tech" ? "2× NVIDIA H100 (HBM3)" : "2 LARGE-MEMORY CHIPS (NVIDIA H100)";
-    const leftSub = state.mode === "tech" ? "Attention / KV-Cache Pool (160 GB)" : "Checking earlier chat words · 160 GB side memory";
+    const leftSub = state.mode === "tech" ? "Attention / KV-Cache Pool (160 GB)" : "Checking earlier chat words · 160 gigabytes side memory";
     const rightTitle = state.mode === "tech" ? "24× d-Matrix Corsair (SRAM)" : "24 FAST-MEMORY CHIPS (d-Matrix Corsair)";
     const rightSub = state.mode === "tech" ? "FFN / MoE Weight Pool (On-Die SRAM)" : "Multiplying the AI's saved numbers · fast on-chip memory";
 
@@ -1803,6 +1825,8 @@
       </div>
       <div class="svg-frame">
         <svg viewBox="0 0 860 320" role="img" aria-label="2.5D isometric cutaway showing 2 large-memory chips (NVIDIA H100) connected to 24 fast-memory chips (d-Matrix Corsair)">
+          <line x1="24" y1="74" x2="836" y2="74" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.65"/>
+          <line x1="350" y1="74" x2="350" y2="300" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.55"/>
           <!-- Left Platform: 2 Large-Memory Chips (NVIDIA H100) -->
           <polygon points="155,98 275,158 155,218 35,158" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
           <polygon points="35,158 155,218 155,236 35,176" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
@@ -1913,48 +1937,50 @@
         </div>
       </div>
       <div class="svg-frame">
-        <svg viewBox="0 0 760 295" role="img" aria-label="2.5D isometric three-tier memory diagram from stacked side memory to server memory to storage drive">
+        <svg viewBox="0 0 780 295" role="img" aria-label="2.5D isometric three-tier memory diagram from stacked side memory to server memory to storage drive">
+          <line x1="24" y1="128" x2="546" y2="128" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.6"/>
+          <line x1="24" y1="212" x2="756" y2="212" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.6"/>
           <!-- Bottom Tier: Storage Drive -->
           <polygon points="200,188 325,232 200,276 75,232" fill="${nvmeFill}" stroke="var(--coffee)" stroke-width="1.6"/>
           <polygon points="75,232 200,276 200,286 75,242" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.3"/>
           <polygon points="325,232 200,276 200,286 325,242" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.3"/>
-          <text x="345" y="242" class="svg-label">${state.mode === "tech" ? "TIER 3 · NVMe SSD (~10 GB/s)" : "TIER 3 · STORAGE DRIVE (~10 GB/s)"}</text>
-          <text x="345" y="258" class="svg-sub">${state.mode === "tech" ? "Cold prefix archive · $0.08/GB" : "Idle chat notes · $0.08/GB · slow cable"}</text>
+          <text x="345" y="242" class="svg-label">${state.mode === "tech" ? "TIER 3 · NVMe SSD (~10 GB/s)" : "TIER 3 · STORAGE DRIVE (~10 gigabytes/s)"}</text>
+          <text x="345" y="258" class="svg-sub">${state.mode === "tech" ? "Cold prefix archive · $0.08/GB" : "Idle chat notes · $0.08/gigabyte · slow cable"}</text>
 
           <!-- Middle Tier: Server Main Memory -->
           <polygon points="200,120 305,158 200,196 95,158" fill="${dramFill}" stroke="var(--coffee)" stroke-width="1.6"/>
           <polygon points="95,158 200,196 200,210 95,172" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.3"/>
           <polygon points="305,158 200,196 200,210 305,172" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.3"/>
-          <text x="345" y="168" class="svg-label">${state.mode === "tech" ? "TIER 2 · CPU DRAM (~55 GB/s PCIe5)" : "TIER 2 · SERVER MAIN MEMORY (~55 GB/s)"}</text>
-          <text x="345" y="184" class="svg-sub">${state.mode === "tech" ? "Warm session pool · $4/GB" : "Paused chat notes · $4/GB · medium cable"}</text>
+          <text x="345" y="168" class="svg-label">${state.mode === "tech" ? "TIER 2 · CPU DRAM (~55 GB/s PCIe5)" : "TIER 2 · SERVER MAIN MEMORY (~55 gigabytes/s)"}</text>
+          <text x="345" y="184" class="svg-sub">${state.mode === "tech" ? "Warm session pool · $4/GB" : "Paused chat notes · $4/gigabyte · medium cable"}</text>
 
           <!-- Top Tier: Stacked Side Memory -->
           <polygon points="200,50 280,80 200,110 120,80" fill="${hbmFill}" stroke="var(--coffee)" stroke-width="1.8"/>
           <polygon points="120,80 200,110 200,126 120,96" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.3"/>
           <polygon points="280,80 200,110 200,126 280,96" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.3"/>
           <text x="345" y="78" class="svg-label" style="font-size:10.5px;">${state.mode === "tech" ? "TIER 1 · GPU HBM" : "TIER 1 · STACKED SIDE MEMORY"}</text>
-          <text x="345" y="95" class="svg-sub">${state.mode === "tech" ? "3,000+ GB/s · $350+/GB" : "3,000+ GB/s · $350+/GB · tiny room"}</text>
+          <text x="345" y="95" class="svg-sub">${state.mode === "tech" ? "3,000+ GB/s · $350+/GB" : "3+ trillion bytes/s · $350+/gigabyte"}</text>
 
           <!-- Vertical Transfer Spine -->
           <line x1="200" y1="110" x2="200" y2="232" stroke="var(--rust)" stroke-width="2.5" class="pulse-dash"/>
 
           <!-- Decision Stamp Box -->
-          <rect x="545" y="34" width="204" height="86" rx="3" fill="var(--paper)" stroke="var(--rust)" stroke-width="2"/>
-          <text x="647" y="56" text-anchor="middle" class="svg-sub">CONTROLLER CHOICE</text>
-          <text x="647" y="81" text-anchor="middle" class="svg-rust" style="font-size:11.5px;">${verdictText}</text>
-          <text x="647" y="103" text-anchor="middle" class="svg-sub">Saves ~${savedMs} ms</text>
+          <rect x="562" y="34" width="204" height="86" rx="3" fill="var(--paper)" stroke="var(--rust)" stroke-width="2"/>
+          <text x="664" y="56" text-anchor="middle" class="svg-sub">CONTROLLER CHOICE</text>
+          <text x="664" y="81" text-anchor="middle" class="svg-rust" style="font-size:11.5px;">${verdictText}</text>
+          <text x="664" y="103" text-anchor="middle" class="svg-sub">Saves ~${savedMs} ${state.mode === "tech" ? "ms" : "milliseconds"}</text>
         </svg>
       </div>
       <div class="metrics-strip">
         <div class="metric-cell">
           <div class="metric-k">${state.mode === "tech" ? "KV-Cache Footprint" : "Saved Chat Notes Size"}</div>
-          <div class="metric-v">${kvGB} GB</div>
+          <div class="metric-v">${kvGB} ${state.mode === "tech" ? "GB" : "gigabytes"}</div>
           <div class="metric-note">${state.mode === "tech" ? (useMLA ? "MLA compressed (−93%)" : "Uncompressed GQA") : (useMLA ? "93–96% smaller saved chat notes" : "Full-size notes (click to shrink 93%)")}</div>
         </div>
         <div class="metric-cell ${winner === 'FETCH' ? 'alert' : ''}">
           <div class="metric-k">${state.mode === "tech" ? "Fetch Latency (" + tier + ")" : "Time to Load Saved Notes"}</div>
-          <div class="metric-v">${fetchMs} ms</div>
-          <div class="metric-note">${cachedGB} GB over ${tierBW} GB/s link</div>
+          <div class="metric-v">${fetchMs} ${state.mode === "tech" ? "ms" : "ms"}</div>
+          <div class="metric-note">${cachedGB} ${state.mode === "tech" ? "GB" : "gigabytes"} over ${tierBW} ${state.mode === "tech" ? "GB/s" : "gigabytes/s"} link</div>
         </div>
         <div class="metric-cell ${winner === 'RECOMPUTE' ? 'alert' : ''}">
           <div class="metric-k">${state.mode === "tech" ? "Prefill Recompute Time" : "Time to Re-Read Input Text"}</div>
@@ -2024,6 +2050,13 @@
         <svg viewBox="0 0 740 275" role="img" aria-label="Chart of 5-word guessing speedup vs users at once showing auto-disable at 24 users">
           <!-- Slowdown Zone Shading (B >= 24) -->
           <rect x="${cliffX}" y="40" width="${(690 - cliffX).toFixed(1)}" height="190" fill="var(--rust-soft)" />
+          <!-- Dashed Sand Gridlines -->
+          <line x1="70" y1="${yOf(2.5).toFixed(1)}" x2="690" y2="${yOf(2.5).toFixed(1)}" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+          <line x1="70" y1="${yOf(2.0).toFixed(1)}" x2="690" y2="${yOf(2.0).toFixed(1)}" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+          <line x1="70" y1="${yOf(1.5).toFixed(1)}" x2="690" y2="${yOf(1.5).toFixed(1)}" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+          <line x1="70" y1="${yOf(0.7).toFixed(1)}" x2="690" y2="${yOf(0.7).toFixed(1)}" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+          <line x1="${xOf(12).toFixed(1)}" y1="40" x2="${xOf(12).toFixed(1)}" y2="230" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+          <line x1="${xOf(48).toFixed(1)}" y1="40" x2="${xOf(48).toFixed(1)}" y2="230" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
           <!-- Axes -->
           <line x1="70" y1="40" x2="70" y2="230" stroke="var(--coffee)" stroke-width="1.5"/>
           <line x1="70" y1="230" x2="690" y2="230" stroke="var(--coffee)" stroke-width="1.5"/>
@@ -2043,9 +2076,10 @@
           <!-- Speedup Curve -->
           <path d="${pathPts.join(" ")}" fill="none" stroke="var(--coffee)" stroke-width="3"/>
 
-          <!-- Current Marker -->
+          <!-- Current Marker & Direct Data Label -->
           <line x1="${curX}" y1="40" x2="${curX}" y2="230" stroke="var(--rust)" stroke-width="1" opacity="0.5"/>
           <circle cx="${curX}" cy="${curY}" r="6.5" fill="${bypassed ? 'var(--rust)' : 'var(--coffee)'}" stroke="var(--card)" stroke-width="2"/>
+          <text x="${(Number(curX) > 610 ? Number(curX) - 10 : Number(curX) + 10).toFixed(1)}" y="${(Number(curY) < 62 ? Number(curY) + 16 : Number(curY) - 10).toFixed(1)}" text-anchor="${Number(curX) > 610 ? 'end' : 'start'}" class="${bypassed ? 'svg-rust' : 'svg-label'}">${rawSpd.toFixed(2)}×</text>
 
           <!-- X Labels -->
           <text x="70" y="250" text-anchor="middle" class="svg-sub">1</text>
@@ -2152,6 +2186,8 @@
       </div>
       <div class="svg-frame">
         <svg viewBox="0 0 740 235" role="img" aria-label="2.5D isometric chip step-by-step code generation process with 5% safety stop">
+          <line x1="20" y1="84" x2="720" y2="84" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.6"/>
+          <line x1="20" y1="210" x2="720" y2="210" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.6"/>
           ${rollbackArc}
           ${nodes}
         </svg>

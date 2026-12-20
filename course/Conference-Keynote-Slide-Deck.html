@@ -231,10 +231,12 @@
     .card {
       background: var(--paper);
       border: 1px solid var(--sand-deep);
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      box-shadow: 0 2px 8px rgba(43, 38, 34, 0.04);
+      border-radius: 2px;
     }
 
     .card.sand {
@@ -243,6 +245,25 @@
 
     .card.accent-left {
       border-left: 3px solid var(--rust);
+    }
+
+    .card-head-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .icon-inline {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .kicker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .card-label {
@@ -401,12 +422,19 @@
     .svg-frame {
       background: var(--paper);
       border: 1px solid var(--sand-deep);
-      padding: 10px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
       height: 100%;
+      border-radius: 2px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 14px rgba(43, 38, 34, 0.05);
+    }
+
+    .svg-frame.compact {
+      height: auto;
+      padding: 6px 10px;
     }
 
     .svg-frame svg {
@@ -717,39 +745,60 @@
                 <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric diagram of big-memory AI chips, fast on-chip memory chips, and neutral control software">
                   <defs>
                     <pattern id="gridPat1" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dfd4c1" stroke-width="0.7" />
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dfd5c4" stroke-width="0.7" />
                     </pattern>
+                    <filter id="dropShadow1" x="-12%" y="-12%" width="128%" height="128%">
+                      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#2b2622" flood-opacity="0.14" />
+                    </filter>
+                    <linearGradient id="planeTop1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fbf7f0" />
+                      <stop offset="100%" stop-color="#f2e1d5" />
+                    </linearGradient>
+                    <linearGradient id="baseTop1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f3ede2" />
+                      <stop offset="100%" stop-color="#e3d8c6" />
+                    </linearGradient>
                   </defs>
                   <rect width="360" height="320" fill="#f3ede2" />
                   <rect width="360" height="320" fill="url(#gridPat1)" opacity="0.65" />
                   <!-- Base Isometric Platform -->
-                  <polygon points="180,268 310,202 180,136 50,202" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
-                  <polygon points="50,202 180,268 180,282 50,216" fill="#dfd4c1" stroke="#3a2e26" stroke-width="1.5" />
-                  <polygon points="310,202 180,268 180,282 310,216" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.5" />
+                  <g filter="url(#dropShadow1)">
+                    <polygon points="180,268 314,200 180,132 46,200" fill="url(#baseTop1)" stroke="#3a2e26" stroke-width="1.5" />
+                    <polygon points="46,200 180,268 180,282 46,214" fill="#dfd4c1" stroke="#3a2e26" stroke-width="1.5" />
+                    <polygon points="314,200 180,268 180,282 314,214" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.5" />
+                  </g>
+                  <!-- Subtle Copper Wire Traces on Base -->
+                  <path d="M 148 214 L 180 230 L 212 214" fill="none" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.7" />
                   <!-- Left Compute Block (Big-Memory Chip) -->
-                  <polygon points="122,198 176,170 122,142 68,170" fill="#fbf7f0" stroke="#2b2622" stroke-width="1.4" />
-                  <polygon points="68,170 122,198 122,228 68,200" fill="#ece4d5" stroke="#2b2622" stroke-width="1.4" />
-                  <polygon points="176,170 122,198 122,228 176,200" fill="#c7b8a1" stroke="#2b2622" stroke-width="1.4" />
-                  <text x="122" y="168" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#2b2622">BIG-MEMORY</text>
-                  <text x="122" y="179" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#2b2622">CHIP (H100)</text>
+                  <g filter="url(#dropShadow1)">
+                    <polygon points="122,198 176,170 122,142 68,170" fill="#fbf7f0" stroke="#2b2622" stroke-width="1.4" />
+                    <polygon points="68,170 122,198 122,228 68,200" fill="#ece4d5" stroke="#2b2622" stroke-width="1.4" />
+                    <polygon points="176,170 122,198 122,228 176,200" fill="#c7b8a1" stroke="#2b2622" stroke-width="1.4" />
+                    <text x="122" y="167" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#2b2622">BIG-MEMORY</text>
+                    <text x="122" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#2b2622">CHIP (H100)</text>
+                  </g>
                   <!-- Right Memory Block (Fast On-Chip Memory) -->
-                  <polygon points="238,198 292,170 238,142 184,170" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.5" />
-                  <polygon points="184,170 238,198 238,228 184,200" fill="#9a4a22" stroke="#743414" stroke-width="1.5" />
-                  <polygon points="292,170 238,198 238,228 292,200" fill="#743414" stroke="#3a2e26" stroke-width="1.5" />
-                  <text x="238" y="168" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#743414">FAST ON-CHIP</text>
-                  <text x="238" y="179" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#743414">MEMORY</text>
+                  <g filter="url(#dropShadow1)">
+                    <polygon points="238,198 292,170 238,142 184,170" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.5" />
+                    <polygon points="184,170 238,198 238,228 184,200" fill="#9a4a22" stroke="#743414" stroke-width="1.5" />
+                    <polygon points="292,170 238,198 238,228 292,200" fill="#743414" stroke="#3a2e26" stroke-width="1.5" />
+                    <text x="238" y="167" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#743414">FAST ON-CHIP</text>
+                    <text x="238" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#743414">MEMORY</text>
+                  </g>
                   <!-- Floating Neutral Control Software Plane -->
-                  <polygon points="180,122 296,70 180,18 64,70" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.8" />
-                  <polygon points="64,70 180,122 180,132 64,80" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.4" />
-                  <polygon points="296,70 180,122 180,132 296,80" fill="#9a4a22" stroke="#743414" stroke-width="1.4" />
-                  <text x="180" y="66" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622" letter-spacing="0.6">NEUTRAL CONTROL SOFTWARE</text>
-                  <text x="180" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#9a4a22">AI-WRITTEN CHIP INSTRUCTIONS</text>
+                  <g filter="url(#dropShadow1)">
+                    <polygon points="180,122 298,69 180,16 62,69" fill="url(#planeTop1)" stroke="#9a4a22" stroke-width="1.8" />
+                    <polygon points="62,69 180,122 180,132 62,79" fill="#e6cbb7" stroke="#9a4a22" stroke-width="1.4" />
+                    <polygon points="298,69 180,122 180,132 298,79" fill="#9a4a22" stroke="#743414" stroke-width="1.4" />
+                    <text x="180" y="65" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#2b2622" letter-spacing="0.5">NEUTRAL CONTROL SOFTWARE</text>
+                    <text x="180" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#9a4a22">AI-WRITTEN CHIP INSTRUCTIONS</text>
+                  </g>
                   <!-- Vertical Flow Wires -->
                   <line x1="122" y1="142" x2="122" y2="106" stroke="#3a2e26" stroke-width="1.4" stroke-dasharray="4 3" />
                   <line x1="238" y1="142" x2="238" y2="106" stroke="#9a4a22" stroke-width="1.6" stroke-dasharray="4 3" />
                   <circle cx="122" cy="142" r="3.5" fill="#3a2e26" />
                   <circle cx="238" cy="142" r="3.5" fill="#9a4a22" />
-                  <text x="180" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">WIRE PHYSICS → MIXED CHIPS → LOWER COST PER USER</text>
+                  <text x="180" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">WIRE PHYSICS → MIXED CHIPS → LOWER COST PER USER</text>
                 </svg>
               </div>
             </div>
@@ -776,30 +825,116 @@
               Building an AI is a one-time upfront expense. <strong>Running an AI to answer users</strong>—billions of live questions every single day—is the ongoing bill that decides whether an AI company makes money.
             </p>
 
-            <div class="slide-body">
+            <div class="slide-body" style="gap: 11px;">
+              <div class="svg-frame compact">
+                <!-- SVG 1B: $1B Annual Sales Growth Curve -->
+                <svg viewBox="0 0 880 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sales growth curve comparing Business AI reaching 1 billion dollars in annual sales twice as fast as Databricks">
+                  <defs>
+                    <linearGradient id="aiRampFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#9a4a22" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#9a4a22" stop-opacity="0.02" />
+                    </linearGradient>
+                    <filter id="cardShadow2" x="-5%" y="-10%" width="115%" height="130%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#2b2622" flood-opacity="0.12" />
+                    </filter>
+                  </defs>
+                  <rect width="880" height="172" fill="#f3ede2" />
+                  <text x="76" y="19" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#2b2622" letter-spacing="0.4">ANNUAL SOFTWARE SALES RAMP TO $1 BILLION — BUSINESS AI VS. EARLIER CLOUD WAVE (DATABRICKS)</text>
+
+                  <!-- Dashed Sand Gridlines -->
+                  <g stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3">
+                    <line x1="76" y1="36" x2="848" y2="36" />
+                    <line x1="76" y1="68" x2="848" y2="68" />
+                    <line x1="76" y1="100" x2="848" y2="100" />
+                    <line x1="224" y1="30" x2="224" y2="132" />
+                    <line x1="372" y1="30" x2="372" y2="132" />
+                    <line x1="520" y1="30" x2="520" y2="132" />
+                    <line x1="668" y1="30" x2="668" y2="132" />
+                    <line x1="816" y1="30" x2="816" y2="132" />
+                  </g>
+
+                  <!-- $1B Milestone Reference Line -->
+                  <line x1="76" y1="68" x2="848" y2="68" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.7" />
+
+                  <!-- Axes -->
+                  <line x1="76" y1="28" x2="76" y2="132" stroke="#2b2622" stroke-width="1.5" />
+                  <line x1="76" y1="132" x2="848" y2="132" stroke="#2b2622" stroke-width="1.5" />
+
+                  <!-- Y Axis Labels & Title -->
+                  <text x="68" y="40" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">$1.5B</text>
+                  <text x="68" y="72" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">$1.0B</text>
+                  <text x="68" y="104" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">$0.5B</text>
+                  <text x="68" y="135" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">$0</text>
+                  <text x="20" y="82" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="9.8" font-weight="700" fill="#3a2e26" transform="rotate(-90 20 82)">ANNUAL SALES ($B)</text>
+
+                  <!-- X Axis Labels & Title -->
+                  <text x="76" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Yr 0</text>
+                  <text x="224" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Yr 1</text>
+                  <text x="372" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Yr 2</text>
+                  <text x="520" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Yr 3</text>
+                  <text x="668" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Yr 4</text>
+                  <text x="816" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Yr 5</text>
+                  <text x="460" y="164" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="700" fill="#3a2e26">YEARS SINCE COMMERCIAL LAUNCH</text>
+
+                  <!-- Area Fill Under Business AI Curve -->
+                  <path d="M 76 132 C 185 128, 315 104, 446 68 C 478 58, 504 45, 524 36 L 524 132 Z" fill="url(#aiRampFill)" />
+
+                  <!-- Curve 2: Databricks Earlier Cloud Wave -->
+                  <path d="M 76 132 C 250 130, 440 120, 620 98 C 708 87, 766 77, 816 68" fill="none" stroke="#5a5047" stroke-width="2.4" stroke-dasharray="6 3" />
+                  <circle cx="816" cy="68" r="4.5" fill="#fbf7f0" stroke="#5a5047" stroke-width="2.2" />
+
+                  <!-- Curve 1: Business AI (2x Faster) -->
+                  <path d="M 76 132 C 185 128, 315 104, 446 68 C 478 58, 504 45, 524 36" fill="none" stroke="#9a4a22" stroke-width="3.2" />
+                  <circle cx="446" cy="68" r="5" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.8" />
+                  <circle cx="524" cy="36" r="4" fill="#9a4a22" />
+
+                  <!-- Direct Value Labels (Zero Overlap) -->
+                  <g filter="url(#cardShadow2)">
+                    <rect x="208" y="34" width="218" height="28" rx="2" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
+                    <text x="317" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22">Business AI: $1B in ~2.5 yrs (2.0×)</text>
+                  </g>
+                  <line x1="426" y1="54" x2="442" y2="65" stroke="#9a4a22" stroke-width="1.3" />
+
+                  <g filter="url(#cardShadow2)">
+                    <rect x="612" y="34" width="204" height="26" rx="2" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.2" />
+                    <text x="714" y="51" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#3a2e26">Databricks: $1B in ~5.0 yrs</text>
+                  </g>
+                  <line x1="800" y1="60" x2="812" y2="65" stroke="#5a5047" stroke-width="1.2" />
+                </svg>
+              </div>
+
               <div class="grid-3">
                 <div class="card accent-left">
-                  <span class="card-label">Sales Growth</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 15 8 10 12 12 17 5"/><polyline points="13 5 17 5 17 9"/></svg>
+                    <span class="card-label">Sales Growth</span>
+                  </div>
                   <div class="metric-big">2.0×</div>
                   <div class="metric-caption">Faster Revenue Ramp vs. Databricks</div>
-                  <p class="card-text">Business AI revenue is reaching multi-billion-dollar yearly totals in half the time of the fastest earlier cloud software wave.</p>
+                  <p class="card-text">Business AI revenue reaches multi-billion-dollar yearly totals in half the time of the fastest earlier cloud software wave.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">The Profit Limit</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1.5"/><path d="M8 2v2M12 2v2M8 16v2M12 16v2M2 8h2M2 12h2M16 8h2M16 12h2"/></svg>
+                    <span class="card-label">The Profit Limit</span>
+                  </div>
                   <div class="metric-dark">80–90%</div>
                   <div class="metric-caption">Lifetime Chip Spend on Answering Users</div>
-                  <p class="card-text">Every single output word re-reads all of the AI's fixed saved numbers from memory. As automated programs run longer multi-step tasks, answering users dominates total spend.</p>
+                  <p class="card-text">Every single output word re-reads all of the AI's fixed saved numbers from memory. Answering users dominates total spend.</p>
                 </div>
                 <div class="card sand">
-                  <span class="card-label">The 2026 Shift</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="12" rx="1"/><rect x="11.5" y="4" width="6" height="12" rx="1"/><path d="M8.5 10h3"/></svg>
+                    <span class="card-label">The 2026 Shift</span>
+                  </div>
                   <div class="metric-dark">1 → N</div>
                   <div class="metric-caption">From One Chip Type to Mixed Chips</div>
-                  <p class="card-text">One standard AI chip cannot stay busy on every step. Leading data centers pair big-memory chips with fast-memory chips using AI-written step-by-step chip instructions.</p>
+                  <p class="card-text">Leading data centers pair big-memory chips with fast-memory chips using AI-written step-by-step chip instructions.</p>
                 </div>
               </div>
 
               <div class="callout-bar">
-                <strong>The Core Point:</strong> AI profit margins are decided by <strong>hardware physics</strong>—how many bytes move across copper wires per word, how many kilowatts a server rack draws, and whether your software locks you into one chip vendor.
+                <strong>The Core Point:</strong> AI profit margins are decided by <strong>hardware physics</strong>—how many bytes move across copper wires per word, how many watts of electricity a server rack draws, and whether your software locks you into one chip vendor.
               </div>
             </div>
 
@@ -829,18 +964,27 @@
               <div class="grid-2-wide-right">
                 <div style="display:flex; flex-direction:column; gap:11px;">
                   <div class="card accent-left">
-                    <span class="card-label">The Physical Mechanism</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h10"/><polyline points="14 12 17 14 14 16"/></svg>
+                      <span class="card-label">The Physical Mechanism</span>
+                    </div>
                     <div class="card-title">Every output word requires reading all saved numbers from memory</div>
-                    <p class="card-text">To write just <strong>one word</strong>, the chip must transfer tens of billions of the AI's fixed saved numbers across the memory wires, multiply each number once, and repeat the entire transfer for the next word.</p>
+                    <p class="card-text">To write just <strong>one word</strong>, the chip must transfer tens of gigabytes (billions of bytes) of the AI's fixed saved numbers across the memory wires, multiply each number once, and repeat the entire transfer for the next word.</p>
                   </div>
                   <div class="grid-2" style="gap:10px;">
                     <div class="card sand">
-                      <span class="card-label">Math Speed (H100)</span>
+                      <div class="card-head-row">
+                        <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M7 7h6M7 10h2M11 10h2M7 13h2M11 13h2"/></svg>
+                        <span class="card-label">Math Speed (H100)</span>
+                      </div>
                       <div class="metric-dark">989</div>
                       <div class="metric-caption">Trillion Multiplications / Sec</div>
                     </div>
                     <div class="card sand">
-                      <span class="card-label">Memory Wire Speed</span>
+                      <div class="card-head-row">
+                        <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11M11 4l3 3-3 3M17 13H6M9 10l-3 3 3 3"/></svg>
+                        <span class="card-label">Memory Wire Speed</span>
+                      </div>
                       <div class="metric-big">3.35</div>
                       <div class="metric-caption">Trillion Bytes / Sec</div>
                     </div>
@@ -853,12 +997,21 @@
                 <div class="svg-frame">
                   <!-- SVG 2: 2.5D Isometric Memory Wall -->
                   <svg viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric diagram showing the AI's fixed saved numbers in memory, 3.35 trillion bytes per second memory wires, and math circuits 99 percent idle while waiting">
+                    <defs>
+                      <filter id="shadow3" x="-10%" y="-10%" width="125%" height="125%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#2b2622" flood-opacity="0.13" />
+                      </filter>
+                      <linearGradient id="floorGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f0e8da" />
+                        <stop offset="100%" stop-color="#e3d7c3" />
+                      </linearGradient>
+                    </defs>
                     <rect width="540" height="330" fill="#f3ede2" />
                     <!-- Floor Plane -->
-                    <polygon points="270,305 515,190 270,75 25,190" fill="#ece4d5" stroke="#c7b8a1" stroke-width="1.2" />
+                    <polygon points="270,304 516,190 270,76 24,190" fill="url(#floorGrad3)" stroke="#c7b8a1" stroke-width="1.2" />
 
                     <!-- Left: Off-Chip Memory Stack -->
-                    <g>
+                    <g filter="url(#shadow3)">
                       <polygon points="105,190 175,156 105,122 35,156" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.6" />
                       <polygon points="35,156 105,190 105,248 35,214" fill="#dfd4c1" stroke="#3a2e26" stroke-width="1.6" />
                       <polygon points="175,156 105,190 105,248 175,214" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.6" />
@@ -867,29 +1020,31 @@
                       <line x1="35" y1="196" x2="105" y2="230" stroke="#5a5047" stroke-width="1" />
                       <line x1="175" y1="176" x2="105" y2="210" stroke="#5a5047" stroke-width="1" />
                       <line x1="175" y1="196" x2="105" y2="230" stroke="#5a5047" stroke-width="1" />
-                      <text x="98" y="90" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">AI'S FIXED SAVED NUMBERS</text>
-                      <text x="98" y="105" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">80 billion bytes off-chip</text>
-                      <line x1="105" y1="112" x2="105" y2="122" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="2 2" />
                     </g>
+                    <text x="100" y="88" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">AI'S FIXED SAVED NUMBERS</text>
+                    <text x="100" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#5a5047">80 gigabytes off-chip</text>
+                    <line x1="105" y1="110" x2="105" y2="122" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="2 2" />
 
                     <!-- Middle: Memory Wires (3.35 Trillion Bytes/Sec) -->
-                    <g>
+                    <g filter="url(#shadow3)">
                       <polygon points="168,186 312,186 322,196 158,196" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.6" />
                       <polygon points="158,196 322,196 322,212 158,212" fill="#9a4a22" stroke="#743414" stroke-width="1.4" />
                       <!-- Single-file Data Packets -->
-                      <rect x="182" y="177" width="22" height="12" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
-                      <rect x="218" y="177" width="22" height="12" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
-                      <rect x="254" y="177" width="22" height="12" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
+                      <rect x="180" y="177" width="22" height="12" rx="1" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
+                      <rect x="216" y="177" width="22" height="12" rx="1" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
+                      <rect x="252" y="177" width="22" height="12" rx="1" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
                       <path d="M 284 183 L 306 183 M 300 178 L 307 183 L 300 188" fill="none" stroke="#9a4a22" stroke-width="2" />
-                      <!-- Bottleneck Callout Tag -->
-                      <rect x="166" y="114" width="156" height="42" rx="2" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.5" />
-                      <text x="244" y="131" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">MEMORY WIRES</text>
-                      <text x="244" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#3a2e26">3.35 trillion bytes/sec</text>
-                      <line x1="244" y1="156" x2="244" y2="174" stroke="#9a4a22" stroke-width="1.4" stroke-dasharray="3 2" />
                     </g>
+                    <!-- Bottleneck Callout Tag -->
+                    <g filter="url(#shadow3)">
+                      <rect x="164" y="114" width="160" height="42" rx="2" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.5" />
+                      <text x="244" y="131" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#9a4a22">MEMORY WIRES</text>
+                      <text x="244" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#3a2e26">3.35 trillion bytes/sec</text>
+                    </g>
+                    <line x1="244" y1="156" x2="244" y2="174" stroke="#9a4a22" stroke-width="1.4" stroke-dasharray="3 2" />
 
                     <!-- Right: Math Circuits (99% idle while waiting) -->
-                    <g>
+                    <g filter="url(#shadow3)">
                       <polygon points="415,212 505,168 415,124 325,168" fill="#fbf7f0" stroke="#2b2622" stroke-width="1.8" />
                       <polygon points="325,168 415,212 415,254 325,210" fill="#ece4d5" stroke="#2b2622" stroke-width="1.8" />
                       <polygon points="505,168 415,212 415,254 505,210" fill="#c7b8a1" stroke="#2b2622" stroke-width="1.8" />
@@ -902,15 +1057,15 @@
                         <polygon points="465,166 485,176 465,186 445,176" />
                         <polygon points="365,166 385,176 365,186 345,176" />
                       </g>
-                      <text x="415" y="95" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">MATH CIRCUITS (99% IDLE)</text>
-                      <text x="415" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#9a4a22">989T mults/sec · waiting on bytes</text>
                     </g>
+                    <text x="415" y="92" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#2b2622">MATH CIRCUITS (99% IDLE)</text>
+                    <text x="415" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#9a4a22">989 trillion mults/sec · waiting</text>
 
                     <!-- Bottom Legend -->
-                    <rect x="34" y="280" width="12" height="12" fill="#9a4a22" />
-                    <text x="52" y="290" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3a2e26">Active Circuits (~1%)</text>
-                    <rect x="200" y="280" width="12" height="12" fill="#f3ede2" stroke="#5a5047" />
-                    <text x="218" y="290" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3a2e26">Idle Circuits (~99% waiting on wires)</text>
+                    <rect x="34" y="282" width="12" height="12" rx="1" fill="#9a4a22" />
+                    <text x="52" y="292" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3a2e26">Active Circuits (~1%)</text>
+                    <rect x="204" y="282" width="12" height="12" rx="1" fill="#f3ede2" stroke="#5a5047" />
+                    <text x="222" y="292" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3a2e26">Idle Circuits (~99% waiting on wires)</text>
                   </svg>
                 </div>
               </div>
@@ -939,26 +1094,81 @@
             </p>
 
             <div class="slide-body">
-              <div class="why-ladder">
-                <div class="why-step">
-                  <span class="why-badge">WHY #1</span>
-                  <div class="why-copy"><strong>Why is running an AI to answer users so expensive?</strong> Because a $40,000 standard AI chip's math circuits sit up to 99% idle while writing text one word at a time.</div>
+              <div class="grid-2-wide-left" style="grid-template-columns: 1.42fr 0.82fr; align-items: stretch;">
+                <div class="why-ladder">
+                  <div class="why-step">
+                    <span class="why-badge">WHY #1</span>
+                    <div class="why-copy"><strong>Why is running an AI to answer users so expensive?</strong> Because a $40,000 standard AI chip's math circuits sit up to 99% idle while writing text one word at a time.</div>
+                  </div>
+                  <div class="why-step">
+                    <span class="why-badge">WHY #2</span>
+                    <div class="why-copy"><strong>Why do the math circuits sit idle?</strong> Because they finish multiplying each group of numbers far faster than off-chip memory delivers the next group across the wires.</div>
+                  </div>
+                  <div class="why-step">
+                    <span class="why-badge">WHY #3</span>
+                    <div class="why-copy"><strong>Why not store all saved numbers right next to the math circuits?</strong> Fast on-chip memory takes <strong>20× more silicon area</strong> per bit than off-chip memory—so only tens of megabytes (millions of bytes) fit on one chip, while large AIs need tens to hundreds of gigabytes.</div>
+                  </div>
+                  <div class="why-step">
+                    <span class="why-badge">WHY #4</span>
+                    <div class="why-copy"><strong>Why not add far more wires from off-chip stacked memory?</strong> Each wire pin takes physical silicon edge space and burns electrical power every time a bit switches across the gap.</div>
+                  </div>
+                  <div class="why-step root">
+                    <span class="why-badge">WHY #5 · ROOT</span>
+                    <div class="why-copy"><strong>Wire Physics:</strong> Moving 1 bit off-chip across copper wires consumes <strong>20–100× more energy</strong> than multiplying it inside a math circuit. <em>Moving numbers—not math—sets the real speed and cost limit.</em></div>
+                  </div>
                 </div>
-                <div class="why-step">
-                  <span class="why-badge">WHY #2</span>
-                  <div class="why-copy"><strong>Why do the math circuits sit idle?</strong> Because they finish multiplying each group of numbers far faster than off-chip memory delivers the next group across the wires.</div>
-                </div>
-                <div class="why-step">
-                  <span class="why-badge">WHY #3</span>
-                  <div class="why-copy"><strong>Why not store all of the AI's fixed saved numbers right next to the math circuits?</strong> Because fast on-chip memory takes <strong>20× more silicon area</strong> per bit than off-chip memory—so only tens of megabytes fit on one chip, while large AIs need tens to hundreds of gigabytes.</div>
-                </div>
-                <div class="why-step">
-                  <span class="why-badge">WHY #4</span>
-                  <div class="why-copy"><strong>Why not add far more wires from off-chip stacked memory?</strong> Because each wire pin takes physical silicon space on the chip edge and burns electrical power every time a bit switches across the gap.</div>
-                </div>
-                <div class="why-step root">
-                  <span class="why-badge">WHY #5 · ROOT</span>
-                  <div class="why-copy"><strong>Wire Physics:</strong> Moving 1 bit off-chip across copper wires consumes <strong>20–100× more energy</strong> than multiplying it inside a math circuit. <em>Moving numbers—not math—sets the real speed and cost limit of AI.</em></div>
+
+                <div class="svg-frame">
+                  <!-- SVG 2B: 2.5D Energy Cost Per Bit Bar Chart -->
+                  <svg viewBox="0 0 330 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing energy to multiply one number inside a chip versus moving one number across off-chip copper wires">
+                    <defs>
+                      <filter id="barShadow4" x="-10%" y="-10%" width="125%" height="125%">
+                        <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2b2622" flood-opacity="0.14" />
+                      </filter>
+                    </defs>
+                    <rect width="330" height="300" fill="#f3ede2" />
+                    <text x="165" y="24" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#2b2622" letter-spacing="0.3">ENERGY COST PER BIT (RELATIVE)</text>
+                    <text x="165" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">Multiply inside chip = 1× baseline</text>
+
+                    <!-- Dashed Sand Gridlines -->
+                    <g stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3">
+                      <line x1="56" y1="68" x2="306" y2="68" />
+                      <line x1="56" y1="112" x2="306" y2="112" />
+                      <line x1="56" y1="156" x2="306" y2="156" />
+                      <line x1="56" y1="200" x2="306" y2="200" />
+                    </g>
+
+                    <!-- Axes -->
+                    <line x1="56" y1="58" x2="56" y2="244" stroke="#2b2622" stroke-width="1.5" />
+                    <line x1="56" y1="244" x2="306" y2="244" stroke="#2b2622" stroke-width="1.5" />
+
+                    <!-- Y-Axis Labels -->
+                    <text x="48" y="72" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">100×</text>
+                    <text x="48" y="116" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">75×</text>
+                    <text x="48" y="160" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">50×</text>
+                    <text x="48" y="204" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">25×</text>
+                    <text x="48" y="247" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">0×</text>
+
+                    <!-- Bar 1: Multiply Inside Chip (1x) -->
+                    <g filter="url(#barShadow4)">
+                      <rect x="86" y="234" width="66" height="10" fill="#3a2e26" />
+                      <polygon points="86,234 94,228 160,228 152,234" fill="#5a5047" />
+                      <polygon points="152,234 160,228 160,238 152,244" fill="#2b2622" />
+                    </g>
+                    <text x="119" y="219" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">1×</text>
+                    <text x="119" y="263" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="700" fill="#2b2622">MULTIPLY BIT</text>
+                    <text x="119" y="276" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">Inside math circuit</text>
+
+                    <!-- Bar 2: Move Off-Chip Across Wires (20-100x) -->
+                    <g filter="url(#barShadow4)">
+                      <rect x="202" y="76" width="66" height="168" fill="#9a4a22" />
+                      <polygon points="202,76 210,68 276,68 268,76" fill="#c46b3b" />
+                      <polygon points="268,76 276,68 276,236 268,244" fill="#743414" />
+                    </g>
+                    <text x="235" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9a4a22">20–100×</text>
+                    <text x="235" y="263" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="700" fill="#9a4a22">MOVE BIT OFF-CHIP</text>
+                    <text x="235" y="276" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">Across copper wires</text>
+                  </svg>
                 </div>
               </div>
             </div>
@@ -989,24 +1199,33 @@
               <div class="grid-2">
                 <div class="card">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="card-label">Step 1 · Reading Your Question</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6 7h8M6 10h8M6 13h5"/></svg>
+                      <span class="card-label">Step 1 · Reading Your Question</span>
+                    </div>
                     <span class="mono-pill">MATH-LIMITED</span>
                   </div>
                   <div class="card-title">Reading a 50-page document all at once</div>
                   <!-- SVG 3: Reading Visual Strip -->
-                  <svg viewBox="0 0 380 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel reading blocks filling math circuits">
-                    <rect width="380" height="84" fill="#fbf7f0" stroke="#dfd4c1" />
-                    <g fill="#3a2e26">
-                      <rect x="14" y="16" width="42" height="52" rx="2" />
-                      <rect x="64" y="16" width="42" height="52" rx="2" />
-                      <rect x="114" y="16" width="42" height="52" rx="2" />
-                      <rect x="164" y="16" width="42" height="52" rx="2" />
-                      <rect x="214" y="16" width="42" height="52" rx="2" />
-                      <rect x="264" y="16" width="42" height="52" rx="2" />
-                      <rect x="314" y="16" width="52" height="52" rx="2" fill="#9a4a22" />
+                  <svg viewBox="0 0 380 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel reading blocks filling math circuits to nearly 100 percent">
+                    <rect width="380" height="88" fill="#fbf7f0" stroke="#dfd5c4" />
+                    <g stroke="#dfd5c4" stroke-width="0.8" stroke-dasharray="3 3">
+                      <line x1="14" y1="28" x2="366" y2="28" />
+                      <line x1="14" y1="54" x2="366" y2="54" />
                     </g>
-                    <text x="160" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf7f0">ALL QUESTION WORDS PROCESSED AT ONCE</text>
-                    <text x="340" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fbf7f0">100%</text>
+                    <g fill="#3a2e26">
+                      <rect x="14" y="14" width="42" height="50" rx="2" />
+                      <rect x="64" y="14" width="42" height="50" rx="2" />
+                      <rect x="114" y="14" width="42" height="50" rx="2" />
+                      <rect x="164" y="14" width="42" height="50" rx="2" />
+                      <rect x="214" y="14" width="42" height="50" rx="2" />
+                      <rect x="264" y="14" width="42" height="50" rx="2" />
+                      <rect x="314" y="14" width="52" height="50" rx="2" fill="#9a4a22" />
+                    </g>
+                    <rect x="24" y="30" width="272" height="18" rx="2" fill="#2b2622" opacity="0.88" />
+                    <text x="160" y="42.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#fbf7f0">ALL QUESTION WORDS PROCESSED AT ONCE</text>
+                    <text x="340" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#fbf7f0">~100%</text>
+                    <text x="190" y="79" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">Math circuits stay busy — 1 memory load feeds thousands of words</text>
                   </svg>
                   <ul class="editorial-list">
                     <li>Loads the AI's fixed saved numbers once and multiplies thousands of question words at the same time.</li>
@@ -1017,24 +1236,31 @@
 
                 <div class="card accent-left">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="card-label">Step 2 · Writing the Answer</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l4 4-9 9H3v-4l9-9z"/><path d="M10 6l4 4"/></svg>
+                      <span class="card-label">Step 2 · Writing the Answer</span>
+                    </div>
                     <span class="mono-pill rust">WIRE-LIMITED</span>
                   </div>
                   <div class="card-title">Writing one word, then re-reading all saved numbers</div>
                   <!-- SVG 4: Writing Serial Bottleneck Strip -->
-                  <svg viewBox="0 0 380 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Word-by-word writing waiting on memory wires">
-                    <rect width="380" height="84" fill="#fbf7f0" stroke="#dfd4c1" />
-                    <rect x="14" y="28" width="48" height="28" rx="2" fill="#9a4a22" />
-                    <text x="38" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fbf7f0">Word 1</text>
-                    <path d="M 68 42 L 104 42" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="3 2" />
-                    <rect x="110" y="28" width="48" height="28" rx="2" fill="#9a4a22" opacity="0.82" />
-                    <text x="134" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fbf7f0">Word 2</text>
-                    <path d="M 164 42 L 200 42" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="3 2" />
-                    <rect x="206" y="28" width="48" height="28" rx="2" fill="#9a4a22" opacity="0.65" />
-                    <text x="230" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fbf7f0">Word 3</text>
-                    <path d="M 260 42 L 296 42" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="3 2" />
-                    <rect x="302" y="28" width="64" height="28" rx="2" fill="#ece4d5" stroke="#9a4a22" />
-                    <text x="334" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#9a4a22">WAIT...</text>
+                  <svg viewBox="0 0 380 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Word-by-word writing waiting on memory wires">
+                    <rect width="380" height="88" fill="#fbf7f0" stroke="#dfd5c4" />
+                    <rect x="14" y="20" width="48" height="32" rx="2" fill="#9a4a22" />
+                    <text x="38" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf7f0">Word 1</text>
+                    <path d="M 66 36 L 102 36" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="3 2" />
+                    <polygon points="104,36 98,33 98,39" fill="#5a5047" />
+                    <rect x="108" y="20" width="48" height="32" rx="2" fill="#9a4a22" opacity="0.82" />
+                    <text x="132" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf7f0">Word 2</text>
+                    <path d="M 160 36 L 196 36" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="3 2" />
+                    <polygon points="198,36 192,33 192,39" fill="#5a5047" />
+                    <rect x="202" y="20" width="48" height="32" rx="2" fill="#9a4a22" opacity="0.65" />
+                    <text x="226" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf7f0">Word 3</text>
+                    <path d="M 254 36 L 290 36" stroke="#5a5047" stroke-width="1.5" stroke-dasharray="3 2" />
+                    <polygon points="292,36 286,33 286,39" fill="#5a5047" />
+                    <rect x="296" y="20" width="70" height="32" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.3" />
+                    <text x="331" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22">WAIT...</text>
+                    <text x="190" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#9a4a22">~99% waiting on wires — full saved numbers reloaded per word</text>
                   </svg>
                   <ul class="editorial-list">
                     <li>Cannot compute word #10 until word #9 finishes—strictly one word after another.</li>
@@ -1075,18 +1301,27 @@
               <div class="grid-2-wide-right">
                 <div style="display:flex; flex-direction:column; gap:10px;">
                   <div class="card accent-left">
-                    <span class="card-label">Direct Cause &amp; Effect</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="6" height="12" rx="1"/><rect x="11.5" y="4" width="6" height="12" rx="1"/><path d="M8.5 8h3M8.5 12h3"/></svg>
+                      <span class="card-label">Direct Cause &amp; Effect</span>
+                    </div>
                     <div class="card-title">Separate chips for growing chat notes vs. fixed saved numbers</div>
                     <p class="card-text">2 big-memory chips (NVIDIA H100) hold the growing saved notes from earlier chat words. 24 fast-memory chips (d-Matrix Corsair cards) keep the AI's fixed saved numbers inside fast on-chip memory right next to the math circuits.</p>
                   </div>
                   <div class="grid-2" style="gap:10px;">
                     <div class="card sand">
-                      <span class="card-label">Speed Advantage</span>
+                      <div class="card-head-row">
+                        <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 2 4 11 10 11 9 18 16 9 10 9 11 2"/></svg>
+                        <span class="card-label">Speed Advantage</span>
+                      </div>
                       <div class="metric-big">2.0×</div>
                       <div class="metric-caption">Faster vs. 8 Big-Memory Chips</div>
                     </div>
                     <div class="card sand">
-                      <span class="card-label">Chip Reduction</span>
+                      <div class="card-head-row">
+                        <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 9 12 13 8 17 14"/><polyline points="13 14 17 14 17 10"/></svg>
+                        <span class="card-label">Chip Reduction</span>
+                      </div>
                       <div class="metric-dark">−75%</div>
                       <div class="metric-caption">8 Big-Memory Chips Down to 2</div>
                     </div>
@@ -1099,13 +1334,18 @@
                 <div class="svg-frame">
                   <!-- SVG 5: 2.5D Isometric Cutaway SVG: 2x Big-Memory + 24x Fast-Memory vs 8x Big-Memory -->
                   <svg viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric diagram comparing 2 big-memory chips plus 24 fast-memory chips against 8 big-memory chips">
+                    <defs>
+                      <filter id="shadow6" x="-10%" y="-10%" width="125%" height="125%">
+                        <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#2b2622" flood-opacity="0.14" />
+                      </filter>
+                    </defs>
                     <rect width="540" height="330" fill="#f3ede2" />
                     <!-- Top Comparison Banner -->
-                    <rect x="14" y="14" width="512" height="32" fill="#ece4d5" stroke="#c7b8a1" />
+                    <rect x="14" y="14" width="512" height="32" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
                     <text x="270" y="34" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="9.8" font-weight="700" fill="#2b2622" letter-spacing="0.2">2 BIG-MEMORY CHIPS (EARLIER WORDS) + 24 FAST-MEMORY CHIPS (SAVED NUMBERS) = 2× FASTER</text>
 
                     <!-- Left Zone: 2x Big-Memory Chips -->
-                    <g>
+                    <g filter="url(#shadow6)">
                       <polygon points="120,255 210,210 120,165 30,210" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
                       <!-- H100 #1 -->
                       <polygon points="95,212 140,189 95,166 50,189" fill="#fbf7f0" stroke="#2b2622" stroke-width="1.5" />
@@ -1117,23 +1357,24 @@
                       <polygon points="100,213 145,236 145,256 100,233" fill="#dfd4c1" stroke="#2b2622" stroke-width="1.5" />
                       <polygon points="190,213 145,236 145,256 190,233" fill="#c7b8a1" stroke="#2b2622" stroke-width="1.5" />
                       <text x="145" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#2b2622">H100 #2</text>
-
-                      <text x="120" y="90" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">CHECKING EARLIER WORDS</text>
-                      <text x="120" y="105" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">2 big-memory chips (H100)</text>
-                      <line x1="120" y1="112" x2="120" y2="162" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3 2" />
                     </g>
+                    <text x="120" y="88" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">CHECKING EARLIER WORDS</text>
+                    <text x="120" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">2 big-memory chips (H100)</text>
+                    <line x1="120" y1="110" x2="120" y2="162" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3 2" />
 
                     <!-- Center Fast Interconnect Bridge -->
                     <g>
                       <path d="M 192 204 L 284 166" stroke="#9a4a22" stroke-width="2.4" />
                       <path d="M 196 218 L 288 180" stroke="#3a2e26" stroke-width="1.8" stroke-dasharray="4 3" />
-                      <rect x="192" y="130" width="112" height="34" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
-                      <text x="248" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">STEP OUTPUTS</text>
-                      <text x="248" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#5a5047">Chip-to-Chip Link</text>
+                      <g filter="url(#shadow6)">
+                        <rect x="192" y="130" width="112" height="34" rx="2" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
+                        <text x="248" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">STEP OUTPUTS</text>
+                        <text x="248" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#5a5047">Chip-to-Chip Link</text>
+                      </g>
                     </g>
 
                     <!-- Right Zone: 24x Fast-Memory Chips -->
-                    <g>
+                    <g filter="url(#shadow6)">
                       <!-- Cutaway Chassis Base -->
                       <polygon points="395,264 516,204 395,144 274,204" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
                       <!-- 3 Tiers of Fast-Memory Cards -->
@@ -1154,13 +1395,13 @@
                         <polygon points="427,186 447,176 447,206 427,216" fill="#f2e1d5" stroke="#9a4a22" />
                         <polygon points="450,174 470,164 470,194 450,204" fill="#f2e1d5" stroke="#9a4a22" />
                       </g>
-                      <text x="410" y="90" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">MULTIPLYING SAVED NUMBERS</text>
-                      <text x="410" y="105" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#3a2e26">24 fast-memory chips (Corsair)</text>
-                      <line x1="405" y1="112" x2="405" y2="128" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="3 2" />
                     </g>
+                    <text x="410" y="88" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">MULTIPLYING SAVED NUMBERS</text>
+                    <text x="410" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#3a2e26">24 fast-memory chips (Corsair)</text>
+                    <line x1="405" y1="110" x2="405" y2="128" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="3 2" />
 
                     <!-- Bottom Comparison Footer Box -->
-                    <rect x="14" y="282" width="512" height="34" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
+                    <rect x="14" y="282" width="512" height="34" rx="2" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
                     <text x="28" y="303" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">Baseline: 8 big-memory chips (1.0×)</text>
                     <text x="512" y="303" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#9a4a22">Split System: 2.0× Speed · Lower Power</text>
                   </svg>
@@ -1194,41 +1435,79 @@
               <div class="grid-2-wide-left">
                 <div class="svg-frame">
                   <!-- SVG 6: Earlier Chat Notes Memory Comparison Bars -->
-                  <svg viewBox="0 0 500 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison bar chart showing saved notes from earlier chat words per word across three methods">
-                    <rect width="500" height="285" fill="#f3ede2" />
-                    <text x="22" y="28" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622" letter-spacing="0.4">SAVED NOTES FROM EARLIER CHAT WORDS PER WORD — LOWER IS BETTER</text>
-                    <line x1="22" y1="38" x2="478" y2="38" stroke="#c7b8a1" stroke-width="1" />
+                  <svg viewBox="0 0 510 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison bar chart showing memory used per chat for saved notes across three methods">
+                    <defs>
+                      <filter id="barShadow7" x="-4%" y="-10%" width="110%" height="130%">
+                        <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2b2622" flood-opacity="0.12" />
+                      </filter>
+                    </defs>
+                    <rect width="510" height="305" fill="#f3ede2" />
+                    <text x="24" y="24" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622" letter-spacing="0.3">MEMORY USED PER CHAT (100,000 WORDS) — LOWER IS BETTER</text>
+                    <line x1="24" y1="34" x2="486" y2="34" stroke="#c7b8a1" stroke-width="1" />
+
+                    <!-- Dashed Vertical Sand Gridlines (0%, 25%, 50%, 75%, 100%) -->
+                    <g stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3">
+                      <line x1="24" y1="44" x2="24" y2="264" />
+                      <line x1="139" y1="44" x2="139" y2="264" />
+                      <line x1="255" y1="44" x2="255" y2="264" />
+                      <line x1="370" y1="44" x2="370" y2="264" />
+                      <line x1="486" y1="44" x2="486" y2="264" />
+                    </g>
 
                     <!-- Bar 1: Standard Full-Copy Method (100%) -->
-                    <text x="22" y="72" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Standard Full-Copy Method</text>
-                    <text x="478" y="72" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#3a2e26">100% (Baseline)</text>
-                    <rect x="22" y="80" width="456" height="32" fill="#3a2e26" />
-                    <text x="34" y="100" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf7f0">Saves full separate note lists for every check → fills memory fast</text>
+                    <text x="24" y="62" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.8" font-weight="700" fill="#2b2622">1. Standard Full-Copy Method</text>
+                    <text x="486" y="62" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="600" fill="#3a2e26">100% (~40 gigabytes)</text>
+                    <g filter="url(#barShadow7)">
+                      <rect x="24" y="70" width="462" height="32" rx="2" fill="#3a2e26" />
+                      <rect x="24" y="70" width="462" height="5" rx="1" fill="#5a5047" />
+                    </g>
+                    <text x="36" y="90" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#fbf7f0">Saves full separate note lists per check → fills chip memory fast</text>
 
                     <!-- Bar 2: Shared-Group Method (~25%) -->
-                    <text x="22" y="144" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="#2b2622">Shared-Group Method (Llama-3 style)</text>
-                    <text x="478" y="144" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#5a5047">~25% (−75%)</text>
-                    <rect x="22" y="152" width="456" height="32" fill="#ece4d5" stroke="#c7b8a1" />
-                    <rect x="22" y="152" width="114" height="32" fill="#5a5047" />
-                    <text x="146" y="172" font-family="IBM Plex Mono, monospace" font-size="9.4" fill="#5a5047">Shares notes across groups; still large at 128,000 words</text>
+                    <text x="24" y="132" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.8" font-weight="700" fill="#2b2622">2. Shared-Group Method (Llama-3 style)</text>
+                    <text x="486" y="132" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="600" fill="#5a5047">~25% (~10 gigabytes · −75%)</text>
+                    <rect x="24" y="140" width="462" height="32" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
+                    <g filter="url(#barShadow7)">
+                      <rect x="24" y="140" width="115" height="32" rx="2" fill="#5a5047" />
+                      <rect x="24" y="140" width="115" height="5" rx="1" fill="#73675c" />
+                    </g>
+                    <text x="150" y="160" font-family="IBM Plex Mono, monospace" font-size="9.1" fill="#5a5047">Shares notes across groups; still heavy at 100k words</text>
 
                     <!-- Bar 3: DeepSeek Compressed-Notes Method (4% - 7%) -->
-                    <text x="22" y="216" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22">DeepSeek Compressed-Notes Method</text>
-                    <text x="478" y="216" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9a4a22">4–7% (−93% to −96%)</text>
-                    <rect x="22" y="224" width="456" height="36" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.3" />
-                    <rect x="22" y="224" width="26" height="36" fill="#9a4a22" />
-                    <text x="58" y="246" font-family="IBM Plex Mono, monospace" font-size="9.8" font-weight="600" fill="#743414">Saves 1 tiny compressed list per word → 15–25× more users</text>
+                    <text x="24" y="202" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.2" font-weight="700" fill="#9a4a22">3. DeepSeek Compressed-Notes Method</text>
+                    <text x="486" y="202" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.2" font-weight="700" fill="#9a4a22">4–7% (~2 gigabytes · −93% to −96%)</text>
+                    <rect x="24" y="210" width="462" height="36" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.3" />
+                    <g filter="url(#barShadow7)">
+                      <rect x="24" y="210" width="26" height="36" rx="2" fill="#9a4a22" />
+                      <rect x="24" y="210" width="26" height="5" rx="1" fill="#c46b3b" />
+                    </g>
+                    <text x="62" y="232" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">1 tiny compressed list per word → 15–25× more users per chip</text>
+
+                    <!-- Bottom Axis Ticks & Plain-English Axis Title -->
+                    <line x1="24" y1="264" x2="486" y2="264" stroke="#2b2622" stroke-width="1.3" />
+                    <text x="24" y="278" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">0%</text>
+                    <text x="139" y="278" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">25%</text>
+                    <text x="255" y="278" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">50%</text>
+                    <text x="370" y="278" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">75%</text>
+                    <text x="486" y="278" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">100%</text>
+                    <text x="255" y="296" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10" font-weight="700" fill="#3a2e26">MEMORY USED PER CHAT (% OF STANDARD FULL-COPY BASELINE)</text>
                   </svg>
                 </div>
 
                 <div style="display:flex; flex-direction:column; gap:11px;">
                   <div class="card accent-left">
-                    <span class="card-label">The Compression Method</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12M6 10h8M8 15h4"/><polyline points="10 2 10 5"/><polyline points="10 18 10 15"/></svg>
+                      <span class="card-label">The Compression Method</span>
+                    </div>
                     <div class="card-title">Store one small compressed list, unpack inside math circuits</div>
                     <p class="card-text">Instead of saving dozens of separate note lists for every word, DeepSeek's method packs them into one compact list in memory and unpacks it inside the math circuits right when needed.</p>
                   </div>
                   <div class="card sand">
-                    <span class="card-label">Why It Changes Costs</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"/><path d="M2.5 16c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4"/><circle cx="14" cy="8" r="2.2"/><path d="M13.5 12.2c2 .3 3.5 1.5 3.5 3.8"/></svg>
+                      <span class="card-label">Why It Changes Costs</span>
+                    </div>
                     <div class="metric-big">93–96%</div>
                     <div class="metric-caption">Less Memory Per Conversation</div>
                     <p class="card-text">15–25× more simultaneous users fit on the same chip, reducing memory transfers per user and keeping math circuits busy.</p>
@@ -1263,12 +1542,18 @@
               <div class="grid-2-wide-right">
                 <div style="display:flex; flex-direction:column; gap:10px;">
                   <div class="card accent-left">
-                    <span class="card-label">Reusing Shared Starts</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="11" rx="1"/><path d="M8 6h9v11H8z"/></svg>
+                      <span class="card-label">Reusing Shared Starts</span>
+                    </div>
                     <div class="card-title">Skip recalculating identical prompt beginnings</div>
                     <p class="card-text">Indexes saved notes from earlier chat words by matching beginnings. When User B sends the same 20-page company instructions as User A, the chip loads the saved notes and starts computing at page 21 in milliseconds.</p>
                   </div>
                   <div class="card">
-                    <span class="card-label">Cluster Memory Pool (Mooncake)</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="4" rx="1"/><rect x="3" y="8.5" width="14" height="4" rx="1"/><rect x="3" y="14" width="14" height="3.5" rx="1"/></svg>
+                      <span class="card-label">Cluster Memory Pool (Mooncake)</span>
+                    </div>
                     <div class="card-title">Use idle server memory &amp; drives across the room</div>
                     <p class="card-text">Pools every server's lower-cost main server memory and solid-state flash drives over direct high-speed server-to-server links to hold saved notes from earlier chat words.</p>
                   </div>
@@ -1279,54 +1564,59 @@
 
                 <div class="svg-frame">
                   <!-- SVG 7: 2.5D Isometric Memory Pyramid SVG -->
-                  <svg viewBox="0 0 520 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric 4-tier memory pyramid from fast on-chip memory to big-memory chip stack, main server memory, and flash storage drives">
-                    <rect width="520" height="325" fill="#f3ede2" />
+                  <svg viewBox="0 0 555 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric 4-tier memory pyramid from fast on-chip memory to big-memory chip stack, main server memory, and flash storage drives">
+                    <defs>
+                      <filter id="pyrShadow8" x="-8%" y="-8%" width="120%" height="122%">
+                        <feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#2b2622" flood-opacity="0.13" />
+                      </filter>
+                    </defs>
+                    <rect width="555" height="325" fill="#f3ede2" />
                     <!-- Tier 4 (Bottom): Flash Storage Drives -->
-                    <g>
-                      <polygon points="195,295 360,248 195,201 30,248" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="30,248 195,295 195,313 30,266" fill="#dfd4c1" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="360,248 195,295 195,313 360,266" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.4" />
-                      <line x1="335" y1="258" x2="378" y2="258" stroke="#5a5047" stroke-width="1.2" />
-                      <text x="384" y="253" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">FLASH STORAGE DRIVES</text>
-                      <text x="384" y="267" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">10+ TB · ~10 GB/s</text>
+                    <g filter="url(#pyrShadow8)">
+                      <polygon points="186,294 342,248 186,202 30,248" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
+                      <polygon points="30,248 186,294 186,312 30,266" fill="#dfd4c1" stroke="#3a2e26" stroke-width="1.4" />
+                      <polygon points="342,248 186,294 186,312 342,266" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.4" />
                     </g>
+                    <line x1="322" y1="258" x2="362" y2="258" stroke="#5a5047" stroke-width="1.2" />
+                    <text x="368" y="253" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">FLASH STORAGE DRIVES</text>
+                    <text x="368" y="267" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">10+ trillion bytes · ~10B bytes/s</text>
 
                     <!-- Tier 3: Main Server Memory -->
-                    <g>
-                      <polygon points="195,235 325,198 195,161 65,198" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="65,198 195,235 195,253 65,216" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="325,198 195,235 195,253 325,216" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.4" />
-                      <line x1="305" y1="205" x2="378" y2="205" stroke="#5a5047" stroke-width="1.2" />
-                      <text x="384" y="200" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">MAIN SERVER MEMORY</text>
-                      <text x="384" y="214" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">1–2 TB · ~100 GB/s</text>
+                    <g filter="url(#pyrShadow8)">
+                      <polygon points="186,234 310,198 186,162 62,198" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4" />
+                      <polygon points="62,198 186,234 186,252 62,216" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
+                      <polygon points="310,198 186,234 186,252 310,216" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.4" />
                     </g>
+                    <line x1="292" y1="205" x2="362" y2="205" stroke="#5a5047" stroke-width="1.2" />
+                    <text x="368" y="200" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">MAIN SERVER MEMORY</text>
+                    <text x="368" y="214" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">1–2 trillion bytes · ~100B bytes/s</text>
 
                     <!-- Tier 2: Big-Memory Chip Stack -->
-                    <g>
-                      <polygon points="195,175 289,148 195,121 101,148" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.5" />
-                      <polygon points="101,148 195,175 195,193 101,166" fill="#d9a788" stroke="#9a4a22" stroke-width="1.4" />
-                      <polygon points="289,148 195,175 195,193 289,166" fill="#b85d2e" stroke="#743414" stroke-width="1.4" />
-                      <line x1="269" y1="154" x2="378" y2="154" stroke="#9a4a22" stroke-width="1.3" />
-                      <text x="384" y="149" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">BIG-MEMORY CHIP STACK</text>
-                      <text x="384" y="163" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#3a2e26">80–288 GB · 3–8 TB/s</text>
+                    <g filter="url(#pyrShadow8)">
+                      <polygon points="186,174 276,148 186,122 96,148" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.5" />
+                      <polygon points="96,148 186,174 186,192 96,166" fill="#d9a788" stroke="#9a4a22" stroke-width="1.4" />
+                      <polygon points="276,148 186,174 186,192 276,166" fill="#b85d2e" stroke="#743414" stroke-width="1.4" />
                     </g>
+                    <line x1="258" y1="154" x2="362" y2="154" stroke="#9a4a22" stroke-width="1.3" />
+                    <text x="368" y="149" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">BIG-MEMORY CHIP STACK</text>
+                    <text x="368" y="163" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#3a2e26">80–288 gigabytes · 3–8T bytes/s</text>
 
                     <!-- Tier 1 (Apex): Fast On-Chip Memory -->
-                    <g>
-                      <polygon points="195,114 251,94 195,48 139,94" fill="#9a4a22" stroke="#743414" stroke-width="1.6" />
-                      <polygon points="139,94 195,114 195,130 139,110" fill="#743414" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="251,94 195,114 195,130 251,110" fill="#3a2e26" stroke="#2b2622" stroke-width="1.4" />
-                      <line x1="233" y1="88" x2="378" y2="88" stroke="#9a4a22" stroke-width="1.4" />
-                      <text x="384" y="83" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">FAST ON-CHIP MEMORY</text>
-                      <text x="384" y="97" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#3a2e26">MB–GB · 50–150 TB/s</text>
+                    <g filter="url(#pyrShadow8)">
+                      <polygon points="186,114 240,94 186,48 132,94" fill="#9a4a22" stroke="#743414" stroke-width="1.6" />
+                      <polygon points="132,94 186,114 186,130 132,110" fill="#743414" stroke="#3a2e26" stroke-width="1.4" />
+                      <polygon points="240,94 186,114 186,130 240,110" fill="#3a2e26" stroke="#2b2622" stroke-width="1.4" />
                     </g>
+                    <line x1="224" y1="88" x2="362" y2="88" stroke="#9a4a22" stroke-width="1.4" />
+                    <text x="368" y="83" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">FAST ON-CHIP MEMORY</text>
+                    <text x="368" y="97" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#3a2e26">Millions–billions · 50–150T bytes/s</text>
 
                     <!-- Left Vertical Axis Labels -->
                     <line x1="16" y1="62" x2="16" y2="278" stroke="#5a5047" stroke-width="1.4" />
                     <polygon points="16,54 11,64 21,64" fill="#9a4a22" />
                     <polygon points="16,286 11,276 21,276" fill="#3a2e26" />
-                    <text x="24" y="72" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">FASTER / PRICIER</text>
-                    <text x="24" y="282" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">BIGGER / CHEAPER</text>
+                    <text x="24" y="72" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">FASTER / PRICIER</text>
+                    <text x="24" y="282" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#3a2e26">BIGGER / CHEAPER</text>
                   </svg>
                 </div>
               </div>
@@ -1354,29 +1644,81 @@
               When memory wire speed is the limit, storing each of the AI's fixed saved numbers with fewer binary digits cuts transfer time directly. Dropping from 16 binary digits to 4 binary digits moves <strong>4× fewer bytes</strong> across the wires.
             </p>
 
-            <div class="slide-body">
+            <div class="slide-body" style="gap: 11px;">
+              <div class="svg-frame compact">
+                <!-- SVG 7B: Bytes Moved Across Wires Comparison Chart -->
+                <svg viewBox="0 0 880 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart comparing gigabytes moved across wires per output word for 16, 8, 4, and 3-value binary formats">
+                  <rect width="880" height="144" fill="#f3ede2" />
+                  <text x="195" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622" letter-spacing="0.3">DATA MOVED ACROSS WIRES PER OUTPUT WORD (70-BILLION-NUMBER AI · GIGABYTES)</text>
+                  <!-- Dashed Vertical Gridlines -->
+                  <g stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3">
+                    <line x1="195" y1="26" x2="195" y2="122" />
+                    <line x1="355" y1="26" x2="355" y2="122" />
+                    <line x1="515" y1="26" x2="515" y2="122" />
+                    <line x1="675" y1="26" x2="675" y2="122" />
+                    <line x1="835" y1="26" x2="835" y2="122" />
+                  </g>
+                  <!-- Row 1: 16 Binary Digits (140 GB) -->
+                  <text x="186" y="42" text-anchor="end" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#2b2622">16 Binary Digits (Baseline)</text>
+                  <rect x="195" y="29" width="560" height="18" rx="1.5" fill="#3a2e26" />
+                  <text x="763" y="42" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">140 GB (1×)</text>
+                  <!-- Row 2: 8 Binary Digits (70 GB) -->
+                  <text x="186" y="66" text-anchor="end" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#2b2622">8 Binary Digits (2025)</text>
+                  <rect x="195" y="53" width="280" height="18" rx="1.5" fill="#5a5047" />
+                  <text x="483" y="66" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#5a5047">70 GB (2× faster wire transfer)</text>
+                  <!-- Row 3: 4 Binary Digits (35 GB) -->
+                  <text x="186" y="90" text-anchor="end" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">4 Binary Digits (2026 Std)</text>
+                  <rect x="195" y="77" width="140" height="19" rx="1.5" fill="#9a4a22" />
+                  <rect x="195" y="77" width="140" height="4" rx="1" fill="#c46b3b" />
+                  <text x="343" y="90.5" font-family="IBM Plex Mono, monospace" font-size="9.8" font-weight="700" fill="#9a4a22">35 GB (4× faster · &lt;1% accuracy change)</text>
+                  <!-- Row 4: 3-Value Numbers (14 GB) -->
+                  <text x="186" y="114" text-anchor="end" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#5a5047">3-Value Numbers (BitNet)</text>
+                  <rect x="195" y="101" width="56" height="18" rx="1.5" fill="#c7b8a1" stroke="#5a5047" stroke-width="1" />
+                  <text x="259" y="114" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">14 GB (10× less wire data · active research)</text>
+                  <!-- Axis Line & Ticks -->
+                  <line x1="195" y1="122" x2="835" y2="122" stroke="#2b2622" stroke-width="1.2" />
+                  <text x="195" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#5a5047">0 GB</text>
+                  <text x="355" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#5a5047">40 GB</text>
+                  <text x="515" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#5a5047">80 GB</text>
+                  <text x="675" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#5a5047">120 GB</text>
+                  <text x="835" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#5a5047">160 GB</text>
+                </svg>
+              </div>
+
               <div class="grid-4">
                 <div class="card">
-                  <span class="card-label">16 Binary Digits</span>
-                  <div class="metric-dark">2.0 B</div>
-                  <div class="metric-caption">Bytes Per Saved Number</div>
-                  <p class="card-text">Standard format used while building an AI. Wide number range, but uses 4× more memory wire capacity when answering users.</p>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M7 8v4M10 8v4M13 8v4"/></svg>
+                    <span class="card-label">16 Binary Digits</span>
+                  </div>
+                  <div class="metric-dark">2.0 bytes</div>
+                  <div class="metric-caption">Per Saved Number</div>
+                  <p class="card-text">Standard format used while building an AI. Wide number range, but uses 4× more wire capacity when answering users.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">8 Binary Digits</span>
-                  <div class="metric-dark">1.0 B</div>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M8 8v4M12 8v4"/></svg>
+                    <span class="card-label">8 Binary Digits</span>
+                  </div>
+                  <div class="metric-dark">1.0 byte</div>
                   <div class="metric-caption">2× Faster Wire Transfer</div>
                   <p class="card-text">Common 2025 format on standard AI chips (NVIDIA H100 and AMD MI300X). Cuts transfer size in half with minimal accuracy loss.</p>
                 </div>
                 <div class="card accent-left sand">
-                  <span class="card-label">4 Binary Digits · Micro-Blocks</span>
-                  <div class="metric-big">0.5 B</div>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="11" y="4" width="6" height="5" rx="1"/><rect x="3" y="11" width="6" height="5" rx="1"/><rect x="11" y="11" width="6" height="5" rx="1"/></svg>
+                    <span class="card-label">4 Binary Digits · Micro-Blocks</span>
+                  </div>
+                  <div class="metric-big">0.5 bytes</div>
                   <div class="metric-caption">4× Faster Wire Transfer</div>
                   <p class="card-text"><strong>2026 standard.</strong> Small groups of 16–32 numbers each store their own scale multiplier—keeping accuracy within &lt;1%.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">3-Value Numbers · BitNet</span>
-                  <div class="metric-dark">0.2 B</div>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7 10h6M10 7v6"/></svg>
+                    <span class="card-label">3-Value Numbers · BitNet</span>
+                  </div>
+                  <div class="metric-dark">0.2 bytes</div>
                   <div class="metric-caption">Only 3 Values: {−1, 0, +1}</div>
                   <p class="card-text">Replaces multiplications with simple additions and subtractions. Active research path for low-power chips.</p>
                 </div>
@@ -1413,12 +1755,18 @@
               <div class="grid-2-wide-right">
                 <div style="display:flex; flex-direction:column; gap:10px;">
                   <div class="card accent-left">
-                    <span class="card-label">How Guess-and-Check Works</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10 8 14 16 6"/><path d="M4 5h6"/></svg>
+                      <span class="card-label">How Guess-and-Check Works</span>
+                    </div>
                     <div class="card-title">Guess quickly, verify all at once, exact same answer</div>
                     <p class="card-text">A tiny helper model—or extra multi-word guesser built directly into DeepSeek—uses otherwise idle math circuits to check 5 guessed words per memory read when few users are active.</p>
                   </div>
                   <div class="card sand">
-                    <span class="card-label">The Physical Limit</span>
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h14M5 13l4-4 3 3 4-6"/></svg>
+                      <span class="card-label">The Physical Limit</span>
+                    </div>
                     <div class="card-title">When answering many users together fills the chip</div>
                     <p class="card-text">Guess-and-check only helps while math circuits are idle. Once 64+ users are answered together, the math circuits are already 100% busy—so checking extra guesses <strong>reduces speed</strong>.</p>
                   </div>
@@ -1429,61 +1777,75 @@
 
                 <div class="svg-frame">
                   <!-- SVG 8: Busy-Chip Cliff Curve SVG -->
-                  <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curve showing guess-and-check speedup dropping as more users are answered together">
-                    <rect width="500" height="300" fill="#f3ede2" />
-                    <text x="58" y="24" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622" letter-spacing="0.4">GUESS-AND-CHECK SPEEDUP VS. USERS ANSWERED TOGETHER</text>
+                  <svg viewBox="0 0 518 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curve showing guess-and-check speedup dropping as more users are answered together">
+                    <defs>
+                      <filter id="shadow10" x="-10%" y="-10%" width="125%" height="125%">
+                        <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#2b2622" flood-opacity="0.13" />
+                      </filter>
+                    </defs>
+                    <rect width="518" height="308" fill="#f3ede2" />
+                    <text x="72" y="24" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#2b2622" letter-spacing="0.3">GUESS-AND-CHECK SPEEDUP VS. USERS ANSWERED TOGETHER</text>
 
                     <!-- Shaded Zones -->
-                    <rect x="58" y="38" width="168" height="202" fill="#f2e1d5" opacity="0.55" />
-                    <rect x="226" y="38" width="96" height="202" fill="#ece4d5" opacity="0.7" />
-                    <rect x="322" y="38" width="154" height="202" fill="#dfd4c1" opacity="0.55" />
+                    <rect x="72" y="38" width="166" height="204" fill="#f2e1d5" opacity="0.55" />
+                    <rect x="238" y="38" width="96" height="204" fill="#ece4d5" opacity="0.7" />
+                    <rect x="334" y="38" width="162" height="204" fill="#dfd4c1" opacity="0.52" />
 
-                    <!-- Gridlines -->
-                    <g stroke="#c7b8a1" stroke-width="0.8" stroke-dasharray="3 3">
-                      <line x1="58" y1="68" x2="476" y2="68" />
-                      <line x1="58" y1="118" x2="476" y2="118" />
-                      <line x1="58" y1="168" x2="476" y2="168" />
-                      <line x1="58" y1="218" x2="476" y2="218" />
+                    <!-- Dashed Sand Gridlines -->
+                    <g stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3">
+                      <line x1="72" y1="68" x2="496" y2="68" />
+                      <line x1="72" y1="118" x2="496" y2="118" />
+                      <line x1="72" y1="168" x2="496" y2="168" />
+                      <line x1="72" y1="218" x2="496" y2="218" />
                     </g>
 
                     <!-- 1.0x Break-even Baseline -->
-                    <line x1="58" y1="198" x2="476" y2="198" stroke="#3a2e26" stroke-width="1.5" stroke-dasharray="6 4" />
-                    <text x="472" y="192" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">1.0× BREAK-EVEN</text>
+                    <line x1="72" y1="198" x2="496" y2="198" stroke="#3a2e26" stroke-width="1.5" stroke-dasharray="6 4" />
+                    <text x="492" y="191" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#3a2e26">1.0× BREAK-EVEN</text>
 
                     <!-- Axes -->
-                    <line x1="58" y1="38" x2="58" y2="240" stroke="#2b2622" stroke-width="1.6" />
-                    <line x1="58" y1="240" x2="476" y2="240" stroke="#2b2622" stroke-width="1.6" />
+                    <line x1="72" y1="38" x2="72" y2="242" stroke="#2b2622" stroke-width="1.6" />
+                    <line x1="72" y1="242" x2="496" y2="242" stroke="#2b2622" stroke-width="1.6" />
 
-                    <!-- Y Axis Labels -->
-                    <text x="50" y="72" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">3.0×</text>
-                    <text x="50" y="122" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">2.2×</text>
-                    <text x="50" y="172" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">1.4×</text>
-                    <text x="50" y="222" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">0.7×</text>
+                    <!-- Y Axis Title & Labels -->
+                    <text x="18" y="142" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="700" fill="#3a2e26" transform="rotate(-90 18 142)">REPLY SPEED MULTIPLIER</text>
+                    <text x="64" y="72" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">3.0×</text>
+                    <text x="64" y="122" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">2.2×</text>
+                    <text x="64" y="172" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">1.4×</text>
+                    <text x="64" y="222" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#5a5047">0.7×</text>
 
-                    <!-- X Axis Labels -->
-                    <text x="72" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">1 user</text>
-                    <text x="148" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">8 users</text>
-                    <text x="226" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">32 users</text>
-                    <text x="322" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">64 users</text>
-                    <text x="452" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">128+</text>
-                    <text x="267" y="280" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">USERS ANSWERED TOGETHER</text>
+                    <!-- X Axis Labels & Title -->
+                    <text x="88" y="259" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">1 user</text>
+                    <text x="162" y="259" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">8 users</text>
+                    <text x="238" y="259" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">32 users</text>
+                    <text x="334" y="259" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">64 users</text>
+                    <text x="468" y="259" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">128+</text>
+                    <text x="284" y="286" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#3a2e26">USERS ANSWERED TOGETHER ON ONE CHIP</text>
 
                     <!-- Speedup Curve -->
-                    <path d="M 72 68 C 128 70, 178 86, 226 122 C 266 154, 294 186, 322 198 C 364 214, 412 222, 464 226" fill="none" stroke="#9a4a22" stroke-width="3.2" />
-                    <circle cx="72" cy="68" r="4.5" fill="#9a4a22" />
-                    <circle cx="226" cy="122" r="4.5" fill="#9a4a22" />
-                    <circle cx="322" cy="198" r="5" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.5" />
+                    <path d="M 88 70 C 142 72, 192 88, 238 124 C 278 156, 306 186, 334 198 C 376 214, 424 222, 476 226" fill="none" stroke="#9a4a22" stroke-width="3.2" />
+                    <circle cx="88" cy="70" r="4.5" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.5" />
+                    <circle cx="238" cy="124" r="4.5" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.5" />
+                    <circle cx="334" cy="198" r="5" fill="#fbf7f0" stroke="#9a4a22" stroke-width="2.5" />
+                    <circle cx="476" cy="226" r="4" fill="#5a5047" />
+
+                    <!-- Direct Point Value Labels -->
+                    <text x="100" y="88" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#9a4a22">2.9×</text>
+                    <text x="226" y="142" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#9a4a22">2.0×</text>
+                    <text x="476" y="216" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#5a5047">0.7×</text>
 
                     <!-- Zone Labels -->
-                    <text x="142" y="54" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">FAST ZONE (2.5–3.0×)</text>
-                    <text x="274" y="54" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#3a2e26">CLIFF ZONE</text>
-                    <text x="398" y="54" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#5a5047">TURN GUESSING OFF</text>
+                    <text x="155" y="54" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="700" fill="#9a4a22">FAST ZONE (2.5–3.0×)</text>
+                    <text x="286" y="54" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="700" fill="#3a2e26">CLIFF ZONE</text>
+                    <text x="415" y="54" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="700" fill="#5a5047">TURN GUESSING OFF</text>
 
                     <!-- Callout Annotation -->
-                    <rect x="284" y="130" width="184" height="40" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.2" />
-                    <text x="376" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">BUSY-CHIP CLIFF (~64 USERS)</text>
-                    <text x="376" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#3a2e26">Math circuits full → extra checks slow it</text>
-                    <line x1="336" y1="170" x2="324" y2="192" stroke="#9a4a22" stroke-width="1.2" />
+                    <g filter="url(#shadow10)">
+                      <rect x="294" y="114" width="194" height="42" rx="2" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
+                      <text x="391" y="131" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">BUSY-CHIP CLIFF (~64 USERS)</text>
+                      <text x="391" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.1" fill="#3a2e26">Math circuits full → extra checks slow it</text>
+                    </g>
+                    <line x1="348" y1="156" x2="336" y2="192" stroke="#9a4a22" stroke-width="1.3" />
                   </svg>
                 </div>
               </div>
@@ -1508,28 +1870,120 @@
             </div>
             <h1 class="slide-title">OpenAI + Etched (28 Hours to 97% Speed Limit): <em>Why NVIDIA's 15-year vendor lock-in just shrank</em></h1>
             <p class="subtitle">
-              For 15 years, competing chips struggled to win buyers—not because their silicon was slow, but because hand-writing step-by-step chip instructions for NVIDIA's proprietary software took large engineering teams years. In 2026, AI coding tools wrote those instructions automatically.
+              For 15 years, competing chips struggled because hand-writing fast chip instructions took engineering teams months. In 2026, AI coding tools wrote them automatically in 28 hours.
             </p>
 
-            <div class="slide-body">
+            <div class="slide-body" style="gap: 11px;">
+              <div class="svg-frame compact">
+                <!-- SVG 8B: 28-Hour Speed-Limit Progress Curve -->
+                <svg viewBox="0 0 880 174" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Progress curve showing AI-written chip instructions reaching 97 percent of the chip physical speed limit in 28 hours">
+                  <defs>
+                    <linearGradient id="speedFill11" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#9a4a22" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#9a4a22" stop-opacity="0.02" />
+                    </linearGradient>
+                    <filter id="shadow11" x="-5%" y="-10%" width="115%" height="130%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#2b2622" flood-opacity="0.12" />
+                    </filter>
+                  </defs>
+                  <rect width="880" height="174" fill="#f3ede2" />
+                  <text x="76" y="19" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#2b2622" letter-spacing="0.3">AUTOMATED AI CHIP INSTRUCTION TUNING — SPEED CLIMB OVER 28 HOURS (OPENAI + ETCHED)</text>
+
+                  <!-- Dashed Sand Gridlines -->
+                  <g stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4 3">
+                    <line x1="76" y1="36" x2="848" y2="36" />
+                    <line x1="76" y1="61" x2="848" y2="61" />
+                    <line x1="76" y1="86" x2="848" y2="86" />
+                    <line x1="76" y1="111" x2="848" y2="111" />
+                    <line x1="186" y1="30" x2="186" y2="136" />
+                    <line x1="296" y1="30" x2="296" y2="136" />
+                    <line x1="406" y1="30" x2="406" y2="136" />
+                    <line x1="516" y1="30" x2="516" y2="136" />
+                    <line x1="626" y1="30" x2="626" y2="136" />
+                    <line x1="736" y1="30" x2="736" y2="136" />
+                    <line x1="846" y1="30" x2="846" y2="136" />
+                  </g>
+
+                  <!-- 100% Physical Limit Ceiling -->
+                  <line x1="76" y1="36" x2="848" y2="36" stroke="#3a2e26" stroke-width="1.3" stroke-dasharray="6 4" />
+                  <text x="844" y="31" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">100% CHIP PHYSICAL SPEED LIMIT</text>
+
+                  <!-- Axes -->
+                  <line x1="76" y1="28" x2="76" y2="136" stroke="#2b2622" stroke-width="1.5" />
+                  <line x1="76" y1="136" x2="848" y2="136" stroke="#2b2622" stroke-width="1.5" />
+
+                  <!-- Y Axis Labels & Title -->
+                  <text x="68" y="40" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">100%</text>
+                  <text x="68" y="65" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">75%</text>
+                  <text x="68" y="90" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">50%</text>
+                  <text x="68" y="115" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">25%</text>
+                  <text x="68" y="139" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5a5047">0%</text>
+                  <text x="20" y="84" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="9.6" font-weight="700" fill="#3a2e26" transform="rotate(-90 20 84)">SPEED (% OF LIMIT)</text>
+
+                  <!-- X Axis Labels & Title -->
+                  <text x="76" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">0 hrs</text>
+                  <text x="186" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">4 hrs</text>
+                  <text x="296" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">8 hrs</text>
+                  <text x="406" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">12 hrs</text>
+                  <text x="516" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">16 hrs</text>
+                  <text x="626" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">20 hrs</text>
+                  <text x="736" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#5a5047">24 hrs</text>
+                  <text x="846" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">28 hrs</text>
+                  <text x="462" y="166" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10" font-weight="700" fill="#3a2e26">HOURS OF AUTOMATED AI CHIP INSTRUCTION TUNING</text>
+
+                  <!-- Area Fill -->
+                  <path d="M 76 136 C 122 114, 152 102, 186 94 C 260 76, 340 66, 406 62 C 500 54, 570 48, 626 45 C 710 41, 780 40, 846 39 L 846 136 Z" fill="url(#speedFill11)" />
+
+                  <!-- Manual Human Baseline (First 28 Hours) -->
+                  <path d="M 76 136 L 846 126" fill="none" stroke="#5a5047" stroke-width="2" stroke-dasharray="5 4" />
+                  <text x="720" y="121" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#5a5047">Manual human coding: ~10% after 28 hrs (needs months)</text>
+
+                  <!-- AI Progress Curve -->
+                  <path d="M 76 136 C 122 114, 152 102, 186 94 C 260 76, 340 66, 406 62 C 500 54, 570 48, 626 45 C 710 41, 780 40, 846 39" fill="none" stroke="#9a4a22" stroke-width="3.2" />
+                  <circle cx="186" cy="94" r="4" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.4" />
+                  <circle cx="406" cy="62" r="4" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.4" />
+                  <circle cx="626" cy="45" r="4" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.4" />
+                  <circle cx="846" cy="39" r="5" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.8" />
+
+                  <!-- Direct Value Labels -->
+                  <text x="186" y="85" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">42%</text>
+                  <text x="406" y="53" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">74%</text>
+                  <text x="626" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">91%</text>
+                  <g filter="url(#shadow11)">
+                    <rect x="690" y="54" width="144" height="24" rx="2" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.3" />
+                    <text x="762" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="700" fill="#9a4a22">Hr 28: 97% of limit</text>
+                  </g>
+                  <line x1="820" y1="54" x2="842" y2="42" stroke="#9a4a22" stroke-width="1.3" />
+                </svg>
+              </div>
+
               <div class="grid-3">
                 <div class="card accent-left">
-                  <span class="card-label">The Milestone</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><polyline points="10 6 10 10 13 12"/></svg>
+                    <span class="card-label">The Milestone</span>
+                  </div>
                   <div class="metric-big">28 hrs</div>
                   <div class="metric-caption">From Blank Slate to Near-Max Speed</div>
                   <p class="card-text">Automated coding tools wrote, tested, and tuned step-by-step chip instructions for Etched's custom chip (Sohu) from scratch in 28 hours.</p>
                 </div>
                 <div class="card sand">
-                  <span class="card-label">Physical Speed Limit</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a7 7 0 1 1 12 0"/><line x1="10" y1="11" x2="14" y2="7"/><circle cx="10" cy="11" r="1.2"/></svg>
+                    <span class="card-label">Physical Speed Limit</span>
+                  </div>
                   <div class="metric-big">97%</div>
                   <div class="metric-caption">Of the Chip's Physical Speed Limit</div>
                   <p class="card-text">Matched or beat months of manual human work by testing thousands of memory layouts and instruction schedules automatically.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">Business Impact</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12M13 4l3 3-3 3M16 13H4M7 10l-3 3 3 3"/></svg>
+                    <span class="card-label">Business Impact</span>
+                  </div>
                   <div class="metric-dark">15 yrs → Days</div>
                   <div class="metric-caption">Chip Switching Time Compression</div>
-                  <p class="card-text">When automated tools can write fast instructions for new chips in days, buyers can select hardware strictly on <strong>cost per million words and rack watts</strong>.</p>
+                  <p class="card-text">When automated tools write fast instructions in days, buyers choose hardware strictly on <strong>cost per million words and rack watts</strong>.</p>
                 </div>
               </div>
 
@@ -1561,18 +2015,29 @@
             </p>
 
             <div class="slide-body">
-              <div class="svg-frame" style="padding: 12px 16px;">
+              <div class="svg-frame" style="padding: 10px 14px;">
                 <!-- SVG 9: 2.5D Isometric Safety Checks Pipeline SVG -->
-                <svg viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric 5-stage safety pipeline from AI-written chip instructions through exact math checks, privacy lock, 5 percent live trial, to 100 percent rollout">
-                  <rect width="920" height="220" fill="#f3ede2" />
-                  <!-- Connecting Floor Track -->
-                  <line x1="88" y1="114" x2="832" y2="114" stroke="#9a4a22" stroke-width="3" stroke-dasharray="6 4" />
+                <svg viewBox="0 0 920 222" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric 5-stage safety pipeline from AI-written chip instructions through exact math checks, privacy lock, 5 percent live trial, to 100 percent rollout">
+                  <defs>
+                    <filter id="pipeShadow12" x="-8%" y="-8%" width="118%" height="122%">
+                      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2b2622" flood-opacity="0.14" />
+                    </filter>
+                  </defs>
+                  <rect width="920" height="222" fill="#f3ede2" />
+                  <!-- Connecting Floor Track & Flow Arrowheads -->
+                  <line x1="88" y1="114" x2="832" y2="114" stroke="#9a4a22" stroke-width="2.6" stroke-dasharray="6 4" />
+                  <polygon points="196,114 186,109 186,119" fill="#9a4a22" />
+                  <polygon points="376,114 366,109 366,119" fill="#9a4a22" />
+                  <polygon points="556,114 546,109 546,119" fill="#9a4a22" />
+                  <polygon points="736,114 726,109 726,119" fill="#9a4a22" />
 
                   <!-- Stage 1: AI-Written Instructions -->
                   <g transform="translate(22, 42)">
-                    <polygon points="72,18 144,44 72,70 0,44" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5" />
-                    <polygon points="0,44 72,70 72,96 0,70" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
-                    <polygon points="144,44 72,70 72,96 144,70" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.5" />
+                    <g filter="url(#pipeShadow12)">
+                      <polygon points="72,18 144,44 72,70 0,44" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.5" />
+                      <polygon points="0,44 72,70 72,96 0,70" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+                      <polygon points="144,44 72,70 72,96 144,70" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.5" />
+                    </g>
                     <text x="72" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">STEP 1</text>
                     <text x="72" y="56" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">AI INSTRUCTIONS</text>
                     <text x="72" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">New chip instructions</text>
@@ -1581,9 +2046,11 @@
 
                   <!-- Stage 2: Check 1 Exact Math -->
                   <g transform="translate(202, 42)">
-                    <polygon points="72,18 144,44 72,70 0,44" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.7" />
-                    <polygon points="0,44 72,70 72,96 0,70" fill="#d9a788" stroke="#9a4a22" stroke-width="1.5" />
-                    <polygon points="144,44 72,70 72,96 144,70" fill="#9a4a22" stroke="#743414" stroke-width="1.5" />
+                    <g filter="url(#pipeShadow12)">
+                      <polygon points="72,18 144,44 72,70 0,44" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.7" />
+                      <polygon points="0,44 72,70 72,96 0,70" fill="#d9a788" stroke="#9a4a22" stroke-width="1.5" />
+                      <polygon points="144,44 72,70 72,96 144,70" fill="#9a4a22" stroke="#743414" stroke-width="1.5" />
+                    </g>
                     <text x="72" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">CHECK 1</text>
                     <text x="72" y="56" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">EXACT MATH</text>
                     <text x="72" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#3a2e26">Compare every output</text>
@@ -1592,9 +2059,11 @@
 
                   <!-- Stage 3: Check 2 Privacy Lock -->
                   <g transform="translate(382, 42)">
-                    <polygon points="72,18 144,44 72,70 0,44" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.7" />
-                    <polygon points="0,44 72,70 72,96 0,70" fill="#d9a788" stroke="#9a4a22" stroke-width="1.5" />
-                    <polygon points="144,44 72,70 72,96 144,70" fill="#9a4a22" stroke="#743414" stroke-width="1.5" />
+                    <g filter="url(#pipeShadow12)">
+                      <polygon points="72,18 144,44 72,70 0,44" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.7" />
+                      <polygon points="0,44 72,70 72,96 0,70" fill="#d9a788" stroke="#9a4a22" stroke-width="1.5" />
+                      <polygon points="144,44 72,70 72,96 144,70" fill="#9a4a22" stroke="#743414" stroke-width="1.5" />
+                    </g>
                     <text x="72" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">CHECK 2</text>
                     <text x="72" y="56" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">PRIVACY LOCK</text>
                     <text x="72" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#3a2e26">Saved chat notes</text>
@@ -1603,9 +2072,11 @@
 
                   <!-- Stage 4: Check 3 5% Live Trial -->
                   <g transform="translate(562, 42)">
-                    <polygon points="72,18 144,44 72,70 0,44" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.7" />
-                    <polygon points="0,44 72,70 72,96 0,70" fill="#d9a788" stroke="#9a4a22" stroke-width="1.5" />
-                    <polygon points="144,44 72,70 72,96 144,70" fill="#9a4a22" stroke="#743414" stroke-width="1.5" />
+                    <g filter="url(#pipeShadow12)">
+                      <polygon points="72,18 144,44 72,70 0,44" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.7" />
+                      <polygon points="0,44 72,70 72,96 0,70" fill="#d9a788" stroke="#9a4a22" stroke-width="1.5" />
+                      <polygon points="144,44 72,70 72,96 144,70" fill="#9a4a22" stroke="#743414" stroke-width="1.5" />
+                    </g>
                     <text x="72" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">CHECK 3</text>
                     <text x="72" y="56" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">5% LIVE TRIAL</text>
                     <text x="72" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#3a2e26">Slowest-1% wait time</text>
@@ -1614,9 +2085,11 @@
 
                   <!-- Stage 5: Verified Fleet -->
                   <g transform="translate(742, 42)">
-                    <polygon points="72,18 144,44 72,70 0,44" fill="#3a2e26" stroke="#2b2622" stroke-width="1.6" />
-                    <polygon points="0,44 72,70 72,96 0,70" fill="#2b2622" stroke="#2b2622" stroke-width="1.6" />
-                    <polygon points="144,44 72,70 72,96 144,70" fill="#5a5047" stroke="#2b2622" stroke-width="1.6" />
+                    <g filter="url(#pipeShadow12)">
+                      <polygon points="72,18 144,44 72,70 0,44" fill="#3a2e26" stroke="#2b2622" stroke-width="1.6" />
+                      <polygon points="0,44 72,70 72,96 0,70" fill="#2b2622" stroke="#2b2622" stroke-width="1.6" />
+                      <polygon points="144,44 72,70 72,96 144,70" fill="#5a5047" stroke="#2b2622" stroke-width="1.6" />
+                    </g>
                     <text x="72" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#f2e1d5">VERIFIED</text>
                     <text x="72" y="56" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#fbf7f0">100% ROLLOUT</text>
                     <text x="72" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#2b2622">Signed release</text>
@@ -1632,15 +2105,24 @@
 
               <div class="grid-3">
                 <div class="card">
-                  <span class="card-label">1 · Exact Math Checks</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10 8 14 16 6"/></svg>
+                    <span class="card-label">1 · Exact Math Checks</span>
+                  </div>
                   <p class="card-text">Every set of new chip instructions is compared against a slow, exact 32-digit reference on tricky inputs (zeros, huge numbers, long prompts) before answering live users.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">2 · Fail-Closed Privacy</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+                    <span class="card-label">2 · Fail-Closed Privacy</span>
+                  </div>
                   <p class="card-text">Shared saved notes from earlier chat words enforce strict per-customer keys. If a privacy check is ever uncertain, the software refuses sharing and recalculates from scratch.</p>
                 </div>
                 <div class="card accent-left">
-                  <span class="card-label">3 · 5% Live Trials</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5L4 5v4.5c0 3.8 2.6 6.8 6 8 3.4-1.2 6-4.2 6-8V5l-6-2.5z"/><polyline points="7.5 10 9.5 12 13 8.5"/></svg>
+                    <span class="card-label">3 · 5% Live Trials</span>
+                  </div>
                   <p class="card-text">New chip instructions start on 5% of live user requests. Any rise in slowest-1% wait time or output errors triggers an automatic undo in under 2 seconds.</p>
                 </div>
               </div>
@@ -1665,17 +2147,41 @@
             </div>
             <h1 class="slide-title">The 2026 Chip Map: <em>Every chipmaker attacks the Memory Wall with different hardware</em></h1>
             <p class="subtitle">
-              No single chip wins every AI job. Incumbents add wider off-chip stacked memory and 120 kW liquid-cooled racks; challengers place fast on-chip memory directly beside math circuits or wire AI math directly into silicon.
+              No single chip wins every AI job. Incumbents add wider off-chip stacked memory and 120,000-watt liquid-cooled racks (about 60 household ovens in one metal cabinet); challengers place fast on-chip memory directly beside math circuits or wire AI math directly into silicon.
             </p>
 
-            <div class="slide-body">
+            <div class="slide-body" style="gap: 10px;">
+              <div class="grid-3" style="gap: 10px;">
+                <div class="card" style="padding: 8px 12px; gap: 3px;">
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="4" rx="1"/><rect x="3" y="10" width="14" height="6" rx="1"/></svg>
+                    <span class="card-label">Stacked Off-Chip Memory</span>
+                  </div>
+                  <p class="card-text" style="font-size: 11px;"><strong>NVIDIA Rubin &amp; AMD MI355X:</strong> Best for building AIs and reading long prompts; highest watts &amp; upfront price.</p>
+                </div>
+                <div class="card sand" style="padding: 8px 12px; gap: 3px;">
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 2 4 11 10 11 9 18 16 9 10 9 11 2"/></svg>
+                    <span class="card-label">Fast On-Chip Memory</span>
+                  </div>
+                  <p class="card-text" style="font-size: 11px;"><strong>d-Matrix, Cerebras &amp; SambaNova:</strong> Memory wired beside math circuits for instant reads of saved numbers.</p>
+                </div>
+                <div class="card accent-left" style="padding: 8px 12px; gap: 3px;">
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1.5"/><circle cx="10" cy="10" r="2.5"/></svg>
+                    <span class="card-label">Hard-Wired Custom Silicon</span>
+                  </div>
+                  <p class="card-text" style="font-size: 11px;"><strong>Etched, Tenstorrent, Positron &amp; MatX:</strong> Silicon wired strictly for modern AI math; highest speed per dollar.</p>
+                </div>
+              </div>
+
               <table class="keynote-table">
                 <thead>
                   <tr>
                     <th style="width:17%;">Chip Vendor</th>
-                    <th style="width:15%;">2026 Valuation / Status</th>
+                    <th style="width:16%;">2026 Valuation / Status</th>
                     <th style="width:27%;">Core Hardware Approach</th>
-                    <th style="width:23%;">Where It Wins</th>
+                    <th style="width:22%;">Where It Wins</th>
                     <th style="width:18%;">Trade-off</th>
                   </tr>
                 </thead>
@@ -1690,7 +2196,7 @@
                   <tr>
                     <td><strong>AMD MI355X</strong></td>
                     <td class="mono">Incumbent #2</td>
-                    <td>288 GB off-chip stacked memory + 4-digit math</td>
+                    <td>288 gigabytes off-chip memory + 4-digit math</td>
                     <td>Large AIs fitting on fewer chips</td>
                     <td>Fewer ready-made software tools</td>
                   </tr>
@@ -1710,7 +2216,7 @@
                   </tr>
                   <tr>
                     <td><strong>Cerebras</strong></td>
-                    <td class="rust-cell">2026 IPO Path</td>
+                    <td class="rust-cell">2026 Public Listing</td>
                     <td>Fast on-chip memory across one uncut silicon wafer</td>
                     <td>Very fast single-user word speed</td>
                     <td>Requires custom non-standard racks</td>
@@ -1725,7 +2231,7 @@
                   <tr>
                     <td><strong>Tenstorrent</strong></td>
                     <td class="rust-cell">$6.2B Valuation</td>
-                    <td>Open modular chip blocks linked over Ethernet</td>
+                    <td>Open modular chip blocks linked by network cables</td>
                     <td>Modular, licenseable custom hardware</td>
                     <td>Software tools still maturing</td>
                   </tr>
@@ -1762,31 +2268,118 @@
               Over the past two years, chip vendors bought nearly every independent translation tool (software that turns an AI into step-by-step chip instructions) and server scheduler. Software owned by one chipmaker will not steer work to a rival's chip.
             </p>
 
-            <div class="slide-body">
-              <div class="grid-2">
-                <div class="card">
-                  <span class="card-label">NVIDIA's Acquisitions</span>
-                  <div class="card-title">Consolidating chip instruction &amp; scheduling software</div>
-                  <ul class="editorial-list" style="margin-top:4px;">
-                    <li><strong>Groq ($20B deal):</strong> Absorbed fast on-chip memory engineering team and patents.</li>
-                    <li><strong>Run:ai &amp; Lepton AI:</strong> Bought server-room scheduling and cloud control software.</li>
-                    <li><strong>CentML, Deci &amp; OctoAI:</strong> Bought independent instruction optimizers and 4-digit number tools.</li>
-                    <li><strong>Hugging Face alignment:</strong> Tied default serving setups tightly to NVIDIA's proprietary software.</li>
-                  </ul>
+            <div class="slide-body" style="gap: 11px;">
+              <div class="grid-2-wide-right" style="grid-template-columns: 0.94fr 1.26fr; align-items: stretch;">
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="card">
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="5" r="2.5"/><circle cx="4.5" cy="15" r="2.2"/><circle cx="15.5" cy="15" r="2.2"/><path d="M8.5 7L5.5 13M11.5 7l3 6"/></svg>
+                      <span class="card-label">Chipmaker Buyouts</span>
+                    </div>
+                    <div class="card-title">Independent optimizers absorbed</div>
+                    <ul class="editorial-list" style="margin-top:2px; gap:6px;">
+                      <li><strong>NVIDIA:</strong> Groq ($20B deal), Run:ai, Lepton AI, CentML, Deci &amp; OctoAI.</li>
+                      <li><strong>Qualcomm:</strong> Bought Modular ($3.9B), removing the main neutral multi-chip translator.</li>
+                    </ul>
+                  </div>
+
+                  <div class="card accent-left" style="background: var(--rust-soft); border-color: var(--rust); flex: 1;">
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#743414" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2.5"/></svg>
+                      <span class="card-label" style="color:var(--rust-deep);">The 2026 Neutrality Gap</span>
+                    </div>
+                    <div class="card-title">Buyers have no independent cross-chip software left</div>
+                    <p class="card-text" style="color:var(--ink);">Data centers want <strong>NVIDIA + AMD + d-Matrix + Etched</strong> in the same room—but cannot rely on one chipmaker's software to steer work away from its own chips.</p>
+                  </div>
                 </div>
 
-                <div style="display:flex; flex-direction:column; gap:12px;">
-                  <div class="card sand">
-                    <span class="card-label">Qualcomm's Acquisition</span>
-                    <div class="card-title">Qualcomm → Modular ($3.9B)</div>
-                    <p class="card-text">Even the main independent multi-chip translation tool (MAX / Mojo) was bought by a chipmaker, removing another neutral option.</p>
-                  </div>
+                <div class="svg-frame">
+                  <!-- SVG 9B: 2026 Chip & Software Acquisition Map -->
+                  <svg viewBox="0 0 490 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026 acquisition map showing NVIDIA and Qualcomm acquiring independent AI software companies, leaving an open neutrality gap">
+                    <defs>
+                      <pattern id="gridPat14" width="22" height="22" patternUnits="userSpaceOnUse">
+                        <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#dfd5c4" stroke-width="0.7" stroke-dasharray="3 3" />
+                      </pattern>
+                      <filter id="cardSh14" x="-6%" y="-8%" width="116%" height="124%">
+                        <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#2b2622" flood-opacity="0.12" />
+                      </filter>
+                    </defs>
+                    <rect width="490" height="286" fill="#f3ede2" />
+                    <rect width="490" height="286" fill="url(#gridPat14)" opacity="0.75" />
+                    <text x="18" y="21" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622" letter-spacing="0.3">2024–2026 CHIP &amp; SOFTWARE CONSOLIDATION MAP</text>
 
-                  <div class="card accent-left" style="background: var(--rust-soft); border-color: var(--rust);">
-                    <span class="card-label" style="color:var(--rust-deep);">The 2026 Neutrality Gap</span>
-                    <div class="card-title">Buyers have no independent cross-chip software left</div>
-                    <p class="card-text" style="color:var(--ink);">Companies and data centers want to run <strong>NVIDIA + AMD + d-Matrix + Etched</strong> in the same room—but cannot rely on one chipmaker's software to steer work away from its own chips.</p>
-                  </div>
+                    <!-- Left Hub: NVIDIA -->
+                    <g filter="url(#cardSh14)">
+                      <rect x="20" y="34" width="276" height="32" rx="2" fill="#3a2e26" stroke="#2b2622" stroke-width="1.4" />
+                      <text x="158" y="54" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#fbf7f0" letter-spacing="0.5">NVIDIA (CHIPMAKER SOFTWARE GROUP)</text>
+                    </g>
+
+                    <!-- Connectors from NVIDIA -->
+                    <g stroke="#5a5047" stroke-width="1.3">
+                      <line x1="78" y1="66" x2="78" y2="84" />
+                      <line x1="158" y1="66" x2="158" y2="84" />
+                      <line x1="238" y1="66" x2="238" y2="84" />
+                      <line x1="78" y1="126" x2="78" y2="140" />
+                      <line x1="158" y1="126" x2="158" y2="140" />
+                      <line x1="238" y1="126" x2="238" y2="140" />
+                    </g>
+
+                    <!-- NVIDIA Acquired Boxes Row 1 -->
+                    <g filter="url(#cardSh14)">
+                      <rect x="20" y="84" width="114" height="42" rx="2" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.4" />
+                      <text x="77" y="102" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">Groq ($20B)</text>
+                      <text x="77" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#5a5047">Fast on-chip team</text>
+                    </g>
+                    <g filter="url(#cardSh14)">
+                      <rect x="142" y="84" width="74" height="42" rx="2" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
+                      <text x="179" y="102" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">Run:ai</text>
+                      <text x="179" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#5a5047">Scheduler</text>
+                    </g>
+                    <g filter="url(#cardSh14)">
+                      <rect x="222" y="84" width="74" height="42" rx="2" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
+                      <text x="259" y="102" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">Lepton AI</text>
+                      <text x="259" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#5a5047">Cloud router</text>
+                    </g>
+
+                    <!-- NVIDIA Acquired Boxes Row 2 -->
+                    <g filter="url(#cardSh14)">
+                      <rect x="20" y="140" width="88" height="38" rx="2" fill="#ece4d5" stroke="#5a5047" stroke-width="1.1" />
+                      <text x="64" y="157" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">CentML</text>
+                      <text x="64" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#5a5047">Optimizer</text>
+                    </g>
+                    <g filter="url(#cardSh14)">
+                      <rect x="114" y="140" width="88" height="38" rx="2" fill="#ece4d5" stroke="#5a5047" stroke-width="1.1" />
+                      <text x="158" y="157" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">Deci</text>
+                      <text x="158" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#5a5047">4-digit tools</text>
+                    </g>
+                    <g filter="url(#cardSh14)">
+                      <rect x="208" y="140" width="88" height="38" rx="2" fill="#ece4d5" stroke="#5a5047" stroke-width="1.1" />
+                      <text x="252" y="157" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">OctoAI</text>
+                      <text x="252" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#5a5047">Serving stack</text>
+                    </g>
+
+                    <!-- Right Hub: QUALCOMM -->
+                    <g filter="url(#cardSh14)">
+                      <rect x="318" y="34" width="152" height="32" rx="2" fill="#5a5047" stroke="#3a2e26" stroke-width="1.4" />
+                      <text x="394" y="54" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#fbf7f0" letter-spacing="0.4">QUALCOMM (CHIPMAKER)</text>
+                    </g>
+                    <line x1="394" y1="66" x2="394" y2="92" stroke="#5a5047" stroke-width="1.4" />
+                    <g filter="url(#cardSh14)">
+                      <rect x="318" y="92" width="152" height="86" rx="2" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.4" />
+                      <text x="394" y="115" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="#9a4a22">Modular ($3.9B)</text>
+                      <text x="394" y="133" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#3a2e26">Independent multi-chip</text>
+                      <text x="394" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#3a2e26">translation software</text>
+                      <text x="394" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#9a4a22">NOW VENDOR-OWNED</text>
+                    </g>
+
+                    <!-- Bottom Open Market Zone: Neutrality Gap -->
+                    <g filter="url(#cardSh14)">
+                      <rect x="20" y="198" width="450" height="72" rx="3" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.8" stroke-dasharray="6 4" />
+                      <text x="245" y="220" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22" letter-spacing="0.5">OPEN MARKET: NEUTRAL CONTROL SOFTWARE</text>
+                      <text x="245" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#2b2622">Routes work across NVIDIA + AMD + d-Matrix + Etched</text>
+                      <text x="245" y="255" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#743414">Strictly by live cost per million words &amp; speed targets</text>
+                    </g>
+                  </svg>
                 </div>
               </div>
 
@@ -1818,86 +2411,135 @@
             </p>
 
             <div class="slide-body">
-              <div class="grid-2-wide-left">
+              <div class="grid-2-wide-left" style="grid-template-columns: 1.16fr 1.04fr; align-items: stretch;">
                 <div class="svg-frame">
                   <!-- SVG 10: 2.5D Isometric 5-Layer Architecture Stack SVG -->
-                  <svg viewBox="0 0 510 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric 5-layer stack for neutral control software running mixed chips">
-                    <rect width="510" height="310" fill="#f3ede2" />
+                  <svg viewBox="0 0 515 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric 5-layer stack for neutral control software running mixed chips">
+                    <defs>
+                      <filter id="stackSh15" x="-6%" y="-6%" width="116%" height="118%">
+                        <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2b2622" flood-opacity="0.14" />
+                      </filter>
+                    </defs>
+                    <rect width="515" height="312" fill="#f3ede2" />
                     <!-- Layer 1 (Bottom): Mixed Chip Fleet -->
                     <g transform="translate(0, 184)">
-                      <polygon points="185,98 355,56 185,14 15,56" fill="#3a2e26" stroke="#2b2622" stroke-width="1.4" />
-                      <polygon points="15,56 185,98 185,112 15,70" fill="#2b2622" stroke="#2b2622" stroke-width="1.4" />
-                      <polygon points="355,56 185,98 185,112 355,70" fill="#5a5047" stroke="#2b2622" stroke-width="1.4" />
-                      <text x="185" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#fbf7f0">BIG-MEMORY · FAST-MEMORY · CUSTOM CHIPS</text>
-                      <line x1="340" y1="62" x2="375" y2="62" stroke="#3a2e26" stroke-width="1.2" />
-                      <text x="380" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">L1 · MIXED CHIPS</text>
-                      <text x="380" y="71" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#5a5047">Air-cooled 16.72 kW</text>
+                      <g filter="url(#stackSh15)">
+                        <polygon points="185,98 355,56 185,14 15,56" fill="#3a2e26" stroke="#2b2622" stroke-width="1.4" />
+                        <polygon points="15,56 185,98 185,112 15,70" fill="#2b2622" stroke="#2b2622" stroke-width="1.4" />
+                        <polygon points="355,56 185,98 185,112 355,70" fill="#5a5047" stroke="#2b2622" stroke-width="1.4" />
+                      </g>
+                      <line x1="340" y1="62" x2="374" y2="62" stroke="#3a2e26" stroke-width="1.2" />
+                      <text x="379" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">L1 · MIXED CHIPS</text>
+                      <text x="379" y="71" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">16,720 watts air-cooled</text>
                     </g>
 
                     <!-- Layer 2: Verified AI-Written Chip Instructions -->
                     <g transform="translate(0, 140)">
-                      <polygon points="185,98 355,56 185,14 15,56" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="15,56 185,98 185,110 15,68" fill="#dfd4c1" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="355,56 185,98 185,110 355,68" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.4" />
-                      <text x="185" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#2b2622">AI-WRITTEN INSTRUCTIONS + 4-DIGIT NUMBERS</text>
-                      <line x1="340" y1="62" x2="375" y2="62" stroke="#3a2e26" stroke-width="1.2" />
-                      <text x="380" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">L2 · INSTRUCTIONS</text>
-                      <text x="380" y="71" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#5a5047">97% physical limit</text>
+                      <g filter="url(#stackSh15)">
+                        <polygon points="185,98 355,56 185,14 15,56" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
+                        <polygon points="15,56 185,98 185,110 15,68" fill="#dfd4c1" stroke="#3a2e26" stroke-width="1.4" />
+                        <polygon points="355,56 185,98 185,110 355,68" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.4" />
+                      </g>
+                      <line x1="340" y1="62" x2="374" y2="62" stroke="#3a2e26" stroke-width="1.2" />
+                      <text x="379" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">L2 · INSTRUCTIONS</text>
+                      <text x="379" y="71" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">97% physical limit</text>
                     </g>
 
                     <!-- Layer 3: Tiered Chat Notes Memory Pool -->
                     <g transform="translate(0, 96)">
-                      <polygon points="185,98 355,56 185,14 15,56" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="15,56 185,98 185,110 15,68" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="355,56 185,98 185,110 355,68" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.4" />
-                      <text x="185" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#2b2622">SHARED STARTS + TIERED CHAT NOTES</text>
-                      <line x1="340" y1="62" x2="375" y2="62" stroke="#3a2e26" stroke-width="1.2" />
-                      <text x="380" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">L3 · MEMORY POOL</text>
-                      <text x="380" y="71" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#5a5047">Isolated per user</text>
+                      <g filter="url(#stackSh15)">
+                        <polygon points="185,98 355,56 185,14 15,56" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.4" />
+                        <polygon points="15,56 185,98 185,110 15,68" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.4" />
+                        <polygon points="355,56 185,98 185,110 355,68" fill="#c7b8a1" stroke="#3a2e26" stroke-width="1.4" />
+                      </g>
+                      <line x1="340" y1="62" x2="374" y2="62" stroke="#3a2e26" stroke-width="1.2" />
+                      <text x="379" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">L3 · MEMORY POOL</text>
+                      <text x="379" y="71" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">Isolated per user</text>
                     </g>
 
                     <!-- Layer 4: Safety Checks -->
                     <g transform="translate(0, 52)">
-                      <polygon points="185,98 355,56 185,14 15,56" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.5" />
-                      <polygon points="15,56 185,98 185,110 15,68" fill="#d9a788" stroke="#9a4a22" stroke-width="1.4" />
-                      <polygon points="355,56 185,98 185,110 355,68" fill="#b85d2e" stroke="#743414" stroke-width="1.4" />
-                      <text x="185" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#743414">5% LIVE TRIAL · EXACT MATH CHECKS</text>
-                      <line x1="340" y1="62" x2="375" y2="62" stroke="#9a4a22" stroke-width="1.2" />
-                      <text x="380" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">L4 · SAFETY CHECKS</text>
-                      <text x="380" y="71" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#5a5047">Auto-undo &lt; 2s</text>
+                      <g filter="url(#stackSh15)">
+                        <polygon points="185,98 355,56 185,14 15,56" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.5" />
+                        <polygon points="15,56 185,98 185,110 15,68" fill="#d9a788" stroke="#9a4a22" stroke-width="1.4" />
+                        <polygon points="355,56 185,98 185,110 355,68" fill="#b85d2e" stroke="#743414" stroke-width="1.4" />
+                      </g>
+                      <line x1="340" y1="62" x2="374" y2="62" stroke="#9a4a22" stroke-width="1.2" />
+                      <text x="379" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">L4 · SAFETY CHECKS</text>
+                      <text x="379" y="71" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">Auto-undo &lt; 2s</text>
                     </g>
 
                     <!-- Layer 5 (Top): Neutral Control Software -->
                     <g transform="translate(0, 8)">
-                      <polygon points="185,98 355,56 185,14 15,56" fill="#9a4a22" stroke="#743414" stroke-width="1.6" />
-                      <polygon points="15,56 185,98 185,110 15,68" fill="#743414" stroke="#3a2e26" stroke-width="1.4" />
-                      <polygon points="355,56 185,98 185,110 355,68" fill="#3a2e26" stroke="#2b2622" stroke-width="1.4" />
-                      <text x="185" y="60" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#fbf7f0" letter-spacing="0.6">NEUTRAL CONTROL SOFTWARE</text>
-                      <line x1="340" y1="62" x2="375" y2="62" stroke="#9a4a22" stroke-width="1.3" />
-                      <text x="380" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">L5 · COST ROUTER</text>
-                      <text x="380" y="71" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#5a5047">Read / Write / Mix</text>
+                      <g filter="url(#stackSh15)">
+                        <polygon points="185,98 355,56 185,14 15,56" fill="#9a4a22" stroke="#743414" stroke-width="1.6" />
+                        <polygon points="15,56 185,98 185,110 15,68" fill="#743414" stroke="#3a2e26" stroke-width="1.4" />
+                        <polygon points="355,56 185,98 185,110 355,68" fill="#3a2e26" stroke="#2b2622" stroke-width="1.4" />
+                      </g>
+                      <text x="185" y="60" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#fbf7f0" letter-spacing="0.5">NEUTRAL CONTROL SOFTWARE</text>
+                      <line x1="340" y1="62" x2="374" y2="62" stroke="#9a4a22" stroke-width="1.3" />
+                      <text x="379" y="59" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">L5 · COST ROUTER</text>
+                      <text x="379" y="71" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#5a5047">Read / Write / Mix</text>
                     </g>
                   </svg>
                 </div>
 
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                  <div class="card accent-left">
-                    <span class="card-label">Cost Per User</span>
-                    <div class="metric-big">−42%</div>
-                    <div class="metric-caption">Lower Cost to Answer Each User</div>
-                    <p class="card-text">Stops paying for idle standard AI chip math circuits during one-word-at-a-time text writing.</p>
+                <div style="display:flex; flex-direction:column; gap:9px;">
+                  <!-- SVG 10B: Rack Power & Cost Bar Comparison -->
+                  <div class="svg-frame compact">
+                    <svg viewBox="0 0 420 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing rack electricity draw and cost per user between a 120,000-watt liquid rack and a 16,720-watt air-cooled mixed-chip rack">
+                      <rect width="420" height="144" fill="#f3ede2" />
+                      <text x="14" y="18" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#2b2622" letter-spacing="0.3">RACK POWER &amp; COST COMPARISON (LOWER IS BETTER)</text>
+                      <g stroke="#dfd5c4" stroke-width="1" stroke-dasharray="3 3">
+                        <line x1="14" y1="26" x2="406" y2="26" />
+                        <line x1="14" y1="84" x2="406" y2="84" />
+                      </g>
+                      <!-- Metric 1: Rack Power -->
+                      <text x="14" y="39" font-family="IBM Plex Sans Condensed, sans-serif" font-size="9.8" font-weight="700" fill="#3a2e26">ELECTRICITY DRAW PER RACK (WATTS)</text>
+                      <rect x="14" y="44" width="286" height="14" rx="1.5" fill="#3a2e26" />
+                      <text x="306" y="54.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">120,000 W (Liquid)</text>
+                      <rect x="14" y="62" width="42" height="15" rx="1.5" fill="#9a4a22" />
+                      <rect x="14" y="62" width="42" height="3.5" rx="1" fill="#c46b3b" />
+                      <text x="64" y="73" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="700" fill="#9a4a22">16,720 W Air-Cooled (−86% power)</text>
+
+                      <!-- Metric 2: Cost Per User -->
+                      <text x="14" y="98" font-family="IBM Plex Sans Condensed, sans-serif" font-size="9.8" font-weight="700" fill="#3a2e26">COST TO ANSWER EACH USER (% OF BASELINE)</text>
+                      <rect x="14" y="103" width="286" height="14" rx="1.5" fill="#5a5047" />
+                      <text x="306" y="113.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#5a5047">100% (1-Chip)</text>
+                      <rect x="14" y="121" width="166" height="15" rx="1.5" fill="#9a4a22" />
+                      <rect x="14" y="121" width="166" height="3.5" rx="1" fill="#c46b3b" />
+                      <text x="188" y="132" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="700" fill="#9a4a22">58% (−42% cost per user)</text>
+                    </svg>
                   </div>
-                  <div class="card sand">
-                    <span class="card-label">Data Center Power</span>
-                    <div class="metric-dark">16.72 kW</div>
-                    <div class="metric-caption">Air-Cooled Rack (vs. 120 kW Liquid)</div>
-                    <p class="card-text">Fits existing air-cooled server racks today—avoiding a $5M liquid-cooling plumbing retrofit required by 120 kW racks.</p>
+
+                  <div class="grid-2" style="gap: 9px;">
+                    <div class="card accent-left" style="padding: 10px 12px;">
+                      <div class="card-head-row">
+                        <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 9 12 13 8 17 14"/><polyline points="13 14 17 14 17 10"/></svg>
+                        <span class="card-label">Cost Per User</span>
+                      </div>
+                      <div class="metric-big">−42%</div>
+                      <p class="card-text" style="font-size: 11px;">Stops paying for idle math circuits during word-by-word writing.</p>
+                    </div>
+                    <div class="card sand" style="padding: 10px 12px;">
+                      <div class="card-head-row">
+                        <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 2 4 11 10 11 9 18 16 9 10 9 11 2"/></svg>
+                        <span class="card-label">Rack Power</span>
+                      </div>
+                      <div class="metric-dark">16.72 kW</div>
+                      <p class="card-text" style="font-size: 11px;">16,720 watts air-cooled—avoids a $5M liquid-plumbing retrofit.</p>
+                    </div>
                   </div>
-                  <div class="card">
-                    <span class="card-label">Upfront Hardware Spend</span>
-                    <div class="metric-big">$3.68M</div>
-                    <div class="metric-caption">Upfront Hardware Saved Per Cluster</div>
-                    <p class="card-text">Lower upfront hardware spend makes loan repayment safer for a chip-backed loan company financing the cluster.</p>
+
+                  <div class="card" style="padding: 10px 13px;">
+                    <div class="card-head-row">
+                      <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="1.5"/><circle cx="10" cy="10" r="2.2"/></svg>
+                      <span class="card-label">Upfront Hardware Spend Saved Per Cluster</span>
+                    </div>
+                    <div style="display:flex; align-items:baseline; gap:10px;">
+                      <div class="metric-big">$3.68M</div>
+                      <p class="card-text" style="font-size: 11.5px;">Lower upfront spend makes loan repayment safer for a chip-backed loan company.</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1925,25 +2567,55 @@
               Every rack power and hardware cost figure in this deck comes from published chip datasheets and first-principles math—and we state our pre-hardware boundary plainly before asking for live deployment.
             </p>
 
-            <div class="slide-body">
+            <div class="slide-body" style="gap: 12px;">
               <div class="callout-bar" style="background: var(--rust-soft); border-left-width: 4px;">
                 <span class="mono-pill rust" style="margin-right:8px;">measured_on_silicon: false</span>
-                <strong>Honest Pre-Hardware Boundary:</strong> Current 42% lower cost to answer each user, 16.72 kW air-cooled rack draw, and $3.68M upfront hardware savings are datasheet calculations. Real chip-to-chip link delays, heat limits, and live user request mixes must be verified on physical servers.
+                <strong>Honest Pre-Hardware Boundary:</strong> Current 42% lower cost to answer each user, 16.72 kilowatts (16,720 watts) air-cooled rack draw, and $3.68M upfront hardware savings are datasheet calculations. Real chip-to-chip link delays, heat limits, and live user request mixes must be verified on physical servers.
+              </div>
+
+              <!-- SVG 11: 90-Day Hardware Verification Milestone Rail -->
+              <div class="svg-frame compact">
+                <svg viewBox="0 0 880 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="90-day milestone timeline from Day 0 datasheet math to Day 90 measured on physical silicon">
+                  <rect width="880" height="56" fill="#f3ede2" />
+                  <line x1="68" y1="24" x2="812" y2="24" stroke="#c7b8a1" stroke-width="3" />
+                  <line x1="68" y1="24" x2="564" y2="24" stroke="#9a4a22" stroke-width="3" stroke-dasharray="6 4" />
+                  <!-- Node 1: Day 0 -->
+                  <circle cx="68" cy="24" r="6" fill="#3a2e26" stroke="#fbf7f0" stroke-width="2" />
+                  <text x="68" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">DAY 0 · DATASHEET MATH</text>
+                  <!-- Node 2: Day 30 -->
+                  <circle cx="316" cy="24" r="6" fill="#9a4a22" stroke="#fbf7f0" stroke-width="2" />
+                  <text x="316" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">DAY 30 · AIR-COOLED BENCH</text>
+                  <!-- Node 3: Day 60 -->
+                  <circle cx="564" cy="24" r="6" fill="#9a4a22" stroke="#fbf7f0" stroke-width="2" />
+                  <text x="564" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">DAY 60 · SAFETY &amp; PRIVACY</text>
+                  <!-- Node 4: Day 90 -->
+                  <circle cx="812" cy="24" r="7" fill="#9a4a22" stroke="#743414" stroke-width="2" />
+                  <text x="812" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="700" fill="#9a4a22">DAY 90 · MEASURED: TRUE</text>
+                </svg>
               </div>
 
               <div class="grid-3">
                 <div class="card">
-                  <span class="card-label">Days 1–30 · Bring-Up</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M7 8h6M7 12h4"/></svg>
+                    <span class="card-label">Days 1–30 · Bring-Up</span>
+                  </div>
                   <div class="card-title">Physical Mixed-Chip Test Bench</div>
-                  <p class="card-text">Install 2 big-memory chips (NVIDIA H100) + 24 fast-memory chips (d-Matrix Corsair) in an air-cooled rack; measure wall-plug kilowatts, wait for the first word, and words per second.</p>
+                  <p class="card-text">Install 2 big-memory chips (NVIDIA H100) + 24 fast-memory chips (d-Matrix Corsair) in an air-cooled rack; measure wall-plug watts, wait for the first word, and words per second.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">Days 31–60 · Safety Proof</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5L4 5v4.5c0 3.8 2.6 6.8 6 8 3.4-1.2 6-4.2 6-8V5l-6-2.5z"/><polyline points="7.5 10 9.5 12 13 8.5"/></svg>
+                    <span class="card-label">Days 31–60 · Safety Proof</span>
+                  </div>
                   <div class="card-title">Automated Instruction &amp; Privacy Audit</div>
                   <p class="card-text">Run AI-written 4-digit and compressed-notes chip instructions through exact math checks and strict per-customer saved-note isolation stress tests.</p>
                 </div>
                 <div class="card accent-left sand">
-                  <span class="card-label">Days 61–90 · Flip to True</span>
+                  <div class="card-head-row">
+                    <svg class="icon-inline" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 15 8 10 12 12 17 5"/><polyline points="13 5 17 5 17 9"/></svg>
+                    <span class="card-label">Days 61–90 · Flip to True</span>
+                  </div>
                   <div class="card-title">5% Live Trial &amp; Audit Report</div>
                   <p class="card-text">Route 5% of live customer requests, publish measured <span class="mono-pill">measured_on_silicon: true</span> benchmarks, and expand to multi-rack clusters.</p>
                 </div>

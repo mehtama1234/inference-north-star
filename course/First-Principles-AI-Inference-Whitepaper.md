@@ -43,8 +43,8 @@ Now look at the physical hardware doing this job: a **standard AI chip** (specif
 
 Now do the exact physical arithmetic for writing **one single output word** for **one person** using a medium-large AI with **70 billion saved numbers**, where each saved number takes **2 bytes** of storage:
 
-- **Total data that must cross the copper wires:** $70\text{ billion saved numbers} \times 2\text{ bytes each} = \mathbf{140\text{ billion bytes}}$ (`140 gigabytes`).
-- **Time spent moving those bytes across the wires:** $140\text{ billion bytes} \div 3.35\text{ trillion bytes per second} \approx \mathbf{42\text{ milliseconds}}$.
+- **Total data that must cross the copper wires:** $70\text{ billion saved numbers} \times 2\text{ bytes each} = \mathbf{140\text{ billion bytes}}$ (`140 gigabytes`, where a gigabyte is a billion bytes).
+- **Time spent moving those bytes across the wires:** $140\text{ billion bytes} \div 3.35\text{ trillion bytes per second} \approx \mathbf{42\text{ milliseconds}}$ (thousandths of a second).
 - **Time spent doing the math:** Doing one multiplication and one addition for each of the 70 billion saved numbers equals 140 billion math steps. $140\text{ billion steps} \div 989\text{ trillion steps per second} \approx \mathbf{0.14\text{ milliseconds}}$.
 
 Look at those two times side by side. To write one word for one person, a \$40,000 chip spends **42 milliseconds** waiting for bytes to travel across copper wires and only **0.14 milliseconds** actually multiplying numbers. Over **99% of the math circuits sit completely idle**, waiting for the next wave of saved numbers to arrive from the stacked memory on the side of the chip.
@@ -112,7 +112,7 @@ For years, data centers forced one uniform row of 8 identical \$40,000 standard 
 
 Compare two real-world server setups measured by hardware maker **d-Matrix**:
 
-- **The uniform 8-chip server (8× NVIDIA H100):** Costs over **\$320,000**, draws roughly **5.6 kilowatts** of electricity, and provides 26.8 trillion bytes per second of combined stacked side-memory speed. When users are chatting, all 8 chips wait on their side-memory copper wires. Worse, the moment one user pastes a 10,000-word contract, reading that contract occupies all math circuits for hundreds of milliseconds—freezing every other active user's word-by-word reply and causing visible typing pauses.
+- **The uniform 8-chip server (8× NVIDIA H100):** Costs over **\$320,000**, draws roughly **5.6 kilowatts (thousands of watts)** of electricity, and provides 26.8 trillion bytes per second of combined stacked side-memory speed. When users are chatting, all 8 chips wait on their side-memory copper wires. Worse, the moment one user pastes a 10,000-word contract, reading that contract occupies all math circuits for hundreds of milliseconds—freezing every other active user's word-by-word reply and causing visible typing pauses.
 - **The mixed-chip rack (2× large-memory NVIDIA H100 chips + 24× fast-memory Corsair cards):** Each Corsair card stores the AI's fixed saved numbers inside **fast memory built right onto the math chip (SRAM)**, wired directly into adjacent digital multiplication circuits. Because those saved numbers never leave the math die to cross off-chip copper wires, each Corsair card reads saved numbers internally at up to **150 trillion bytes per second**—more than **40× faster** than an H100 reads its stacked side memory.
 - By assigning parallel document reading and checking earlier words to the **2 large-memory chips** and streaming fixed-number multiplication to the **24 fast-memory chips**, each operation runs on silicon matched to its bottleneck. The measured result is **2x faster** end-to-end word generation at **42% lower cost** per million words than the uniform 8-chip server.
 
@@ -170,17 +170,17 @@ When a user pauses for 30 seconds to read an answer, or when thousands of users 
 
 | Hardware Storage Tier | Typical Size per Server | Wire Reading Speed | Wait Time to Start | Cost per Gigabyte |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Fast On-Chip Memory (SRAM)** | 50 – 100 MB per chip | 30 – 150 trillion bytes/s | ~1 nanosecond | Highest |
-| **2. Stacked Side Memory (HBM3e)** | 141 – 192 GB per chip | 4.8 – 8.0 trillion bytes/s | ~100 nanoseconds | ~\$30 – \$50 |
-| **3. Main Server RAM (DDR5)** | 1 – 4 TB per server | 0.4 – 1.0 trillion bytes/s | ~100 ns + board link | ~\$3 – \$6 |
-| **4. Local Solid-State Drives (NVMe SSD)** | 30 – 120 TB per server | 30 – 100 billion bytes/s | ~50 – 100 microseconds | ~\$0.08 – \$0.15 |
+| **1. Fast On-Chip Memory (SRAM)** | 50 – 100 megabytes per chip | 30 – 150 trillion bytes/s | ~1 nanosecond | Highest |
+| **2. Stacked Side Memory (HBM3e)** | 141 – 192 gigabytes per chip | 4.8 – 8.0 trillion bytes/s | ~100 nanoseconds | ~\$30 – \$50 |
+| **3. Main Server RAM (DDR5)** | 1 – 4 terabytes (trillions of bytes) per server | 0.4 – 1.0 trillion bytes/s | ~100 ns + board link | ~\$3 – \$6 |
+| **4. Local Solid-State Drives (NVMe SSD)** | 30 – 120 terabytes per server | 30 – 100 billion bytes/s | ~50 – 100 microseconds | ~\$0.08 – \$0.15 |
 
 **Exact arithmetic: when does reading saved notes from RAM or drives beat re-reading the prompt?**
 Compare the physical transfer time over the server's internal wires directly against the time the AI chip would spend recalculating the prompt from scratch:
 
 $$\text{Reading Saved Notes Wins When:} \quad \frac{\text{Saved Note Bytes per Word}}{\text{Wire Transfer Speed (bytes/s)}} < \frac{\text{Prompt-Reading Math Steps per Word}}{\text{Chip Math Speed (steps/s)}}$$
 
-- **Real numbers:** With DeepSeek's 93–96% compression, each word's saved notes shrink to roughly **35 kilobytes** (versus ~500 kilobytes uncompressed). For a 100,000-word document, the entire saved note file is just **3.5 gigabytes**. Reading 3.5 GB from Main Server RAM over a standard PCIe Gen5 link (50 GB/s usable) takes **70 milliseconds**. Reading it from local solid-state drives (30 GB/s) takes **117 milliseconds**. Recalculating those 100,000 words from scratch on an NVIDIA H100 takes **2,000 to 6,000 milliseconds**. Reading compressed saved notes beats recalculating by **20× to 50×**, leaving the \$40,000 chip's math circuits free for paying users.
+- **Real numbers:** With DeepSeek's 93–96% compression, each word's saved notes shrink to roughly **35 kilobytes** (versus ~500 kilobytes uncompressed). For a 100,000-word document, the entire saved note file is just **3.5 gigabytes**. Reading 3.5 gigabytes from Main Server RAM over a standard PCIe Gen5 link (50 gigabytes per second usable) takes **70 milliseconds**. Reading it from local solid-state drives (30 gigabytes per second) takes **117 milliseconds**. Recalculating those 100,000 words from scratch on an NVIDIA H100 takes **2,000 to 6,000 milliseconds**. Reading compressed saved notes beats recalculating by **20× to 50×**, leaving the \$40,000 chip's math circuits free for paying users.
 
 ### Why It Is Hard / Where It Breaks
 
@@ -352,7 +352,7 @@ Automated instructions reach near-maximum physical speed—and can fail in subtl
 
 To understand the business of AI in late 2026, put the physical chip limits of Chapters 1 through 6 next to two real-world data center numbers:
 
-1. **\$40,000 chips inside 120 kW liquid-cooled racks:** Each standard AI chip costs roughly **\$40,000**. Packing dozens of them into one modern liquid-cooled server cabinet draws **120 kilowatts (`120 kW`)** of continuous electrical power—roughly the electricity consumption of 80 to 100 average American homes compressed into a single metal cabinet. Electricity, liquid cooling, and physical space are hard physical limits.
+1. **\$40,000 chips inside 120-kilowatt liquid-cooled racks:** Each standard AI chip costs roughly **\$40,000**. Packing dozens of them into one modern liquid-cooled server cabinet draws **120 kilowatts (120 thousand watts, written `120 kW`)** of continuous electrical power—roughly the electricity consumption of 80 to 100 average American homes compressed into a single metal cabinet. Electricity, liquid cooling, and physical space are hard physical limits.
 2. **Borrowed-money chip financing:** Building a data center filled with tens of thousands of \$40,000 chips costs billions of dollars—more cash than most AI operators hold. Instead, operators frequently use **a separate loan company that buys chips with borrowed money and pays back lenders from chip rental fees** (in corporate finance, called a *Special Purpose Vehicle*, or *SPV*, funded by *private credit*). Those lenders charge high interest rates and expect steady rental payments over 3 to 5 years. If \$40,000 chips spend 99% of their time idle waiting on memory wires, or if a competitor's mixed-chip rack delivers answers at **42% lower cost**, rental fees drop and the loan company struggles to cover its debt payments.
 
 At the exact same time, running AI to answer users now consumes far more total chip spending than training AI—and automated coding agents (Chapter 6) weakened NVIDIA's 15-year software lock-in. Major chipmakers responded by buying the software and hosting layers directly:
