@@ -26,6 +26,7 @@ from chaos_failover import run_chaos_drill
 from deploy_manifest import generate_deploy_pack
 from eval_harness import run_partner_eval
 from fleet_federator import build_default_fleet
+from kv_tier_planner import plan_kv_tiering
 from load_benchmark import run_concurrent_load_benchmark
 from north_star_cli import cmd_verify_bundle
 from pilot_kit_generator import generate_customer_pilot_kit
@@ -33,6 +34,7 @@ from precision_spec_planner import optimize_serving_plan
 from rack_physics import audit_rack_physics
 from shadow_audit import run_customer_shadow_audit
 from silicon_bringup_gate import evaluate_silicon_bringup_gate
+from slo_healer import heal_slo_incident
 from spv_underwriter import underwrite_spv_facility
 from telemetry_bandit import GLOBAL_TELEMETRY
 
@@ -228,6 +230,32 @@ TOOLS_SPEC: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "north_star_heal_slo",
+        "description": "Run closed-loop autonomous SLO remediation for p99_tpot_spike, hbm_kv_saturation, accuracy_drift_alert, or region_outage with zero sovereignty leaks.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "incident_type": {"type": "string", "default": "p99_tpot_spike"},
+                "sovereign_tier": {"type": "string", "default": "global"},
+                "batch_size": {"type": "integer", "default": 4},
+            },
+        },
+    },
+    {
+        "name": "north_star_plan_kv_tier",
+        "description": "Plan Mooncake/RadixAttention/LMCache KV-cache tiering (HBM -> CPU DRAM -> NVMe/RDMA) and compute exact Recompute-vs-Fetch crossover.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "model_params_b": {"type": "number", "default": 120.0},
+                "attention": {"type": "string", "default": "mla"},
+                "context_tokens": {"type": "integer", "default": 32768},
+                "prefix_hit_rate": {"type": "number", "default": 0.75},
+                "tier": {"type": "string", "default": "cpu_dram"},
+            },
+        },
+    },
 ]
 
 
@@ -331,6 +359,21 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
             batch_size=int(args.get("batch_size", 1)),
             target_tpot_ms=float(args.get("target_tpot_ms", 15.0)),
             max_accuracy_delta_pct=float(args.get("max_accuracy_delta_pct", 1.0)),
+        )
+    if name == "north_star_heal_slo":
+        return heal_slo_incident(
+            incident_type=str(args.get("incident_type", "p99_tpot_spike")),
+            sovereign_tier=str(args.get("sovereign_tier", "global")),
+            batch_size=int(args.get("batch_size", 4)),
+            write_receipt=False,
+        )
+    if name == "north_star_plan_kv_tier":
+        return plan_kv_tiering(
+            model_params_b=float(args.get("model_params_b", 120.0)),
+            attention=str(args.get("attention", "mla")),
+            context_tokens=int(args.get("context_tokens", 32768)),
+            prefix_hit_rate=float(args.get("prefix_hit_rate", 0.75)),
+            tier=str(args.get("tier", "cpu_dram")),
         )
     raise ValueError(f"Unknown MCP tool: {name}")
 

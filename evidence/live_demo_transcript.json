@@ -1,0 +1,284 @@
+{
+  "schema": "inference_north_star.executive_demo_transcript.v1",
+  "generated_unix_ts": 1797751299,
+  "audience": "Eastlink Capital & Design-Partner Calls",
+  "acts_count": 6,
+  "measured_on_silicon": false,
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "all_subsystems_simulation_only": true,
+    "sense_to_silicon_rung": "R3_SPICE_GATE",
+    "note": "All 6 executive demo acts execute live analytical, numerical, cryptographic, and financial models in simulation. Physical silicon rack measurements require on-premise hardware bring-up during the 30-day pilot."
+  },
+  "acts": {
+    "act_1_ecosystem_and_ledger": {
+      "title": "Act 1: Cross-Repo Ecosystem Health & Sense-to-Silicon Ledger",
+      "status": "ok",
+      "repos_connected": {
+        "inferlens_bench": true,
+        "llm_router_xray": true,
+        "ai_hardware_analysis": true
+      },
+      "sense_to_silicon_ledger": {
+        "connected": true,
+        "pack_count": 52,
+        "grand_total_signed_runs": 18201,
+        "evidence_rung": "R3_SPICE_GATE",
+        "checked_in_simulation": true,
+        "measured_on_silicon": false
+      },
+      "ecosystem_health": {
+        "status": "ok",
+        "repos": {
+          "inferlens_bench": {
+            "connected": true,
+            "module": "inferlens_bench.kv_model",
+            "capabilities": [
+              "MLA/GQA KV-cache planner",
+              "Hardware roofline ceiling"
+            ]
+          },
+          "llm_router_xray": {
+            "connected": true,
+            "module": "router_core.cluster_spillover",
+            "capabilities": [
+              "vLLM/llm-d HBM spillover",
+              "air_gapped sovereignty invariant"
+            ]
+          },
+          "ai_hardware_analysis": {
+            "connected": true,
+            "repo": "ai-hardware-analysis (Sense-to-Silicon)",
+            "schema": "s2s.master_signed_benchmark_ledger.v1",
+            "evidence_label": "Planning estimate",
+            "evidence_rung": "R3_SPICE_GATE",
+            "epistemic_note": "Checked in simulation, not on silicon. First test chip is not measured yet.",
+            "checked_in_simulation": true,
+            "measured_on_silicon": false,
+            "eligible_for_measured": false,
+            "pack_count": 52,
+            "grand_total_signed_runs": 18201,
+            "sample_packs": [
+              "v17.6_expanded_240_sweep",
+              "v17.7_four_pillar_stress",
+              "v17.8_four_frontier_validation",
+              "v18.0_task_accuracy_noise_twin",
+              "v18.1_compiler_and_concurrency"
+            ]
+          }
+        }
+      }
+    },
+    "act_2_afd_sim_and_kernel_verify": {
+      "title": "Act 2: AFD 120B Simulation & Kimi-K3 MLA Kernel Verification",
+      "afd_120b_simulation": {
+        "metrics": {
+          "afd_decode_tok_s": 1619.4,
+          "monolithic_8xh100_tok_s": 601.7,
+          "speedup_vs_8xh100": 2.69,
+          "cost_per_1m_tokens_usd": 0.2,
+          "savings_vs_monolithic_pct": 52,
+          "kv_utilization_pct": 2.0,
+          "kv_batch_gb": 2.562,
+          "kv_budget_gb": 129.089,
+          "max_concurrent_seqs": 201,
+          "fits_in_hbm": true,
+          "estimated_ttft_ms": 263.9
+        },
+        "conflict": {
+          "active": false,
+          "headline": null,
+          "detail": null
+        },
+        "kernel_gate": {
+          "target_silicon": "Etched Sohu / d-Matrix Corsair",
+          "kernel_name": "gated_mla_fp8_verified_v2",
+          "synthesis_hours": 28.0,
+          "roofline_efficiency_pct": 97.0,
+          "max_abs_error": 0.0018,
+          "cosine_similarity": 0.9997,
+          "numerical_gate_passed": true,
+          "action": "PROMOTED_TO_PRODUCTION_FABRIC"
+        }
+      },
+      "kimi_k3_mla_verification": {
+        "preset_key": "kimi-k3-mla",
+        "preset_label": "Kimi-K3 Gated MLA (OpenAI + Etched Custom Silicon)",
+        "numerical_verification": {
+          "kernel_name": "kimi-k3-mla_mla_fp8_synthesized",
+          "attention_type": "MLA",
+          "test_shape": "seq=16, head_dim=64, seed=20261219",
+          "max_abs_error": 0.00076,
+          "relative_l2_error": 0.004731,
+          "cosine_similarity": 0.999989,
+          "thresholds": {
+            "max_abs_error_lte": 0.015,
+            "cosine_similarity_gte": 0.995,
+            "relative_l2_lte": 0.025
+          },
+          "numerical_gate_passed": true,
+          "action": "PROMOTED_TO_FABRIC"
+        },
+        "final_roofline_pct": 97.1,
+        "partition_layers": 64,
+        "receipt_sha256": "727ea199f179bcaa154918b71c280bdf22c78cfea2f9d7532aa994c4f10e7f35",
+        "measured_on_silicon": false
+      }
+    },
+    "act_3_openai_gateway_sovereign": {
+      "title": "Act 3: OpenAI Gateway Auto-Routing & Air-Gapped Sovereignty Lock",
+      "response_id": "chatcmpl-ns-14a008c3dfb9",
+      "requested_model": "auto",
+      "bandit_arm": "s2s-32b-chiplet:auto",
+      "sovereign_tier": "air_gapped",
+      "sovereign_lock": "ENFORCED_ON_PREM_NEVER_SPILL",
+      "placement": "LOCAL_AFD_AIR_GAPPED_PINNED (1\u00d7 Host GPU / HBM Tile + 16\u00d7 S2S Gen-3 Mixed-Signal Chiplets)",
+      "kernel_gate_passed": true,
+      "afd_decode_tok_s": 5899.8,
+      "speedup_vs_8xh100": 2.57,
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 64,
+        "total_tokens": 92
+      },
+      "headers": {
+        "X-NorthStar-Placement": "LOCAL_AFD_AIR_GAPPED_PINNED (1\u00d7 Host GPU / HBM Tile + 16\u00d7 S2S Gen-3 Mixed-Signal Chiplets)",
+        "X-NorthStar-Kernel-SHA256": "f762137b3564e54393e98c1162514ed6a81e02e94419402445ca9d6a0c437118",
+        "X-NorthStar-Sovereign-Lock": "ENFORCED_ON_PREM_NEVER_SPILL",
+        "X-NorthStar-Est-Cost-USD": "0.00000552",
+        "X-NorthStar-Kernel-Gate": "PROMOTED_TO_FABRIC",
+        "X-NorthStar-Bandit-Arm": "s2s-32b-chiplet:auto",
+        "X-NorthStar-Tenant-Spend-USD": "0.00000552",
+        "X-NorthStar-Upstream-Mode": "LOCAL_SIMULATED"
+      },
+      "measured_on_silicon": false
+    },
+    "act_4_canary_abort_and_partner_eval": {
+      "title": "Act 4: Canary 5% Drift Abort & Partner Accuracy Eval",
+      "canary_drift_abort": {
+        "preset_key": "kimi-k3-mla",
+        "inject_drift": true,
+        "final_decision": "ABORTED_AND_ROLLED_BACK_AT_5_PCT",
+        "aborted_at_pct": 5,
+        "stages_completed": 1,
+        "stage_1_status": "ABORT_ROLLBACK",
+        "stage_1_cosine_similarity": 0.779646,
+        "canary_sha256": "b79dd4a0429d3ae64506c892df355390b1db9348f8ad5f70b59f25e97591d357",
+        "measured_on_silicon": false
+      },
+      "partner_eval": {
+        "preset_key": "kimi-k3-mla",
+        "total_tasks": 12,
+        "champion_accuracy_pct": 100.0,
+        "candidate_accuracy_pct": 100.0,
+        "accuracy_delta_pct": 0.0,
+        "json_schema_pass_rate": 100.0,
+        "eval_passed": true,
+        "action": "APPROVED_FOR_PRODUCTION",
+        "eval_sha256": "4b9fa5356c891b3a784c95b7a2176f9696dee231eef84285a56230ce8a43a154",
+        "measured_on_silicon": false
+      }
+    },
+    "act_5_spv_credit_and_rack_physics": {
+      "title": "Act 5: 32-Node GPU-SPV Credit Underwriting & 4-Node 20kW Rack Audit",
+      "spv_underwriting": {
+        "nodes": 32,
+        "capex_saved_usd": 3680000.0,
+        "base_dscr_monolithic": 5.41,
+        "base_dscr_afd": 10.52,
+        "dscr_advantage_x": 5.11,
+        "base_equity_moic_afd": 20.8,
+        "stress_dscr_monolithic": 1.26,
+        "stress_dscr_afd": 3.92,
+        "stress_covenant_afd": "PASS",
+        "underwriting_sha256": "d4ed4e111e4f131c308ecf4ee0082e2212d736716c9e142c55a3844bf9a2faa9",
+        "measured_on_silicon": false
+      },
+      "rack_physics_audit": {
+        "nodes_per_rack": 4,
+        "rack_breaker_kw": 20.0,
+        "monolithic_power_kw": 28.8,
+        "afd_power_kw": 16.72,
+        "afd_fits_20kw_breaker": true,
+        "afd_cooling_regime": "STANDARD_AIR_COOLED_20KW",
+        "tok_per_watt_advantage_x": 4.64,
+        "heat_wave_afd_safe": true,
+        "audit_sha256": "f269117d0989bcdd34f1ca836aaf2bb6b7a5a4705e8540fad90edc398a12b4cf",
+        "measured_on_silicon": false
+      }
+    },
+    "act_6_pilot_kit_and_epistemic_honesty": {
+      "title": "Act 6: Customer Pilot Kit (3-Gate LOI) & Epistemic Honesty",
+      "pilot_kit": {
+        "customer_name": "Eastlink Design Partner",
+        "sovereign_tier": "air_gapped",
+        "preset_key": "gpt-oss-120b",
+        "written_to_disk": false,
+        "commercial_economics": {
+          "monthly_spend_usd": 120000.0,
+          "annual_spend_usd": 1440000.0,
+          "raw_shadow_savings_pct": 82.35,
+          "conservative_savings_cap_pct": 42.0,
+          "savings_cap_applied": true,
+          "quoted_savings_pct": 42.0,
+          "projected_monthly_savings_usd": 50400.0,
+          "projected_annual_savings_usd": 604800.0,
+          "projected_monthly_afd_spend_usd": 69600.0,
+          "projected_annual_afd_spend_usd": 835200.0
+        },
+        "sovereign_route": {
+          "cluster_id": "onprem-hipaa-01",
+          "region": "onprem-hipaa-01",
+          "jurisdiction": "ONPREM",
+          "is_air_gapped": true,
+          "silicon_mix": "DGX-B200-AirGapped",
+          "sovereign_tier": "air_gapped",
+          "prefer": "latency",
+          "latency_ms": 45.0,
+          "cost_per_1m_usd": 0.35,
+          "utilization_pct": 28.0,
+          "eligible_cluster_count": 1
+        },
+        "three_gate_loi": {
+          "all_gates_passed": true,
+          "status": "LOI_READY_FOR_SIGNATURE",
+          "gates": [
+            {
+              "gate_id": "GATE-1",
+              "title": "COGS & Unit Economics Gate",
+              "criterion": "Verified shadow COGS reduction >= 25.0% (commercial quote conservatively capped at 42.0%).",
+              "observed": "42.00% quoted (82.35% raw)",
+              "passed": true
+            },
+            {
+              "gate_id": "GATE-2",
+              "title": "Numerical & Accuracy Equivalence Gate",
+              "criterion": "Kernel cosine >= 0.995, BF16-vs-AFD accuracy delta <= 1.0%, and 100.0% JSON schema pass rate.",
+              "observed": "cosine=0.999989, delta=0.00%, json=100.0%",
+              "passed": true
+            },
+            {
+              "gate_id": "GATE-3",
+              "title": "Sovereign Fail-Closed Routing Gate",
+              "criterion": "Zero air-gapped cloud spillovers and verified fail-closed routing to a compliant cluster.",
+              "observed": "0 leaks \u00b7 onprem-hipaa-01 (ONPREM)",
+              "passed": true
+            }
+          ]
+        },
+        "html_bytes": 12107,
+        "pilot_kit_sha256": "31029bf7093d5d7f324cd41a7e50171a7688e18107cbd61983ced0cf552cac87",
+        "measured_on_silicon": false
+      },
+      "epistemic_honesty": {
+        "checked_in_simulation": true,
+        "measured_on_silicon": false,
+        "all_subsystems_simulation_only": true,
+        "sense_to_silicon_rung": "R3_SPICE_GATE",
+        "note": "All 6 executive demo acts execute live analytical, numerical, cryptographic, and financial models in simulation. Physical silicon rack measurements require on-premise hardware bring-up during the 30-day pilot."
+      }
+    }
+  },
+  "demo_sha256": "c17385e40c5e6648495361cb6305b3c5d3c880481462c9b0973010377052f5c3"
+}

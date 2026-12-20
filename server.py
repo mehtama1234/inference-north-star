@@ -25,6 +25,7 @@ from eval_harness import run_partner_eval
 from federation_contract import build_federation_descriptor, build_openapi_spec
 from fleet_federator import build_default_fleet
 from gateway_proxy import format_sse_stream, handle_chat_completion
+from kv_tier_planner import plan_kv_tiering
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
 from pilot_kit_generator import generate_customer_pilot_kit
@@ -33,6 +34,7 @@ from rack_physics import audit_rack_physics
 from security_middleware import SECURITY_HEADERS, HashChainedAuditLogger, verify_chain
 from shadow_audit import run_customer_shadow_audit
 from silicon_bringup_gate import evaluate_silicon_bringup_gate
+from slo_healer import heal_slo_incident
 from spv_underwriter import underwrite_spv_facility
 from state_store import NorthStarStateStore
 from telemetry_bandit import GLOBAL_TELEMETRY, TenantBudgetExceededError
@@ -148,6 +150,8 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             "/api/eval-harness",
             "/api/pilot-kit",
             "/api/precision-plan",
+            "/api/slo-heal",
+            "/api/kv-tier",
             "/v1/chat/completions",
             "/mcp",
         ):
@@ -157,6 +161,25 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
                 req = json.loads(body.decode("utf-8"))
                 if path == "/mcp":
                     self._send_json(handle_mcp_request(req))
+                    return
+                if path == "/api/slo-heal":
+                    healed = heal_slo_incident(
+                        incident_type=str(req.get("incident_type", "p99_tpot_spike")),
+                        sovereign_tier=str(req.get("sovereign_tier", "global")),
+                        batch_size=int(req.get("batch_size", 4)),
+                        write_receipt=bool(req.get("write_receipt", False)),
+                    )
+                    self._send_json(healed)
+                    return
+                if path == "/api/kv-tier":
+                    kv_plan = plan_kv_tiering(
+                        model_params_b=float(req.get("model_params_b", 120.0)),
+                        attention=str(req.get("attention", "mla")),
+                        context_tokens=int(req.get("context_tokens", 32768)),
+                        prefix_hit_rate=float(req.get("prefix_hit_rate", 0.75)),
+                        tier=str(req.get("tier", "cpu_dram")),
+                    )
+                    self._send_json(kv_plan)
                     return
                 if path == "/api/pilot-kit":
                     kit = generate_customer_pilot_kit(

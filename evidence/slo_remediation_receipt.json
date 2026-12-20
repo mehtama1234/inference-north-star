@@ -1,0 +1,37 @@
+{
+  "schema": "inference_north_star.slo_remediation_receipt.v1",
+  "generated_unix_ts": 1797751311,
+  "incident_type": "region_outage",
+  "sovereign_tier": "eu_sovereign",
+  "batch_size": 4,
+  "remediation_status": "HEALED",
+  "actions_taken": [
+    "MARKED_UNHEALTHY_us-west-afd-01",
+    "REROUTED_EU_SOVEREIGN_TO_eu-central-gdpr-01",
+    "PRESERVED_JURISDICTION_EU"
+  ],
+  "sovereignty_preserved": true,
+  "air_gapped_leaks": 0,
+  "details": {
+    "failed_cluster_id": "us-west-afd-01",
+    "selected_route": {
+      "cluster_id": "eu-central-gdpr-01",
+      "region": "eu-central-1",
+      "jurisdiction": "EU",
+      "is_air_gapped": false,
+      "silicon_mix": "H200-Prefill + B200-Decode (AFD)",
+      "sovereign_tier": "eu_sovereign",
+      "prefer": "latency",
+      "latency_ms": 34.0,
+      "cost_per_1m_usd": 0.24,
+      "utilization_pct": 38.0,
+      "eligible_cluster_count": 1
+    }
+  },
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "note": "Autonomous SLO self-healing executes live optimization, chaos, canary, and geo-sovereign routing invariants in simulation; validate remediation timings on target silicon."
+  },
+  "remediation_sha256": "848264ff32316eaa762b3d457f5f54aac0246a3dd4324b1ff5b4da3029edaa02"
+}

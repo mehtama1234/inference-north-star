@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.eastlink_release_bundle.v1",
-  "generated_unix_ts": 1797748760,
+  "generated_unix_ts": 1797751307,
   "ecosystem_health": {
     "status": "ok",
     "repos": {
@@ -48,40 +48,40 @@
       "roofline_pct": 95.4,
       "cosine_similarity": 0.999989,
       "gate_passed": true,
-      "receipt_sha256": "bb47f5dc837be60b9251b0acde59f029824df1047be858f7adc72c5d40a50188"
+      "receipt_sha256": "99183ec6e296c181cc1da3ad546d35c6b6145d4d0fde621b721f12e952cb3b90"
     },
     "kimi-k3-mla": {
       "preset_label": "Kimi-K3 Gated MLA (OpenAI + Etched Custom Silicon)",
       "roofline_pct": 97.1,
       "cosine_similarity": 0.999989,
       "gate_passed": true,
-      "receipt_sha256": "1eea967310353b9216235d05021fe6616e0ad863af1cb6c2ed17f1f5babc6214"
+      "receipt_sha256": "292901c1cc82a988e88580ba7774e775ecf1c843623af7337f5570a2045cb68f"
     },
     "gpt-oss-20b": {
       "preset_label": "GPT-OSS-20B (d-Matrix 1\u00d7 H100 + 8\u00d7 Corsair PoC)",
       "roofline_pct": 94.2,
       "cosine_similarity": 0.999989,
       "gate_passed": true,
-      "receipt_sha256": "422377dbb0e94a8be6e7a14fbbc514082e09064f30eed1de09cccac72ed700f9"
+      "receipt_sha256": "3c6dc36edeb3e13db61ef2f20fb1ad5bc1cdde024d245503fa4aaa1db6b36e80"
     },
     "s2s-32b-chiplet": {
       "preset_label": "S2S-32B Multi-Chiplet (Sense-to-Silicon Pack 48/50 Target)",
       "roofline_pct": 92.8,
       "cosine_similarity": 0.999989,
       "gate_passed": true,
-      "receipt_sha256": "8edaaa191c1c5f548a6ab6020260acd64e9a329394567e21fb7531bbb505e309"
+      "receipt_sha256": "4e1259b500ddee5c25c47d5164b7db1636d53f45e4341df712f3c8779f152328"
     }
   },
   "adversarial_drift_guard": {
     "caught_and_rolled_back": true,
     "action": "ROLLBACK_ENFORCED_NUMERICAL_DRIFT",
-    "receipt_sha256": "b844ece405adcefa4cf37da7aa20553307e27f558f63df72168608f6836b37c1"
+    "receipt_sha256": "8f92240be49ca67efa98f4ff3c3a212deef80dea46577948d505ad0dfddff4f1"
   },
   "replay_underwriting_summary": {
     "cogs_reduction_pct": 41.8,
     "gross_margin_lift_bps": 1340,
     "air_gapped_spillovers": 0,
-    "dossier_sha256": "4a79f1ef24effb6062e3dc334ed9e952684aeb42e212a750596c4744bea268d7"
+    "dossier_sha256": "09c3dd02cbcaa8b6b208fd277dbeb6a352b89d983c537a297703867a9e8a48d1"
   },
   "spv_credit_summary": {
     "nodes": 32,
@@ -90,7 +90,7 @@
     "base_dscr_afd": 10.52,
     "stress_dscr_monolithic": 1.26,
     "stress_dscr_afd": 3.92,
-    "underwriting_sha256": "19344eef87e98f7092b31a54e3d867ecdf79b06bbaa07c7fb98f85fd208be53c"
+    "underwriting_sha256": "2679c3964728aa580f2d2ba7c3aaf3d1f71ee2fd821d8dabb908536f799d2fe0"
   },
   "rack_physics_summary": {
     "mono_rack_kw": 28.8,
@@ -98,18 +98,18 @@
     "afd_fits_20kw_air_cooled": true,
     "tok_per_watt_advantage_x": 4.64,
     "afd_survives_38c_stress": true,
-    "audit_sha256": "6358e7de8146243a8d6cbe303608b016f29b02fe64bd8b8000f15a0196a99e12"
+    "audit_sha256": "816c61da16e28ca62f45089840b399d287d149f190bb8e415c8b937ce76b6291"
   },
   "gateway_smoke_checks": {
     "global": {
       "placement": "LOCAL_AFD_FABRIC (2\u00d7 NVIDIA H100 PCIe + 24\u00d7 d-Matrix Corsair SRAM)",
       "sovereign_lock": "LOCAL_OPTIMAL",
-      "id": "chatcmpl-ns-da652c81a452"
+      "id": "chatcmpl-ns-764dad8da935"
     },
     "air_gapped": {
       "placement": "LOCAL_AFD_AIR_GAPPED_PINNED (2\u00d7 NVIDIA H100 SXM + 8\u00d7 Etched Sohu Transformer ASIC)",
       "sovereign_lock": "ENFORCED_ON_PREM_NEVER_SPILL",
-      "id": "chatcmpl-ns-a921cce567db"
+      "id": "chatcmpl-ns-3536047ff960"
     }
   },
   "epistemic_boundary": {
@@ -117,5 +117,5 @@
     "measured_on_silicon": false,
     "note": "Tamper-evident pre-silicon & analytical diligence bundle. Hardware sign-off required before physical rack deployment."
   },
-  "master_bundle_sha256": "8d80596a780a4ec631c1923dd79c9cd5531c16d3ccbb4d3b563eae13c30778be"
+  "master_bundle_sha256": "2c4afacacd19318075412a56b7fdcc2fec997c37318e2b7d3b4bec9aff5c6441"
 }
