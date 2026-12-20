@@ -1,0 +1,71 @@
+{
+  "schema": "inference_north_star.canary_rollout_receipt.v1",
+  "generated_unix_ts": 1797734557,
+  "preset_key": "kimi-k3-mla",
+  "preset_label": "Kimi-K3 Gated MLA (OpenAI + Etched Custom Silicon)",
+  "champion_roofline_pct": 89.0,
+  "candidate_roofline_pct": 97.1,
+  "inject_drift": false,
+  "final_decision": "PROMOTED_TO_100_PCT",
+  "aborted_at_pct": null,
+  "stages_completed": 3,
+  "stages": [
+    {
+      "traffic_pct": 5,
+      "seed": 202601,
+      "champion_tok_s": 636.9,
+      "candidate_tok_s": 694.9,
+      "speedup_pct": 9.11,
+      "champion_ttft_ms": 671.2,
+      "candidate_ttft_ms": 615.2,
+      "cosine_similarity": 0.999984,
+      "max_abs_error": 0.00131,
+      "gates": {
+        "numerical_equivalence": true,
+        "p99_ttft_no_regression": true,
+        "throughput_gain": true
+      },
+      "stage_status": "PASS"
+    },
+    {
+      "traffic_pct": 25,
+      "seed": 202602,
+      "champion_tok_s": 636.9,
+      "candidate_tok_s": 694.9,
+      "speedup_pct": 9.11,
+      "champion_ttft_ms": 671.2,
+      "candidate_ttft_ms": 615.2,
+      "cosine_similarity": 0.999989,
+      "max_abs_error": 0.000953,
+      "gates": {
+        "numerical_equivalence": true,
+        "p99_ttft_no_regression": true,
+        "throughput_gain": true
+      },
+      "stage_status": "PASS"
+    },
+    {
+      "traffic_pct": 100,
+      "seed": 202603,
+      "champion_tok_s": 636.9,
+      "candidate_tok_s": 694.9,
+      "speedup_pct": 9.11,
+      "champion_ttft_ms": 671.2,
+      "candidate_ttft_ms": 615.2,
+      "cosine_similarity": 0.999992,
+      "max_abs_error": 0.001073,
+      "gates": {
+        "numerical_equivalence": true,
+        "p99_ttft_no_regression": true,
+        "throughput_gain": true
+      },
+      "stage_status": "PASS"
+    }
+  ],
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "note": "Canary rollout gates run real FP32-vs-FP8 numerical verification and analytical roofline comparisons in simulation."
+  },
+  "canary_sha256": "98ca91932e11478891b11e20093afeff6086aba65d0e0fe87c63256574db741c"
+}

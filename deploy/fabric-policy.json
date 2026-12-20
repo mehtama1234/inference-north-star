@@ -1,0 +1,31 @@
+{
+  "schema": "inference_north_star.fabric_policy.v1",
+  "generated_unix_ts": 1797734557,
+  "namespace": "inference-north-star",
+  "replicas": 3,
+  "sovereignty": {
+    "air_gapped_spillover_allowed": false,
+    "air_gapped_invariant": "ENFORCED_ON_PREM_NEVER_SPILL"
+  },
+  "kernel_verification": {
+    "numerical_cosine_min": 0.995,
+    "max_abs_error_lte": 0.015,
+    "canary_rollout_stages_pct": [
+      5,
+      25,
+      100
+    ],
+    "auto_abort_on_drift": true,
+    "verified_canary_sha256": "98ca91932e11478891b11e20093afeff6086aba65d0e0fe87c63256574db741c"
+  },
+  "rack_envelope": {
+    "max_rack_breaker_kw": 20.0,
+    "expected_afd_rack_kw": 16.72,
+    "cooling_regime": "STANDARD_AIR_COOLED_20KW",
+    "verified_rack_sha256": "699361b3d1c82cd86dd308428099771ecb917409487ba813d2db2f3024e071a1"
+  },
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false
+  }
+}

@@ -1,0 +1,252 @@
+"""Zero-dependency HTTP server for the Inference North Star live unified console.
+
+Serves:
+  - Static UI: index.html, styles.css, app.js
+  - GET  /api/health    -> Live connection status for inferlens-bench, llm-router-xray, Sense-to-Silicon
+  - POST /api/simulate  -> Runs bridge_engine.run_unified_simulation() across all connected repos
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from afd_compiler import TARGET_PRESETS, compile_and_verify
+from autonomous_loop import run_autonomous_replay
+from bridge_engine import get_ecosystem_health, run_unified_simulation
+from canary_engine import run_canary_rollout
+from chaos_failover import run_chaos_drill
+from deploy_manifest import generate_deploy_pack
+from federation_contract import build_federation_descriptor, build_openapi_spec
+from gateway_proxy import format_sse_stream, handle_chat_completion
+from load_benchmark import run_concurrent_load_benchmark
+from mcp_server import handle_mcp_request
+from rack_physics import audit_rack_physics
+from shadow_audit import run_customer_shadow_audit
+from silicon_bringup_gate import evaluate_silicon_bringup_gate
+from spv_underwriter import underwrite_spv_facility
+from telemetry_bandit import GLOBAL_TELEMETRY, TenantBudgetExceededError
+
+APP_DIR = Path(__file__).resolve().parent
+
+
+class NorthStarHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(APP_DIR), **kwargs)
+
+    def _send_json(
+        self,
+        payload: dict,
+        status: int = HTTPStatus.OK,
+        extra_headers: dict[str, str] | None = None,
+    ) -> None:
+        raw = json.dumps(payload, indent=2).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        if extra_headers:
+            for k, v in extra_headers.items():
+                self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self) -> None:
+        path = self.path.split("?")[0]
+        if path == "/api/health":
+            self._send_json(get_ecosystem_health())
+            return
+        if path == "/api/federation":
+            self._send_json(build_federation_descriptor(write_disk=False))
+            return
+        if path == "/openapi.json":
+            self._send_json(build_openapi_spec())
+            return
+        if path == "/api/telemetry":
+            self._send_json(GLOBAL_TELEMETRY.snapshot())
+            return
+        if path == "/metrics":
+            prom = GLOBAL_TELEMETRY.render_prometheus().encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/plain; version=0.0.4; charset=utf-8")
+            self.send_header("Content-Length", str(len(prom)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(prom)
+            return
+        if path == "/api/presets":
+            self._send_json(
+                {
+                    "presets": [
+                        {"key": p.key, "label": p.label, "target_roofline_pct": p.target_roofline_pct}
+                        for p in TARGET_PRESETS.values()
+                    ]
+                }
+            )
+            return
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        path = self.path.split("?")[0]
+        if path in (
+            "/api/simulate",
+            "/api/compile",
+            "/api/replay",
+            "/api/spv",
+            "/api/rack",
+            "/api/canary",
+            "/api/deploy-pack",
+            "/api/load-bench",
+            "/api/chaos",
+            "/api/shadow-audit",
+            "/api/bringup-gate",
+            "/v1/chat/completions",
+            "/mcp",
+        ):
+            length = int(self.headers.get("Content-Length", "0"))
+            body = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                req = json.loads(body.decode("utf-8"))
+                if path == "/mcp":
+                    self._send_json(handle_mcp_request(req))
+                    return
+                if path == "/api/shadow-audit":
+                    result = run_customer_shadow_audit(
+                        customer_name=str(req.get("customer_name", "DesignPartner-Alpha")),
+                        records=req.get("records"),
+                        preset_key=str(req.get("preset_key", "gpt-oss-120b")),
+                        write_receipt=bool(req.get("write_receipt", True)),
+                    )
+                    self._send_json(result)
+                    return
+                if path == "/api/bringup-gate":
+                    result = evaluate_silicon_bringup_gate(
+                        req,
+                        write_receipt=bool(req.get("write_receipt", False)),
+                    )
+                    self._send_json(result)
+                    return
+                if path == "/api/chaos":
+                    result = run_chaos_drill(
+                        fault=str(req.get("fault", "sram_card_drop")),
+                        write_receipt=bool(req.get("write_receipt", True)),
+                    )
+                    self._send_json(result)
+                    return
+                if path == "/api/load-bench":
+                    result = run_concurrent_load_benchmark(
+                        total_requests=int(req.get("total_requests", 16)),
+                        concurrent_workers=int(req.get("concurrent_workers", 4)),
+                        write_receipt=bool(req.get("write_receipt", False)),
+                    )
+                    self._send_json(result)
+                    return
+                if path == "/api/deploy-pack":
+                    result = generate_deploy_pack(
+                        namespace=str(req.get("namespace", "inference-north-star")),
+                        replicas=int(req.get("replicas", 3)),
+                        port=int(req.get("port", 8765)),
+                        write_disk=bool(req.get("write_disk", True)),
+                    )
+                    self._send_json(result)
+                    return
+                if path == "/api/canary":
+                    result = run_canary_rollout(
+                        preset_key=str(req.get("preset_key", "kimi-k3-mla")),
+                        champion_roofline_pct=float(req.get("champion_roofline_pct", 89.0)),
+                        candidate_roofline_pct=float(req.get("candidate_roofline_pct", 97.1)),
+                        inject_drift=bool(req.get("inject_drift", False)),
+                        write_receipt=bool(req.get("write_receipt", True)),
+                    )
+                    self._send_json(result)
+                    return
+                if path == "/api/rack":
+                    result = audit_rack_physics(
+                        nodes_per_rack=int(req.get("nodes_per_rack", 4)),
+                        rack_breaker_kw=float(req.get("rack_breaker_kw", 20.0)),
+                        kwh_usd=float(req.get("kwh_usd", 0.10)),
+                        ambient_c=float(req.get("ambient_c", 24.0)),
+                        stress_ambient_c=float(req.get("stress_ambient_c", 38.0)),
+                        write_receipt=bool(req.get("write_receipt", True)),
+                    )
+                    self._send_json(result)
+                    return
+                if path == "/api/spv":
+                    result = underwrite_spv_facility(
+                        nodes=int(req.get("nodes", 32)),
+                        ltv=float(req.get("ltv", 0.65)),
+                        annual_coupon=float(req.get("annual_coupon", 0.09)),
+                        term_months=int(req.get("term_months", 36)),
+                        base_api_price_per_1m=float(req.get("base_api_price_per_1m", 0.60)),
+                        stress_price_cut_pct=float(req.get("stress_price_cut_pct", 0.50)),
+                        write_receipt=bool(req.get("write_receipt", True)),
+                    )
+                    self._send_json(result)
+                    return
+                if path == "/v1/chat/completions":
+                    resp_body, extra_hdrs = handle_chat_completion(req)
+                    if bool(req.get("stream", False)):
+                        sse_bytes = format_sse_stream(resp_body)
+                        self.send_response(HTTPStatus.OK)
+                        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                        self.send_header("Content-Length", str(len(sse_bytes)))
+                        self.send_header("Cache-Control", "no-cache")
+                        for k, v in extra_hdrs.items():
+                            self.send_header(k, v)
+                        self.end_headers()
+                        self.wfile.write(sse_bytes)
+                        return
+                    self._send_json(resp_body, extra_headers=extra_hdrs)
+                    return
+                if path == "/api/simulate":
+                    result = run_unified_simulation(
+                        model_params_b=float(req.get("model_params_b", 120.0)),
+                        context_k=int(req.get("context_k", 4)),
+                        batch_size=int(req.get("batch_size", 4)),
+                        roofline_pct=float(req.get("roofline_pct", 97.0)),
+                        failure_mode=req.get("failure_mode"),
+                    )
+                elif path == "/api/compile":
+                    result = compile_and_verify(
+                        preset_key=str(req.get("preset_key", "gpt-oss-120b")),
+                        batch_size=int(req.get("batch_size", 4)),
+                        inject_drift=bool(req.get("inject_drift", False)),
+                        write_receipt=bool(req.get("write_receipt", True)),
+                    )
+                else:
+                    result = run_autonomous_replay(
+                        ticks=int(req.get("ticks", 24)),
+                        model_params_b=float(req.get("model_params_b", 120.0)),
+                        api_price_per_1m_usd=float(req.get("api_price_per_1m_usd", 0.60)),
+                        write_dossier=bool(req.get("write_dossier", True)),
+                    )
+                self._send_json(result)
+            except TenantBudgetExceededError as exc:
+                self._send_json(
+                    {"error": "TENANT_BUDGET_EXCEEDED", "detail": str(exc)},
+                    status=HTTPStatus.TOO_MANY_REQUESTS,
+                )
+            except Exception as exc:  # pragma: no cover
+                self._send_json({"error": str(exc)}, status=HTTPStatus.BAD_REQUEST)
+            return
+        self._send_json({"error": "Not found"}, status=HTTPStatus.NOT_FOUND)
+
+
+def main() -> None:
+    host = os.environ.get("NORTH_STAR_HOST", "127.0.0.1")
+    port = int(os.environ.get("NORTH_STAR_PORT", "8765"))
+    server = ThreadingHTTPServer((host, port), NorthStarHandler)
+    print(f"Inference North Star live server running at http://{host}:{port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

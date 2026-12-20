@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Autonomous Heterogeneous Inference — Eastlink Capital Executive One-Pager</title>
+<style>
+  :root {
+    --paper: #f3ede2; --card: #fbf7f0; --sand: #ece4d5;
+    --ink: #2b2622; --muted: #5a5047; --accent: #9a4a22;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px; background: var(--paper); color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif; font-size: 14px; line-height: 1.5;
+  }
+  .page {
+    max-width: 960px; margin: 0 auto; background: var(--card);
+    border: 1px solid rgba(43,38,34,0.45); padding: 28px 34px;
+  }
+  .kicker {
+    font-family: Consolas, monospace; font-size: 11px; letter-spacing: 0.08em;
+    color: var(--accent); text-transform: uppercase; font-weight: 700;
+  }
+  h1 { margin: 6px 0 10px; font-size: 28px; line-height: 1.15; }
+  h1 em { font-style: italic; font-weight: 400; }
+  .double-rule { border: none; border-top: 3px double rgba(43,38,34,0.5); margin: 16px 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .kpi { background: var(--paper); border: 1px solid rgba(43,38,34,0.35); padding: 10px 12px; }
+  .kpi.focal { border-top: 3px solid var(--accent); }
+  .kpi-val { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+  .kpi-lbl { font-size: 12px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid rgba(43,38,34,0.22); text-align: left; }
+  th { background: var(--sand); font-family: Consolas, monospace; font-size: 11px; text-transform: uppercase; }
+  .mono { font-family: Consolas, monospace; font-size: 11.5px; }
+  .boundary {
+    margin-top: 14px; padding: 10px 12px; background: var(--paper);
+    border-left: 3px solid var(--muted); font-size: 12.5px; color: var(--muted);
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { border: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <article class="page">
+    <div class="kicker">EASTLINK CAPITAL DILIGENCE HANDOUT · AUTONOMOUS HETEROGENEOUS INFERENCE</div>
+    <h1>Run any AI model across mixed chips, <em>automatically at peak speed.</em></h1>
+    <p>
+      <strong>The Databricks Parallel:</strong> AI-native leaders (Cursor, Anthropic, Perplexity, Cognition) are reaching $1B ARR in 3–4 years—nearly 2× faster than Databricks (~7.5 years). Every dollar of that revenue is gated by inference unit economics. As silicon fragments across NVIDIA H100s, d-Matrix Corsair SRAM cards, Etched Transformer ASICs, and custom Sense-to-Silicon chiplets, our neutral control plane unifies Attention-FFN Disaggregation, 28-hour verified kernel synthesis, and sovereign vLLM routing into one fabric.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi focal">
+        <div class="kpi-val">41.8%</div>
+        <div class="kpi-lbl">Inference COGS reduction vs. 8× H100 SXM (24-tick replay)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">+1340 bps</div>
+        <div class="kpi-lbl">Gross margin lift at $0.60 / 1M token API pricing</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">0 leaks</div>
+        <div class="kpi-lbl">Tier-1 air-gapped sovereignty invariant (ENFORCED_ON_PREM_NEVER_SPILL)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">52 packs</div>
+        <div class="kpi-lbl">Sense-to-Silicon ledger (18,201 runs · R3_SPICE_GATE)</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">$3,680,000</div>
+        <div class="kpi-lbl">32-node SPV CapEx saved vs. 8× H100 SXM</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">3.92× vs 1.26×</div>
+        <div class="kpi-lbl">DSCR under -50% API price stress (1.25× covenant)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">16.72 kW</div>
+        <div class="kpi-lbl">4-node AFD rack (fits 20kW air-cooled vs 28.8 kW)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">4.64× Tok/W</div>
+        <div class="kpi-lbl">Tokens/Watt advantage · 38°C stress SAFE</div>
+      </div>
+    </div>
+
+    <hr class="double-rule" />
+
+    <h2 style="font-size:16px; margin:0 0 6px;">Verified Mixed-Silicon Presets (FP32 vs. Quantized Numerical Equivalence)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Preset</th><th>Target Silicon Topology</th><th>Roofline</th><th>Cosine</th><th>Gate</th><th>SHA-256</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>gpt-oss-120b</strong></td><td>GPT-OSS-120B MoE (d-Matrix 2× H100 + 24× Corsair SRAM)</td><td class='mono'>95.4%</td><td class='mono'>0.999989</td><td class='mono'>PASS</td><td class='mono'>d8ae2a1b186b…</td></tr>
+<tr><td><strong>kimi-k3-mla</strong></td><td>Kimi-K3 Gated MLA (OpenAI + Etched Custom Silicon)</td><td class='mono'>97.1%</td><td class='mono'>0.999989</td><td class='mono'>PASS</td><td class='mono'>26f00d6b5b01…</td></tr>
+<tr><td><strong>gpt-oss-20b</strong></td><td>GPT-OSS-20B (d-Matrix 1× H100 + 8× Corsair PoC)</td><td class='mono'>94.2%</td><td class='mono'>0.999989</td><td class='mono'>PASS</td><td class='mono'>32c437ad97aa…</td></tr>
+<tr><td><strong>s2s-32b-chiplet</strong></td><td>S2S-32B Multi-Chiplet (Sense-to-Silicon Pack 48/50 Target)</td><td class='mono'>92.8%</td><td class='mono'>0.999989</td><td class='mono'>PASS</td><td class='mono'>ec37ef65ea30…</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin:8px 0 0;">
+      <strong>Adversarial Drift Guard:</strong> Injecting quantization scale drift on <code>kimi-k3-mla</code> is mathematically caught and triggers <code>ROLLBACK_ENFORCED_NUMERICAL_DRIFT</code>.
+      <br />
+      <strong>Master Release Bundle SHA-256:</strong> <span class="mono">2217be29efb0f1fc566643463a598f805cf65fb62626958b48836adba6ff75d8</span>
+    </p>
+
+    <div class="boundary">
+      <strong>Epistemic Honesty Boundary (What This Does Not Show):</strong>
+      <code>checked_in_simulation: true</code>, <code>measured_on_silicon: false</code>. All roofline economics, numerical kernel verifications, and Sense-to-Silicon <code>R3_SPICE_GATE</code> runs are pre-silicon / analytical proofs. Physical rack deployment requires 4 independent specialist sign-offs (Hardware Architect, Kernel Verifier, Distributed Inference Lead, Eastlink Diligence).
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "schema": "inference_north_star.silicon_bringup_gate.v1",
+  "evaluated_unix_ts": 1797733345,
+  "target_silicon": "d-Matrix Corsair + H100",
+  "board_serial_id": null,
+  "gates": {
+    "physical_board_serial_and_timestamp": false,
+    "measured_throughput_positive": false,
+    "measured_numerical_cosine_gte_0995": false,
+    "measured_power_within_20kw_envelope": false,
+    "all_4_specialist_signoffs_present": false
+  },
+  "qualified_for_measured_silicon": false,
+  "measured_on_silicon": false,
+  "status": "BLOCKED_PRE_SILICON",
+  "missing_specialist_roles": [
+    "distributed_inference_lead",
+    "hardware_systems_architect",
+    "investor_or_qa_auditor",
+    "kernel_numerical_verifier"
+  ],
+  "qualification_sha256": "645f2e2f00d3361d0e4622eaf6aa8b360bcac2f8855ec04a944a2d2255655a4f"
+}

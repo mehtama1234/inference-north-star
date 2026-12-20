@@ -1,0 +1,40 @@
+{
+  "schema": "inference_north_star.master_verification_report.v1",
+  "generated_unix_ts": 1797734558,
+  "all_invariants_passed": true,
+  "invariants": {
+    "release_bundle_verified_7_checks": true,
+    "canary_clean_promoted_100pct": true,
+    "canary_drift_aborted_at_5pct": true,
+    "all_3_chaos_drills_zero_leaks": true,
+    "deploy_pack_policy_8_checks_pass": true,
+    "live_load_bench_100pct_ok_and_prom_reconciled": true,
+    "meta_hub_federation_shadow_only": true
+  },
+  "sub_receipts_sha256": {
+    "master_bundle": "c2d2940b5f15ca87e3dc05fe2f6ec91f39a167e5344ff59ab3daaa9d952a0c89",
+    "canary_clean": "98ca91932e11478891b11e20093afeff6086aba65d0e0fe87c63256574db741c",
+    "deploy_pack": "1224e95758ea81254ba3191b09abb7b49c5cecffafc3f0d4d99644673156ec5f",
+    "load_benchmark": "6c5ff815baeed1ee564659e01f2d45d382110c18281d4fcb19063c388cd0cf48",
+    "federation_contract": "956d2925168302dfa3d9d84bfb412e1c0d28017f746ea456c3cb8490d7f95e1f"
+  },
+  "measured_http_gateway": {
+    "success_200_count": 16,
+    "success_rate_pct": 100.0,
+    "total_elapsed_s": 0.147,
+    "throughput_req_s": 108.69,
+    "p50_latency_ms": 35.4,
+    "p95_latency_ms": 39.61,
+    "p99_latency_ms": 41.89,
+    "auto_bandit_routed": 8,
+    "sse_streams_verified": 4,
+    "air_gapped_sent": 6,
+    "air_gapped_leaks": 0,
+    "prometheus_counters_reconciled": true
+  },
+  "epistemic_boundary": {
+    "gateway_http_measured_locally": true,
+    "measured_on_silicon": false
+  },
+  "master_report_sha256": "809992bce78f64c4b1c01600665291dd639e2dbac48e8ec7737a73583680be0c"
+}

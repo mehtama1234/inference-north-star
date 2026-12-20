@@ -1,0 +1,87 @@
+{
+  "schema": "inference_north_star.spv_credit_underwriting.v1",
+  "generated_unix_ts": 1797734566,
+  "facility_terms": {
+    "nodes": 32,
+    "ltv": 0.65,
+    "annual_coupon": 0.09,
+    "term_months": 36,
+    "base_api_price_per_1m_usd": 0.6,
+    "stress_api_price_per_1m_usd": 0.3
+  },
+  "base_case": {
+    "monolithic_8xh100": {
+      "cluster_label": "Monolithic 8\u00d7 H100 SXM SPV (Base Case)",
+      "nodes": 32,
+      "total_capex_usd": 9920000.0,
+      "senior_debt_usd": 6448000.0,
+      "sponsor_equity_usd": 3472000.0,
+      "annual_revenue_usd": 22201344.0,
+      "annual_cogs_usd": 7123456.0,
+      "annual_ebitda_usd": 13301780.0,
+      "annual_debt_service_usd": 2460536.0,
+      "dscr": 5.41,
+      "covenant_min_dscr": 1.25,
+      "covenant_status": "PASS",
+      "three_year_equity_moic": 9.94
+    },
+    "heterogeneous_afd": {
+      "cluster_label": "Heterogeneous AFD SPV (Base Case)",
+      "nodes": 32,
+      "total_capex_usd": 6240000.0,
+      "senior_debt_usd": 4056000.0,
+      "sponsor_equity_usd": 2184000.0,
+      "annual_revenue_usd": 22201344.0,
+      "annual_cogs_usd": 4148736.0,
+      "annual_ebitda_usd": 16276500.0,
+      "annual_debt_service_usd": 1547757.0,
+      "dscr": 10.52,
+      "covenant_min_dscr": 1.25,
+      "covenant_status": "PASS",
+      "three_year_equity_moic": 20.8
+    },
+    "capex_saved_usd": 3680000.0,
+    "dscr_advantage_x": 5.11
+  },
+  "price_compression_stress_test": {
+    "price_cut_pct": 50,
+    "monolithic_8xh100": {
+      "cluster_label": "Monolithic 8\u00d7 H100 SXM SPV (-50% Price Stress)",
+      "nodes": 32,
+      "total_capex_usd": 9920000.0,
+      "senior_debt_usd": 6448000.0,
+      "sponsor_equity_usd": 3472000.0,
+      "annual_revenue_usd": 11100672.0,
+      "annual_cogs_usd": 7123456.0,
+      "annual_ebitda_usd": 3089162.0,
+      "annual_debt_service_usd": 2460536.0,
+      "dscr": 1.26,
+      "covenant_min_dscr": 1.25,
+      "covenant_status": "PASS",
+      "three_year_equity_moic": 1.11
+    },
+    "heterogeneous_afd": {
+      "cluster_label": "Heterogeneous AFD SPV (-50% Price Stress)",
+      "nodes": 32,
+      "total_capex_usd": 6240000.0,
+      "senior_debt_usd": 4056000.0,
+      "sponsor_equity_usd": 2184000.0,
+      "annual_revenue_usd": 11100672.0,
+      "annual_cogs_usd": 4148736.0,
+      "annual_ebitda_usd": 6063882.0,
+      "annual_debt_service_usd": 1547757.0,
+      "dscr": 3.92,
+      "covenant_min_dscr": 1.25,
+      "covenant_status": "PASS",
+      "three_year_equity_moic": 6.77
+    },
+    "afd_survives_stress_covenant": true,
+    "monolithic_breaches_stress_covenant": false
+  },
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "note": "Private-credit underwriting uses analytical SPV amortization grounded in 24-tick replay COGS; not a binding credit commitment."
+  },
+  "underwriting_sha256": "a8cdd3ff58916ac1a05a13b091f78c6ba2f45ddb980231f061000c28461abdfc"
+}

@@ -1,0 +1,6 @@
+scrape_configs:
+  - job_name: "inference-north-star-gateway"
+    metrics_path: "/metrics"
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["inference-north-star-svc.inference-north-star.svc.cluster.local:80"]

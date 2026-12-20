@@ -1,0 +1,27 @@
+{
+  "schema": "inference_north_star.customer_shadow_audit.v1",
+  "generated_unix_ts": 1797734565,
+  "customer_name": "Cursor-Like-Pilot",
+  "preset_key": "gpt-oss-120b",
+  "requests_replayed": 20,
+  "total_tokens_replayed": 213110,
+  "air_gapped_requests": 5,
+  "air_gapped_leaks": 0,
+  "sample_current_spend_usd": 0.241536,
+  "sample_afd_spend_usd": 0.042622,
+  "verified_cogs_savings_pct": 82.35,
+  "projected_annual_savings_usd": 104549.0,
+  "verified_kernel_cosine": 0.999989,
+  "loi_conversion_gates": {
+    "cost_savings_gte_25_pct": true,
+    "numerical_cosine_gte_0995": true,
+    "zero_air_gapped_leaks": true
+  },
+  "loi_verdict": "LOI_ELIGIBLE_FOR_PAID_PILOT",
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "note": "Shadow audit replays customer token distributions against analytical AFD unit economics and verified numerical kernels."
+  },
+  "audit_sha256": "34d105723ccbd22b4efc53da49f38af34a2b89971ed7ecdb7e0075aa9b296ee2"
+}

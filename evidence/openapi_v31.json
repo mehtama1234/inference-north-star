@@ -1,0 +1,100 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Inference North Star \u2014 Autonomous Heterogeneous Inference Fabric API",
+    "version": "1.0.0",
+    "description": "Unified AFD Layer-Partitioning Compiler, OpenAI-compatible SSE Gateway, GPU-SPV Private Credit Underwriter, Rack Thermal/Power Auditor, Canary/Chaos Engines, Policy-as-Code Deploy Pack, and Native MCP JSON-RPC 2.0 Server."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Cross-repo health (inferlens-bench, llm-router-xray, Sense-to-Silicon)"
+      }
+    },
+    "/api/presets": {
+      "get": {
+        "summary": "List 4 mixed-silicon presets"
+      }
+    },
+    "/api/telemetry": {
+      "get": {
+        "summary": "Live multi-tenant FinOps ledger & Thompson-Sampling bandit posteriors"
+      }
+    },
+    "/api/federation": {
+      "get": {
+        "summary": "Deep-Tech Meta-Hub (:8300) federation descriptor"
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1.0 specification"
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "Prometheus exposition format metrics"
+      }
+    },
+    "/api/simulate": {
+      "post": {
+        "summary": "Run live AFD vs. 8x H100 roofline & spillover simulation"
+      }
+    },
+    "/api/compile": {
+      "post": {
+        "summary": "Compile AFD layer partition + FP32-vs-FP8 numerical verification"
+      }
+    },
+    "/api/replay": {
+      "post": {
+        "summary": "Run 24-tick autonomous traffic replay & Eastlink CapEx underwriting"
+      }
+    },
+    "/api/spv": {
+      "post": {
+        "summary": "Underwrite 32-node Senior Secured GPU-SPV facility + -50% price stress"
+      }
+    },
+    "/api/rack": {
+      "post": {
+        "summary": "Audit 4-node rack power (kW vs. 20kW air-cooled), PUE & 38C thermal stress"
+      }
+    },
+    "/api/canary": {
+      "post": {
+        "summary": "Run staged 5%->25%->100% canary kernel promotion with drift abort"
+      }
+    },
+    "/api/chaos": {
+      "post": {
+        "summary": "Inject hardware faults (SRAM drop, H100 ECC, partition) & verify MTTR"
+      }
+    },
+    "/api/deploy-pack": {
+      "post": {
+        "summary": "Generate & validate K8s, Docker, Prometheus, and Policy-as-Code pack"
+      }
+    },
+    "/api/load-bench": {
+      "post": {
+        "summary": "Run live concurrent HTTP load test & Prometheus reconciliation"
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "summary": "OpenAI-compatible disaggregated gateway (stream=true SSE + model=auto)"
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Native MCP JSON-RPC 2.0 endpoint (12 live tools)"
+      }
+    }
+  }
+}

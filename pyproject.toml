@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inference-north-star"
+version = "1.0.0"
+description = "Autonomous Heterogeneous AI Inference Fabric — AFD Compiler, OpenAI SSE Gateway, MCP Server & Eastlink Diligence Suite"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

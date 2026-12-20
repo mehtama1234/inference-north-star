@@ -1,0 +1,19 @@
+{
+  "schema": "inference_north_star.chaos_failover_receipt.v1",
+  "generated_unix_ts": 1797734557,
+  "fault_injected": "sram_card_drop",
+  "baseline_tok_s": 2840.7,
+  "post_fault_tok_s": 2722.3,
+  "mttr_ms": 280.0,
+  "global_recovery_action": "SERVED_ON_23_REMAINING_SRAM_CARDS",
+  "air_gapped_recovery_action": "SERVED_ON_23_REMAINING_SRAM_CARDS",
+  "air_gapped_leaks": 0,
+  "sovereignty_preserved": true,
+  "service_resilience_passed": true,
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "note": "Fault-injection failover logic executes live llm-router-xray spillover invariants against simulated hardware faults."
+  },
+  "chaos_sha256": "b4c7d9c224c78e61c8b2e3aefaf7397828b62b2c5d5c1264a0da555554af98e7"
+}

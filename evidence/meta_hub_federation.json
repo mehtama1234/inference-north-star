@@ -1,0 +1,45 @@
+{
+  "schema": "deep_tech_meta_hub.federated_service.v1",
+  "generated_unix_ts": 1797734558,
+  "slug": "inference-north-star",
+  "display_name": "Autonomous Heterogeneous Inference Fabric",
+  "default_port": 8765,
+  "meta_hub_gateway": "http://127.0.0.1:8300",
+  "operating_mode": "ADVISORY_SHADOW_ONLY",
+  "measured_verified": false,
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "sense_to_silicon_packs": 52,
+    "sense_to_silicon_runs": 18201
+  },
+  "connected_sibling_repos": [
+    "inferlens-bench",
+    "llm-router-xray",
+    "ai-hardware-analysis"
+  ],
+  "protocols": {
+    "openapi": "/openapi.json",
+    "openai_gateway": "/v1/chat/completions",
+    "prometheus": "/metrics",
+    "mcp_http": "/mcp",
+    "mcp_tool_count": 14,
+    "mcp_tools": [
+      "north_star_doctor",
+      "north_star_simulate_afd",
+      "north_star_compile_kernel",
+      "north_star_run_replay",
+      "north_star_verify_bundle",
+      "north_star_underwrite_spv",
+      "north_star_audit_rack",
+      "north_star_telemetry_snapshot",
+      "north_star_run_canary",
+      "north_star_generate_deploy_pack",
+      "north_star_run_load_bench",
+      "north_star_run_chaos",
+      "north_star_run_shadow_audit",
+      "north_star_eval_bringup_gate"
+    ]
+  },
+  "federation_sha256": "956d2925168302dfa3d9d84bfb412e1c0d28017f746ea456c3cb8490d7f95e1f"
+}

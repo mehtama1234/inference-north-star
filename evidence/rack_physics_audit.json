@@ -1,0 +1,94 @@
+{
+  "schema": "inference_north_star.rack_physics_audit.v1",
+  "generated_unix_ts": 1797734563,
+  "parameters": {
+    "nodes_per_rack": 4,
+    "rack_breaker_kw": 20.0,
+    "kwh_usd": 0.1,
+    "nominal_ambient_c": 24.0,
+    "stress_ambient_c": 38.0
+  },
+  "nominal": {
+    "monolithic_8xh100": {
+      "rack_label": "Monolithic 8\u00d7 H100 SXM Rack (Nominal)",
+      "nodes_per_rack": 4,
+      "rack_it_power_kw": 28.8,
+      "facility_power_kw": 36.86,
+      "pue": 1.28,
+      "annual_power_opex_usd": 32293.0,
+      "rack_breaker_limit_kw": 20.0,
+      "fits_enterprise_breaker": false,
+      "cooling_regime": "LIQUID_OR_RDHX_REQUIRED",
+      "ambient_intake_c": 24.0,
+      "estimated_tj_c": 80.2,
+      "tj_margin_c": 4.8,
+      "thermal_status": "THERMAL_THROTTLE_RISK",
+      "aggregate_tok_s": 2406.8,
+      "tok_s_per_kw": 83.57
+    },
+    "heterogeneous_afd": {
+      "rack_label": "Heterogeneous AFD Rack (Nominal)",
+      "nodes_per_rack": 4,
+      "rack_it_power_kw": 16.72,
+      "facility_power_kw": 22.07,
+      "pue": 1.32,
+      "annual_power_opex_usd": 19334.0,
+      "rack_breaker_limit_kw": 20.0,
+      "fits_enterprise_breaker": true,
+      "cooling_regime": "STANDARD_AIR_COOLED_20KW",
+      "ambient_intake_c": 24.0,
+      "estimated_tj_c": 59.1,
+      "tj_margin_c": 25.9,
+      "thermal_status": "SAFE",
+      "aggregate_tok_s": 6477.6,
+      "tok_s_per_kw": 387.42
+    },
+    "rack_power_saved_kw": 12.08,
+    "annual_power_opex_saved_usd": 12959.0,
+    "tok_per_watt_advantage_x": 4.64
+  },
+  "heat_wave_stress_test": {
+    "monolithic_8xh100": {
+      "rack_label": "Monolithic 8\u00d7 H100 SXM Rack (38\u00b0C Intake Stress)",
+      "nodes_per_rack": 4,
+      "rack_it_power_kw": 28.8,
+      "facility_power_kw": 36.86,
+      "pue": 1.28,
+      "annual_power_opex_usd": 32293.0,
+      "rack_breaker_limit_kw": 20.0,
+      "fits_enterprise_breaker": false,
+      "cooling_regime": "LIQUID_OR_RDHX_REQUIRED",
+      "ambient_intake_c": 38.0,
+      "estimated_tj_c": 94.2,
+      "tj_margin_c": -9.2,
+      "thermal_status": "THERMAL_THROTTLE_RISK",
+      "aggregate_tok_s": 2406.8,
+      "tok_s_per_kw": 83.57
+    },
+    "heterogeneous_afd": {
+      "rack_label": "Heterogeneous AFD Rack (38\u00b0C Intake Stress)",
+      "nodes_per_rack": 4,
+      "rack_it_power_kw": 16.72,
+      "facility_power_kw": 22.07,
+      "pue": 1.32,
+      "annual_power_opex_usd": 19334.0,
+      "rack_breaker_limit_kw": 20.0,
+      "fits_enterprise_breaker": true,
+      "cooling_regime": "STANDARD_AIR_COOLED_20KW",
+      "ambient_intake_c": 38.0,
+      "estimated_tj_c": 73.1,
+      "tj_margin_c": 11.9,
+      "thermal_status": "SAFE",
+      "aggregate_tok_s": 6477.6,
+      "tok_s_per_kw": 387.42
+    },
+    "afd_remains_thermally_safe": true,
+    "monolithic_triggers_throttle": true
+  },
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "note": "Steady-state rack thermal and PUE model; physical CFD airflow and licensed PE MEP sign-off required prior to colocation installation."
+  },
+  "audit_sha256": "83e539be6ce897270080bf85827e7efd3ceefcc8c93a3393c2808cec35d1ff2f"
+}

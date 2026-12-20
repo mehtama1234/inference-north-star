@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="plain" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Heterogeneous Inference — North Star Brief & Interactive Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Slim single-line top bar (<= 50px) -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-title" data-plain="Inference North Star" data-tech="AFD + AIS Fabric">Inference North Star</span>
+      </div>
+
+      <nav class="step-nav" aria-label="Project steps">
+        <button class="step-tab active" data-step="1" aria-current="step">
+          <span class="tab-num">1</span>
+          <span data-plain="North Star" data-tech="Thesis">North Star</span>
+        </button>
+        <button class="step-tab" data-step="2">
+          <span class="tab-num">2</span>
+          <span data-plain="How It Works" data-tech="Architecture">How It Works</span>
+        </button>
+        <button class="step-tab" data-step="3">
+          <span class="tab-num">3</span>
+          <span data-plain="Proof & Limits" data-tech="Roofline & ARR">Proof &amp; Limits</span>
+        </button>
+        <button class="step-tab" data-step="4">
+          <span class="tab-num">4</span>
+          <span data-plain="Investor Sign-Off" data-tech="Eastlink Memo">Investor Sign-Off</span>
+        </button>
+      </nav>
+
+      <div class="topbar-controls">
+        <button id="langToggle" class="pill-toggle" type="button" aria-pressed="false" title="Switch between Plain English and Technical Codes">
+          <span class="toggle-opt opt-plain">Plain words</span>
+          <span class="toggle-sep" aria-hidden="true">↔</span>
+          <span class="toggle-opt opt-tech">Technical codes</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle warm dark mode" title="Toggle warm dark mode">
+          <span id="themeIcon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Whisper-quiet Step Indicator Strip -->
+  <div class="step-strip">
+    <div class="container step-strip-inner">
+      <span id="stepCounter" class="mono-meta">STEP 1 OF 4 — WHAT IS CHANGING, AND WHY NOW?</span>
+      <div class="strip-actions">
+        <button id="tourBtn" class="quiet-link" type="button">60-Second Guided Tour</button>
+        <span class="divider-dot" aria-hidden="true">·</span>
+        <button id="printBtn" class="quiet-link" type="button">Print Handout</button>
+        <span class="divider-dot" aria-hidden="true">·</span>
+        <span class="mono-meta key-hint">Keys 1–4 to navigate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guided Tour Banner (hidden by default) -->
+  <div id="tourBanner" class="tour-banner" hidden role="region" aria-label="Guided Tour">
+    <div class="container tour-inner">
+      <div class="tour-copy">
+        <span class="mono-meta accent-text" id="tourStepLabel">TOUR 1 / 4</span>
+        <p id="tourText">Start here: drag the Before/After wipe to see how splitting AI models across mixed chips doubles speed while cutting waste.</p>
+      </div>
+      <div class="tour-btns">
+        <button id="tourNext" class="btn-secondary" type="button">Next Stop →</button>
+        <button id="tourClose" class="quiet-link" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <!-- ==================== STEP 1: NORTH STAR & THESIS ==================== -->
+    <section id="step-1" class="step-section active" aria-labelledby="h1-step1">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="kicker">
+            <span data-plain="NORTH STAR GOAL · DECEMBER 2026 INFLECTION" data-tech="NORTH STAR · HETEROGENEOUS AUTONOMOUS INFERENCE">NORTH STAR GOAL · DECEMBER 2026 INFLECTION</span>
+          </div>
+          <h1 id="h1-step1" class="display-title">
+            <span data-plain="Run any AI model across mixed chips," data-tech="Unify disaggregated silicon,">Run any AI model across mixed chips,</span>
+            <em data-plain="automatically at peak speed." data-tech="AI-synthesized kernels, and vLLM.">automatically at peak speed.</em>
+          </h1>
+          <p class="lead-prose" data-plain="Modern AI models are too large and varied for one type of computer chip to run efficiently. Three breakthroughs in late 2026 just solved how to split models across specialized chips, write chip-specific code in 28 hours using AI, and tune live traffic automatically. Our North Star is the single control layer that turns any mix of chips into one fast, low-cost AI engine." data-tech="Homogeneous GPU clusters hit a dual memory-capacity and weight-bandwidth wall during MoE decode. Three Dec 2026 milestones—d-Matrix 120B AFD, OpenAI+Etched 28h 97%-roofline kernel synthesis, and Inferact's $800M autonomous vLLM control plane—converge on one North Star: a hardware-agnostic, self-compiling, self-disaggregating inference fabric.">
+            Modern AI models are too large and varied for one type of computer chip to run efficiently. Three breakthroughs in late 2026 just solved how to split models across specialized chips, write chip-specific code in 28 hours using AI, and tune live traffic automatically. Our North Star is the single control layer that turns any mix of chips into one fast, low-cost AI engine.
+          </p>
+
+          <div class="kpi-strip">
+            <div class="kpi-card focal-card">
+              <div class="kpi-value">2× faster</div>
+              <div class="kpi-label" data-plain="vs. 8 standard AI GPUs on a 120B model" data-tech="2× H100 + 24× Corsair vs. 8× H100 SXM (GPT-OSS-120B)">vs. 8 standard AI GPUs on a 120B model</div>
+              <div class="kpi-state state-verified">Published benchmark · d-Matrix</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">28 hours</div>
+              <div class="kpi-label" data-plain="for AI to reach 97% of a new chip's speed limit" data-tech="AI-generated Gated MLA kernel on Etched · 97% roofline">for AI to reach 97% of a new chip's speed limit</div>
+              <div class="kpi-state state-verified">Published demo · OpenAI + Etched</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">$800M seed</div>
+              <div class="kpi-label" data-plain="market validation for self-tuning AI serving" data-tech="Inferact (vLLM creators) · $150M seed · a16z/Lightspeed">market validation for self-tuning AI serving</div>
+              <div class="kpi-state state-verified">Market signal · Inferact</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" type="button" data-goto="2">
+              <span data-plain="Explore the 3-Layer Mechanism →" data-tech="Inspect Disaggregated Stack →">Explore the 3-Layer Mechanism →</span>
+            </button>
+            <button class="btn-secondary" type="button" data-goto="4">
+              <span data-plain="Read Eastlink Capital Pitch" data-tech="Open Investor Sign-Off">Read Eastlink Capital Pitch</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Before/After Wipe (RevealPair) -->
+        <div class="reveal-card">
+          <div class="card-header">
+            <span class="card-tag" data-plain="2-SECOND AHA · DRAG TO COMPARE" data-tech="REVEAL PAIR · MONOLITHIC VS. AFD FABRIC">2-SECOND AHA · DRAG TO COMPARE</span>
+            <span class="mono-meta" id="wipePercent">50% SPLIT</span>
+          </div>
+
+          <div class="reveal-stage" id="revealStage">
+            <!-- AFTER LAYER (Bottom / Full) -->
+            <div class="reveal-pane reveal-after">
+              <div class="pane-badge badge-after" data-plain="2026+ · MIXED-CHIP AUTONOMOUS FABRIC" data-tech="AFTER · 2× H100 + 24× CORSAIR AFD + AIS">2026+ · MIXED-CHIP AUTONOMOUS FABRIC</div>
+              <svg viewBox="0 0 520 310" class="mech-svg" aria-label="Autonomous heterogeneous inference cutaway">
+                <defs>
+                  <pattern id="hatchWarm" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5" />
+                  </pattern>
+                </defs>
+                <!-- Control Plane Top Bar -->
+                <rect x="24" y="42" width="472" height="40" rx="2" fill="var(--sand)" stroke="var(--ink)" stroke-width="1.5" />
+                <text x="38" y="66" class="svg-label-bold">AUTONOMOUS CONTROL PLANE (vLLM / AIS)</text>
+                <text x="366" y="66" class="svg-mono">LIVE TELEMETRY</text>
+
+                <!-- AI Kernel Compiler Band -->
+                <rect x="24" y="94" width="472" height="32" rx="2" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3" />
+                <text x="38" y="114" class="svg-mono-accent">AI KERNEL SYNTHESIS · 28h → 97% ROOFLINE · AUTO-VERIFIED</text>
+
+                <!-- Split Hardware Floor -->
+                <!-- Left: Attention Pool -->
+                <rect x="24" y="142" width="176" height="122" rx="2" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5" />
+                <rect x="34" y="174" width="72" height="76" fill="var(--sand)" stroke="var(--ink)" stroke-width="1" />
+                <rect x="116" y="174" width="72" height="76" fill="var(--sand)" stroke="var(--ink)" stroke-width="1" />
+                <text x="34" y="162" class="svg-label-bold">ATTENTION + KV</text>
+                <text x="48" y="216" class="svg-mono">H100 #1</text>
+                <text x="130" y="216" class="svg-mono">H100 #2</text>
+
+                <!-- Interconnect Arrow -->
+                <line x1="204" y1="203" x2="246" y2="203" stroke="var(--accent)" stroke-width="2" />
+                <polygon points="246,198 256,203 246,208" fill="var(--accent)" />
+                <polygon points="212,198 202,203 212,208" fill="var(--accent)" />
+                <text x="205" y="191" class="svg-mono-accent">SPLIT BUS</text>
+
+                <!-- Right: FFN SRAM Pool -->
+                <rect x="260" y="142" width="236" height="122" rx="2" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5" />
+                <text x="272" y="162" class="svg-label-bold">FFN / MoE EXPERTS (SRAM)</text>
+                <!-- 24 miniature Corsair cards grid -->
+                <g fill="var(--sand)" stroke="var(--ink)" stroke-width="0.9">
+                  <rect x="272" y="174" width="26" height="34" /><rect x="304" y="174" width="26" height="34" /><rect x="336" y="174" width="26" height="34" /><rect x="368" y="174" width="26" height="34" /><rect x="400" y="174" width="26" height="34" /><rect x="432" y="174" width="26" height="34" /><rect x="464" y="174" width="22" height="34" />
+                  <rect x="272" y="216" width="26" height="34" /><rect x="304" y="216" width="26" height="34" /><rect x="336" y="216" width="26" height="34" /><rect x="368" y="216" width="26" height="34" /><rect x="400" y="216" width="26" height="34" /><rect x="432" y="216" width="26" height="34" /><rect x="464" y="216" width="22" height="34" />
+                </g>
+                <text x="272" y="284" class="svg-mono">2× SPEED VS 8× H100 SXM · HIGH UTILIZATION</text>
+                <text x="24" y="284" class="svg-mono">2× H100 PCIe</text>
+              </svg>
+            </div>
+
+            <!-- BEFORE LAYER (Top / Clipped) -->
+            <div class="reveal-pane reveal-before" id="revealBefore">
+              <div class="pane-badge badge-before" data-plain="2024 · ALL-IN-ONE GPU CLUSTER" data-tech="BEFORE · HOMOGENEOUS 8× H100 SXM">2024 · ALL-IN-ONE GPU CLUSTER</div>
+              <svg viewBox="0 0 520 310" class="mech-svg" aria-label="Monolithic GPU cluster cutaway">
+                <defs>
+                  <pattern id="hatchIdle" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink)" stroke-opacity="0.22" stroke-width="1.3" />
+                  </pattern>
+                </defs>
+                <!-- Manual Config Bar -->
+                <rect x="24" y="42" width="472" height="40" rx="2" fill="url(#hatchIdle)" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <text x="38" y="66" class="svg-label-muted">MANUAL SERVING CONFIGS · STATIC PARALLELISM</text>
+
+                <!-- Hand-written CUDA Band -->
+                <rect x="24" y="94" width="472" height="32" rx="2" fill="var(--paper)" stroke="var(--muted)" stroke-width="1" />
+                <text x="38" y="114" class="svg-mono">MONTHS OF HUMAN CUDA ENGINEERING · SINGLE-VENDOR LOCK-IN</text>
+
+                <!-- Homogeneous 8x GPU Box -->
+                <rect x="24" y="142" width="472" height="122" rx="2" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5" />
+                <text x="36" y="162" class="svg-label-muted">8× IDENTICAL GPUs (ATTENTION + FFN TANGLED TOGETHER)</text>
+                <g stroke="var(--ink)" stroke-width="1">
+                  <rect x="36" y="174" width="50" height="76" fill="url(#hatchIdle)" />
+                  <rect x="94" y="174" width="50" height="76" fill="url(#hatchIdle)" />
+                  <rect x="152" y="174" width="50" height="76" fill="url(#hatchIdle)" />
+                  <rect x="210" y="174" width="50" height="76" fill="url(#hatchIdle)" />
+                  <rect x="268" y="174" width="50" height="76" fill="url(#hatchIdle)" />
+                  <rect x="326" y="174" width="50" height="76" fill="url(#hatchIdle)" />
+                  <rect x="384" y="174" width="50" height="76" fill="url(#hatchIdle)" />
+                  <rect x="442" y="174" width="44" height="76" fill="url(#hatchIdle)" />
+                </g>
+                <text x="36" y="284" class="svg-mono">MEMORY-BANDWIDTH STALLED DURING INTERACTIVE DECODE</text>
+              </svg>
+            </div>
+
+            <!-- Draggable Handle -->
+            <div class="reveal-handle" id="revealHandle" style="left: 50%;" role="slider" aria-label="Before and after comparison slider" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" tabindex="0">
+              <div class="handle-line"></div>
+              <div class="handle-knob">↔</div>
+            </div>
+          </div>
+
+          <div class="boundary-note">
+            <strong data-plain="What this drawing does not show:" data-tech="Scope boundary:">What this drawing does not show:</strong>
+            <span data-plain="Rack power draw, network switch cabling, or exact cloud rental pricing—those depend on your data center contract." data-tech="PCIe switch topology, rack TDP envelopes, or spot H100/Corsair TCO—modeled separately in Step 3.">Rack power draw, network switch cabling, or exact cloud rental pricing—those depend on your data center contract.</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="double-rule" />
+
+      <!-- Live Cross-Repo Integration Strip -->
+      <div class="repo-bridge-bar" id="repoBridgeBar">
+        <div class="mono-meta" id="bridgeConnLabel">REPO BRIDGE · CHECKING LIVE PYTHON ENGINE...</div>
+        <div class="repo-pills" id="repoPills">
+          <span class="repo-pill">inferlens-bench (KV &amp; Roofline)</span>
+          <span class="repo-pill">llm-router-xray (Spillover &amp; Sovereignty)</span>
+          <span class="repo-pill">Sense-to-Silicon / ai-hardware-analysis (52 packs · 18,201 runs · Pre-Silicon)</span>
+        </div>
+      </div>
+
+      <!-- 3 Converging Signals -->
+      <div class="section-head">
+        <h2 class="section-title" data-plain="Three signals from your thread, connected" data-tech="Triangulating the December 2026 Signals">Three signals from your thread, connected</h2>
+        <span class="mono-meta">EVIDENCE BASE · 3 PRIMARY SOURCES</span>
+      </div>
+
+      <div class="three-col">
+        <article class="editorial-card">
+          <div class="card-meta">01 · HARDWARE LAYER · d-Matrix</div>
+          <h3 data-plain="Split memory from math across mixed chips" data-tech="Heterogeneous Attention-FFN Disaggregation (20B → 120B)">Split memory from math across mixed chips</h3>
+          <p data-plain="d-Matrix scaled its split design from 20B to 120B parameters: 2 NVIDIA H100s remember the conversation while 24 Corsair SRAM cards do the heavy math. It runs 2× faster than an 8-GPU H100 server." data-tech="Scaled GPT-OSS-120B across 2× H100 PCIe (Attention, KV cache, routing) + 24× Corsair DIMC SRAM cards (FFN/MoE experts). Matches 5-GPU GB200 NVL72 slice at Batch=1, TP=2, ISL=1K on InferenceX.">
+            d-Matrix scaled its split design from 20B to 120B parameters: 2 NVIDIA H100s remember the conversation while 24 Corsair SRAM cards do the heavy math. It runs 2× faster than an 8-GPU H100 server.
+          </p>
+          <div class="card-footer-state state-verified">Verified milestone · Dec 2026</div>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-meta">02 · KERNEL LAYER · OpenAI + Etched</div>
+          <h3 data-plain="AI now writes near-perfect chip code in 28 hours" data-tech="Agentic Kernel Synthesis to 97% Roofline (Kimi-K3)">AI now writes near-perfect chip code in 28 hours</h3>
+          <p data-plain="Previously, supporting a new non-NVIDIA chip took engineers months. OpenAI models read Etched's chip manual and wrote a Kimi-K3 kernel hitting 97% of the hardware's physical speed limit in 28 hours." data-tech="OpenAI models authored a numerically verified Gated MLA kernel for Kimi-K3 on unseen Etched ASIC architecture using only ISA docs + profiler feedback, hitting 97% estimated roofline in 28h.">
+            Previously, supporting a new non-NVIDIA chip took engineers months. OpenAI models read Etched's chip manual and wrote a Kimi-K3 kernel hitting 97% of the hardware's physical speed limit in 28 hours.
+          </p>
+          <div class="card-footer-state state-verified">Verified demo · Dec 2026</div>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-meta">03 · CONTROL PLANE · Inferact (vLLM)</div>
+          <h3 data-plain="Self-tuning software replaces manual DevOps" data-tech="Autonomous Inference Systems (AIS) around vLLM">Self-tuning software replaces manual DevOps</h3>
+          <p data-plain="The creators of vLLM raised $150M at an $800M valuation to make AI serving self-optimizing. With hundreds of models and chips changing weekly, humans can no longer hand-tune every cluster." data-tech="vLLM founders launched Inferact ($150M seed, $800M post, a16z/Lightspeed/Sequoia) to build closed-loop telemetry and autonomous workload-to-hardware optimization around open-source vLLM.">
+            The creators of vLLM raised $150M at an $800M valuation to make AI serving self-optimizing. With hundreds of models and chips changing weekly, humans can no longer hand-tune every cluster.
+          </p>
+          <div class="card-footer-state state-verified">Market validation · 2026</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: ARCHITECTURE EXPLORER ==================== -->
+    <section id="step-2" class="step-section" aria-labelledby="h1-step2">
+      <div class="section-head-stack">
+        <div class="kicker">STEP 2 OF 4 · INTERACTIVE CUTAWAY MECHANISM</div>
+        <h1 id="h1-step2" class="display-title-sm">
+          <span data-plain="See how the three layers" data-tech="Inspect the 3-layer">See how the three layers</span>
+          <em data-plain="shift under live traffic." data-tech="disaggregated stack.">shift under live traffic.</em>
+        </h1>
+      </div>
+
+      <!-- Live Workload Scrub Bar -->
+      <div class="scrub-bar">
+        <div class="scrub-label">
+          <strong data-plain="Test a live workload profile:" data-tech="Workload Regime Scrub:">Test a live workload profile:</strong>
+          <span id="workloadDesc" class="muted-text">Interactive chat (1 user, ultra-low latency)</span>
+        </div>
+        <div class="scrub-pills" role="group" aria-label="Workload regime selector">
+          <button class="scrub-btn active" data-workload="interactive" type="button">
+            <span data-plain="1. Interactive Chat" data-tech="Batch=1 · Low TPOT">1. Interactive Chat</span>
+          </button>
+          <button class="scrub-btn" data-workload="longcontext" type="button">
+            <span data-plain="2. Long-Context Agent" data-tech="128K ISL · KV-Heavy">2. Long-Context Agent</span>
+          </button>
+          <button class="scrub-btn" data-workload="highthroughput" type="button">
+            <span data-plain="3. Bulk Batch Reasoning" data-tech="Batch=64 · Compute-Bound">3. Bulk Batch Reasoning</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="explorer-grid">
+        <!-- Scaled Cutaway Mechanism SVG + Clickable Pins -->
+        <div class="cutaway-panel">
+          <div class="card-header">
+            <span class="card-tag" data-plain="CLICK ANY LAYER TO INSPECT" data-tech="DIRECT-CLICK MECHANISM INSPECTOR">CLICK ANY LAYER TO INSPECT</span>
+            <span class="mono-meta" id="activeWorkloadTag">PROFILE: BATCH=1 · ISL=1K</span>
+          </div>
+
+          <div class="cutaway-canvas">
+            <svg viewBox="0 0 640 420" class="cutaway-svg" aria-label="Interactive 3-layer inference architecture cutaway">
+              <!-- Dimension lines left -->
+              <line x1="20" y1="30" x2="20" y2="380" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="12" y="210" transform="rotate(-90 12 210)" class="svg-mono">STACK DEPTH</text>
+
+              <!-- Layer 3: Autonomous Control Plane -->
+              <g class="arch-node active-node" data-node="control" tabindex="0" role="button" aria-label="Inspect Autonomous Control Plane">
+                <rect x="46" y="30" width="564" height="78" rx="3" class="node-rect" />
+                <text x="64" y="56" class="svg-label-bold">LAYER 3 · AUTONOMOUS CONTROL PLANE (vLLM / AIS)</text>
+                <text x="64" y="76" class="svg-mono" id="svgControlSub">ROUTING: LATENCY-FIRST · ZERO MANUAL TUNING</text>
+                <rect x="462" y="46" width="132" height="44" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" />
+                <text x="474" y="64" class="svg-mono">LOAD BALANCE</text>
+                <rect x="474" y="72" width="108" height="8" fill="var(--sand)" stroke="var(--ink)" stroke-width="0.8" />
+                <rect id="barControl" x="474" y="72" width="82" height="8" fill="var(--accent)" />
+              </g>
+
+              <!-- Flow Arrows down -->
+              <line x1="180" y1="108" x2="180" y2="132" stroke="var(--ink)" stroke-width="1.5" />
+              <line x1="460" y1="108" x2="460" y2="132" stroke="var(--ink)" stroke-width="1.5" />
+
+              <!-- Layer 2: AI Kernel Synthesis Loop -->
+              <g class="arch-node" data-node="kernel" tabindex="0" role="button" aria-label="Inspect AI Kernel Synthesis Loop">
+                <rect x="46" y="132" width="564" height="72" rx="3" class="node-rect node-dashed" />
+                <text x="64" y="158" class="svg-label-bold">LAYER 2 · AI KERNEL SYNTHESIS &amp; VERIFICATION LOOP</text>
+                <text x="64" y="178" class="svg-mono" id="svgKernelSub">ETChED / CORSAIR / H100 KERNELS · 97% ROOFLINE · 28h TURNAROUND</text>
+                <rect x="462" y="146" width="132" height="44" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1" />
+                <text x="474" y="164" class="svg-mono">ROOFLINE %</text>
+                <rect x="474" y="172" width="108" height="8" fill="var(--sand)" stroke="var(--ink)" stroke-width="0.8" />
+                <rect id="barKernel" x="474" y="172" width="104" height="8" fill="var(--ink)" />
+              </g>
+
+              <!-- Flow Arrows down -->
+              <line x1="170" y1="204" x2="170" y2="232" stroke="var(--ink)" stroke-width="1.5" />
+              <line x1="470" y1="204" x2="470" y2="232" stroke="var(--ink)" stroke-width="1.5" />
+
+              <!-- Layer 1A: Attention & KV Cache -->
+              <g class="arch-node" data-node="attention" tabindex="0" role="button" aria-label="Inspect Attention and KV Cache Pool">
+                <rect x="46" y="232" width="234" height="148" rx="3" class="node-rect" />
+                <text x="62" y="258" class="svg-label-bold">LAYER 1A · ATTENTION &amp; KV</text>
+                <text x="62" y="276" class="svg-mono">2× NVIDIA H100 PCIe (HBM)</text>
+                <!-- Load meter -->
+                <text x="62" y="308" class="svg-mono">HBM / KV PRESSURE</text>
+                <rect x="62" y="316" width="200" height="12" fill="var(--sand)" stroke="var(--ink)" stroke-width="1" />
+                <rect id="barAttention" x="62" y="316" width="68" height="12" fill="var(--ink)" />
+                <text x="62" y="354" class="svg-mono" id="svgAttMetric">UTIL: 34% · HEADROOM HIGH</text>
+              </g>
+
+              <!-- Interconnect Node -->
+              <g class="arch-node" data-node="interconnect" tabindex="0" role="button" aria-label="Inspect Interconnect Fabric">
+                <rect x="292" y="264" width="76" height="84" rx="3" class="node-rect" />
+                <text x="303" y="294" class="svg-mono-accent">ACTIV.</text>
+                <text x="311" y="310" class="svg-mono-accent">BUS</text>
+                <text x="302" y="334" class="svg-mono" id="svgBusMetric">LOW</text>
+              </g>
+
+              <!-- Layer 1B: FFN & MoE Expert Pool -->
+              <g class="arch-node" data-node="ffn" tabindex="0" role="button" aria-label="Inspect FFN and MoE SRAM Pool">
+                <rect x="380" y="232" width="230" height="148" rx="3" class="node-rect" />
+                <text x="396" y="258" class="svg-label-bold">LAYER 1B · FFN / MoE POOL</text>
+                <text x="396" y="276" class="svg-mono">24× CORSAIR SRAM / ASIC</text>
+                <text x="396" y="308" class="svg-mono">WEIGHT BANDWIDTH LOAD</text>
+                <rect x="396" y="316" width="196" height="12" fill="var(--sand)" stroke="var(--ink)" stroke-width="1" />
+                <rect id="barFfn" x="396" y="316" width="176" height="12" fill="var(--accent)" />
+                <text x="396" y="354" class="svg-mono" id="svgFfnMetric">UTIL: 90% · PEAK STREAMING</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Direct-Click Inspector Panel -->
+        <aside class="inspector-panel" aria-live="polite">
+          <div class="card-header">
+            <span class="card-tag">INSPECTOR</span>
+            <span class="mono-meta" id="inspCode">LAYER 3 · CONTROL PLANE</span>
+          </div>
+          <h2 id="inspTitle" class="inspector-title">Autonomous Control Plane</h2>
+          <p id="inspBody" class="inspector-body">
+            Watches live incoming requests and automatically chooses how to split work, route experts, and pick the fastest verified chip code—without human engineers editing config files.
+          </p>
+
+          <div class="inspector-box">
+            <div class="mono-meta">WHAT MOVED UNDER THIS WORKLOAD</div>
+            <p id="inspShift">At Batch=1 Interactive Chat, the controller prioritizes minimum time-per-token by streaming FFN experts from SRAM while keeping H100 attention lightly loaded.</p>
+          </div>
+
+          <div class="inspector-box">
+            <div class="mono-meta">WHY IT MATTERS FOR OUR NORTH STAR</div>
+            <p id="inspWhy">Hardware vendors (NVIDIA, d-Matrix, Etched) each optimize for their own silicon. The neutral control plane is where durable software margin and customer lock-in live.</p>
+          </div>
+
+          <div class="boundary-note">
+            <strong>What this does not show:</strong>
+            <span id="inspBoundary">Multi-region failover and tenant security isolation, which sit above the inference control plane.</span>
+          </div>
+        </aside>
+      </div>
+
+      <hr class="double-rule" />
+
+      <!-- Autonomous AFD Layer Partitioner & Kernel Verification Compiler Console -->
+      <div class="editorial-card compiler-card">
+        <div class="card-header">
+          <span class="card-tag" data-plain="AUTONOMOUS COMPILER · VERIFY CHIP CODE & SIGN RECEIPT" data-tech="AFD PARTITIONER + NUMERICAL KERNEL VERIFICATION LOOP (POST /api/compile)">AUTONOMOUS COMPILER · VERIFY CHIP CODE &amp; SIGN RECEIPT</span>
+          <span class="mono-meta" id="compReceiptHash">RECEIPT: READY TO COMPILE</span>
+        </div>
+
+        <div class="compiler-controls">
+          <label class="comp-field">
+            <span class="mono-meta">TARGET MODEL &amp; SILICON</span>
+            <select id="compPreset" class="comp-select">
+              <option value="gpt-oss-120b">GPT-OSS-120B MoE (2× H100 + 24× Corsair SRAM)</option>
+              <option value="kimi-k3-mla" selected>Kimi-K3 Gated MLA (OpenAI + Etched ASIC)</option>
+              <option value="gpt-oss-20b">GPT-OSS-20B (1× H100 + 8× Corsair PoC)</option>
+              <option value="s2s-32b-chiplet">S2S-32B Multi-Chiplet (Sense-to-Silicon Pack 48/50)</option>
+            </select>
+          </label>
+          <div class="comp-actions">
+            <button id="btnCompilePass" class="btn-primary" type="button">Compile &amp; Verify Kernel</button>
+            <button id="btnCompileDrift" class="btn-failure" type="button">Inject Adversarial Drift</button>
+          </div>
+        </div>
+
+        <div class="compiler-results" id="compilerResults">
+          <div class="comp-summary-grid">
+            <div class="sim-box">
+              <div class="mono-meta">NUMERICAL GATE</div>
+              <div class="sim-num" id="compGate">—</div>
+              <div class="sim-sub" id="compErr">Run compiler to execute FP32 vs. FP8 check</div>
+            </div>
+            <div class="sim-box">
+              <div class="mono-meta">AFD ACTIVATION BUS</div>
+              <div class="sim-num" id="compTransfer">—</div>
+              <div class="sim-sub" id="compTransferSub">Round-trip Attention ↔ FFN payload</div>
+            </div>
+            <div class="sim-box">
+              <div class="mono-meta">EPISTEMIC BOUNDARY</div>
+              <div class="sim-num" id="compRung">R3_SPICE_GATE</div>
+              <div class="sim-sub">Checked in simulation · Not yet on silicon</div>
+            </div>
+          </div>
+
+          <div class="trace-table-wrap">
+            <table class="trace-table" aria-label="Agentic kernel synthesis iteration trace">
+              <thead>
+                <tr>
+                  <th>Iter</th>
+                  <th>Hours</th>
+                  <th>Roofline</th>
+                  <th>Optimization Pass</th>
+                  <th>Gate</th>
+                </tr>
+              </thead>
+              <tbody id="compTraceBody">
+                <tr><td colspan="5" class="muted-text">Click "Compile &amp; Verify Kernel" to run the 5-stage roofline + numerical verification loop.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: PROOF, ECONOMICS & STRESS TESTS ==================== -->
+    <section id="step-3" class="step-section" aria-labelledby="h1-step3">
+      <div class="section-head-stack">
+        <div class="kicker">STEP 3 OF 4 · INTERACTIVE MATH, ARR BENCHMARK &amp; HONEST FAILURE TESTS</div>
+        <h1 id="h1-step3" class="display-title-sm">
+          <span data-plain="Stress-test the economics" data-tech="Roofline economics, ARR velocity,">Stress-test the economics</span>
+          <em data-plain="and try to break the system." data-tech="and failure boundary tests.">and try to break the system.</em>
+        </h1>
+      </div>
+
+      <!-- Failure Conflict Banner (Double-rule Conflict State, shown only when a failure is triggered) -->
+      <div id="conflictBanner" class="conflict-banner" hidden role="alert">
+        <div class="conflict-title">
+          <span class="mono-meta">CONFLICT DETECTED · DOUBLE-RULE BOUNDARY EXCEEDED</span>
+          <button id="resetFailureBtn" class="btn-secondary btn-sm" type="button">Reset to Verified Baseline</button>
+        </div>
+        <h3 id="conflictHeadline">KV-Cache Spillover Exceeds H100 HBM Capacity</h3>
+        <p id="conflictDetail">At 128K context × 64 concurrent streams, Attention KV state exceeds 160 GB across 2× H100 PCIe cards, forcing host-RAM swap and spiking latency by 6.4×.</p>
+      </div>
+
+      <div class="proof-grid">
+        <!-- Left: Draggable Physical Levers + Live Output -->
+        <div class="editorial-card">
+          <div class="card-header">
+            <span class="card-tag" data-plain="DRAGGABLE LEVERS · LIVE MODEL" data-tech="INFERENCE UNIT-ECONOMICS SIMULATOR">DRAGGABLE LEVERS · LIVE MODEL</span>
+            <span class="mono-meta" id="simStatusLabel">STATE: VERIFIED MODEL</span>
+          </div>
+
+          <div class="lever-group">
+            <label for="sliderModel">
+              <span data-plain="Model Size (Parameters)" data-tech="Total Parameters (MoE / Dense)">Model Size (Parameters)</span>
+              <strong class="mono-val" id="valModel">120B</strong>
+            </label>
+            <input id="sliderModel" type="range" min="20" max="400" step="20" value="120" />
+            <div class="range-ticks"><span>20B (d-Matrix PoC)</span><span>120B (GPT-OSS)</span><span>400B (Frontier)</span></div>
+          </div>
+
+          <div class="lever-group">
+            <label for="sliderContext">
+              <span data-plain="Conversation Length (Context)" data-tech="Input Sequence Length (ISL)">Conversation Length (Context)</span>
+              <strong class="mono-val" id="valContext">4K tokens</strong>
+            </label>
+            <input id="sliderContext" type="range" min="1" max="128" step="1" value="4" />
+            <div class="range-ticks"><span>1K (Chat)</span><span>32K (Code)</span><span>128K (Agent)</span></div>
+          </div>
+
+          <div class="lever-group">
+            <label for="sliderBatch">
+              <span data-plain="Simultaneous Users" data-tech="Active Batch Size">Simultaneous Users</span>
+              <strong class="mono-val" id="valBatch">4 streams</strong>
+            </label>
+            <input id="sliderBatch" type="range" min="1" max="64" step="1" value="4" />
+            <div class="range-ticks"><span>1 (Ultra-low latency)</span><span>16</span><span>64 (High batch)</span></div>
+          </div>
+
+          <div class="lever-group">
+            <label for="sliderRoofline">
+              <span data-plain="AI-Written Chip Code Efficiency" data-tech="Kernel Roofline Utilization (%)">AI-Written Chip Code Efficiency</span>
+              <strong class="mono-val" id="valRoofline">97%</strong>
+            </label>
+            <input id="sliderRoofline" type="range" min="55" max="98" step="1" value="97" />
+            <div class="range-ticks"><span>55% (Unoptimized)</span><span>80% (Human Avg)</span><span>97% (OpenAI+Etched)</span></div>
+          </div>
+
+          <!-- Computed Metrics -->
+          <div class="sim-outputs">
+            <div class="sim-box focal-card">
+              <div class="mono-meta" data-plain="SPEED PER USER" data-tech="DECODE TOKENS/SEC (USER)">SPEED PER USER</div>
+              <div class="sim-num" id="outTps">186 tok/s</div>
+              <div class="sim-sub" id="outTpsVs">2.0× faster than 8× H100 SXM</div>
+            </div>
+            <div class="sim-box">
+              <div class="mono-meta" data-plain="ESTIMATED COST" data-tech="INFERENCE COGS / 1M TOK">ESTIMATED COST</div>
+              <div class="sim-num" id="outCost">$0.19</div>
+              <div class="sim-sub" id="outCostVs">~44% lower vs. monolithic GPU</div>
+            </div>
+            <div class="sim-box">
+              <div class="mono-meta" data-plain="MEMORY HEADROOM" data-tech="H100 KV-CACHE LOAD">MEMORY HEADROOM</div>
+              <div class="sim-num" id="outKv">22%</div>
+              <div class="sim-sub" id="outKvStatus">Within 160GB HBM envelope</div>
+            </div>
+          </div>
+
+          <!-- Live Cross-Repo Telemetry Output -->
+          <div class="bridge-telemetry" id="bridgeTelemetry">
+            <div class="mono-meta">LIVE REPO ENGINE TELEMETRY (INFERLENS-BENCH + LLM-ROUTER-XRAY + SENSE-TO-SILICON)</div>
+            <div class="telemetry-grid">
+              <div><span class="muted-text">KV Budget (inferlens):</span> <strong class="mono-meta" id="telKvBudget">126.9 GB usable</strong></div>
+              <div><span class="muted-text">Spillover (router-xray):</span> <strong class="mono-meta" id="telSpillover">Global: OFF · Air-Gapped: PINNED</strong></div>
+              <div><span class="muted-text">Kernel Gate:</span> <strong class="mono-meta" id="telKernelGate">PASS · 97% roofline</strong></div>
+              <div><span class="muted-text">Sense-to-Silicon:</span> <strong class="mono-meta" id="telS2s">R3_SPICE_GATE · Pre-Silicon</strong></div>
+            </div>
+          </div>
+
+          <!-- One-Click Failure Stress Tests -->
+          <div class="failure-panel">
+            <div class="mono-meta">TEST A FAILURE — PROVE HONESTY BY BREAKING THE SYSTEM</div>
+            <div class="failure-btns">
+              <button class="btn-failure" data-fail="kv" type="button">Test KV-Cache Spillover</button>
+              <button class="btn-failure" data-fail="bus" type="button">Test Interconnect Wall</button>
+              <button class="btn-failure" data-fail="drift" type="button">Test Unverified Kernel Drift</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: ARR Velocity Benchmark Chart (From User Screenshot) -->
+        <div class="editorial-card">
+          <div class="card-header">
+            <span class="card-tag" data-plain="MARKET VELOCITY · $0 TO $1B ARR" data-tech="ARR BENCHMARK · MONTHS SINCE INCORPORATION">MARKET VELOCITY · $0 TO $1B ARR</span>
+            <div class="scale-toggle">
+              <button id="btnLinear" class="mini-pill active" type="button">Linear ($0–$1B)</button>
+              <button id="btnLog" class="mini-pill" type="button">Log ($1M–$1B)</button>
+            </div>
+          </div>
+
+          <p class="chart-caption" data-plain="AI-native companies are reaching $1B in annual revenue in 3–4 years—nearly twice as fast as Databricks (~7.5 years). Every dollar of that growth depends on faster, cheaper inference." data-tech="Recreating the group-chat ARR benchmark: AI-natives (Cursor, Anthropic, Perplexity, Cognition) hit $1B ARR in 36–54 months vs. Databricks (~88m) and OpenAI (~76m).">
+            AI-native companies are reaching $1B in annual revenue in 3–4 years—nearly twice as fast as Databricks (~7.5 years). Every dollar of that growth depends on faster, cheaper inference.
+          </p>
+
+          <div class="chart-wrap">
+            <svg id="arrChart" viewBox="0 0 540 310" class="arr-svg" aria-label="Annualized Revenue Run Rate from $0 to $1B by months since incorporation"></svg>
+          </div>
+
+          <div class="chart-legend" id="arrLegend"></div>
+
+          <div class="boundary-note">
+            <strong>How we checked this (Provenance):</strong>
+            <span>ARR trajectories match the benchmark chart shared in your group thread; simulator economics are first-order analytical projections anchored to d-Matrix's published 120B InferenceX ratio (2× vs 8× H100 SXM) and OpenAI+Etched's 97% roofline report. <em>Not a substitute for live rack benchmarking.</em></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4: INVESTOR MEMO & SIGN-OFF ==================== -->
+    <section id="step-4" class="step-section" aria-labelledby="h1-step4">
+      <div class="section-head-stack">
+        <div class="kicker">STEP 4 OF 4 · EASTLINK CAPITAL NARRATIVE, ROADMAP &amp; SPECIALIST SIGN-OFF</div>
+        <h1 id="h1-step4" class="display-title-sm">
+          <span data-plain="Why Eastlink Capital," data-tech="Investor pitch, 12-month roadmap,">Why Eastlink Capital,</span>
+          <em data-plain="and who still needs to sign off." data-tech="and specialist verification.">and who still needs to sign off.</em>
+        </h1>
+      </div>
+
+      <div class="signoff-grid">
+        <!-- Left: Eastlink Capital Memo + Execution Roadmap -->
+        <div class="editorial-card">
+          <div class="card-header">
+            <span class="card-tag">INVESTOR NARRATIVE · TAILORED FOR EASTLINK CAPITAL</span>
+            <span class="mono-meta">MENLO PARK · AI INFRA THESIS</span>
+          </div>
+
+          <div class="memo-block">
+            <h3>1. The Databricks Parallel (Steven Xi's Playbook)</h3>
+            <p data-plain="Eastlink Capital backed Databricks early because cloud data was fragmenting and needed one unified engine. Today, AI chips are fragmenting the exact same way—and AI-native revenue is scaling twice as fast as Databricks did." data-tech="Steven Xi backed Databricks early as the unified compute fabric over fragmented cloud storage. Heterogeneous inference silicon (H100 + Corsair + Etched) creates the exact same fragmentation moment at 2× the ARR velocity.">
+              Eastlink Capital backed Databricks early because cloud data was fragmenting and needed one unified engine. Today, AI chips are fragmenting the exact same way—and AI-native revenue is scaling twice as fast as Databricks did.
+            </p>
+          </div>
+
+          <div class="memo-block">
+            <h3>2. The Defensible Wedge</h3>
+            <p data-plain="Chipmakers want to sell their own silicon. We stay neutral: we combine mixed-chip splitting, automated 28-hour code verification, and self-tuning traffic routing to guarantee lower cost per token." data-tech="Neutral cross-vendor AFD scheduler + automated numerical-equivalence Kernel CI/CD. Captures enterprises deploying mixed NVIDIA/ASIC racks who refuse single-vendor lock-in.">
+              Chipmakers want to sell their own silicon. We stay neutral: we combine mixed-chip splitting, automated 28-hour code verification, and self-tuning traffic routing to guarantee lower cost per token.
+            </p>
+          </div>
+
+          <hr class="thin-rule" />
+
+          <h3 class="sub-head">End-to-End Execution Roadmap</h3>
+          <ol class="roadmap-list">
+            <li>
+              <span class="mono-meta">DAYS 1–90 · PROOF OF FABRIC</span>
+              <p>Ship open-benchmark 2-node Attention/FFN disaggregation prototype on vLLM; prove latency &amp; $/token gain vs. 8× H100 baseline with zero accuracy regression.</p>
+            </li>
+            <li>
+              <span class="mono-meta">MONTHS 3–6 · VERIFIED KERNEL PIPELINE</span>
+              <p>Build automated agentic kernel synthesis + FP8/BF16 numerical equivalence harness targeting 2 non-NVIDIA backends (≥90% roofline in &lt;48h).</p>
+            </li>
+            <li>
+              <span class="mono-meta">MONTHS 6–12 · DESIGN PARTNERS &amp; SERIES A</span>
+              <p>Deploy with 3–5 high-token-volume AI-native design partners (coding agents, reasoning APIs) targeting ≥35% inference COGS reduction at equal/lower P99 latency.</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Right: Honest Multi-SME Accountability & Stamp Seals -->
+        <div class="editorial-card">
+          <div class="card-header">
+            <span class="card-tag">HUMAN SPECIALIST ACCOUNTABILITY</span>
+            <span class="mono-meta" id="stampCount">0 OF 4 SPECIALISTS SIGNED</span>
+          </div>
+
+          <p class="muted-text" style="margin-bottom: 16px;">
+            Computer models and published benchmarks do not replace real-world sign-off. Click each architectural seal below only after that discipline has independently verified its boundary.
+          </p>
+
+          <div class="stamp-list">
+            <div class="stamp-row" data-stamp="hw">
+              <div class="stamp-info">
+                <h4>Hardware Systems Architect</h4>
+                <p>Verifies PCIe/Ethernet interconnect latency floor, rack TDP, and real-world 2× H100 + 24× SRAM hardware BOM.</p>
+                <span class="stamp-status state-pending">Not yet stamped · Waiting on Hardware Architect</span>
+              </div>
+              <button class="seal-btn" type="button" aria-pressed="false" title="Stamp Hardware Systems Architect sign-off">
+                <span class="seal-ring">STAMP<br/>PENDING</span>
+              </button>
+            </div>
+
+            <div class="stamp-row" data-stamp="kernel">
+              <div class="stamp-info">
+                <h4>Kernel Numerical Verifier</h4>
+                <p>Verifies FP8/BF16 numerical equivalence, edge-case sequence lengths, and roofline profiler measurements on target silicon.</p>
+                <span class="stamp-status state-pending">Not yet stamped · Waiting on Kernel Verifier</span>
+              </div>
+              <button class="seal-btn" type="button" aria-pressed="false" title="Stamp Kernel Numerical Verifier sign-off">
+                <span class="seal-ring">STAMP<br/>PENDING</span>
+              </button>
+            </div>
+
+            <div class="stamp-row" data-stamp="dist">
+              <div class="stamp-info">
+                <h4>Distributed Inference Lead</h4>
+                <p>Verifies vLLM scheduler stability under bursty P99 traffic, KV-cache eviction safety, and graceful fallback.</p>
+                <span class="stamp-status state-pending">Not yet stamped · Waiting on Inference Lead</span>
+              </div>
+              <button class="seal-btn" type="button" aria-pressed="false" title="Stamp Distributed Inference Lead sign-off">
+                <span class="seal-ring">STAMP<br/>PENDING</span>
+              </button>
+            </div>
+
+            <div class="stamp-row" data-stamp="vc">
+              <div class="stamp-info">
+                <h4>Eastlink Capital Diligence</h4>
+                <p>Verifies unit-economics moat vs. Inferact/NVIDIA, design-partner LOIs, and Series A milestone credibility.</p>
+                <span class="stamp-status state-pending">Not yet stamped · Waiting on Eastlink Partner</span>
+              </div>
+              <button class="seal-btn" type="button" aria-pressed="false" title="Stamp Eastlink Capital Diligence sign-off">
+                <span class="seal-ring">STAMP<br/>PENDING</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="manifest-box">
+            <div class="mono-meta">PROJECT DELIVERABLES MANIFEST</div>
+            <ul>
+              <li><strong>North Star Brief &amp; Eastlink Memo:</strong> <code>inference_north_star_brief.md</code></li>
+              <li><strong>Signed Kernel Receipt:</strong> <code>evidence/afd_kernel_verification_receipt.json</code></li>
+              <li><strong>Signed Eastlink Diligence Dossier:</strong> <code>evidence/eastlink_diligence_dossier.json</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <hr class="double-rule" />
+
+      <!-- 24-Tick Autonomous Traffic Replay & Eastlink CapEx Underwriting -->
+      <div class="editorial-card">
+        <div class="card-header">
+          <span class="card-tag" data-plain="LIVE 24-HOUR TRAFFIC REPLAY &amp; CAPEX UNDERWRITING" data-tech="CLOSED-LOOP 24-TICK REPLAY · EASTLINK DILIGENCE DOSSIER (POST /api/replay)">LIVE 24-HOUR TRAFFIC REPLAY &amp; CAPEX UNDERWRITING</span>
+          <span class="mono-meta" id="replayHash">DOSSIER: READY TO RUN</span>
+        </div>
+
+        <div class="compiler-controls">
+          <p class="muted-text" style="margin:0; max-width: 62ch;">
+            Replays 24 hours of mixed AI-native workloads (overnight RL batch, interactive chat, peak 64K coding agents, and Tier-1 air-gapped sovereign traffic) comparing monolithic 8× H100 SXM vs. our Autonomous Heterogeneous Fabric.
+          </p>
+          <button id="btnRunReplay" class="btn-primary" type="button">Run 24-Tick Replay &amp; Sign Dossier</button>
+        </div>
+
+        <div class="comp-summary-grid">
+          <div class="sim-box focal-card">
+            <div class="mono-meta">ANNUAL COGS SAVINGS</div>
+            <div class="sim-num" id="repSavings">—</div>
+            <div class="sim-sub" id="repCogsPct">Run replay to compute vs. 8× H100 SXM</div>
+          </div>
+          <div class="sim-box">
+            <div class="mono-meta">GROSS MARGIN &amp; PAYBACK</div>
+            <div class="sim-num" id="repMargin">—</div>
+            <div class="sim-sub" id="repPayback">At $0.60 / 1M token API pricing</div>
+          </div>
+          <div class="sim-box">
+            <div class="mono-meta">SOVEREIGNTY &amp; P99 SLA</div>
+            <div class="sim-num" id="repSov">—</div>
+            <div class="sim-sub" id="repTtft">Air-gapped traffic strictly pinned on-prem</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="replayChart" viewBox="0 0 640 160" class="arr-svg" aria-label="24-tick hourly cost comparison between Monolithic 8x H100 and Autonomous AFD Fabric"></svg>
+        </div>
+
+        <hr class="thin-rule" />
+
+        <div class="compiler-controls">
+          <div>
+            <div class="mono-meta">INSTITUTIONAL INFRASTRUCTURE PROOF · GPU-SPV CREDIT &amp; RACK PHYSICS</div>
+            <p class="muted-text" style="margin:4px 0 0;">Verify 32-node Senior Secured SPV DSCR under -50% API price stress + 4-node 20kW air-cooled thermal/breaker compliance.</p>
+          </div>
+          <button id="btnRunSpvRack" class="btn-secondary" type="button">Run SPV Credit &amp; Rack Physics Audit</button>
+        </div>
+
+        <div class="comp-summary-grid">
+          <div class="sim-box">
+            <div class="mono-meta">32-NODE SPV CAPEX SAVED</div>
+            <div class="sim-num" id="spvCapex">—</div>
+            <div class="sim-sub" id="spvDscr">Base &amp; -50% price stress DSCR</div>
+          </div>
+          <div class="sim-box">
+            <div class="mono-meta">4-NODE RACK POWER</div>
+            <div class="sim-num" id="rackPower">—</div>
+            <div class="sim-sub" id="rackCooling">20kW air-cooled colo breaker check</div>
+          </div>
+          <div class="sim-box">
+            <div class="mono-meta">TOKENS/WATT &amp; 38°C STRESS</div>
+            <div class="sim-num" id="rackTokW">—</div>
+            <div class="sim-sub" id="rackThermal">Junction temp margin vs. 85°C TJmax</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Phone Bottom Step Bar (390px parity) -->
+  <nav class="mobile-bar" aria-label="Mobile step navigation">
+    <button class="mobile-tab active" data-step="1" type="button">1. North Star</button>
+    <button class="mobile-tab" data-step="2" type="button">2. Stack</button>
+    <button class="mobile-tab" data-step="3" type="button">3. Proof</button>
+    <button class="mobile-tab" data-step="4" type="button">4. Sign-Off</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
