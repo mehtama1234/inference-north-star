@@ -33,6 +33,7 @@ from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
 from pilot_kit_generator import generate_customer_pilot_kit
 from precision_spec_planner import optimize_serving_plan
+from prefix_cache_router import build_default_prefix_router
 from rack_physics import audit_rack_physics
 from security_middleware import (
     SECURITY_HEADERS,
@@ -76,6 +77,7 @@ _GUARD_EXEMPT_PATHS: frozenset[str] = frozenset(
 )
 STATE_STORE = NorthStarStateStore()
 FLEET_ROUTER = build_default_fleet()
+PREFIX_ROUTER = build_default_prefix_router()
 UPSTREAM_POOL = UpstreamPool(
     targets=[
         UpstreamTarget("local-h100-vllm", "http://127.0.0.1:8000", "h100_gpu", is_on_prem=True),
@@ -224,6 +226,7 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             "/api/precision-plan",
             "/api/slo-heal",
             "/api/kv-tier",
+            "/api/prefix-route",
             "/v1/chat/completions",
             "/mcp",
         ):
@@ -233,6 +236,14 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
                 req = json.loads(body.decode("utf-8"))
                 if path == "/mcp":
                     self._send_json(handle_mcp_request(req))
+                    return
+                if path == "/api/prefix-route":
+                    routed_p = PREFIX_ROUTER.route_prefix(
+                        prefix_text=str(req.get("prefix_text", "system: default")),
+                        prompt_tokens=int(req.get("prompt_tokens", 8192)),
+                        sovereign_tier=str(req.get("sovereign_tier", "global")),
+                    )
+                    self._send_json(routed_p)
                     return
                 if path == "/api/slo-heal":
                     healed = heal_slo_incident(

@@ -1,0 +1,36 @@
+groups:
+  - name: inference_north_star_sla_and_safety
+    interval: 30s
+    rules:
+      - alert: KernelDriftRollbackAlert
+        expr: increase(north_star_kernel_rollbacks_total[5m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+          service: inference-north-star
+          subsystem: kernel-safety
+        annotations:
+          summary: "Automated kernel numerical-drift rollback triggered"
+          description: "One or more automated kernel rollbacks were recorded in the last 5 minutes ({{ $value }}). Inspect heterogeneous silicon kernel parity immediately."
+
+      - alert: BanditSiliconThroughputDropAlert
+        expr: north_star_bandit_ewma_tok_s < 80
+        for: 5m
+        labels:
+          severity: warning
+          service: inference-north-star
+          subsystem: silicon-bandit
+        annotations:
+          summary: "Silicon preset {{ $labels.preset }} decode throughput dropped below 80 tok/s"
+          description: "Online Thompson-Sampling EWMA decode throughput for preset {{ $labels.preset }} has been below 80 tok/s (current: {{ $value }} tok/s) for 5 minutes."
+
+      - alert: HighInferenceBurnRateAlert
+        expr: increase(north_star_cost_usd_total[1h]) > 500
+        for: 5m
+        labels:
+          severity: warning
+          service: inference-north-star
+          subsystem: finops
+        annotations:
+          summary: "Inference FinOps burn rate exceeded $500/hr"
+          description: "Cumulative inference COGS increased by ${{ $value }} over the past 1 hour, exceeding the $500/hr FinOps threshold."

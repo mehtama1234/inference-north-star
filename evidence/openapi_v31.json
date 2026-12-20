@@ -74,6 +74,11 @@
         "summary": "Live operator & SRE control plane dashboard"
       }
     },
+    "/api-docs.html": {
+      "get": {
+        "summary": "Interactive OpenAPI 3.1.0 API Playground UI"
+      }
+    },
     "/api/simulate": {
       "post": {
         "summary": "Run live AFD vs. 8x H100 roofline & spillover simulation"
@@ -159,6 +164,11 @@
         "summary": "Plan multi-tier KV-cache placement (HBM, CPU DRAM, NVMe)"
       }
     },
+    "/api/prefix-route": {
+      "post": {
+        "summary": "Stateful SHA-256 prefix-affinity routing preserving 90% warm prompt-cache discounts"
+      }
+    },
     "/v1/chat/completions": {
       "post": {
         "summary": "OpenAI-compatible disaggregated gateway (stream=true SSE + model=auto)"
@@ -166,7 +176,7 @@
     },
     "/mcp": {
       "post": {
-        "summary": "Native MCP JSON-RPC 2.0 endpoint (22 live tools)"
+        "summary": "Native MCP JSON-RPC 2.0 endpoint (23 live tools)"
       }
     }
   }

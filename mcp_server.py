@@ -33,6 +33,7 @@ from load_benchmark import run_concurrent_load_benchmark
 from north_star_cli import cmd_verify_bundle
 from pilot_kit_generator import generate_customer_pilot_kit
 from precision_spec_planner import optimize_serving_plan
+from prefix_cache_router import build_default_prefix_router
 from rack_physics import audit_rack_physics
 from shadow_audit import run_customer_shadow_audit
 from silicon_bringup_gate import evaluate_silicon_bringup_gate
@@ -268,6 +269,18 @@ TOOLS_SPEC: list[dict[str, Any]] = [
         "description": "Run the live 10-control SOC2 / HIPAA / GDPR / NIST AI RMF compliance audit across the North Star platform.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "north_star_prefix_route",
+        "description": "Route a prompt with SHA-256 prefix-hash session affinity preserving 90% warm prompt-cache discounts while enforcing air_gapped on-prem residency.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "prefix_text": {"type": "string", "default": "system: autonomous agent"},
+                "prompt_tokens": {"type": "integer", "default": 8192},
+                "sovereign_tier": {"type": "string", "default": "global"},
+            },
+        },
+    },
 ]
 
 
@@ -391,6 +404,12 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
         return probe_host_hardware(write_receipt=False)
     if name == "north_star_run_compliance_audit":
         return run_compliance_audit(write_artifacts=False)
+    if name == "north_star_prefix_route":
+        return build_default_prefix_router().route_prefix(
+            prefix_text=str(args.get("prefix_text", "system: autonomous agent")),
+            prompt_tokens=int(args.get("prompt_tokens", 8192)),
+            sovereign_tier=str(args.get("sovereign_tier", "global")),
+        )
     raise ValueError(f"Unknown MCP tool: {name}")
 
 

@@ -1,7 +1,7 @@
 {
   "schema": "inference_north_star.compliance_evidence_pack.v1",
-  "generated_unix_ts": 1797791441,
-  "generated_iso_utc": "2026-12-20T18:30:41+00:00",
+  "generated_unix_ts": 1797791997,
+  "generated_iso_utc": "2026-12-20T18:39:57+00:00",
   "frameworks": [
     "SOC 2 Type II",
     "HIPAA Security Rule",
@@ -59,7 +59,7 @@
       "evidence": {
         "verified_entries": 3,
         "valid_chain": true,
-        "head_sha256_prefix": "ddfedfdc5b5ed9db",
+        "head_sha256_prefix": "948b507e2a8307e4",
         "tamper_detected": true,
         "tampered_line_detected": 2
       }
@@ -174,5 +174,5 @@
     "measured_on_silicon": false,
     "note": "All 10 security, sovereignty, FinOps, chaos failover, and epistemic controls were executed live against the control-plane modules; physical silicon attestation remains strictly blocked until all 4 specialist lab sign-offs pass."
   },
-  "compliance_sha256": "e1944f9cab2cb6acc983358c5e08a56a97041590a1878826bfa407b4a412b3d1"
+  "compliance_sha256": "d80c0531998662954e6a275bff57461a700e8024e897bf8f727758f29e6ba04b"
 }
