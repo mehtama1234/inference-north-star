@@ -33,6 +33,8 @@ from incident_notifier import SovereignWebhookViolationError, dispatch_incident_
 from kv_tier_planner import plan_kv_tiering
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
+from openai_compat_extra import handle_embeddings, list_openai_models
+from pii_guard import scan_and_redact_text
 from pilot_kit_generator import generate_customer_pilot_kit
 from precision_spec_planner import optimize_serving_plan
 from prefix_cache_router import build_default_prefix_router
@@ -177,6 +179,9 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
         if path == "/v1/batches":
             self._send_json({"object": "list", "data": GLOBAL_BATCH_QUEUE.list_batches()})
             return
+        if path == "/v1/models":
+            self._send_json(list_openai_models())
+            return
         if path.startswith("/v1/batches/"):
             batch_id = path.split("/v1/batches/", 1)[1]
             batch = GLOBAL_BATCH_QUEUE.get_batch(batch_id)
@@ -241,7 +246,9 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             "/api/kv-tier",
             "/api/prefix-route",
             "/api/notify-incident",
+            "/api/pii-scan",
             "/v1/batches",
+            "/v1/embeddings",
             "/v1/chat/completions",
             "/mcp",
         ):
@@ -251,6 +258,17 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
                 req = json.loads(body.decode("utf-8"))
                 if path == "/mcp":
                     self._send_json(handle_mcp_request(req))
+                    return
+                if path == "/v1/embeddings":
+                    self._send_json(handle_embeddings(req))
+                    return
+                if path == "/api/pii-scan":
+                    self._send_json(
+                        scan_and_redact_text(
+                            str(req.get("text", "")),
+                            redact=bool(req.get("redact", True)),
+                        )
+                    )
                     return
                 if path == "/v1/batches":
                     batch_obj = GLOBAL_BATCH_QUEUE.submit_batch(

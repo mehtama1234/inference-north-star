@@ -34,7 +34,7 @@ def test_http_openapi_and_meta_hub_federation_endpoints() -> None:
             assert fed["slug"] == "inference-north-star"
             assert fed["operating_mode"] == "ADVISORY_SHADOW_ONLY"
             assert fed["measured_verified"] is False
-            assert fed["protocols"]["mcp_tool_count"] == 24
+            assert fed["protocols"]["mcp_tool_count"] == 25
     finally:
         httpd.shutdown()
         httpd.server_close()

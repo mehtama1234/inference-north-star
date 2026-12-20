@@ -1,6 +1,6 @@
 {
   "schema": "deep_tech_meta_hub.federated_service.v1",
-  "generated_unix_ts": 1797793580,
+  "generated_unix_ts": 1797794928,
   "slug": "inference-north-star",
   "display_name": "Autonomous Heterogeneous Inference Fabric",
   "default_port": 8765,
@@ -23,7 +23,7 @@
     "openai_gateway": "/v1/chat/completions",
     "prometheus": "/metrics",
     "mcp_http": "/mcp",
-    "mcp_tool_count": 24,
+    "mcp_tool_count": 25,
     "mcp_tools": [
       "north_star_doctor",
       "north_star_simulate_afd",
@@ -48,8 +48,9 @@
       "north_star_probe_hardware",
       "north_star_run_compliance_audit",
       "north_star_prefix_route",
-      "north_star_submit_batch"
+      "north_star_submit_batch",
+      "north_star_scan_pii"
     ]
   },
-  "federation_sha256": "107daf68ec3139b1c0c9145753fd56bc701c9cda6c4db23703518e9371598571"
+  "federation_sha256": "ab89ae700c9f0c981e579e51c516e26bd5c1777973cd77a073a71535e05c0d8d"
 }

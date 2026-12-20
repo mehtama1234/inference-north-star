@@ -19,6 +19,7 @@ from typing import Any
 
 from afd_compiler import TARGET_PRESETS, compile_and_verify
 from bridge_engine import run_unified_simulation
+from pii_guard import inspect_messages
 from telemetry_bandit import GLOBAL_TELEMETRY
 from upstream_connector import (
     SovereignRouteViolationError,
@@ -60,6 +61,10 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
     sovereign_tier = str(payload.get("sovereign_tier", "global")).lower()
     if sovereign_tier not in ("global", "air_gapped", "eu_sovereign"):
         sovereign_tier = "global"
+
+    pii_report = inspect_messages(messages, requested_tier=sovereign_tier, redact=False)
+    sovereign_tier = pii_report["effective_sovereign_tier"]
+    pii_auto_escalated = bool(pii_report["auto_escalated"])
 
     batch_size = max(1, int(payload.get("simulated_batch_size", 4)))
     inject_drift = bool(payload.get("inject_drift", False))
@@ -249,6 +254,7 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
         "X-NorthStar-Kernel-Gate": nv["action"],
         "X-NorthStar-Bandit-Arm": f"{preset_key}{':auto' if bandit_selected else ':explicit'}",
         "X-NorthStar-Tenant-Spend-USD": f"{tenant_rec['total_cost_usd']:.8f}",
+        "X-NorthStar-PII-Escalated": "true" if pii_auto_escalated else "false",
         "X-NorthStar-Upstream-Mode": upstream_mode,
     }
     if chosen_target is not None:

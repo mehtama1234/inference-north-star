@@ -73,6 +73,9 @@ def build_openapi_spec(base_url: str = "http://127.0.0.1:8765") -> dict[str, Any
             "/api/kv-tier": {"post": {"summary": "Plan multi-tier KV-cache placement (HBM, CPU DRAM, NVMe)"}},
             "/api/prefix-route": {"post": {"summary": "Stateful SHA-256 prefix-affinity routing preserving 90% warm prompt-cache discounts"}},
             "/api/notify-incident": {"post": {"summary": "Dispatch HMAC-SHA256 signed incident webhook with air_gapped egress lock"}},
+            "/api/pii-scan": {"post": {"summary": "Local zero-dep PII/PHI scanner & redactor with air_gapped tier recommendation"}},
+            "/v1/models": {"get": {"summary": "OpenAI-compatible models list (auto + 4 mixed-silicon presets)"}},
+            "/v1/embeddings": {"post": {"summary": "OpenAI-compatible unit-normalized dense embeddings endpoint"}},
             "/v1/batches": {
                 "get": {"summary": "List submitted OpenAI-compatible offline batch inference jobs"},
                 "post": {"summary": "Submit OpenAI-compatible offline batch job (50% off-peak discount)"},

@@ -32,6 +32,7 @@ from hardware_probe import probe_host_hardware
 from kv_tier_planner import plan_kv_tiering
 from load_benchmark import run_concurrent_load_benchmark
 from north_star_cli import cmd_verify_bundle
+from pii_guard import scan_and_redact_text
 from pilot_kit_generator import generate_customer_pilot_kit
 from precision_spec_planner import optimize_serving_plan
 from prefix_cache_router import build_default_prefix_router
@@ -295,6 +296,17 @@ TOOLS_SPEC: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "north_star_scan_pii",
+        "description": "Scan text locally for PII/PHI (SSN, Luhn credit card, MRN, API keys, email, phone), optionally redact, and return recommended sovereign tier.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "text": {"type": "string"},
+                "redact": {"type": "boolean", "default": True},
+            },
+        },
+    },
 ]
 
 
@@ -431,6 +443,11 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
             model=str(args.get("model", "gpt-oss-120b")),
             requests=reqs,
             sovereign_tier=str(args.get("sovereign_tier", "global")),
+        )
+    if name == "north_star_scan_pii":
+        return scan_and_redact_text(
+            str(args.get("text", "")),
+            redact=bool(args.get("redact", True)),
         )
     raise ValueError(f"Unknown MCP tool: {name}")
 
