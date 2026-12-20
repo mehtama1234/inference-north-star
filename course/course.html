@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-mode="plain">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inference North Star — First-Principles Interactive Course</title>
+<style>
+  :root {
+    --paper: #f3ede2;
+    --card: #fbf7f0;
+    --sand: #ece4d5;
+    --sand-deep: #e2d7c4;
+    --ink: #2b2622;
+    --muted: #5a5047;
+    --coffee: #3a2e26;
+    --rust: #9a4a22;
+    --rust-soft: rgba(154, 74, 34, 0.12);
+    --rust-border: rgba(154, 74, 34, 0.42);
+    --ochre: #8c6239;
+    --ochre-soft: rgba(140, 98, 57, 0.14);
+    --rule: rgba(43, 38, 34, 0.16);
+    --rule-strong: rgba(43, 38, 34, 0.34);
+    --shadow: 0 1px 2px rgba(43, 38, 34, 0.06), 0 8px 24px rgba(43, 38, 34, 0.04);
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --paper: #191512;
+    --card: #221c18;
+    --sand: #2a231e;
+    --sand-deep: #342b25;
+    --ink: #efe7db;
+    --muted: #b7a999;
+    --coffee: #d9c8b4;
+    --rust: #d47442;
+    --rust-soft: rgba(212, 116, 66, 0.16);
+    --rust-border: rgba(212, 116, 66, 0.48);
+    --ochre: #c29566;
+    --ochre-soft: rgba(194, 149, 102, 0.16);
+    --rule: rgba(239, 231, 219, 0.14);
+    --rule-strong: rgba(239, 231, 219, 0.32);
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.25);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Slim 48px Signal-Desk Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 48px;
+    background: var(--card);
+    border-bottom: 1px solid var(--rule-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 16px;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar::-webkit-scrollbar { display: none; }
+
+  .topbar-left, .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    padding: 4px 9px;
+    border: 1px solid var(--rule-strong);
+    background: var(--sand);
+    border-radius: 3px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .back-link:hover {
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--coffee);
+    letter-spacing: 0.01em;
+  }
+  .brand-sep {
+    color: var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .seg-toggle {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    background: var(--sand);
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg-btn.active {
+    background: var(--coffee);
+    color: var(--card);
+  }
+
+  .icon-btn {
+    border: 1px solid var(--rule-strong);
+    background: var(--sand);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+
+  .progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--coffee);
+    padding: 4px 10px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    border-radius: 3px;
+  }
+  .pip-row {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .pip {
+    width: 8px;
+    height: 8px;
+    border: 1px dashed var(--muted);
+    border-radius: 1px;
+  }
+  .pip.mastered {
+    border: 1px solid var(--coffee);
+    background: var(--coffee);
+  }
+  .pip.active-pip {
+    border: 1px solid var(--rust);
+  }
+
+  /* Signal-Desk Board Shell */
+  .desk-shell {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 18px 18px 56px;
+  }
+
+  /* Module Strip Tabs */
+  .module-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 980px) {
+    .module-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .module-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .mod-tab {
+    text-align: left;
+    background: var(--card);
+    border: 1px dashed var(--rule-strong);
+    border-radius: 4px;
+    padding: 10px 11px;
+    cursor: pointer;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    position: relative;
+  }
+  .mod-tab:hover {
+    background: var(--sand);
+    border-color: var(--coffee);
+  }
+  .mod-tab.mastered {
+    border: 3px double var(--coffee);
+  }
+  .mod-tab.active {
+    border: 2px solid var(--rust);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .mod-tab.active.mastered {
+    border: 3px double var(--rust);
+  }
+
+  .mod-tab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .mod-tab.active .mod-tab-head {
+    color: var(--rust);
+  }
+  .mod-key {
+    border: 1px solid var(--rule-strong);
+    padding: 0 4px;
+    border-radius: 2px;
+    font-size: 10px;
+  }
+  .mod-tab-title {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .mod-status-stamp {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+  .mod-tab.mastered .mod-status-stamp {
+    color: var(--coffee);
+    font-weight: 700;
+  }
+
+  /* Main Board Panel */
+  .board-card {
+    background: var(--card);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .board-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--sand);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .module-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    margin-bottom: 4px;
+  }
+  .module-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--coffee);
+  }
+  .module-lead {
+    margin: 6px 0 0;
+    color: var(--muted);
+    max-width: 760px;
+    font-size: 14.5px;
+  }
+
+  .status-seal {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 11px;
+    border-radius: 2px;
+    border: 1px dashed var(--rule-strong);
+    color: var(--muted);
+    background: var(--card);
+  }
+  .status-seal.mastered {
+    border: 3px double var(--coffee);
+    color: var(--coffee);
+    font-weight: 700;
+  }
+
+  .board-body {
+    padding: 22px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Interactive Stage */
+  .stage-box {
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 16px;
+  }
+  .stage-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stage-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--coffee);
+    font-weight: 700;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-desk {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 6px 11px;
+    border-radius: 3px;
+    border: 1px solid var(--rule-strong);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn-desk:hover {
+    border-color: var(--coffee);
+    background: var(--sand);
+  }
+  .btn-desk.active {
+    background: var(--coffee);
+    color: var(--card);
+    border-color: var(--coffee);
+  }
+  .btn-desk.rust-btn {
+    border-color: var(--rust);
+    color: var(--rust);
+    background: var(--rust-soft);
+    font-weight: 700;
+  }
+  .btn-desk.rust-btn:hover {
+    background: var(--rust);
+    color: var(--card);
+  }
+
+  .slider-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--coffee);
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 5px 10px;
+    border-radius: 3px;
+  }
+  .slider-group input[type="range"] {
+    accent-color: var(--rust);
+    width: 130px;
+    cursor: pointer;
+  }
+
+  .svg-frame {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 10px;
+  }
+  .svg-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 620px;
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .metric-cell {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 10px 12px;
+  }
+  .metric-cell.alert {
+    border: 2px solid var(--rust);
+    background: var(--rust-soft);
+  }
+  .metric-k {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+  }
+  .metric-v {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--coffee);
+    margin-top: 2px;
+  }
+  .metric-cell.alert .metric-v {
+    color: var(--rust);
+  }
+  .metric-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Module 6 Competitive Signal-Desk Grid */
+  .map-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1.15fr 0.9fr;
+    gap: 12px;
+  }
+  @media (max-width: 860px) {
+    .map-grid { grid-template-columns: 1fr; }
+  }
+  .map-col {
+    background: var(--card);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .map-col.whitespace-col {
+    border: 3px double var(--rust);
+    background: var(--rust-soft);
+  }
+  .map-col-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--coffee);
+    font-weight: 700;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .whitespace-col .map-col-title {
+    color: var(--rust);
+  }
+  .player-chip {
+    text-align: left;
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .player-chip:hover {
+    border-color: var(--coffee);
+    background: var(--sand);
+  }
+  .player-chip.selected {
+    border: 2px solid var(--rust);
+    background: var(--card);
+  }
+  .player-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 5px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+  .player-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .inspector-drawer {
+    margin-top: 12px;
+    background: var(--card);
+    border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--rust);
+    padding: 12px 14px;
+    border-radius: 3px;
+  }
+  .inspector-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--coffee);
+    margin: 0 0 4px;
+  }
+
+  /* 5-Whys Accordion */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    margin: 0;
+    color: var(--coffee);
+  }
+  .whys-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .why-item {
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .why-item.open {
+    background: var(--card);
+    border-color: var(--coffee);
+  }
+  .why-trigger {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 11px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ink);
+  }
+  .why-left {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .why-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--rust);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .why-q {
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+  .why-chevron {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .why-body {
+    display: none;
+    padding: 0 14px 13px 64px;
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px dashed var(--rule);
+    padding-top: 10px;
+  }
+  .why-item.open .why-body {
+    display: block;
+  }
+  @media (max-width: 600px) {
+    .why-body { padding-left: 14px; }
+  }
+
+  /* Self-Check Quiz */
+  .quiz-box {
+    border: 1px dashed var(--rule-strong);
+    background: var(--sand);
+    border-radius: 4px;
+    padding: 18px;
+  }
+  .quiz-box.mastered {
+    border: 3px double var(--coffee);
+    background: var(--paper);
+  }
+  .quiz-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rust);
+    margin-bottom: 6px;
+  }
+  .quiz-question {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--coffee);
+    margin: 0 0 12px;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .quiz-opt {
+    text-align: left;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--rule-strong);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .quiz-opt:hover {
+    border-color: var(--coffee);
+    background: var(--paper);
+  }
+  .quiz-opt.wrong {
+    border: 1px dashed var(--rust);
+    background: var(--rust-soft);
+  }
+  .quiz-opt.correct {
+    border: 3px double var(--coffee);
+    background: var(--sand);
+    font-weight: 600;
+  }
+  .opt-letter {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--rust);
+    flex-shrink: 0;
+  }
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--coffee);
+    background: var(--card);
+    font-size: 13.5px;
+    color: var(--ink);
+    display: none;
+  }
+  .quiz-feedback.show {
+    display: block;
+  }
+  .quiz-feedback.err {
+    border-left-color: var(--rust);
+  }
+
+  /* Footer Nav */
+  .board-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--rule);
+    background: var(--sand);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .kbd-hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* SVG Helpers */
+  .svg-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--coffee);
+    font-weight: 700;
+  }
+  .svg-sub {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    fill: var(--muted);
+  }
+  .svg-rust {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--rust);
+    font-weight: 700;
+  }
+  .pulse-dash {
+    stroke-dasharray: 6 5;
+    animation: dashMove 1.4s linear infinite;
+  }
+  @keyframes dashMove {
+    to { stroke-dashoffset: -22; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-link" href="/">← Platform</a>
+    <span class="brand-title">Inference North Star</span>
+    <span class="brand-sep">/</span>
+    <span class="brand-sub">First-Principles Course</span>
+  </div>
+  <div class="topbar-right">
+    <div class="seg-toggle" role="group" aria-label="Language register">
+      <button type="button" class="seg-btn active" id="btnPlain">Plain words</button>
+      <button type="button" class="seg-btn" id="btnTech">Technical codes</button>
+    </div>
+    <button type="button" class="icon-btn" id="btnTheme" title="Toggle warm dark espresso mode">Dark Espresso</button>
+    <div class="progress-pill" id="progressPill">
+      <span id="progressText">0 of 6 modules mastered</span>
+      <span class="pip-row" id="pipRow"></span>
+    </div>
+  </div>
+</header>
+
+<main class="desk-shell">
+  <nav class="module-strip" id="moduleStrip" aria-label="Course modules"></nav>
+
+  <section class="board-card" id="boardCard">
+    <div class="board-header">
+      <div>
+        <div class="module-kicker" id="modKicker"></div>
+        <h1 class="module-title" id="modTitle"></h1>
+        <p class="module-lead" id="modLead"></p>
+      </div>
+      <div class="status-seal" id="modSeal">UNMASTERED</div>
+    </div>
+
+    <div class="board-body">
+      <!-- Interactive Workbench -->
+      <div class="stage-box" id="stageBox"></div>
+
+      <!-- 5-Whys Accordion -->
+      <div>
+        <div class="section-head">
+          <h2 class="section-title" id="whysHeading">5-Whys First-Principles Drilldown</h2>
+          <button type="button" class="btn-desk" id="btnToggleAllWhys">Expand all 5</button>
+        </div>
+        <div class="whys-list" id="whysList"></div>
+      </div>
+
+      <!-- Self-Check Quiz -->
+      <div class="quiz-box" id="quizBox">
+        <div class="quiz-kicker" id="quizKicker">SELF-CHECK · MASTER THIS MODULE</div>
+        <h3 class="quiz-question" id="quizQuestion"></h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+    </div>
+
+    <footer class="board-footer">
+      <button type="button" class="btn-desk" id="btnPrev">← Previous Module</button>
+      <span class="kbd-hint">Keys 1–6 switch modules · Ink double-rule marks mastery</span>
+      <button type="button" class="btn-desk" id="btnNext">Next Module →</button>
+    </footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY_MASTERED = "ins_course_mastered_v1";
+  const STORAGE_KEY_THEME = "ins_course_theme_v1";
+  const STORAGE_KEY_MODE = "ins_course_mode_v1";
+
+  const state = {
+    activeModule: 0,
+    mode: localStorage.getItem(STORAGE_KEY_MODE) || "plain",
+    theme: localStorage.getItem(STORAGE_KEY_THEME) || "light",
+    mastered: loadMastered(),
+    openWhys: {},
+    quizSelection: {},
+    // Per-module interactive states
+    m1Batch: 1,
+    m2Workload: "chat",
+    m3ContextK: 64,
+    m3HitRate: 75,
+    m3UseMLA: true,
+    m4Batch: 6,
+    m5Step: 5,
+    m5Drift: false,
+    m6Selected: "neutral"
+  };
+
+  function loadMastered() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_MASTERED);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveMastered() {
+    try {
+      localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify(state.mastered));
+    } catch (e) {}
+  }
+
+  function t(obj) {
+    if (typeof obj === "string") return obj;
+    return state.mode === "tech" ? obj.tech : obj.plain;
+  }
+
+  const MODULES = [
+    {
+      id: 0,
+      short: { plain: "Why Chips Wait", tech: "The Memory Wall" },
+      kicker: { plain: "MODULE 01 · SUPPLY ROAD VS. FACTORY", tech: "MODULE 01 · HBM BANDWIDTH VS. TENSOR FLOPS" },
+      title: {
+        plain: "Why AI Chips Wait (The Memory Wall)",
+        tech: "The Memory Wall: Roofline Bottlenecks in Autoregressive Decode"
+      },
+      lead: {
+        plain: "Modern AI chips can do math hundreds of times faster than they can haul model numbers from storage. During reply generation, almost the entire factory floor sits idle waiting on a one-lane delivery road.",
+        tech: "Decode has arithmetic intensity ~1 FLOP/byte per user, while H100/B200 ridge points sit at ~295–500 FLOP/byte. Until batching raises reuse, Tensor Cores stall on HBM3e bandwidth."
+      },
+      whys: [
+        {
+          q: { plain: "Why is generating one word at a time so slow on a $30,000 chip?", tech: "Why is single-stream autoregressive decode memory-bandwidth bound?" },
+          a: {
+            plain: "To write a single next word, the chip must read every weight in the model out of main memory, multiply them once, and throw the result away before reading them all over again for the next word.",
+            tech: "Each decode token performs matrix-vector products (GEMV) touching the full parameter set (e.g., 70B–400B weights) once per forward pass, yielding ~2 FLOPs per weight loaded."
+          }
+        },
+        {
+          q: { plain: "Why can't the chip just keep the whole model next to the math units?", tech: "Why can't weights reside permanently in on-chip SRAM?" },
+          a: {
+            plain: "Fast on-chip memory takes up huge silicon area and costs far more per megabyte. A top GPU only fits ~50 MB right next to its calculators, whereas a frontier model takes hundreds of gigabytes.",
+            tech: "On-die L2/SRAM is ~50–128 MB on conventional GPUs due to 6T SRAM cell density (~0.02–0.03 um^2/bit), whereas FP8/FP4 frontier weights require 80–400+ GB in stacked HBM."
+          }
+        },
+        {
+          q: { plain: "Why doesn't adding more math units make replies faster?", tech: "Why does scaling peak TFLOPS fail to improve single-user TPOT?" },
+          a: {
+            plain: "Adding 100 more workers to a factory does nothing if the single delivery truck only arrives once a minute. Math speed has grown 100x faster than memory road width over the last decade.",
+            tech: "Compute density scaled ~3x per generation via lower precision and systolic arrays, while HBM pin count and PHY energy per bit scaled far slower, pushing the hardware ridge point above 300 FLOP/B."
+          }
+        },
+        {
+          q: { plain: "Why does grouping many users together help?", tech: "How does continuous batching shift decode toward compute-bound?" },
+          a: {
+            plain: "If 64 people ask questions at once, the chip hauls the model weights down the road one time and reuses them for all 64 answers before putting them back.",
+            tech: "Batching turns GEMV into GEMM: loading weights once across B concurrent sequences multiplies arithmetic intensity by B, lifting Tensor Core utilization toward the roofline."
+          }
+        },
+        {
+          q: { plain: "Why can't we just batch 1,000 users and call it solved?", tech: "What caps maximum batch size before compute saturation?" },
+          a: {
+            plain: "Each active user needs their own conversation scratchpad stored in that same limited chip memory. Long chats fill the warehouse long before the math floor gets busy.",
+            tech: "Per-sequence KV-Cache grows linearly with batch size and context length, exhausting HBM capacity and forcing attention reads to stay bandwidth-bound even when FFN layers saturate."
+          }
+        }
+      ],
+      quiz: {
+        question: {
+          plain: "A chip can perform 1,000 trillion math operations per second, yet answering one user's prompt uses under 2% of that math power. What is the real bottleneck?",
+          tech: "In single-user decode (batch = 1), Tensor Core utilization sits under 2% on H100. What limits tokens per second?"
+        },
+        options: [
+          {
+            plain: "The math units are overheating and throttling themselves down.",
+            tech: "Thermal throttling of the streaming multiprocessors during GEMV."
+          },
+          {
+            plain: "The delivery road from chip memory to the math units cannot feed model weights fast enough.",
+            tech: "HBM bandwidth saturation while streaming model weights at ~1–2 FLOP/byte arithmetic intensity."
+          },
+          {
+            plain: "The internet cable between the user and the data center is too narrow.",
+            tech: "Network egress latency between the inference server and client."
+          }
+        ],
+        correct: 1,
+        explanation: {
+          plain: "Correct. One word requires reading the entire model across a relatively narrow memory road, leaving the 100-lane math factory waiting 98% of the time.",
+          tech: "Correct. Single-user decode is strictly HBM-bandwidth bound: moving weights across the HBM interface takes ~50x longer than executing the resulting MACs."
+        }
+      }
+    },
+    {
+      id: 1,
+      short: { plain: "Memory vs. Math Split", tech: "P/D & AFD Split" },
+      kicker: { plain: "MODULE 02 · SPECIALIZED ROOMS", tech: "MODULE 02 · PREFILL/DECODE & ATTENTION-FFN DISAGGREGATION" },
+      title: {
+        plain: "Splitting Memory from Math (P/D & Attention-FFN Disaggregation)",
+        tech: "Heterogeneous Disaggregation: 2x H100 Attention + 24x SRAM FFN Pool"
+      },
+      lead: {
+        plain: "Reading a long prompt and writing a reply have opposite hardware needs—and inside every layer, looking back at past words (memory-heavy) is completely different from thinking through facts (math-heavy). Split them onto different chips.",
+        tech: "Disaggregating Prefill from Decode (P/D) and Attention from FFN (AFD) pairs high-capacity HBM GPUs (2x H100 for KV-heavy Attention) with ultra-high-bandwidth SRAM accelerators (24x Corsair-class units for weight-heavy FFN)."
+      },
+      whys: [
+        {
+          q: { plain: "Why do reading a prompt and writing a reply fight each other on one chip?", tech: "Why does co-locating Prefill and Decode cause tail-latency interference?" },
+          a: {
+            plain: "Reading a 50-page document uses 100% of the factory floor in one big burst. If a user waiting for the next word shares that chip, their reply freezes until the whole document finishes.",
+            tech: "Compute-heavy Prefill chunks stall memory-bound Decode iterations on shared SMs, spiking inter-token latency (ITL/TPOT) and violating interactive SLAs."
+          }
+        },
+        {
+          q: { plain: "Why go further and split 'looking back' from 'thinking'?", tech: "Why disaggregate Attention from Feed-Forward Networks (AFD)?" },
+          a: {
+            plain: "Looking back at conversation history needs huge storage space for every user's notes, while the thinking layers hold fixed knowledge weights that benefit from ultra-fast, tiny on-chip memory.",
+            tech: "Attention is KV-capacity and HBM-bandwidth bound per sequence, whereas FFN/MoE weights are shared across tokens and thrive on deterministic on-chip SRAM bandwidth."
+          }
+        },
+        {
+          q: { plain: "Why use 2 H100s paired with 24 SRAM chips instead of 26 identical GPUs?", tech: "What is the economic logic of a 2x H100 + 24x Corsair SRAM ratio?" },
+          a: {
+            plain: "You only buy expensive HBM-heavy GPUs for the memory-pool job, and use lower-power, ultra-fast SRAM chips to chew through the shared knowledge weights at a fraction of the cost and watts.",
+            tech: "2x H100s provide 160 GB of pooled HBM for Attention/KV state, while 24x SRAM-native chips (e.g., Corsair-class) keep FFN weights resident on-die at >10x effective bandwidth per dollar."
+          }
+        },
+        {
+          q: { plain: "Why doesn't sending data between the two chip pools ruin the speedup?", tech: "Why does inter-pool activation transfer stay under the latency budget?" },
+          a: {
+            plain: "You only ship tiny summary vectors between layers—a few kilobytes per word—instead of shipping hundreds of gigabytes of model weights.",
+            tech: "Hidden-state activations are small (B x d_model x 2 bytes, kilobytes to low megabytes), easily hidden over RDMA/NVLink/Ethernet micro-batch pipelining."
+          }
+        },
+        {
+          q: { plain: "Why does the ideal chip ratio change between chat, 128K agents, and batch jobs?", tech: "How do workload profiles shift the Attention-to-FFN balance?" },
+          a: {
+            plain: "Long 128K agents spend far more time scanning past notes, so the memory pool works harder; short chat and big batch jobs hammer the thinking pool.",
+            tech: "At 128K context, Attention FLOPs and KV reads scale linearly with sequence length, saturating the H100 pool, while short-context or large-batch workloads shift the bottleneck onto the SRAM FFN tier."
+          }
+        }
+      ],
+      quiz: {
+        question: {
+          plain: "In a split 2x H100 + 24x SRAM setup, why do the 2 H100 GPUs handle conversation look-back (Attention) while the 24 SRAM chips handle the thinking layers (FFN)?",
+          tech: "In an Attention-FFN Disaggregated (AFD) cluster, why are H100s assigned to Attention and SRAM chips to FFN?"
+        },
+        options: [
+          {
+            plain: "Because H100s hold large, growing per-user conversation notes in HBM, while SRAM chips stream fixed thinking weights at extreme speed.",
+            tech: "H100 HBM provides large capacity for per-sequence KV-Cache, while SRAM accelerators deliver extreme on-die bandwidth for shared FFN weights."
+          },
+          {
+            plain: "Because SRAM chips cannot perform multiplication, only addition.",
+            tech: "SRAM-based accelerators lack matrix multiply-accumulate units."
+          },
+          {
+            plain: "Because H100s only work when connected in pairs of two.",
+            tech: "NVLink topology strictly limits H100 clusters to two devices."
+          }
+        ],
+        correct: 0,
+        explanation: {
+          plain: "Correct. Matching each job to the memory shape it actually needs avoids paying for giant HBM stacks on chips that only need fast access to fixed weights.",
+          tech: "Correct. AFD aligns hardware specialization with layer physics: HBM capacity for dynamic KV state, on-chip SRAM bandwidth for static FFN parameters."
+        }
+      }
+    },
+    {
+      id: 2,
+      short: { plain: "Smart Scratchpad", tech: "KV-Cache & MLA" },
+      kicker: { plain: "MODULE 03 · TIERED MEMORY TOWER", tech: "MODULE 03 · KV-CACHE HIERARCHY, MLA & RECOMPUTE VS. FETCH" },
+      title: {
+        plain: "Remembering Without Running Out of Room (KV-Cache, MLA & Offloading)",
+        tech: "Tiered KV-Cache Offloading, Multi-Head Latent Attention (MLA) & Recompute Crossover"
+      },
+      lead: {
+        plain: "To avoid re-reading your whole chat for every new word, AI keeps a scratchpad of notes. When those notes overflow expensive chip memory, the system compresses them or parks them on cheaper RAM and SSD shelves.",
+        tech: "KV-Cache grows with sequence length and concurrency. Tiering across HBM -> CPU DRAM -> NVMe, paired with MLA latent compression, lets routers choose dynamically between fetching cached KV or recomputing prefill."
+      },
+      whys: [
+        {
+          q: { plain: "Why does an AI need a scratchpad at all if it already read my prompt?", tech: "Why do transformer decoders materialize a KV-Cache?" },
+          a: {
+            plain: "Without saving its earlier notes, the AI would have to re-read every previous word from scratch before typing each new word, turning a 5-second answer into a 5-minute crawl.",
+            tech: "Caching Key and Value projections avoids O(N^2) redundant attention prefill across every decode step, reducing per-token attention work to O(N)."
+          }
+        },
+        {
+          q: { plain: "Why do these notes overflow chip memory so quickly?", tech: "What drives KV-Cache capacity exhaustion at long contexts?" },
+          a: {
+            plain: "A single 128,000-word coding session can take tens of gigabytes of scratchpad notes. Multiply that by 20 users and even an 80 GB chip runs completely dry.",
+            tech: "Standard MHA/GQA caches store 2 * layers * kv_heads * head_dim * bytes per token—reaching 10–40+ GB per 128K sequence before compression."
+          }
+        },
+        {
+          q: { plain: "How does MLA shrink the scratchpad without forgetting the conversation?", tech: "How does Multi-Head Latent Attention (MLA) compress KV state?" },
+          a: {
+            plain: "Instead of saving separate bulky notes for every single reading angle, the model stores one compact shorthand summary per word and expands it on the fly only when needed.",
+            tech: "MLA projects Keys and Values jointly into a low-rank latent vector (c_KV) and absorbs up-projection matrices into attention weights, cutting KV footprint by ~85–93%."
+          }
+        },
+        {
+          q: { plain: "Why move cold notes to regular server RAM or SSDs instead of deleting them?", tech: "Why offload inactive KV prefixes to CPU DRAM and NVMe?" },
+          a: {
+            plain: "Many users share the same long system instructions or resume a chat two minutes later. Fetching saved notes from server RAM can be far faster than re-reading the whole prompt.",
+            tech: "Prefix caching in CPU DRAM (~64 GB/s PCIe Gen5) or NVMe (~12 GB/s) preserves warm KV state at 10x–100x lower $/GB than HBM."
+          }
+        },
+        {
+          q: { plain: "When is it actually faster to throw the notes away and re-read?", tech: "Where is the Recompute-vs-Fetch crossover point?" },
+          a: {
+            plain: "If the prompt is short or the storage shelf is slow (like a busy SSD), the chip's fast math floor can re-read the text faster than the cable can haul old notes back in.",
+            tech: "When KV transfer time (KV_bytes / link_BW) exceeds prefill compute time (2 * N * params / TFLOPS), recomputation beats remote fetch—making context length, MLA ratio, and hit rate decisive."
+          }
+        }
+      ],
+      quiz: {
+        question: {
+          plain: "A router sees a cached conversation prefix sitting on a slow NVMe drive. When should it re-read (recompute) the prompt instead of fetching the saved notes?",
+          tech: "Under what condition should an inference router choose prefill recomputation over fetching offloaded KV-Cache from NVMe?"
+        },
+        options: [
+          {
+            plain: "Always—fetching from storage is never faster than recomputing.",
+            tech: "Always, because PCIe/NVMe bandwidth is strictly slower than HBM."
+          },
+          {
+            plain: "When hauling the saved scratchpad over the slower cable takes longer than re-reading the prompt on the chip's fast math floor.",
+            tech: "When KV transfer latency (bytes / NVMe link bandwidth) exceeds GPU prefill compute latency for that context length and prefix hit rate."
+          },
+          {
+            plain: "Only when the user asks a question in a different language.",
+            tech: "Only when tokenization density changes across multilingual prompts."
+          }
+        ],
+        correct: 1,
+        explanation: {
+          plain: "Correct. Fetching only wins when the time to pull the saved notes back onto the chip is strictly shorter than the time to re-read the text from scratch.",
+          tech: "Correct. Optimal KV tiering compares T_fetch = (KV_size / tier_BW) against T_recompute = (Prefill_FLOPs / effective_TFLOPS)."
+        }
+      }
+    },
+    {
+      id: 3,
+      short: { plain: "Small Math & Guesses", tech: "NVFP4 + EAGLE-3" },
+      kicker: { plain: "MODULE 04 · THE SPECULATION CLIFF", tech: "MODULE 04 · NVFP4 QUANTIZATION & EAGLE-3 SPECULATIVE DECODING" },
+      title: {
+        plain: "Smaller Numbers & Guessing Ahead (NVFP4 + EAGLE-3)",
+        tech: "4-Bit Floating Point (NVFP4) & Batch-Aware EAGLE-3 Speculation Cliff"
+      },
+      lead: {
+        plain: "Shrink every model weight to tiny 4-bit numbers so four times as many fit on the road—then let a lightweight draft helper guess 4–5 words ahead so the big model checks them all in one trip. But watch what happens when too many users arrive at once.",
+        tech: "NVFP4 cuts weight traffic by 4x vs BF16 with micro-block scaling. EAGLE-3 speculative decoding amortizes HBM reads by verifying K draft tokens in parallel—until batch size >= 24 hits the compute roofline and collapses speedup."
+      },
+      whys: [
+        {
+          q: { plain: "Why doesn't shrinking numbers from 16 bits down to 4 bits ruin the AI's answers?", tech: "How does NVFP4 preserve model quality at 4 bits per weight?" },
+          a: {
+            plain: "Instead of forcing one giant ruler onto an entire sheet of numbers, NVFP4 attaches a tiny local scale factor to every small cluster of 16 numbers, keeping fine detail intact.",
+            tech: "NVFP4 uses fine-grained block scaling (FP8 E4M3 scale per 16-element micro-block plus a tensor-level FP32 scale), preventing outlier clipping that breaks naive INT4."
+          }
+        },
+        {
+          q: { plain: "How does guessing ahead (EAGLE-3) speed up a big model without changing its answer?", tech: "Why is EAGLE-3 speculative decoding mathematically lossless?" },
+          a: {
+            plain: "A tiny helper proposes the next few words in a flash. The big model checks all of them in a single parallel pass, keeping every match and fixing the first mismatch—giving the exact same output distribution.",
+            tech: "EAGLE-3 fuses multi-layer hidden features to draft a token tree; the target model verifies all candidate tokens in one forward pass using rejection sampling, preserving exact target probabilities."
+          }
+        },
+        {
+          q: { plain: "Why does checking 5 guessed words take almost the same time as writing 1 word?", tech: "Why is draft verification nearly free at low batch sizes?" },
+          a: {
+            plain: "Remember Module 1: at low traffic, the math floor is 98% empty anyway. Checking 5 words at once uses the idle math lanes during the exact same memory trip.",
+            tech: "At batch < 16, decode is deeply memory-bound; verifying K draft tokens increases FLOPs while keeping HBM weight reads constant, filling unused Tensor Core cycles."
+          }
+        },
+        {
+          q: { plain: "Why does guessing ahead suddenly hurt performance past 24 users?", tech: "What causes the Batch-Size Speculation Cliff at Batch >= 24?" },
+          a: {
+            plain: "Once 24+ users are active, the factory floor is already busy. Adding extra guessed words—some of which get rejected—clogs the math units and slows everyone down.",
+            tech: "At B >= 24, B * (K + 1) verification tokens push arithmetic intensity past the compute ridge point; rejected draft FLOPs and draft-head overhead become pure latency tax, dropping speedup below 1.0x."
+          }
+        },
+        {
+          q: { plain: "What should a smart serving engine do when traffic crosses that cliff?", tech: "How should an inference autopilot manage speculative decoding across load?" },
+          a: {
+            plain: "Automatically switch guessing off the moment live batch size crosses 24, and switch it right back on when traffic dips—giving low-traffic speed without peak-hour slowdowns.",
+            tech: "Dynamically gate EAGLE-3 per iteration: enable tree speculation at low concurrency (B < 24) for 2.1x–2.8x TTFT/ITL gains, and auto-bypass at B >= 24 to protect peak throughput."
+          }
+        }
+      ],
+      quiz: {
+        question: {
+          plain: "Your serving cluster runs EAGLE-3 guessing-ahead. At 4 users it doubles speed, but during the morning rush at 36 users latency gets worse than turning guessing off. Why?",
+          tech: "Why does EAGLE-3 degrade throughput and latency when concurrent batch size rises to 36?"
+        },
+        options: [
+          {
+            plain: "Because at 36 users the math floor is already full, so checking extra guessed words (and discarding wrong ones) creates compute congestion.",
+            tech: "At B = 36, verifying B*(K+1) draft tokens crosses the compute roofline, turning rejected speculative work into direct FLOP contention."
+          },
+          {
+            plain: "Because NVFP4 stops working whenever more than 24 users connect.",
+            tech: "NVFP4 block scaling is hardware-disabled above batch size 24."
+          },
+          {
+            plain: "Because the helper model forgets English grammar under high load.",
+            tech: "Draft acceptance rate drops to zero as a function of concurrency."
+          }
+        ],
+        correct: 0,
+        explanation: {
+          plain: "Correct. Guessing ahead only pays off when there are spare math lanes to check guesses for free. Past ~24 users, the autopilot must disable speculation.",
+          tech: "Correct. Speculative decoding trades spare FLOPs for HBM bandwidth; once batching saturates compute (~B >= 24), speculation overhead becomes net-negative."
+        }
+      }
+    },
+    {
+      id: 4,
+      short: { plain: "AI Chip Code & Gates", tech: "28h Kernels & Gates" },
+      kicker: { plain: "MODULE 05 · AUTOMATED KERNEL PIPELINE", tech: "MODULE 05 · 28-HOUR AI KERNEL SYNTHESIS & CANARY SAFETY GATES" },
+      title: {
+        plain: "When AI Writes Chip Code (28-Hour Kernels & Safety Gates)",
+        tech: "Autonomous Kernel Synthesis, Formal Math Equivalence & 5% Canary Drift Abort"
+      },
+      lead: {
+        plain: "Writing hand-tuned code for a brand-new AI chip used to take an expert team 6 months. Today, AI agents read the chip manual and synthesize fast kernels in ~28 hours—but speed without automated safety gates can silently break answer quality.",
+        tech: "LLM-driven kernel synthesis compresses new-silicon bringup from months to ~28 hours via hardware-manual ingestion and autotuning, guarded by numerical equivalence proofs and a 5% canary KL-divergence circuit breaker."
+      },
+      whys: [
+        {
+          q: { plain: "Why did porting AI models to a new chip used to take half a year?", tech: "Why has kernel engineering historically been the primary moat for incumbent silicon?" },
+          a: {
+            plain: "Every chip has its own memory layout, tile sizes, and secret shortcuts. Human engineers had to hand-write thousands of fragile low-level math routines for each new chip and model.",
+            tech: "Peak utilization requires hand-scheduled warp/tile layouts, async TMA copies, and fused epilogues tailored to each ISA—a multi-quarter CUDA/Triton/MLIR engineering bottleneck."
+          }
+        },
+        {
+          q: { plain: "How can an AI system write those kernels in 28 hours instead of 6 months?", tech: "How does automated kernel synthesis compress bringup to ~28 hours?" },
+          a: {
+            plain: "It reads the chip's hardware manual, generates hundreds of candidate code layouts, benchmarks each one on real silicon in a tight loop, and keeps only the fastest correct versions.",
+            tech: "Evolutionary/agentic codegen parses ISA/memory specs, emits candidate Triton/PTX/tile-IR kernels, profiles hardware counters in closed-loop autotuning, and converges in ~28 hours."
+          }
+        },
+        {
+          q: { plain: "Why isn't passing a basic unit test enough before shipping to all users?", tech: "Why do unit tests miss subtle quantization or accumulation drift?" },
+          a: {
+            plain: "A tiny rounding difference that looks harmless on one random matrix can snowball across 80 transformer layers and quietly turn sharp reasoning into subtle nonsense.",
+            tech: "Fused FP4/FP8 kernels can pass loose allclose tolerances on synthetic tensors while introducing systematic rounding bias that compounds across deep residual streams."
+          }
+        },
+        {
+          q: { plain: "What does the 5% Canary test lane actually measure?", tech: "What signals trigger an automatic abort at the 5% Canary gate?" },
+          a: {
+            plain: "It sends 5% of live traffic through the new chip code while comparing word probabilities against the trusted reference. If the answer distribution drifts even slightly, it trips the breaker.",
+            tech: "The 5% canary monitors token-level KL-divergence, logit max-abs error, and tail-latency p99 against a shadow reference; exceeding KL > 0.015 triggers instant rollback."
+          }
+        },
+        {
+          q: { plain: "Why does fast, safe kernel synthesis reshape the whole chip market?", tech: "How does 28-hour verified kernel synthesis erode software lock-in?" },
+          a: {
+            plain: "When moving a model to a challenger chip takes a weekend with mathematical safety guarantees instead of a year of manual porting, hardware buyers can finally switch on price and watts.",
+            tech: "Lowering switching cost from 6 engineer-months to 28 automated, canary-verified hours commoditizes single-vendor kernel libraries and enables multi-silicon fleets."
+          }
+        }
+      ],
+      quiz: {
+        question: {
+          plain: "An AI-written kernel is 35% faster and passes basic shape checks, but during the 5% Canary rollout it shows subtle rounding drift across 80 layers. What must the pipeline do?",
+          tech: "A newly synthesized NVFP4 kernel beats baseline throughput by 35% but spikes token KL-divergence during the 5% Canary stage. What is the required gate action?"
+        },
+        options: [
+          {
+            plain: "Promote it to 100% of the fleet anyway because 35% faster saves money.",
+            tech: "Promote to 100% fleet to capture the throughput gain and patch rounding later."
+          },
+          {
+            plain: "Automatically abort the rollout at 5%, revert traffic to the verified kernel, and feed the drift trace back to synthesis.",
+            tech: "Trip the canary circuit breaker, roll back the 5% slice to the golden kernel, and log the failing layer trace for re-synthesis."
+          },
+          {
+            plain: "Turn off the monitoring gate so the alarm stops firing.",
+            tech: "Relax the KL-divergence threshold to allow the faster kernel through."
+          }
+        ],
+        correct: 1,
+        explanation: {
+          plain: "Correct. Speed never overrides silent quality corruption. The 5% Canary gate aborts automatically before 95% of users ever see a degraded answer.",
+          tech: "Correct. Automated rollback at the 5% canary isolates silent quantization drift and closes the loop back to kernel synthesis with zero fleet-wide blast radius."
+        }
+      }
+    },
+    {
+      id: 5,
+      short: { plain: "2026 Industry Map", tech: "Neutral Autopilot" },
+      kicker: { plain: "MODULE 06 · COMPETITIVE SIGNAL BOARD", tech: "MODULE 06 · 2026 SILICON CHALLENGERS, ACQUIRED COMPILERS & WHITE SPACE" },
+      title: {
+        plain: "The Big Picture (2026 Industry Map & Neutral Autopilot)",
+        tech: "2026 Inference Landscape: Silicon Fragmentation, Stack Consolidation & The Neutral Autopilot"
+      },
+      lead: {
+        plain: "Seven serious chip challengers now compete on watts and memory speed—yet nearly every independent compiler startup has been bought by a chip vendor. That leaves one wide-open seat on the board: a truly neutral autopilot.",
+        tech: "Hardware innovation is fragmenting across SRAM, wafer-scale, and transformer ASICs while NVIDIA and Qualcomm absorbed independent compiler layers (CentML, Deci, OctoAI, Run:ai, Groq, HF; Modular -> Qualcomm), leaving the hardware-neutral control plane unoccupied."
+      },
+      whys: [
+        {
+          q: { plain: "Why are so many new AI chip makers emerging right now?", tech: "Why are 7+ specialized silicon challengers viable in 2026?" },
+          a: {
+            plain: "Because general-purpose GPUs carry baggage from graphics and training. Chips built purely for inference—using on-chip SRAM, wafer-scale fabric, or fixed transformer blocks—cut power and cost dramatically.",
+            tech: "Inference workloads have predictable operator graphs and memory walls; specialized silicon (d-Matrix, Etched, Cerebras, Positron, MatX, SambaNova, Tenstorrent) optimizes directly for SRAM bandwidth and watts/token."
+          }
+        },
+        {
+          q: { plain: "Why did NVIDIA and Qualcomm buy up almost every independent compiler and serving startup?", tech: "What strategic motive drove the Modular, CentML, Deci, OctoAI, Run:ai, Groq, and HF acquisitions?" },
+          a: {
+            plain: "If a neutral software layer lets customers move effortlessly between chips, chip margins shrink. Buying the software teams pulls developers back into a single vendor's walled garden.",
+            tech: "Vertical consolidation of compilers, schedulers, and model hubs protects silicon gross margins by tying orchestration, quantization, and kernel libraries to proprietary hardware."
+          }
+        },
+        {
+          q: { plain: "Why can't a chip maker's own software be a truly neutral autopilot?", tech: "Why do vendor-owned stacks fail as multi-silicon control planes?" },
+          a: {
+            plain: "A chip vendor's software will never route your traffic away from its own chips onto a rival's cheaper SRAM or ASIC pool—even when that rival is 3x cheaper for your workload.",
+            tech: "Vendor-controlled orchestration has a structural incentive conflict: it optimizes utilization of its own silicon rather than global cost-per-token across heterogeneous fleets."
+          }
+        },
+        {
+          q: { plain: "What does an unoccupied 'Neutral Autopilot' actually do?", tech: "What are the core responsibilities of a hardware-neutral inference autopilot?" },
+          a: {
+            plain: "It sits above all chips: synthesizing verified kernels in 28 hours, splitting memory from math across mixed pools, caching scratchpads smartly, and flipping guessing-ahead on or off at Batch 24.",
+            tech: "It unifies automated kernel synthesis, AFD/P-D placement, tiered KV-Cache routing, batch-aware EAGLE-3 gating, and canary quality verification across NVIDIA and challenger silicon alike."
+          }
+        },
+        {
+          q: { plain: "Who wins when the Neutral Autopilot seat is filled?", tech: "How does a neutral control plane change enterprise inference economics?" },
+          a: {
+            plain: "Every AI builder and every challenger chip maker wins: builders pay the lowest cost per token with zero lock-in, and challenger chips gain instant enterprise adoption without rebuilding the whole software stack.",
+            tech: "Enterprises achieve 40–70% TCO reduction via live arbitrage across HBM GPUs and SRAM/ASIC pools, while challenger silicon gains turnkey production reach."
+          }
+        }
+      ],
+      quiz: {
+        question: {
+          plain: "With seven strong challenger chip makers on one side and major compiler startups acquired by NVIDIA and Qualcomm on the other, what is the biggest unoccupied opportunity in 2026?",
+          tech: "Given silicon fragmentation and vendor consolidation of compiler stacks, where is the structural white space in the 2026 inference stack?"
+        },
+        options: [
+          {
+            plain: "Building another single-vendor compiler locked to one brand of GPU.",
+            tech: "Launching another proprietary single-vendor CUDA wrapper."
+          },
+          {
+            plain: "A hardware-neutral autopilot that routes, compiles, caches, and verifies workloads across any mix of GPUs and challenger chips.",
+            tech: "A hardware-agnostic inference control plane combining automated kernel synthesis, disaggregation, KV tiering, and canary verification across heterogeneous silicon."
+          },
+          {
+            plain: "Removing all KV-Caching so every prompt starts from zero.",
+            tech: "Eliminating prefix caching to simplify cluster routing."
+          }
+        ],
+        correct: 1,
+        explanation: {
+          plain: "Correct. Because chip vendors acquired the independent compilers, the neutral control plane that lets enterprises mix-and-match the best silicon per workload is the open strategic seat.",
+          tech: "Correct. Vendor consolidation left the multi-silicon control plane unoccupied—making a neutral autopilot the highest-leverage layer in the 2026 stack."
+        }
+      }
+    }
+  ];
+
+  const M6_PLAYERS = {
+    "d-matrix": {
+      cat: "Silicon Challenger",
+      name: "d-Matrix",
+      tag: "In-Memory Compute",
+      plain: "Puts digital compute right next to SRAM on chiplets to crush the memory wall for mid-sized and MoE models.",
+      tech: "Corsair-class DIMC (Digital In-Memory Compute) chiplet architecture delivering high SRAM bandwidth/watt for decode FFN/MoE tiers.",
+      lockin: "Needs automated kernel bringup & disaggregation routing to slot cleanly alongside HBM GPUs."
+    },
+    "etched": {
+      cat: "Silicon Challenger",
+      name: "Etched (Sohu)",
+      tag: "Transformer ASIC",
+      plain: "Hardwires the transformer math structure directly into silicon, trading generality for massive single-architecture speed.",
+      tech: "Fixed-function Transformer ASIC (Sohu) dedicating >90% of die area to matmul arrays for extreme token throughput.",
+      lockin: "High speed on standard transformers, but requires a neutral router to handle non-transformer or shifting workloads."
+    },
+    "cerebras": {
+      cat: "Silicon Challenger",
+      name: "Cerebras",
+      tag: "Wafer-Scale SRAM",
+      plain: "Turns an entire dinner-plate silicon wafer into one giant chip with 44 GB of on-chip SRAM—eliminating off-chip memory waits.",
+      tech: "WSE-3 wafer-scale engine with 44 GB on-wafer SRAM and 21 PB/s internal bandwidth, achieving >2,000 tok/s single-stream decode.",
+      lockin: "Unmatched single-stream speed; needs neutral orchestration to pair with cheaper HBM pools for long-context KV storage."
+    },
+    "positron": {
+      cat: "Silicon Challenger",
+      name: "Positron",
+      tag: "Bandwidth-First FPGA/ASIC",
+      plain: "Built specifically around memory bandwidth utilization so inference chips actually use >90% of their memory road.",
+      tech: "Memory-bandwidth-optimized inference appliances targeting >90% HBM utilization and 3x+ perf/watt over general GPUs.",
+      lockin: "Benefits directly from neutral P/D routing and 28-hour automated kernel onboarding."
+    },
+    "matx": {
+      cat: "Silicon Challenger",
+      name: "MatX",
+      tag: "LLM-Native Systolic",
+      plain: "Designed by ex-TPU architects around dense matrix engines and split SRAM/HBM tiers for frontier LLMs.",
+      tech: "High-density systolic LLM accelerator optimizing both prefill FLOPs and low-latency decode weight streaming.",
+      lockin: "Requires turnkey compiler and serving integration to win enterprise fleets."
+    },
+    "sambanova": {
+      cat: "Silicon Challenger",
+      name: "SambaNova",
+      tag: "3-Tier RDU",
+      plain: "Uses a three-tier memory design (on-chip SRAM, HBM, and huge host RAM) so hundreds of models can swap in milliseconds.",
+      tech: "Reconfigurable Dataflow Unit (SN40L) with tiered SRAM + HBM + terabyte DDR for rapid multi-model serving.",
+      lockin: "Strong hardware tiering, but proprietary RDU stack limits cross-vendor portability."
+    },
+    "tenstorrent": {
+      cat: "Silicon Challenger",
+      name: "Tenstorrent",
+      tag: "RISC-V Mesh",
+      plain: "Open RISC-V chiplet tiles wired in a mesh, aiming to break proprietary GPU pricing with open hardware blueprints.",
+      tech: "Blackhole/Wormhole RISC-V Tensix mesh with Ethernet-native scale-out and open software ethos.",
+      lockin: "Open ISA makes it an ideal target for automated AI kernel synthesis."
+    },
+    "modular": {
+      cat: "Acquired Stack",
+      name: "Modular → Qualcomm",
+      tag: "Compiler Acquired",
+      plain: "Built Mojo and MAX to unify AI hardware, then aligned under Qualcomm's silicon umbrella—no longer an independent referee.",
+      tech: "MAX/Mojo compiler stack folded into Qualcomm ecosystem, shifting incentives toward Qualcomm accelerators and edge/cloud silicon.",
+      lockin: "Vendor-aligned compiler: prioritizes parent silicon roadmap over neutral cross-vendor arbitrage."
+    },
+    "nv-stack": {
+      cat: "Acquired Stack",
+      name: "CentML / Deci / OctoAI / Run:ai / Groq / HF → NVIDIA",
+      tag: "NVIDIA Consolidation",
+      plain: "Compiler optimizers, model compressors, cluster schedulers, fast LPU silicon, and model distribution hubs pulled into NVIDIA's orbit.",
+      tech: "Vertical consolidation spanning compilation (CentML), NAS/quantization (Deci), serving (OctoAI), GPU orchestration (Run:ai), deterministic LPU IP (Groq), and ecosystem hub alignment (HF).",
+      lockin: "Reinforces CUDA/Blackwell lock-in; structurally cannot route workloads off NVIDIA onto rival silicon."
+    },
+    "neutral": {
+      cat: "Unoccupied White Space",
+      name: "Neutral Autopilot (Open Seat)",
+      tag: "Hardware-Agnostic Control Plane",
+      plain: "The missing referee: reads any chip manual to synthesize safe kernels in 28 hours, splits memory from math across mixed chips, manages KV shelves, and gates guessing-ahead at Batch 24.",
+      tech: "Vendor-neutral inference operating system combining 28h verified kernel synthesis, heterogeneous AFD/P-D placement, tiered KV-Cache routing, batch-aware EAGLE-3 gating, and 5% canary KL circuit breakers.",
+      lockin: "ZERO silicon lock-in. Optimizes strictly for lowest $/token and p99 latency across NVIDIA + every challenger."
+    }
+  };
+
+  /* -------------------- RENDERING -------------------- */
+
+  function renderTopbar() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.setAttribute("data-mode", state.mode);
+    document.getElementById("btnPlain").classList.toggle("active", state.mode === "plain");
+    document.getElementById("btnTech").classList.toggle("active", state.mode === "tech");
+    document.getElementById("btnTheme").textContent = state.theme === "dark" ? "Cream Paper" : "Dark Espresso";
+
+    const count = state.mastered.length;
+    document.getElementById("progressText").textContent = count + " of 6 modules mastered";
+    const pipRow = document.getElementById("pipRow");
+    pipRow.innerHTML = MODULES.map((m, idx) => {
+      const cls = ["pip"];
+      if (state.mastered.includes(idx)) cls.push("mastered");
+      if (idx === state.activeModule) cls.push("active-pip");
+      return '<span class="' + cls.join(" ") + '"></span>';
+    }).join("");
+  }
+
+  function renderModuleTabs() {
+    const strip = document.getElementById("moduleStrip");
+    strip.innerHTML = MODULES.map((m, idx) => {
+      const isActive = idx === state.activeModule;
+      const isMastered = state.mastered.includes(idx);
+      const cls = ["mod-tab"];
+      if (isActive) cls.push("active");
+      if (isMastered) cls.push("mastered");
+      return (
+        '<button type="button" class="' + cls.join(" ") + '" data-mod="' + idx + '">' +
+          '<div class="mod-tab-head"><span>MOD 0' + (idx + 1) + '</span><span class="mod-key">' + (idx + 1) + '</span></div>' +
+          '<div class="mod-tab-title">' + escapeHtml(t(m.short)) + '</div>' +
+          '<div class="mod-status-stamp">' + (isMastered ? "■ MASTERED" : "◌ OPEN") + '</div>' +
+        '</button>'
+      );
+    }).join("");
+
+    strip.querySelectorAll(".mod-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeModule = Number(btn.getAttribute("data-mod"));
+        renderAll();
+      });
+    });
+  }
+
+  function renderHeader() {
+    const mod = MODULES[state.activeModule];
+    const isMastered = state.mastered.includes(state.activeModule);
+    document.getElementById("modKicker").textContent = t(mod.kicker);
+    document.getElementById("modTitle").textContent = t(mod.title);
+    document.getElementById("modLead").textContent = t(mod.lead);
+    const seal = document.getElementById("modSeal");
+    seal.textContent = isMastered ? "■ MASTERED" : "◌ UNMASTERED";
+    seal.classList.toggle("mastered", isMastered);
+
+    document.getElementById("btnPrev").disabled = state.activeModule === 0;
+    document.getElementById("btnNext").disabled = state.activeModule === MODULES.length - 1;
+  }
+
+  function renderWhys() {
+    const mod = MODULES[state.activeModule];
+    const list = document.getElementById("whysList");
+    const openMap = state.openWhys[state.activeModule] || { 0: true };
+    state.openWhys[state.activeModule] = openMap;
+
+    const allOpen = mod.whys.every((_, i) => !!openMap[i]);
+    document.getElementById("btnToggleAllWhys").textContent = allOpen ? "Collapse all" : "Expand all 5";
+
+    list.innerHTML = mod.whys.map((w, idx) => {
+      const isOpen = !!openMap[idx];
+      return (
+        '<div class="why-item' + (isOpen ? ' open' : '') + '">' +
+          '<button type="button" class="why-trigger" data-why="' + idx + '">' +
+            '<span class="why-left">' +
+              '<span class="why-num">WHY ' + (idx + 1) + '</span>' +
+              '<span class="why-q">' + escapeHtml(t(w.q)) + '</span>' +
+            '</span>' +
+            '<span class="why-chevron">' + (isOpen ? '−' : '+') + '</span>' +
+          '</button>' +
+          '<div class="why-body">' + escapeHtml(t(w.a)) + '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    list.querySelectorAll(".why-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-why"));
+        openMap[i] = !openMap[i];
+        renderWhys();
+      });
+    });
+  }
+
+  function renderQuiz() {
+    const mod = MODULES[state.activeModule];
+    const q = mod.quiz;
+    const isMastered = state.mastered.includes(state.activeModule);
+    const selected = state.quizSelection[state.activeModule];
+
+    const box = document.getElementById("quizBox");
+    box.classList.toggle("mastered", isMastered);
+    document.getElementById("quizKicker").textContent = isMastered
+      ? "■ SELF-CHECK PASSED · MODULE MASTERED"
+      : "SELF-CHECK · ANSWER TO MASTER THIS MODULE";
+    document.getElementById("quizQuestion").textContent = t(q.question);
+
+    const letters = ["A", "B", "C", "D"];
+    const opts = document.getElementById("quizOptions");
+    opts.innerHTML = q.options.map((opt, idx) => {
+      const cls = ["quiz-opt"];
+      if (selected === idx) {
+        cls.push(idx === q.correct ? "correct" : "wrong");
+      } else if (isMastered && idx === q.correct) {
+        cls.push("correct");
+      }
+      return (
+        '<button type="button" class="' + cls.join(" ") + '" data-opt="' + idx + '">' +
+          '<span class="opt-letter">' + letters[idx] + '.</span>' +
+          '<span>' + escapeHtml(t(opt)) + '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    const fb = document.getElementById("quizFeedback");
+    if (selected !== undefined) {
+      const right = selected === q.correct;
+      fb.className = "quiz-feedback show" + (right ? "" : " err");
+      fb.textContent = right
+        ? t(q.explanation)
+        : (state.mode === "tech"
+            ? "Not quite — inspect the interactive diagram and 5-Whys above, then try another option."
+            : "Not quite — check the interactive model above and try again.");
+    } else if (isMastered) {
+      fb.className = "quiz-feedback show";
+      fb.textContent = t(q.explanation);
+    } else {
+      fb.className = "quiz-feedback";
+      fb.textContent = "";
+    }
+
+    opts.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-opt"));
+        state.quizSelection[state.activeModule] = idx;
+        if (idx === q.correct && !state.mastered.includes(state.activeModule)) {
+          state.mastered.push(state.activeModule);
+          saveMastered();
+        }
+        renderTopbar();
+        renderModuleTabs();
+        renderHeader();
+        renderQuiz();
+      });
+    });
+  }
+
+  /* -------------------- MODULE INTERACTIVE STAGES -------------------- */
+
+  function renderStage() {
+    const box = document.getElementById("stageBox");
+    if (state.activeModule === 0) renderStage1(box);
+    else if (state.activeModule === 1) renderStage2(box);
+    else if (state.activeModule === 2) renderStage3(box);
+    else if (state.activeModule === 3) renderStage4(box);
+    else if (state.activeModule === 4) renderStage5(box);
+    else renderStage6(box);
+  }
+
+  /* MODULE 1: 2.5D Isometric Memory Wall */
+  function renderStage1(box) {
+    const b = state.m1Batch;
+    // H100-like ridge point ~295 FLOP/byte; decode intensity ~ 2 * B
+    const intensity = b * 2;
+    const utilPct = Math.min(96, Math.round((intensity / 295) * 100));
+    const idlePct = 100 - utilPct;
+    const activeLanes = Math.max(2, Math.round((utilPct / 100) * 100));
+    const roadLabel = state.mode === "tech" ? "HBM3e BUS (3.35 TB/s)" : "1-LANE SUPPLY ROAD (HBM)";
+    const factoryLabel = state.mode === "tech" ? "TENSOR CORE ARRAY (989 TFLOPS FP8)" : "100-LANE MATH FACTORY FLOOR";
+
+    // Build 10x10 isometric tile grid for the 100-lane factory floor
+    let tiles = "";
+    for (let r = 0; r < 10; r++) {
+      for (let c = 0; c < 10; c++) {
+        const idx = r * 10 + c;
+        const busy = idx < activeLanes;
+        const cx = 490 + (c - r) * 15;
+        const cy = 96 + (c + r) * 8.2;
+        const pts = `${cx},${cy - 6} ${cx + 13},${cy} ${cx},${cy + 6} ${cx - 13},${cy}`;
+        const fill = busy ? "var(--rust)" : "var(--sand-deep)";
+        const stroke = busy ? "var(--coffee)" : "var(--rule-strong)";
+        tiles += `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="0.9" />`;
+      }
+    }
+
+    box.innerHTML = `
+      <div class="stage-bar">
+        <span class="stage-label">${state.mode === "tech" ? "2.5D ISOMETRIC ROOFLINE MODEL · HBM3e VS. TENSOR CORES" : "2.5D ISOMETRIC VIEW · 1-LANE HIGHWAY VS. 100-LANE FACTORY"}</span>
+        <div class="controls-row">
+          <div class="slider-group">
+            <label for="m1Slider">${state.mode === "tech" ? "Batch Size (B):" : "Concurrent Users:"} <strong>${b}</strong></label>
+            <input id="m1Slider" type="range" min="1" max="160" value="${b}" />
+          </div>
+          <button type="button" class="btn-desk ${b === 1 ? 'active' : ''}" data-b="1">1 User</button>
+          <button type="button" class="btn-desk ${b === 32 ? 'active' : ''}" data-b="32">32 Users</button>
+          <button type="button" class="btn-desk ${b === 148 ? 'active' : ''}" data-b="148">148 Users</button>
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 740 290" role="img" aria-label="Isometric comparison of 1-lane memory highway feeding 100-lane math factory">
+          <!-- Left: HBM Warehouse Isometric Block -->
+          <polygon points="110,92 195,134 110,176 25,134" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="25,134 110,176 110,234 25,192" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="195,134 110,176 110,234 195,192" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
+          <!-- Stack lines on HBM -->
+          <line x1="25" y1="154" x2="110" y2="196" stroke="var(--rule-strong)" stroke-width="1"/>
+          <line x1="25" y1="173" x2="110" y2="215" stroke="var(--rule-strong)" stroke-width="1"/>
+          <line x1="110" y1="196" x2="195" y2="154" stroke="var(--rule-strong)" stroke-width="1"/>
+          <line x1="110" y1="215" x2="195" y2="173" stroke="var(--rule-strong)" stroke-width="1"/>
+          <text x="110" y="72" text-anchor="middle" class="svg-label">${state.mode === "tech" ? "HBM3e STACK (80 GB)" : "MODEL WAREHOUSE"}</text>
+          <text x="110" y="138" text-anchor="middle" class="svg-sub">70B–400B</text>
+          <text x="110" y="152" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "Weights" : "Numbers"}</text>
+
+          <!-- Middle: 1-Lane Narrow Highway -->
+          <polygon points="195,156 335,156 335,176 195,176" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.5"/>
+          <line x1="202" y1="166" x2="328" y2="166" stroke="var(--rust)" stroke-width="3" class="pulse-dash"/>
+          <polygon points="325,159 338,166 325,173" fill="var(--rust)"/>
+          <text x="265" y="142" text-anchor="middle" class="svg-rust">${roadLabel}</text>
+          <text x="265" y="195" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "100% BW Saturated" : "Single-file delivery"}</text>
+
+          <!-- Right: 100-Lane Isometric Factory Floor Base -->
+          <polygon points="490,80 655,163 490,246 325,163" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.8"/>
+          <polygon points="325,163 490,246 490,262 325,179" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
+          <polygon points="655,163 490,246 490,262 655,179" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.4"/>
+          ${tiles}
+          <text x="490" y="42" text-anchor="middle" class="svg-label">${factoryLabel}</text>
+          <text x="490" y="58" text-anchor="middle" class="svg-rust">${activeLanes} of 100 lanes working · ${idlePct}% waiting</text>
+        </svg>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-cell ${utilPct < 20 ? 'alert' : ''}">
+          <div class="metric-k">${state.mode === "tech" ? "Tensor Core Utilization" : "Factory Floor Busy"}</div>
+          <div class="metric-v">${utilPct}%</div>
+          <div class="metric-note">${utilPct < 20 ? "Severe memory-wall starvation" : utilPct < 75 ? "Still memory-bound; scaling up" : "Near compute roofline"}</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">${state.mode === "tech" ? "Arithmetic Intensity" : "Math Per Trip"}</div>
+          <div class="metric-v">${intensity} FLOP/B</div>
+          <div class="metric-note">${state.mode === "tech" ? "H100 ridge point ~295 FLOP/B" : "Needs ~295 ops/byte to fill floor"}</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">${state.mode === "tech" ? "Bottleneck Regime" : "What Slows It Down"}</div>
+          <div class="metric-v">${intensity < 295 ? (state.mode === "tech" ? "HBM-BOUND" : "ROAD-BOUND") : (state.mode === "tech" ? "COMPUTE-BOUND" : "FACTORY-FULL")}</div>
+          <div class="metric-note">${intensity < 295 ? "Road delivers weights slower than math" : "Math lanes finally saturated"}</div>
+        </div>
+      </div>
+    `;
+
+    box.querySelector("#m1Slider").addEventListener("input", (e) => {
+      state.m1Batch = Number(e.target.value);
+      renderStage1(box);
+    });
+    box.querySelectorAll("[data-b]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.m1Batch = Number(btn.getAttribute("data-b"));
+        renderStage1(box);
+      });
+    });
+  }
+
+  /* MODULE 2: 2.5D Isometric Cutaway — 2x H100 + 24x Corsair SRAM */
+  function renderStage2(box) {
+    const profiles = {
+      chat: {
+        label: { plain: "Interactive Chat (2K)", tech: "Short Chat (2K ctx, B=16)" },
+        h100Load: 28,
+        sramLoad: 82,
+        tpot: "9.4 ms",
+        costDelta: "−58% $/tok",
+        flowNote: { plain: "Tiny notes, fast FFN thinking", tech: "Low KV pressure · SRAM FFN dominant" }
+      },
+      agent: {
+        label: { plain: "128K Coding Agent", tech: "128K Agent (Long KV, B=8)" },
+        h100Load: 91,
+        sramLoad: 54,
+        tpot: "16.2 ms",
+        costDelta: "−47% $/tok",
+        flowNote: { plain: "Heavy conversation look-back on 2x H100", tech: "KV Attention saturates 2x H100 HBM pool" }
+      },
+      batch: {
+        label: { plain: "Overnight Batch", tech: "Offline Batch (4K ctx, B=128)" },
+        h100Load: 46,
+        sramLoad: 96,
+        tpot: "21.0 ms",
+        costDelta: "−66% $/tok",
+        flowNote: { plain: "All 24 SRAM chips firing at full tilt", tech: "24x SRAM FFN pool saturated at peak tok/W" }
+      }
+    };
+    const p = profiles[state.m2Workload];
+
+    // Draw 24 isometric Corsair SRAM mini-blocks (6 cols x 4 rows)
+    let sramBlocks = "";
+    const activeCount = Math.round((p.sramLoad / 100) * 24);
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 6; c++) {
+        const idx = r * 6 + c;
+        const on = idx < activeCount;
+        const bx = 465 + (c - r) * 24;
+        const by = 92 + (c + r) * 13;
+        const fillTop = on ? "var(--rust)" : "var(--sand-deep)";
+        const fillSide = on ? "var(--coffee)" : "var(--sand)";
+        sramBlocks += `
+          <polygon points="${bx},${by - 9} ${bx + 18},${by} ${bx},${by + 9} ${bx - 18},${by}" fill="${fillTop}" stroke="var(--coffee)" stroke-width="1"/>
+          <polygon points="${bx - 18},${by} ${bx},${by + 9} ${bx},${by + 19} ${bx - 18},${by + 10}" fill="${fillSide}" stroke="var(--coffee)" stroke-width="0.9"/>
+          <polygon points="${bx + 18},${by} ${bx},${by + 9} ${bx},${by + 19} ${bx + 18},${by + 10}" fill="var(--paper)" stroke="var(--coffee)" stroke-width="0.9"/>
+        `;
+      }
+    }
+
+    const h100Fill = p.h100Load > 80 ? "var(--rust)" : "var(--ochre)";
+
+    box.innerHTML = `
+      <div class="stage-bar">
+        <span class="stage-label">${state.mode === "tech" ? "2.5D CUTAWAY · 2x H100 ATTENTION POOL + 24x CORSAIR SRAM FFN POOL" : "2.5D CUTAWAY · 2 MEMORY CHIPS (H100) + 24 MATH CHIPS (CORSAIR SRAM)"}</span>
+        <div class="controls-row">
+          <button type="button" class="btn-desk ${state.m2Workload === 'chat' ? 'active' : ''}" data-w="chat">Chat</button>
+          <button type="button" class="btn-desk ${state.m2Workload === 'agent' ? 'active' : ''}" data-w="agent">128K Agent</button>
+          <button type="button" class="btn-desk ${state.m2Workload === 'batch' ? 'active' : ''}" data-w="batch">Batch</button>
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 740 295" role="img" aria-label="2.5D isometric cutaway showing 2x H100 Memory Attention pool connected to 24x Corsair SRAM Math FFN pool">
+          <!-- Left Platform: 2x H100 Memory / Attention -->
+          <polygon points="140,76 260,136 140,196 20,136" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="20,136 140,196 140,214 20,154" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
+          <polygon points="260,136 140,196 140,214 260,154" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.4"/>
+          <!-- H100 #1 -->
+          <polygon points="105,100 155,125 105,150 55,125" fill="${h100Fill}" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="55,125 105,150 105,168 55,143" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.1"/>
+          <polygon points="155,125 105,150 105,168 155,143" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.1"/>
+          <!-- H100 #2 -->
+          <polygon points="175,122 225,147 175,172 125,147" fill="${h100Fill}" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="125,147 175,172 175,190 125,165" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.1"/>
+          <polygon points="225,147 175,172 175,190 225,165" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.1"/>
+
+          <text x="140" y="42" text-anchor="middle" class="svg-label">2x H100 · ${state.mode === "tech" ? "ATTENTION / KV HBM" : "MEMORY / LOOK-BACK"}</text>
+          <text x="140" y="58" text-anchor="middle" class="svg-rust">Load: ${p.h100Load}% · 160 GB HBM3</text>
+
+          <!-- Interconnect Bridge (Tiny Hidden-State Activations) -->
+          <path d="M 248 148 Q 315 112 375 148" fill="none" stroke="var(--rust)" stroke-width="2.5" class="pulse-dash"/>
+          <path d="M 375 166 Q 315 202 248 166" fill="none" stroke="var(--coffee)" stroke-width="2.2" class="pulse-dash"/>
+          <text x="312" y="116" text-anchor="middle" class="svg-label">${state.mode === "tech" ? "Hidden Activations" : "Tiny Summaries"}</text>
+          <text x="312" y="210" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "KB-scale RDMA" : "Few KB per word"}</text>
+
+          <!-- Right Platform: 24x Corsair SRAM Math / FFN -->
+          <polygon points="535,68 710,156 535,244 360,156" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="360,156 535,244 535,260 360,172" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
+          <polygon points="710,156 535,244 535,260 710,172" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.4"/>
+          ${sramBlocks}
+
+          <text x="535" y="34" text-anchor="middle" class="svg-label">24x CORSAIR SRAM · ${state.mode === "tech" ? "FFN / MoE WEIGHTS" : "THINKING / MATH POOL"}</text>
+          <text x="535" y="50" text-anchor="middle" class="svg-rust">Load: ${p.sramLoad}% · ${activeCount}/24 units active</text>
+        </svg>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-k">Workload Mode</div>
+          <div class="metric-v">${t(p.label)}</div>
+          <div class="metric-note">${t(p.flowNote)}</div>
+        </div>
+        <div class="metric-cell ${p.h100Load > 85 ? 'alert' : ''}">
+          <div class="metric-k">${state.mode === "tech" ? "Attention Pool (2x H100)" : "Memory Pool Load"}</div>
+          <div class="metric-v">${p.h100Load}%</div>
+          <div class="metric-note">${p.h100Load > 85 ? "Scale H100 KV pool for 128K+" : "Healthy HBM headroom"}</div>
+        </div>
+        <div class="metric-cell ${p.sramLoad > 90 ? 'alert' : ''}">
+          <div class="metric-k">${state.mode === "tech" ? "FFN Pool (24x SRAM)" : "Math Pool Load"}</div>
+          <div class="metric-v">${p.sramLoad}%</div>
+          <div class="metric-note">Inter-token: ${p.tpot} · ${p.costDelta} vs. homogeneous GPUs</div>
+        </div>
+      </div>
+    `;
+
+    box.querySelectorAll("[data-w]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.m2Workload = btn.getAttribute("data-w");
+        renderStage2(box);
+      });
+    });
+  }
+
+  /* MODULE 3: 2.5D Isometric Tiered Memory Tower + Recompute-vs-Fetch Slider */
+  function renderStage3(box) {
+    const ctxK = state.m3ContextK;
+    const hit = state.m3HitRate;
+    const useMLA = state.m3UseMLA;
+
+    // Approximate KV size in GB for 70B-class model: ~0.32 MB/tok standard GQA, ~0.04 MB/tok MLA
+    const mbPerTok = useMLA ? 0.042 : 0.32;
+    const kvGB = +(ctxK * 1024 * mbPerTok / 1024).toFixed(2);
+    const cachedGB = +(kvGB * (hit / 100)).toFixed(2);
+
+    // Effective tier based on size & hit: HBM (<4 GB hot), CPU DRAM (<= 24 GB), NVMe (>24 GB)
+    const tier = cachedGB <= 4 ? "HBM" : cachedGB <= 24 ? "DRAM" : "NVME";
+    const tierBW = tier === "HBM" ? 3000 : tier === "DRAM" ? 55 : 10; // GB/s realistic effective
+    const fetchMs = Math.round((cachedGB / tierBW) * 1000) + (tier === "NVME" ? 18 : tier === "DRAM" ? 4 : 1);
+
+    // Prefill recompute time for the cached portion (~18 ms per 1K tokens on 1x H100 FP8)
+    const cachedTokensK = ctxK * (hit / 100);
+    const recomputeMs = Math.round(cachedTokensK * 14.5 + (cachedTokensK * cachedTokensK) * 0.045);
+
+    const winner = (hit < 15 || fetchMs >= recomputeMs) ? "RECOMPUTE" : "FETCH";
+    const savedMs = Math.abs(recomputeMs - fetchMs);
+
+    const hbmFill = tier === "HBM" ? "var(--rust)" : "var(--sand)";
+    const dramFill = tier === "DRAM" ? "var(--rust)" : "var(--sand)";
+    const nvmeFill = tier === "NVME" ? "var(--rust)" : "var(--sand)";
+
+    box.innerHTML = `
+      <div class="stage-bar">
+        <span class="stage-label">${state.mode === "tech" ? "2.5D TIERED KV TOWER · HBM -> CPU DRAM -> NVMe + RECOMPUTE CROSSOVER" : "2.5D MEMORY TOWER · FAST DESK -> RAM SHELF -> SSD ARCHIVE"}</span>
+        <div class="controls-row">
+          <div class="slider-group">
+            <label for="m3Ctx">${state.mode === "tech" ? "Context:" : "Chat Length:"} <strong>${ctxK}K</strong></label>
+            <input id="m3Ctx" type="range" min="4" max="128" step="4" value="${ctxK}" />
+          </div>
+          <div class="slider-group">
+            <label for="m3Hit">${state.mode === "tech" ? "Prefix Hit:" : "Shared Start:"} <strong>${hit}%</strong></label>
+            <input id="m3Hit" type="range" min="0" max="100" step="5" value="${hit}" />
+          </div>
+          <button type="button" class="btn-desk ${useMLA ? 'active' : ''}" id="btnMLA">${useMLA ? 'MLA On (−87% KV)' : 'Standard GQA'}</button>
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 740 290" role="img" aria-label="2.5D isometric tiered memory tower from HBM to CPU DRAM to NVMe">
+          <!-- Bottom Tier: NVMe Archive -->
+          <polygon points="210,188 335,232 210,276 85,232" fill="${nvmeFill}" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="85,232 210,276 210,286 85,242" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="335,232 210,276 210,286 335,242" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <text x="355" y="242" class="svg-label">TIER 3 · NVMe SSD (~10 GB/s)</text>
+          <text x="355" y="258" class="svg-sub">${state.mode === "tech" ? "Cold prefix archive · $0.08/GB" : "Cheap huge warehouse · slow cable"}</text>
+
+          <!-- Middle Tier: CPU DRAM -->
+          <polygon points="210,120 315,158 210,196 105,158" fill="${dramFill}" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="105,158 210,196 210,210 105,172" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="315,158 210,196 210,210 315,172" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <text x="355" y="168" class="svg-label">TIER 2 · CPU DRAM (~55 GB/s PCIe5)</text>
+          <text x="355" y="184" class="svg-sub">${state.mode === "tech" ? "Warm session pool · $4/GB" : "Mid-speed RAM shelf · warm chats"}</text>
+
+          <!-- Top Tier: On-GPU HBM -->
+          <polygon points="210,50 290,80 210,110 130,80" fill="${hbmFill}" stroke="var(--coffee)" stroke-width="1.8"/>
+          <polygon points="130,80 210,110 210,126 130,96" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="290,80 210,110 210,126 290,96" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <text x="355" y="84" class="svg-label">TIER 1 · GPU HBM (3,000+ GB/s)</text>
+          <text x="355" y="100" class="svg-sub">${state.mode === "tech" ? "Active decode KV · $350+/GB" : "Fastest desk space · tiny & pricey"}</text>
+
+          <!-- Vertical Transfer Spine -->
+          <line x1="210" y1="110" x2="210" y2="232" stroke="var(--rust)" stroke-width="2.5" class="pulse-dash"/>
+
+          <!-- Decision Stamp Box -->
+          <rect x="530" y="42" width="190" height="84" rx="3" fill="var(--paper)" stroke="var(--rust)" stroke-width="2"/>
+          <text x="625" y="64" text-anchor="middle" class="svg-sub">AUTOPILOT VERDICT</text>
+          <text x="625" y="88" text-anchor="middle" class="svg-rust" style="font-size:15px;">${winner === "FETCH" ? "FETCH FROM " + tier : "RECOMPUTE PREFILL"}</text>
+          <text x="625" y="109" text-anchor="middle" class="svg-sub">Saves ~${savedMs} ms</text>
+        </svg>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-k">${state.mode === "tech" ? "KV-Cache Footprint" : "Scratchpad Size"}</div>
+          <div class="metric-v">${kvGB} GB</div>
+          <div class="metric-note">${useMLA ? "MLA compressed (−87%)" : "Uncompressed GQA (toggle MLA!)"}</div>
+        </div>
+        <div class="metric-cell ${winner === 'FETCH' ? 'alert' : ''}">
+          <div class="metric-k">${state.mode === "tech" ? "Fetch Latency (" + tier + ")" : "Time to Pull Notes"}</div>
+          <div class="metric-v">${fetchMs} ms</div>
+          <div class="metric-note">${cachedGB} GB over ${tierBW} GB/s link</div>
+        </div>
+        <div class="metric-cell ${winner === 'RECOMPUTE' ? 'alert' : ''}">
+          <div class="metric-k">${state.mode === "tech" ? "Prefill Recompute Time" : "Time to Re-Read Text"}</div>
+          <div class="metric-v">${recomputeMs} ms</div>
+          <div class="metric-note">${winner === "FETCH" ? "Fetching beats re-reading" : "Re-reading beats slow fetch"}</div>
+        </div>
+      </div>
+    `;
+
+    box.querySelector("#m3Ctx").addEventListener("input", (e) => {
+      state.m3ContextK = Number(e.target.value);
+      renderStage3(box);
+    });
+    box.querySelector("#m3Hit").addEventListener("input", (e) => {
+      state.m3HitRate = Number(e.target.value);
+      renderStage3(box);
+    });
+    box.querySelector("#btnMLA").addEventListener("click", () => {
+      state.m3UseMLA = !state.m3UseMLA;
+      renderStage3(box);
+    });
+  }
+
+  /* MODULE 4: Batch-Size Speculation Cliff (Batch 1..64, auto-disable at Batch >= 24) */
+  function eagleSpeedup(b) {
+    // Realistic curve: ~2.65x at B=1, smoothly dropping through 1.0x at B=24, dipping to ~0.72x at B=64 if left on
+    if (b <= 24) {
+      return +(2.65 - 1.65 * Math.pow((b - 1) / 23, 1.15)).toFixed(2);
+    }
+    return +(1.0 - 0.28 * Math.min(1, (b - 24) / 40)).toFixed(2);
+  }
+
+  function renderStage4(box) {
+    const b = state.m4Batch;
+    const rawSpd = eagleSpeedup(b);
+    const bypassed = b >= 24;
+    const effectiveSpd = bypassed ? 1.0 : rawSpd;
+
+    // SVG plot coords: x in [70..690] for batch 1..64; y in [40..230] for speedup 2.8x..0.5x
+    const xOf = (batch) => 70 + ((batch - 1) / 63) * 620;
+    const yOf = (spd) => 230 - ((spd - 0.5) / 2.3) * 190;
+
+    let pathPts = [];
+    for (let i = 1; i <= 64; i++) {
+      pathPts.push((i === 1 ? "M" : "L") + xOf(i).toFixed(1) + "," + yOf(eagleSpeedup(i)).toFixed(1));
+    }
+    const cliffX = xOf(24).toFixed(1);
+    const oneY = yOf(1.0).toFixed(1);
+    const curX = xOf(b).toFixed(1);
+    const curY = yOf(rawSpd).toFixed(1);
+
+    box.innerHTML = `
+      <div class="stage-bar">
+        <span class="stage-label">${state.mode === "tech" ? "BATCH-SIZE SPECULATION CLIFF · NVFP4 + EAGLE-3 AUTO-BYPASS AT B >= 24" : "GUESSING-AHEAD CLIFF · AUTO-SWITCHES OFF AT 24+ USERS"}</span>
+        <div class="controls-row">
+          <div class="slider-group">
+            <label for="m4Slider">${state.mode === "tech" ? "Batch Size (B):" : "Active Users:"} <strong>${b}</strong></label>
+            <input id="m4Slider" type="range" min="1" max="64" value="${b}" />
+          </div>
+          <button type="button" class="btn-desk ${b === 1 ? 'active' : ''}" data-b4="1">B=1</button>
+          <button type="button" class="btn-desk ${b === 12 ? 'active' : ''}" data-b4="12">B=12</button>
+          <button type="button" class="btn-desk ${b === 24 ? 'active' : ''}" data-b4="24">B=24 (Cliff)</button>
+          <button type="button" class="btn-desk ${b === 48 ? 'active' : ''}" data-b4="48">B=48</button>
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 740 275" role="img" aria-label="Chart of EAGLE-3 speedup vs batch size showing collapse and auto-disable at batch 24">
+          <!-- Danger Zone Shading (B >= 24) -->
+          <rect x="${cliffX}" y="40" width="${(690 - cliffX).toFixed(1)}" height="190" fill="var(--rust-soft)" />
+          <!-- Axes -->
+          <line x1="70" y1="40" x2="70" y2="230" stroke="var(--coffee)" stroke-width="1.5"/>
+          <line x1="70" y1="230" x2="690" y2="230" stroke="var(--coffee)" stroke-width="1.5"/>
+          <!-- 1.0x Baseline -->
+          <line x1="70" y1="${oneY}" x2="690" y2="${oneY}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <text x="64" y="${Number(oneY) + 4}" text-anchor="end" class="svg-sub">1.0x</text>
+          <text x="64" y="${yOf(2.5).toFixed(1)}" text-anchor="end" class="svg-sub">2.5x</text>
+          <text x="64" y="${yOf(2.0).toFixed(1)}" text-anchor="end" class="svg-sub">2.0x</text>
+          <text x="64" y="${yOf(1.5).toFixed(1)}" text-anchor="end" class="svg-sub">1.5x</text>
+          <text x="64" y="${yOf(0.7).toFixed(1)}" text-anchor="end" class="svg-sub">0.7x</text>
+
+          <!-- Cliff Line at B = 24 -->
+          <line x1="${cliffX}" y1="36" x2="${cliffX}" y2="230" stroke="var(--rust)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="${Number(cliffX) + 8}" y="56" class="svg-rust">CLIFF: BATCH = 24</text>
+          <text x="${Number(cliffX) + 8}" y="72" class="svg-sub">${state.mode === "tech" ? "Auto-bypass EAGLE-3 (compute bound)" : "Auto-off: guessing slows everyone"}</text>
+
+          <!-- Speedup Curve -->
+          <path d="${pathPts.join(" ")}" fill="none" stroke="var(--coffee)" stroke-width="3"/>
+
+          <!-- Current Marker -->
+          <line x1="${curX}" y1="40" x2="${curX}" y2="230" stroke="var(--rust)" stroke-width="1" opacity="0.5"/>
+          <circle cx="${curX}" cy="${curY}" r="6.5" fill="${bypassed ? 'var(--rust)' : 'var(--coffee)'}" stroke="var(--card)" stroke-width="2"/>
+
+          <!-- X Labels -->
+          <text x="70" y="250" text-anchor="middle" class="svg-sub">1</text>
+          <text x="${xOf(12).toFixed(1)}" y="250" text-anchor="middle" class="svg-sub">12</text>
+          <text x="${cliffX}" y="250" text-anchor="middle" class="svg-rust">24</text>
+          <text x="${xOf(48).toFixed(1)}" y="250" text-anchor="middle" class="svg-sub">48</text>
+          <text x="690" y="250" text-anchor="middle" class="svg-sub">64</text>
+          <text x="380" y="268" text-anchor="middle" class="svg-label">${state.mode === "tech" ? "CONCURRENT BATCH SIZE (SEQUENCES)" : "CONCURRENT USERS"}</text>
+
+          <!-- Status Stamp -->
+          <rect x="490" y="92" width="186" height="58" rx="3" fill="var(--card)" stroke="${bypassed ? 'var(--rust)' : 'var(--coffee)'}" stroke-width="2"/>
+          <text x="583" y="114" text-anchor="middle" class="svg-sub">EAGLE-3 GATE</text>
+          <text x="583" y="135" text-anchor="middle" class="${bypassed ? 'svg-rust' : 'svg-label'}">${bypassed ? "AUTO-DISABLED (1.00x)" : "ACTIVE (" + rawSpd.toFixed(2) + "x)"}</text>
+        </svg>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-cell ${bypassed ? 'alert' : ''}">
+          <div class="metric-k">${state.mode === "tech" ? "EAGLE-3 Gate State" : "Guessing-Ahead Status"}</div>
+          <div class="metric-v">${bypassed ? "BYPASSED (B ≥ 24)" : "ACTIVE"}</div>
+          <div class="metric-note">${bypassed ? "Prevented " + Math.round((1 - rawSpd) * 100) + "% congestion penalty" : "Free spare math lanes verifying guesses"}</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">${state.mode === "tech" ? "Effective Speedup (NVFP4 + Gate)" : "Total Speed Multiplier"}</div>
+          <div class="metric-v">${(effectiveSpd * 1.9).toFixed(2)}x vs BF16</div>
+          <div class="metric-note">NVFP4 weight shrink (~1.9x) × EAGLE (${effectiveSpd.toFixed(2)}x)</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">${state.mode === "tech" ? "Ungated EAGLE-3 Speedup" : "If Left On Blindly"}</div>
+          <div class="metric-v">${rawSpd.toFixed(2)}x</div>
+          <div class="metric-note">${rawSpd < 1 ? "Slower than standard decode!" : "Net positive speedup"}</div>
+        </div>
+      </div>
+    `;
+
+    box.querySelector("#m4Slider").addEventListener("input", (e) => {
+      state.m4Batch = Number(e.target.value);
+      renderStage4(box);
+    });
+    box.querySelectorAll("[data-b4]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.m4Batch = Number(btn.getAttribute("data-b4"));
+        renderStage4(box);
+      });
+    });
+  }
+
+  /* MODULE 5: 2.5D Isometric Kernel Pipeline + Simulate Quantization Drift */
+  function renderStage5(box) {
+    const drift = state.m5Drift;
+    const stages = [
+      { id: 1, plain: "Chip Manual", tech: "ISA / Spec", sub: "0h" },
+      { id: 2, plain: "AI Synthesis", tech: "28h Codegen", sub: "28h" },
+      { id: 3, plain: "Math Check", tech: "Equiv. Proof", sub: "PASS" },
+      { id: 4, plain: "5% Canary", tech: "5% KL Gate", sub: drift ? "ABORT" : "PASS" },
+      { id: 5, plain: "100% Fleet", tech: "Prod Rollout", sub: drift ? "SHIELDED" : "LIVE" }
+    ];
+
+    let nodes = "";
+    stages.forEach((st, i) => {
+      const cx = 82 + i * 144;
+      const cy = 148;
+      let topFill = "var(--sand)";
+      let stroke = "var(--coffee)";
+      if (drift && st.id === 4) {
+        topFill = "var(--rust)";
+        stroke = "var(--rust)";
+      } else if (drift && st.id === 5) {
+        topFill = "var(--paper)";
+      } else if (!drift && st.id <= 5) {
+        topFill = st.id === 5 ? "var(--coffee)" : "var(--sand-deep)";
+      }
+      const textFill = (!drift && st.id === 5) || (drift && st.id === 4) ? "var(--card)" : "var(--ink)";
+
+      if (i > 0) {
+        const prevX = cx - 84;
+        const blocked = drift && st.id === 5;
+        nodes += `
+          <line x1="${prevX}" y1="${cy}" x2="${cx - 56}" y2="${cy}" stroke="${blocked ? 'var(--rust)' : 'var(--coffee)'}" stroke-width="2.2" ${blocked ? 'stroke-dasharray="3 4"' : 'class="pulse-dash"'}/>
+        `;
+      }
+
+      nodes += `
+        <polygon points="${cx},${cy - 34} ${cx + 54},${cy} ${cx},${cy + 34} ${cx - 54},${cy}" fill="${topFill}" stroke="${stroke}" stroke-width="1.7"/>
+        <polygon points="${cx - 54},${cy} ${cx},${cy + 34} ${cx},${cy + 48} ${cx - 54},${cy + 14}" fill="var(--sand-deep)" stroke="${stroke}" stroke-width="1.2"/>
+        <polygon points="${cx + 54},${cy} ${cx},${cy + 34} ${cx},${cy + 48} ${cx + 54},${cy + 14}" fill="var(--paper)" stroke="${stroke}" stroke-width="1.2"/>
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;fill:${textFill};">${state.mode === "tech" ? st.tech : st.plain}</text>
+        <text x="${cx}" y="${cy + 13}" text-anchor="middle" style="font-family:var(--font-mono);font-size:10px;fill:${textFill};opacity:0.9;">${st.sub}</text>
+      `;
+    });
+
+    const rollbackArc = drift
+      ? `<path d="M 514 110 Q 370 36 226 110" fill="none" stroke="var(--rust)" stroke-width="2.4" stroke-dasharray="6 4"/>
+         <polygon points="234,100 222,112 238,113" fill="var(--rust)"/>
+         <text x="370" y="54" text-anchor="middle" class="svg-rust">AUTO-ABORT AT 5% · ROLLBACK TO GOLDEN KERNEL & RE-SYNTHESIZE</text>`
+      : `<text x="370" y="54" text-anchor="middle" class="svg-label">CLEAN VERIFIED ROLLOUT · KL DIVERGENCE 0.002 &lt; 0.015 LIMIT</text>`;
+
+    box.innerHTML = `
+      <div class="stage-bar">
+        <span class="stage-label">${state.mode === "tech" ? "2.5D KERNEL SYNTHESIS & CANARY CIRCUIT BREAKER" : "2.5D PIPELINE · CHIP MANUAL TO SAFE FLEET ROLLOUT"}</span>
+        <div class="controls-row">
+          <button type="button" class="btn-desk rust-btn" id="btnSimDrift">Simulate Quantization Drift</button>
+          <button type="button" class="btn-desk ${!drift ? 'active' : ''}" id="btnResetPipe">Run Clean Rollout</button>
+        </div>
+      </div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 740 235" role="img" aria-label="2.5D isometric kernel synthesis pipeline with 5% canary drift abort">
+          ${rollbackArc}
+          ${nodes}
+        </svg>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-cell ${drift ? 'alert' : ''}">
+          <div class="metric-k">${state.mode === "tech" ? "Canary KL-Divergence" : "Answer Drift Score"}</div>
+          <div class="metric-v">${drift ? "0.048 (TRIPPED)" : "0.002 (SAFE)"}</div>
+          <div class="metric-note">Threshold: 0.015 max allowed drift</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">${state.mode === "tech" ? "100% Fleet Exposure" : "Users Affected"}</div>
+          <div class="metric-v">${drift ? "0% (SHIELDED)" : "100% VERIFIED"}</div>
+          <div class="metric-note">${drift ? "Blocked before reaching 95% fleet" : "All 5 gates cleared"}</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">${state.mode === "tech" ? "Kernel Bringup Time" : "Time to New Chip"}</div>
+          <div class="metric-v">28 Hours</div>
+          <div class="metric-note">vs. ~6 months manual kernel porting</div>
+        </div>
+      </div>
+    `;
+
+    box.querySelector("#btnSimDrift").addEventListener("click", () => {
+      state.m5Drift = true;
+      renderStage5(box);
+    });
+    box.querySelector("#btnResetPipe").addEventListener("click", () => {
+      state.m5Drift = false;
+      renderStage5(box);
+    });
+  }
+
+  /* MODULE 6: 2026 Industry Map & Neutral Autopilot */
+  function renderStage6(box) {
+    const challengers = ["d-matrix", "etched", "cerebras", "positron", "matx", "sambanova", "tenstorrent"];
+    const acquired = ["modular", "nv-stack"];
+    const sel = M6_PLAYERS[state.m6Selected] || M6_PLAYERS.neutral;
+
+    const chipBtn = (key) => {
+      const p = M6_PLAYERS[key];
+      const active = state.m6Selected === key;
+      return `
+        <button type="button" class="player-chip ${active ? 'selected' : ''}" data-p="${key}">
+          <div class="player-name">
+            <span>${escapeHtml(p.name)}</span>
+            <span class="player-tag">${escapeHtml(p.tag)}</span>
+          </div>
+          <div class="player-sub">${escapeHtml(state.mode === "tech" ? p.tech.slice(0, 74) + "…" : p.plain.slice(0, 74) + "…")}</div>
+        </button>
+      `;
+    };
+
+    box.innerHTML = `
+      <div class="stage-bar">
+        <span class="stage-label">${state.mode === "tech" ? "2026 COMPETITIVE SIGNAL BOARD · CLICK ANY NODE TO INSPECT LOCK-IN" : "2026 INDUSTRY BOARD · CLICK ANY BOX TO SEE WHO OWNS WHAT"}</span>
+        <div class="controls-row">
+          <button type="button" class="btn-desk ${state.m6Selected === 'neutral' ? 'active' : ''}" data-p="neutral">Inspect Open Seat</button>
+        </div>
+      </div>
+      <div class="map-grid">
+        <div class="map-col">
+          <div class="map-col-title">1. Silicon Challengers (7)</div>
+          ${challengers.map(chipBtn).join("")}
+        </div>
+        <div class="map-col">
+          <div class="map-col-title">2. Acquired Compilers & Stacks</div>
+          ${acquired.map(chipBtn).join("")}
+          <div style="margin-top:6px;padding:10px;border:1px dashed var(--rule-strong);border-radius:3px;background:var(--paper);font-size:12.5px;color:var(--muted);">
+            <strong>Consolidation Reality:</strong> Every major independent compiler and serving layer has been absorbed into a chip vendor's walled garden.
+          </div>
+        </div>
+        <div class="map-col whitespace-col">
+          <div class="map-col-title">3. Unoccupied White Space</div>
+          ${chipBtn("neutral")}
+          <div style="font-size:12.5px;color:var(--coffee);line-height:1.45;margin-top:4px;">
+            <strong>Why it stays open:</strong> Chip makers cannot build a neutral router that sends workloads away from their own silicon.
+          </div>
+        </div>
+      </div>
+      <div class="inspector-drawer">
+        <div class="module-kicker" style="margin-bottom:2px;">${escapeHtml(sel.cat)} · ${escapeHtml(sel.tag)}</div>
+        <h4 class="inspector-title">${escapeHtml(sel.name)}</h4>
+        <p style="margin:0 0 6px;font-size:14px;">${escapeHtml(state.mode === "tech" ? sel.tech : sel.plain)}</p>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--rust);"><strong>Strategic Note:</strong> ${escapeHtml(sel.lockin)}</div>
+      </div>
+    `;
+
+    box.querySelectorAll("[data-p]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.m6Selected = btn.getAttribute("data-p");
+        renderStage6(box);
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderAll() {
+    renderTopbar();
+    renderModuleTabs();
+    renderHeader();
+    renderStage();
+    renderWhys();
+    renderQuiz();
+  }
+
+  /* -------------------- GLOBAL EVENTS -------------------- */
+
+  document.getElementById("btnPlain").addEventListener("click", () => {
+    state.mode = "plain";
+    localStorage.setItem(STORAGE_KEY_MODE, "plain");
+    renderAll();
+  });
+
+  document.getElementById("btnTech").addEventListener("click", () => {
+    state.mode = "tech";
+    localStorage.setItem(STORAGE_KEY_MODE, "tech");
+    renderAll();
+  });
+
+  document.getElementById("btnTheme").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    localStorage.setItem(STORAGE_KEY_THEME, state.theme);
+    renderTopbar();
+  });
+
+  document.getElementById("btnToggleAllWhys").addEventListener("click", () => {
+    const mod = MODULES[state.activeModule];
+    const openMap = state.openWhys[state.activeModule] || {};
+    const allOpen = mod.whys.every((_, i) => !!openMap[i]);
+    const next = {};
+    mod.whys.forEach((_, i) => { next[i] = !allOpen; });
+    state.openWhys[state.activeModule] = next;
+    renderWhys();
+  });
+
+  document.getElementById("btnPrev").addEventListener("click", () => {
+    if (state.activeModule > 0) {
+      state.activeModule -= 1;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  document.getElementById("btnNext").addEventListener("click", () => {
+    if (state.activeModule < MODULES.length - 1) {
+      state.activeModule += 1;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" && e.target.type !== "range") return;
+    if (tag === "textarea" || tag === "select") return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key >= "1" && e.key <= "6") {
+      state.activeModule = Number(e.key) - 1;
+      renderAll();
+    }
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

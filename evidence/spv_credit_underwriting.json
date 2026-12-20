@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.spv_credit_underwriting.v1",
-  "generated_unix_ts": 1797794944,
+  "generated_unix_ts": 1797795591,
   "facility_terms": {
     "nodes": 32,
     "ltv": 0.65,
@@ -83,5 +83,5 @@
     "measured_on_silicon": false,
     "note": "Private-credit underwriting uses analytical SPV amortization grounded in 24-tick replay COGS; not a binding credit commitment."
   },
-  "underwriting_sha256": "3d8646311675be2ac989d5e2d8197893452f9de600f43e44a2f9fa058ba34bbe"
+  "underwriting_sha256": "c2aa6bc4d7462879dfc810d9b8f608baf8be568c4ef2b9d27e4846551f9bbe11"
 }

@@ -1,12 +1,12 @@
 {
   "schema": "inference_north_star.eastlink_diligence_dossier.v1",
-  "generated_unix_ts": 1797794938,
+  "generated_unix_ts": 1797795585,
   "replay_config": {
     "ticks": 24,
     "model_params_b": 120.0,
     "api_price_per_1m_usd": 0.6,
     "verified_kernel_roofline_pct": 95.4,
-    "verified_kernel_sha256": "d4fb44ceea38fecf9804020ee7b0b049a560e73b025b936622345076feb4b907"
+    "verified_kernel_sha256": "3aa33e5c6323906af3a25777220d1cee2b175f64b99d1b527d4ccf655f36cbca"
   },
   "sla_and_sovereignty": {
     "p99_ttft_monolithic_ms": 28852.3,
@@ -377,5 +377,5 @@
       "air_gapped_pinned": true
     }
   ],
-  "dossier_sha256": "a2ba4cbde379cc43650319bff6189fb36f8f57da4f1d0bfd27135c29d9d56e06"
+  "dossier_sha256": "4233cf23207a5ebb15c26e53bc0d484ddaafb6f7dbf421d467690bcf3dfe71f8"
 }
