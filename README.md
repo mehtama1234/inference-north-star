@@ -1,8 +1,18 @@
-# Inference North Star (`inference-north-star`)
+# Inference North Star (`inference-north-star`) — `v11.0.0`
 
-**Autonomous Heterogeneous AI Inference Fabric** — uniting Attention-FFN Disaggregation (d-Matrix), 28-hour AI-Synthesized Roofline Kernels (OpenAI + Etched), Autonomous Sovereign vLLM Routing (Inferact), GPU-SPV Private Credit Underwriting, Rack Thermal/Power Physics, Canary Rollouts, Chaos Failover, OpenAI SSE Streaming, Prometheus `/metrics`, and a 12-Tool Native MCP JSON-RPC 2.0 Server.
+**Autonomous Heterogeneous AI Inference Fabric** — uniting Attention-FFN Disaggregation (AFD), AI-Synthesized Roofline Kernels, Sovereign Multi-Region & Prefix-Affinity Routing, GPU-SPV Private Credit Underwriting, Rack Thermal/Power Physics, Autonomous SLO Self-Healing, Mooncake/LMCache KV-Tier Planning, OpenAI-Compatible SSE Streaming & Offline `/v1/batches`, HMAC-Signed Incident Webhooks, Prometheus `/metrics`, and a 23-Tool Native MCP JSON-RPC 2.0 Server.
 
-> **Epistemic Honesty Boundary:** `gateway_http_measured_locally: true`, `measured_on_silicon: false`. HTTP concurrency, SSE framing, and Prometheus reconciliation are measured live on localhost; underlying silicon FLOPs, SPV amortization, and Sense-to-Silicon `R3_SPICE_GATE` runs remain pre-silicon / analytical proofs requiring 4 specialist sign-offs prior to physical rack deployment.
+> **Epistemic Honesty Boundary:** `gateway_http_measured_locally: true`, `measured_on_silicon: false`. HTTP concurrency, SSE TTFT/ITL framing, RBAC/rate-limit enforcement, SHA-256 audit chains, SQLite WAL persistence, and Prometheus reconciliation are measured live on localhost; underlying silicon FLOPs, SPV amortization, offline batch cost discounts, and Sense-to-Silicon `R3_SPICE_GATE` runs remain pre-silicon / analytical proofs requiring specialist sign-offs prior to physical rack deployment.
+
+---
+
+## 3 Live Web UIs (`python server.py` on `:8765`)
+
+| Route | Interface | Capabilities |
+| :--- | :--- | :--- |
+| `GET /` | **4-Step Executive Explorer** | Interactive Attention-FFN Disaggregation explainer, stress-test console (`Plain words ↔ Technical codes`, Dark Mode, Print), Step 4 Customer Shadow Audit & Silicon Bring-Up Gate |
+| `GET /ops.html` | **Live Operations Cockpit** | Real-time SRE & operator control plane for tenant budgets, Thompson-Sampling bandit posteriors, upstream circuit-breaker health, audit-chain verification, and specialist sign-offs |
+| `GET /api-docs.html` | **Interactive OpenAPI 3.1 Playground** | Live browser explorer wired to `GET /openapi.json` (33+ documented paths) for executing requests against the control plane, OpenAI gateway, and MCP server |
 
 ---
 
@@ -17,43 +27,80 @@
 
 ---
 
-## Live Endpoints (`python server.py` on `:8765` · 17 Paths · 12 MCP Tools)
+## Zero-Dependency Client SDKs
 
-| Method & Path | Purpose |
+- **Python SDK (`north_star_sdk.py`)**: Pure Python 3.12 stdlib `NorthStarClient` driving `/v1/chat/completions` (JSON & SSE), `/api/health`, `/api/telemetry`, `/metrics`, kernel compilation, autonomous replays, SPV/rack/canary/chaos engines, and MCP JSON-RPC.
+- **Node.js ESM SDK (`sdk/north_star_client.mjs`)**: Zero-dependency Node.js 18+ ESM `NorthStarClient` built on global `fetch` with case-insensitive header access for the OpenAI gateway and control plane.
+
+```python
+from north_star_sdk import NorthStarClient
+
+client = NorthStarClient("http://127.0.0.1:8765")
+resp, headers = client.chat([{"role": "user", "content": "Hello"}], model="auto")
+```
+
+```javascript
+import { NorthStarClient } from "./sdk/north_star_client.mjs";
+
+const client = new NorthStarClient("http://127.0.0.1:8765");
+const { body, headers } = await client.chat([{ role: "user", content: "Hello" }], { model: "auto" });
+```
+
+---
+
+## Security, Compliance & Production Hardening (`v11.0.0`)
+
+- **Opt-In Bearer RBAC & Token-Bucket Rate Limiting (`security_middleware.py`)**: Per-tenant Bearer API key authentication (`NORTH_STAR_API_KEYS`) and token-bucket throttling (`NORTH_STAR_RATE_LIMIT_RPS`, `NORTH_STAR_RATE_LIMIT_BURST`) with `HTTP 401`/`429` + `Retry-After` and strict security headers.
+- **SHA-256 Hash-Chained Audit Trail**: Every HTTP response is logged into a tamper-evident SHA-256 hash chain verifiable live via `GET /api/audit-verify`.
+- **SQLite WAL Persistence (`state_store.py`)**: Durable write-ahead-logged storage for multi-tenant FinOps telemetry, bandit state, and specialist bring-up sign-offs (`/api/signoffs`).
+- **10-Control SOC2 / HIPAA / GDPR / NIST Compliance Auditor (`compliance_auditor.py`)**: Automated control verification and evidence pack export via `GET /api/compliance-audit`.
+- **Live SSE TTFT/ITL Benchmark Runner (`live_bench_runner.py`)**: Measures real localhost streaming Time-to-First-Token (TTFT), Inter-Token Latency (ITL), and throughput against `/v1/chat/completions`.
+- **Offline Batch Inference Queue (`/v1/batches`, `batch_queue.py`)**: OpenAI-compatible offline batch queue applying high-throughput compute-bound serving plans (`batch_size >= 32`), 50% off-peak batch discounts, and hard `air_gapped` on-prem sovereignty locks.
+- **HMAC-SHA256 Signed Incident Webhooks (`incident_notifier.py`)**: Constant-time `X-NorthStar-Signature` (`sha256=<hex>`) webhook dispatcher with automatic retries, JSONL dead-letter logging, and hard sovereignty enforcement blocking `air_gapped` incidents from leaving private/local URLs (`SovereignWebhookViolationError`).
+- **Multi-Upstream Circuit-Breaker Failover (`upstream_connector.py`)**: Live health checks and automatic failover across on-prem vLLM and AFD upstreams (`GET /api/upstreams`).
+
+---
+
+## Enterprise Deployments (`deploy/`)
+
+| Artifact | Path | What It Provides |
+| :--- | :--- | :--- |
+| **Docker Compose** | `deploy/docker-compose.yml` | Local multi-service container stack with persistent volumes and health checks |
+| **Enterprise Helm Chart** | `deploy/helm/inference-north-star/` | Production Kubernetes chart with Deployment, Service, HorizontalPodAutoscaler (`hpa.yaml`), and Air-Gapped `NetworkPolicy` (`networkpolicy.yaml`) |
+| **Air-Gapped Terraform IaC** | `deploy/terraform/` | Private VPC, KMS encryption keys, and strict zero-`0.0.0.0/0` egress security groups (`main.tf`, `variables.tf`, `outputs.tf`) |
+| **Observability Stack** | `deploy/monitoring/` | Pre-built Grafana dashboard (`grafana-dashboard.json`) and Prometheus alerting rules (`prometheus-alerts.yaml`) |
+| **Generated Deploy Pack** | `POST /api/deploy-pack` | Emits & validates `deploy/Dockerfile`, `deploy/k8s-deployment.yaml`, `deploy/prometheus-scrape.yaml`, and `deploy/fabric-policy.json` |
+
+---
+
+## Live API & Protocol Surface (`:8765` · 33+ OpenAPI Paths · 23 MCP Tools)
+
+| Category | Endpoints |
 | :--- | :--- |
-| `GET /` | 4-Step Interactive Visual Explainer & Stress-Test Console (`Plain words ↔ Technical codes`, Dark Mode, Print) |
-| `GET /api/health` | Live cross-repo connectivity & Sense-to-Silicon ledger summary |
-| `GET /api/presets` | Lists all 4 mixed-silicon presets (`gpt-oss-120b`, `kimi-k3-mla`, `gpt-oss-20b`, `s2s-32b-chiplet`) |
-| `GET /api/telemetry` | Live multi-tenant FinOps ledger & Online Thompson-Sampling silicon bandit posteriors |
-| `GET /api/federation` | Deep-Tech Meta-Hub (`:8300`) federation descriptor |
-| `GET /openapi.json` | Full OpenAPI 3.1.0 specification |
-| `GET /metrics` | Prometheus exposition format metrics (`north_star_requests_total`, `north_star_bandit_ewma_tok_s`, etc.) |
-| `POST /api/simulate` | Live AFD vs. 8× H100 roofline & spillover simulation with failure modes (`kv`, `bus`, `drift`) |
-| `POST /api/compile` | AFD layer partitioner + real FP32-vs-FP8 numerical verification + SHA-256 receipt |
-| `POST /api/replay` | 24-tick autonomous traffic replay & Eastlink CapEx underwriting + SHA-256 diligence dossier |
-| `POST /api/spv` | 32-node Senior Secured GPU-SPV Private Credit underwriting + -50% API price stress test |
-| `POST /api/rack` | 4-node rack power (16.72 kW air-cooled vs. 28.8 kW liquid), PUE OPEX, Tokens/Watt & 38°C stress |
-| `POST /api/canary` | Staged `5% → 25% → 100%` shadow/canary kernel promotion (auto-aborts at `5%` on drift) |
-| `POST /api/chaos` | Hardware fault drills (`sram_card_drop`, `h100_ecc_fault`, `interconnect_partition`) with 0 air-gapped leaks |
-| `POST /api/deploy-pack` | Generates & validates `deploy/` (`Dockerfile`, `k8s-deployment.yaml`, `prometheus-scrape.yaml`, `fabric-policy.json`) |
-| `POST /api/load-bench` | Runs live concurrent multi-threaded HTTP load benchmark & Prometheus counter reconciliation |
-| `POST /v1/chat/completions` | OpenAI-compatible disaggregated gateway (`model: "auto"`, `stream: true` SSE, `HTTP 429` budget cap) |
-| `POST /mcp` | Native MCP JSON-RPC 2.0 server exposing **12 live tools** (also supports `python mcp_server.py` stdio) |
+| **Web UIs & Specs** | `GET /`, `GET /ops.html`, `GET /api-docs.html`, `GET /openapi.json`, `GET /api/federation`, `GET /metrics` |
+| **Health, Security & Hardware** | `GET /api/health`, `GET /api/audit-verify`, `GET /api/compliance-audit`, `GET /api/hardware-probe`, `GET /api/upstreams`, `GET/POST /api/signoffs` |
+| **OpenAI Gateway & Batch** | `POST /v1/chat/completions` (`model: "auto"`, `stream: true` SSE, `HTTP 429` budget cap), Offline `/v1/batches` (`batch_queue.py`) |
+| **Routing, KV & Precision** | `POST /api/simulate`, `POST /api/compile`, `POST /api/fleet-route`, `POST /api/prefix-route`, `POST /api/kv-tier`, `POST /api/precision-plan` |
+| **Reliability, Ops & Bench** | `POST /api/canary`, `POST /api/chaos`, `POST /api/slo-heal`, `POST /api/load-bench`, `POST /api/eval-harness`, `POST /api/shadow-audit`, `POST /api/bringup-gate` |
+| **FinOps, Physics & GTM** | `GET /api/presets`, `GET /api/telemetry`, `POST /api/replay`, `POST /api/spv`, `POST /api/rack`, `POST /api/pilot-kit`, `POST /api/deploy-pack` |
+| **Native MCP Server** | `POST /mcp` (JSON-RPC 2.0 HTTP) & `python mcp_server.py` (stdio) exposing **23 live tools** |
 
 ---
 
 ## Quickstart
 
 ```powershell
-# 1. One-command master verification (seals all engines, 7+ invariants & live HTTP load bench)
+# 1. One-command master verification (seals all engines, invariants & live HTTP load bench)
 python north_star_cli.py verify-all
 
-# 2. Generate printable Eastlink Capital Executive One-Pager
-python export_executive_brief.py
+# 2. Run the 6-Act Live Demo Showcase
+python demo_showcase.py
 
-# 3. Run full end-to-end test suite (44 tests)
+# 3. Run the full pytest suite
 python -m pytest -v
 
-# 4. Launch live console, OpenAI SSE gateway, Prometheus /metrics, and 12-tool MCP server
+# 4. Launch all 3 Web UIs, OpenAI SSE gateway, Prometheus /metrics, and 23-tool MCP server
 python server.py
 ```
+
+See [CHANGELOG.md](CHANGELOG.md) for the complete release history from `v1.0.0` through `v11.0.0`.

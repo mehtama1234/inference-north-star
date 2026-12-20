@@ -18,6 +18,7 @@ from pathlib import Path
 
 from afd_compiler import TARGET_PRESETS, compile_and_verify
 from autonomous_loop import run_autonomous_replay
+from batch_queue import GLOBAL_BATCH_QUEUE
 from bridge_engine import get_ecosystem_health, run_unified_simulation
 from canary_engine import run_canary_rollout
 from chaos_failover import run_chaos_drill
@@ -28,6 +29,7 @@ from federation_contract import build_federation_descriptor, build_openapi_spec
 from fleet_federator import build_default_fleet
 from gateway_proxy import format_sse_stream, handle_chat_completion
 from hardware_probe import probe_host_hardware
+from incident_notifier import SovereignWebhookViolationError, dispatch_incident_webhook
 from kv_tier_planner import plan_kv_tiering
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
@@ -172,6 +174,17 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
         if path == "/api/compliance-audit":
             self._send_json(run_compliance_audit(write_artifacts=False))
             return
+        if path == "/v1/batches":
+            self._send_json({"object": "list", "data": GLOBAL_BATCH_QUEUE.list_batches()})
+            return
+        if path.startswith("/v1/batches/"):
+            batch_id = path.split("/v1/batches/", 1)[1]
+            batch = GLOBAL_BATCH_QUEUE.get_batch(batch_id)
+            if batch is None:
+                self._send_json({"error": "BATCH_NOT_FOUND"}, status=HTTPStatus.NOT_FOUND)
+                return
+            self._send_json(batch)
+            return
         if path == "/api/federation":
             self._send_json(build_federation_descriptor(write_disk=False))
             return
@@ -227,6 +240,8 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             "/api/slo-heal",
             "/api/kv-tier",
             "/api/prefix-route",
+            "/api/notify-incident",
+            "/v1/batches",
             "/v1/chat/completions",
             "/mcp",
         ):
@@ -236,6 +251,28 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
                 req = json.loads(body.decode("utf-8"))
                 if path == "/mcp":
                     self._send_json(handle_mcp_request(req))
+                    return
+                if path == "/v1/batches":
+                    batch_obj = GLOBAL_BATCH_QUEUE.submit_batch(
+                        tenant_id=str(req.get("tenant_id", tenant_id)),
+                        model=str(req.get("model", "gpt-oss-120b")),
+                        requests=req.get("requests") or [],
+                        sovereign_tier=str(req.get("sovereign_tier", "global")),
+                    )
+                    self._send_json(batch_obj)
+                    return
+                if path == "/api/notify-incident":
+                    try:
+                        notif = dispatch_incident_webhook(
+                            webhook_url=str(req.get("webhook_url", "")),
+                            incident=req.get("incident") or {"type": "test"},
+                            secret=str(req.get("secret", "north-star-webhook-secret")),
+                            sovereign_tier=str(req.get("sovereign_tier", "global")),
+                            max_retries=int(req.get("max_retries", 1)),
+                        )
+                        self._send_json(notif)
+                    except SovereignWebhookViolationError as exc:
+                        self._send_json({"error": "SOVEREIGN_WEBHOOK_VIOLATION", "detail": str(exc)}, status=HTTPStatus.FORBIDDEN)
                     return
                 if path == "/api/prefix-route":
                     routed_p = PREFIX_ROUTER.route_prefix(

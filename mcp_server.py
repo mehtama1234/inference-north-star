@@ -20,6 +20,7 @@ from typing import Any
 
 from afd_compiler import compile_and_verify
 from autonomous_loop import run_autonomous_replay
+from batch_queue import GLOBAL_BATCH_QUEUE
 from bridge_engine import get_ecosystem_health, run_unified_simulation
 from canary_engine import run_canary_rollout
 from chaos_failover import run_chaos_drill
@@ -281,6 +282,19 @@ TOOLS_SPEC: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "north_star_submit_batch",
+        "description": "Submit an OpenAI-compatible offline batch job (50% off-peak discount, automatic COMPUTE_BOUND_BATCH_CUTOFF, air_gapped lock).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tenant_id": {"type": "string", "default": "mcp-batch-tenant"},
+                "model": {"type": "string", "default": "gpt-oss-120b"},
+                "sovereign_tier": {"type": "string", "default": "global"},
+                "requests": {"type": "array"},
+            },
+        },
+    },
 ]
 
 
@@ -408,6 +422,14 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
         return build_default_prefix_router().route_prefix(
             prefix_text=str(args.get("prefix_text", "system: autonomous agent")),
             prompt_tokens=int(args.get("prompt_tokens", 8192)),
+            sovereign_tier=str(args.get("sovereign_tier", "global")),
+        )
+    if name == "north_star_submit_batch":
+        reqs = args.get("requests") or [{"prompt_tokens": 2048, "completion_tokens": 512}]
+        return GLOBAL_BATCH_QUEUE.submit_batch(
+            tenant_id=str(args.get("tenant_id", "mcp-batch-tenant")),
+            model=str(args.get("model", "gpt-oss-120b")),
+            requests=reqs,
             sovereign_tier=str(args.get("sovereign_tier", "global")),
         )
     raise ValueError(f"Unknown MCP tool: {name}")

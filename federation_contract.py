@@ -72,6 +72,11 @@ def build_openapi_spec(base_url: str = "http://127.0.0.1:8765") -> dict[str, Any
             "/api/slo-heal": {"post": {"summary": "Trigger autonomous SLO incident diagnosis & self-healing remediation"}},
             "/api/kv-tier": {"post": {"summary": "Plan multi-tier KV-cache placement (HBM, CPU DRAM, NVMe)"}},
             "/api/prefix-route": {"post": {"summary": "Stateful SHA-256 prefix-affinity routing preserving 90% warm prompt-cache discounts"}},
+            "/api/notify-incident": {"post": {"summary": "Dispatch HMAC-SHA256 signed incident webhook with air_gapped egress lock"}},
+            "/v1/batches": {
+                "get": {"summary": "List submitted OpenAI-compatible offline batch inference jobs"},
+                "post": {"summary": "Submit OpenAI-compatible offline batch job (50% off-peak discount)"},
+            },
             "/v1/chat/completions": {"post": {"summary": "OpenAI-compatible disaggregated gateway (stream=true SSE + model=auto)"}},
             "/mcp": {"post": {"summary": f"Native MCP JSON-RPC 2.0 endpoint ({len(TOOLS_SPEC)} live tools)"}},
         },
