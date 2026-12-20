@@ -1,0 +1,14 @@
+apiVersion: v2
+name: inference-north-star
+description: Enterprise Kubernetes Helm chart for Inference North Star — sovereign AI inference capacity, tokenomics, and TCO platform
+type: application
+version: 1.0.0
+appVersion: "9.0.0"
+keywords:
+  - ai-inference
+  - kubernetes
+  - air-gapped
+  - sovereignty
+  - gpu-capacity
+maintainers:
+  - name: Inference North Star Platform Team
