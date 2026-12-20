@@ -267,8 +267,8 @@ def _svg_economics_bar_chart(
   <rect x="230" y="90" width="{w_kw_mono}" height="14" rx="2" fill="#3a2e26"/>
   <text x="{238 + w_kw_mono}" y="101" font-family="Consolas, monospace" font-size="10.5" fill="#2b2622">{mono_kw} kW (needs liquid)</text>
   <rect x="230" y="108" width="{w_kw_mixed}" height="14" rx="2" fill="#9a4a22"/>
-  <text x="{238 + w_kw_mixed}" y="119" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">{afd_kw} kW (fits standard air)</text>
   <line x1="{x_air_limit}" y1="86" x2="{x_air_limit}" y2="127" stroke="#7f2a1d" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="{max(238 + w_kw_mixed, x_air_limit + 8)}" y="119" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">{afd_kw} kW (fits standard air)</text>
 
   <!-- Metric 3: Loan Safety Cushion under -50% Price Drop -->
   <text x="20" y="148" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#2b2622">Loan Safety Cushion (-50% Price)</text>
