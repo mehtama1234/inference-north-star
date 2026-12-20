@@ -24,6 +24,8 @@ from bridge_engine import get_ecosystem_health, run_unified_simulation
 from canary_engine import run_canary_rollout
 from chaos_failover import run_chaos_drill
 from deploy_manifest import generate_deploy_pack
+from eval_harness import run_partner_eval
+from fleet_federator import build_default_fleet
 from load_benchmark import run_concurrent_load_benchmark
 from north_star_cli import cmd_verify_bundle
 from rack_physics import audit_rack_physics
@@ -177,6 +179,28 @@ TOOLS_SPEC: list[dict[str, Any]] = [
         "description": "Evaluate physical hardware lab attestation against 5 strict qualification gates required to flip measured_on_silicon to true.",
         "inputSchema": {"type": "object", "properties": {}},
     },
+    {
+        "name": "north_star_fleet_route",
+        "description": "Route a request across multi-region clusters enforcing eu_sovereign GDPR and air_gapped on-prem residency invariants.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "sovereign_tier": {"type": "string", "default": "global"},
+                "prefer": {"type": "string", "default": "latency"},
+            },
+        },
+    },
+    {
+        "name": "north_star_run_eval",
+        "description": "Run the 12-task Partner Accuracy Eval Harness (Math, Code, Clinical, JSON Schema) enforcing <=1.0% accuracy delta and 100% JSON schema compliance.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "preset_key": {"type": "string", "default": "kimi-k3-mla"},
+                "inject_drift": {"type": "boolean", "default": False},
+            },
+        },
+    },
 ]
 
 
@@ -256,6 +280,17 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
         )
     if name == "north_star_eval_bringup_gate":
         return evaluate_silicon_bringup_gate(args, write_receipt=False)
+    if name == "north_star_fleet_route":
+        return build_default_fleet().route_request(
+            sovereign_tier=str(args.get("sovereign_tier", "global")),
+            prefer=str(args.get("prefer", "latency")),
+        )
+    if name == "north_star_run_eval":
+        return run_partner_eval(
+            preset_key=str(args.get("preset_key", "kimi-k3-mla")),
+            inject_drift=bool(args.get("inject_drift", False)),
+            write_receipt=False,
+        )
     raise ValueError(f"Unknown MCP tool: {name}")
 
 

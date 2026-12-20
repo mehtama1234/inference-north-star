@@ -21,7 +21,9 @@ from bridge_engine import get_ecosystem_health, run_unified_simulation
 from canary_engine import run_canary_rollout
 from chaos_failover import run_chaos_drill
 from deploy_manifest import generate_deploy_pack
+from eval_harness import run_partner_eval
 from federation_contract import build_federation_descriptor, build_openapi_spec
+from fleet_federator import build_default_fleet
 from gateway_proxy import format_sse_stream, handle_chat_completion
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
@@ -37,6 +39,7 @@ from upstream_connector import UpstreamPool, UpstreamTarget
 APP_DIR = Path(__file__).resolve().parent
 AUDIT_LOGGER = HashChainedAuditLogger()
 STATE_STORE = NorthStarStateStore()
+FLEET_ROUTER = build_default_fleet()
 UPSTREAM_POOL = UpstreamPool(
     targets=[
         UpstreamTarget("local-h100-vllm", "http://127.0.0.1:8000", "h100_gpu", is_on_prem=True),
@@ -139,6 +142,8 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             "/api/shadow-audit",
             "/api/bringup-gate",
             "/api/signoffs",
+            "/api/fleet-route",
+            "/api/eval-harness",
             "/v1/chat/completions",
             "/mcp",
         ):
@@ -148,6 +153,21 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
                 req = json.loads(body.decode("utf-8"))
                 if path == "/mcp":
                     self._send_json(handle_mcp_request(req))
+                    return
+                if path == "/api/fleet-route":
+                    routed = FLEET_ROUTER.route_request(
+                        sovereign_tier=str(req.get("sovereign_tier", "global")),
+                        prefer=str(req.get("prefer", "latency")),
+                    )
+                    self._send_json(routed)
+                    return
+                if path == "/api/eval-harness":
+                    ev = run_partner_eval(
+                        preset_key=str(req.get("preset_key", "kimi-k3-mla")),
+                        inject_drift=bool(req.get("inject_drift", False)),
+                        write_receipt=bool(req.get("write_receipt", False)),
+                    )
+                    self._send_json(ev)
                     return
                 if path == "/api/signoffs":
                     rec = STATE_STORE.record_specialist_signoff(
