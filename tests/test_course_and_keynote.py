@@ -59,6 +59,17 @@ def test_conference_keynote_has_16_slides_speaker_notes_and_zero_green() -> None
     assert "#f3ede2" in css and "#9a4a22" in css
 
 
+def test_zero_analogies_and_zero_cliches_across_all_course_deliverables() -> None:
+    banned = re.compile(
+        r"\b(warehouse|factory floor|supply road|highway|hallway|shelves|scratchpad|half of the brain|math desk|game-changer|unlocks massive|supercharge)\b",
+        re.IGNORECASE,
+    )
+    for path in (WHITEPAPER_MD, WHITEPAPER_HTML, COURSE_HTML, KEYNOTE_HTML):
+        text = path.read_text(encoding="utf-8")
+        match = banned.search(text)
+        assert match is None, f"Found banned analogy/cliche '{match.group(0)}' in {path.name}"
+
+
 def test_live_server_serves_course_whitepaper_and_keynote() -> None:
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), NorthStarHandler)
     port = httpd.server_address[1]
