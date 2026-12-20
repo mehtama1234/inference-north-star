@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import uuid
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -25,12 +26,23 @@ from gateway_proxy import format_sse_stream, handle_chat_completion
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
 from rack_physics import audit_rack_physics
+from security_middleware import SECURITY_HEADERS, HashChainedAuditLogger, verify_chain
 from shadow_audit import run_customer_shadow_audit
 from silicon_bringup_gate import evaluate_silicon_bringup_gate
 from spv_underwriter import underwrite_spv_facility
+from state_store import NorthStarStateStore
 from telemetry_bandit import GLOBAL_TELEMETRY, TenantBudgetExceededError
+from upstream_connector import UpstreamPool, UpstreamTarget
 
 APP_DIR = Path(__file__).resolve().parent
+AUDIT_LOGGER = HashChainedAuditLogger()
+STATE_STORE = NorthStarStateStore()
+UPSTREAM_POOL = UpstreamPool(
+    targets=[
+        UpstreamTarget("local-h100-vllm", "http://127.0.0.1:8000", "h100_gpu", is_on_prem=True),
+        UpstreamTarget("local-corsair-afd", "http://127.0.0.1:8001", "corsair_sram", is_on_prem=True),
+    ]
+)
 
 
 class NorthStarHandler(SimpleHTTPRequestHandler):
@@ -44,20 +56,43 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
         extra_headers: dict[str, str] | None = None,
     ) -> None:
         raw = json.dumps(payload, indent=2).encode("utf-8")
+        req_id = f"req-{uuid.uuid4().hex[:12]}"
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Request-ID", req_id)
+        for sk, sv in SECURITY_HEADERS.items():
+            self.send_header(sk, sv)
         if extra_headers:
             for k, v in extra_headers.items():
                 self.send_header(k, v)
         self.end_headers()
         self.wfile.write(raw)
+        try:
+            AUDIT_LOGGER.log(
+                request_id=req_id,
+                tenant_id=self.headers.get("X-Tenant-ID", "anonymous"),
+                method=self.command,
+                path=self.path.split("?")[0],
+                status=int(status),
+            )
+        except Exception:
+            pass
 
     def do_GET(self) -> None:
         path = self.path.split("?")[0]
         if path == "/api/health":
             self._send_json(get_ecosystem_health())
+            return
+        if path == "/api/audit-verify":
+            self._send_json(verify_chain(AUDIT_LOGGER.path))
+            return
+        if path == "/api/signoffs":
+            self._send_json({"signoffs": STATE_STORE.list_specialist_signoffs()})
+            return
+        if path == "/api/upstreams":
+            self._send_json({"upstreams": UPSTREAM_POOL.status()})
             return
         if path == "/api/federation":
             self._send_json(build_federation_descriptor(write_disk=False))
@@ -103,6 +138,7 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             "/api/chaos",
             "/api/shadow-audit",
             "/api/bringup-gate",
+            "/api/signoffs",
             "/v1/chat/completions",
             "/mcp",
         ):
@@ -112,6 +148,14 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
                 req = json.loads(body.decode("utf-8"))
                 if path == "/mcp":
                     self._send_json(handle_mcp_request(req))
+                    return
+                if path == "/api/signoffs":
+                    rec = STATE_STORE.record_specialist_signoff(
+                        role=str(req.get("role", "")),
+                        signer_name=str(req.get("signer_name", "")),
+                        notes=str(req.get("notes", "")),
+                    )
+                    self._send_json(rec)
                     return
                 if path == "/api/shadow-audit":
                     result = run_customer_shadow_audit(

@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.customer_shadow_audit.v1",
-  "generated_unix_ts": 1797734565,
+  "generated_unix_ts": 1797740152,
   "customer_name": "Cursor-Like-Pilot",
   "preset_key": "gpt-oss-120b",
   "requests_replayed": 20,
@@ -23,5 +23,5 @@
     "measured_on_silicon": false,
     "note": "Shadow audit replays customer token distributions against analytical AFD unit economics and verified numerical kernels."
   },
-  "audit_sha256": "34d105723ccbd22b4efc53da49f38af34a2b89971ed7ecdb7e0075aa9b296ee2"
+  "audit_sha256": "fb0c709920cad6bf4ebe0472bd0d649ba08a34a271fa22e601eaa5435f8bf251"
 }
