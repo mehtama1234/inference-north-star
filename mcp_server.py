@@ -23,9 +23,11 @@ from autonomous_loop import run_autonomous_replay
 from bridge_engine import get_ecosystem_health, run_unified_simulation
 from canary_engine import run_canary_rollout
 from chaos_failover import run_chaos_drill
+from compliance_auditor import run_compliance_audit
 from deploy_manifest import generate_deploy_pack
 from eval_harness import run_partner_eval
 from fleet_federator import build_default_fleet
+from hardware_probe import probe_host_hardware
 from kv_tier_planner import plan_kv_tiering
 from load_benchmark import run_concurrent_load_benchmark
 from north_star_cli import cmd_verify_bundle
@@ -256,6 +258,16 @@ TOOLS_SPEC: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "north_star_probe_hardware",
+        "description": "Probe local host CPU/OS and safely detect NVIDIA/AMD accelerators to recommend the optimal serving preset.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "north_star_run_compliance_audit",
+        "description": "Run the live 10-control SOC2 / HIPAA / GDPR / NIST AI RMF compliance audit across the North Star platform.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
 ]
 
 
@@ -375,6 +387,10 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
             prefix_hit_rate=float(args.get("prefix_hit_rate", 0.75)),
             tier=str(args.get("tier", "cpu_dram")),
         )
+    if name == "north_star_probe_hardware":
+        return probe_host_hardware(write_receipt=False)
+    if name == "north_star_run_compliance_audit":
+        return run_compliance_audit(write_artifacts=False)
     raise ValueError(f"Unknown MCP tool: {name}")
 
 

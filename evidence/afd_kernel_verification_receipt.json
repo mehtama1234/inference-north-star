@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.afd_kernel_receipt.v1",
-  "generated_unix_ts": 1797751296,
+  "generated_unix_ts": 1797754708,
   "preset_key": "s2s-32b-chiplet",
   "preset_label": "S2S-32B Multi-Chiplet (Sense-to-Silicon Pack 48/50 Target)",
   "epistemic_boundary": {
@@ -92,5 +92,5 @@
       "gate_status": "PASS"
     }
   ],
-  "receipt_sha256": "23045a398789bb66dcb6bedfe243162bee0c36eb39cf8ab103c07b5f98783471"
+  "receipt_sha256": "7e5c4cd581a48448016aecbcec061a22c7df38451483c50def6da5e1df8ca5b5"
 }

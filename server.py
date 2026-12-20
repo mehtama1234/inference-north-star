@@ -20,11 +20,13 @@ from autonomous_loop import run_autonomous_replay
 from bridge_engine import get_ecosystem_health, run_unified_simulation
 from canary_engine import run_canary_rollout
 from chaos_failover import run_chaos_drill
+from compliance_auditor import run_compliance_audit
 from deploy_manifest import generate_deploy_pack
 from eval_harness import run_partner_eval
 from federation_contract import build_federation_descriptor, build_openapi_spec
 from fleet_federator import build_default_fleet
 from gateway_proxy import format_sse_stream, handle_chat_completion
+from hardware_probe import probe_host_hardware
 from kv_tier_planner import plan_kv_tiering
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
@@ -100,6 +102,12 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             return
         if path == "/api/upstreams":
             self._send_json({"upstreams": UPSTREAM_POOL.status()})
+            return
+        if path == "/api/hardware-probe":
+            self._send_json(probe_host_hardware(write_receipt=False))
+            return
+        if path == "/api/compliance-audit":
+            self._send_json(run_compliance_audit(write_artifacts=False))
             return
         if path == "/api/federation":
             self._send_json(build_federation_descriptor(write_disk=False))

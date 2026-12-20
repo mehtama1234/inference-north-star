@@ -1,0 +1,178 @@
+{
+  "schema": "inference_north_star.compliance_evidence_pack.v1",
+  "generated_unix_ts": 1797754711,
+  "generated_iso_utc": "2026-12-20T08:18:31+00:00",
+  "frameworks": [
+    "SOC 2 Type II",
+    "HIPAA Security Rule",
+    "GDPR Chapter V",
+    "NIST AI RMF",
+    "FinOps Governance",
+    "Chaos & Continuity",
+    "Epistemic Integrity"
+  ],
+  "total_controls": 10,
+  "passed_controls": 10,
+  "failed_controls": 0,
+  "all_passed": true,
+  "overall_status": "ALL_CONTROLS_PASSED",
+  "controls": [
+    {
+      "control_id": "SOC2-CC6.1",
+      "framework": "SOC 2 Type II",
+      "title": "Logical Access & Bearer RBAC Enforcement",
+      "passed": true,
+      "status": "PASS",
+      "summary": "APIKeyAuth (require_auth=True) rejects missing/invalid tokens with HTTP 401, accepts valid Bearer tokens with HTTP 200, and denies unauthorized RBAC writes with HTTP 403.",
+      "evidence": {
+        "require_auth_enabled": true,
+        "missing_token_status": 401,
+        "invalid_token_status": 401,
+        "valid_token_status": 200,
+        "valid_identity": [
+          "tenant-soc2-audit",
+          "auditor"
+        ],
+        "auditor_write_status": 403
+      }
+    },
+    {
+      "control_id": "SOC2-CC6.7",
+      "framework": "SOC 2 Type II",
+      "title": "HTTP Transport & Browser Hardening Headers",
+      "passed": true,
+      "status": "PASS",
+      "summary": "SECURITY_HEADERS enforces X-Content-Type-Options=nosniff, X-Frame-Options=DENY, and Referrer-Policy=no-referrer.",
+      "evidence": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer"
+      }
+    },
+    {
+      "control_id": "SOC2-CC7.2",
+      "framework": "SOC 2 Type II",
+      "title": "Tamper-Evident SHA-256 Hash-Chained Audit Trail",
+      "passed": true,
+      "status": "PASS",
+      "summary": "HashChainedAuditLogger wrote a 3-entry SHA-256 chain verified intact by verify_chain, and single-field tampering on line 2 was immediately detected.",
+      "evidence": {
+        "verified_entries": 3,
+        "valid_chain": true,
+        "head_sha256_prefix": "0edc39d0537e4b30",
+        "tamper_detected": true,
+        "tampered_line_detected": 2
+      }
+    },
+    {
+      "control_id": "HIPAA-164.312",
+      "framework": "HIPAA Security Rule",
+      "title": "Air-Gapped PHI Egress Prevention",
+      "passed": true,
+      "status": "PASS",
+      "summary": "forward_chat_completion raised SovereignRouteViolationError prior to any socket call when an air_gapped request targeted a public cloud URL.",
+      "evidence": {
+        "target_url": "https://api.openai.com",
+        "sovereign_tier": "air_gapped",
+        "sovereign_route_violation_raised": true,
+        "error_message": "Sovereign route violation: air_gapped request cannot be forwarded to non-private upstream target 'public-cloud-egress-probe' (https://api.openai.com)."
+      }
+    },
+    {
+      "control_id": "GDPR-Art44",
+      "framework": "GDPR Chapter V",
+      "title": "EU Sovereign Data-Residency Routing & Fail-Closed Guard",
+      "passed": true,
+      "status": "PASS",
+      "summary": "eu_sovereign routed strictly to eu-central-gdpr-01 (EU); when EU clusters are unhealthy, routing fails closed rather than spilling outside the EU.",
+      "evidence": {
+        "selected_cluster_id": "eu-central-gdpr-01",
+        "region": "eu-central-1",
+        "jurisdiction": "EU",
+        "fail_closed_when_eu_down": true,
+        "fail_closed_code": "GDPR_FAIL_CLOSED_NO_EU_CLUSTER"
+      }
+    },
+    {
+      "control_id": "NIST-AI-RMF-1",
+      "framework": "NIST AI RMF (Measure)",
+      "title": "Partner Accuracy Parity & Quantization Drift Rejection",
+      "passed": true,
+      "status": "PASS",
+      "summary": "Clean candidate passed with 0.0% accuracy delta (<= 1.0%) and 100.0% JSON validity; injected drift (33.33% delta) was rejected (REJECTED_ACCURACY_REGRESSION).",
+      "evidence": {
+        "clean_accuracy_delta_pct": 0.0,
+        "clean_json_schema_pass_rate": 100.0,
+        "clean_eval_passed": true,
+        "drifted_accuracy_delta_pct": 33.33,
+        "drifted_eval_passed": false,
+        "drifted_action": "REJECTED_ACCURACY_REGRESSION"
+      }
+    },
+    {
+      "control_id": "NIST-AI-RMF-2",
+      "framework": "NIST AI RMF (Manage)",
+      "title": "Canary Rollout Automated 5% Drift Abort & Rollback",
+      "passed": true,
+      "status": "PASS",
+      "summary": "Canary rollout with injected drift halted immediately at 5% traffic (ABORTED_AND_ROLLED_BACK_AT_5_PCT) after 1 stage.",
+      "evidence": {
+        "final_decision": "ABORTED_AND_ROLLED_BACK_AT_5_PCT",
+        "aborted_at_pct": 5,
+        "stages_completed": 1,
+        "stage_1_cosine_similarity": 0.779646
+      }
+    },
+    {
+      "control_id": "FINOPS-01",
+      "framework": "FinOps Governance",
+      "title": "Hard Per-Tenant Spend Cap Enforcement",
+      "passed": true,
+      "status": "PASS",
+      "summary": "TelemetryAndBanditRuntime raised TenantBudgetExceededError when tenant spend ($1.25) exceeded the configured hard cap ($1.00).",
+      "evidence": {
+        "tenant_id": "tenant-finops-guard",
+        "recorded_cost_usd": 1.25,
+        "budget_cap_usd": 1.0,
+        "budget_exceeded_raised": true,
+        "error_message": "Tenant 'tenant-finops-guard' exceeded budget cap ($1.250000 >= $1.000000)."
+      }
+    },
+    {
+      "control_id": "RESILIENCE-01",
+      "framework": "Chaos & Continuity",
+      "title": "Interconnect Partition Fail-Closed Sovereignty Drill",
+      "passed": true,
+      "status": "PASS",
+      "summary": "Under interconnect_partition (MTTR 120.0 ms), air-gapped traffic executed FAIL_CLOSED_HTTP_503_ZERO_OFF_PREM_LEAK with 0 leaks.",
+      "evidence": {
+        "fault_injected": "interconnect_partition",
+        "mttr_ms": 120.0,
+        "global_recovery_action": "CLOUD_FAILOVER_100_PCT",
+        "air_gapped_recovery_action": "FAIL_CLOSED_HTTP_503_ZERO_OFF_PREM_LEAK",
+        "air_gapped_leaks": 0,
+        "sovereignty_preserved": true
+      }
+    },
+    {
+      "control_id": "EPISTEMIC-01",
+      "framework": "Epistemic Integrity",
+      "title": "Pre-Silicon Hardware Attestation Qualification Gate",
+      "passed": true,
+      "status": "PASS",
+      "summary": "evaluate_silicon_bringup_gate({}) strictly blocked pre-silicon promotion (status=BLOCKED_PRE_SILICON, measured_on_silicon=False, 4 specialist sign-offs required).",
+      "evidence": {
+        "status": "BLOCKED_PRE_SILICON",
+        "measured_on_silicon": false,
+        "qualified_for_measured_silicon": false,
+        "missing_specialist_count": 4
+      }
+    }
+  ],
+  "epistemic_boundary": {
+    "checked_in_simulation": true,
+    "measured_on_silicon": false,
+    "note": "All 10 security, sovereignty, FinOps, chaos failover, and epistemic controls were executed live against the control-plane modules; physical silicon attestation remains strictly blocked until all 4 specialist lab sign-offs pass."
+  },
+  "compliance_sha256": "6678d3a2b120d26ffe1a87eb838c01add844637b3625ea333d50d9af318c07dc"
+}

@@ -31,6 +31,34 @@
         "summary": "Deep-Tech Meta-Hub (:8300) federation descriptor"
       }
     },
+    "/api/audit-verify": {
+      "get": {
+        "summary": "Verify SHA-256 hash-chained HTTP audit log integrity"
+      }
+    },
+    "/api/signoffs": {
+      "get": {
+        "summary": "List persisted specialist sign-off records"
+      },
+      "post": {
+        "summary": "Record a specialist sign-off entry in persistent state store"
+      }
+    },
+    "/api/upstreams": {
+      "get": {
+        "summary": "Inspect live upstream inference target pool health & circuit-breaker status"
+      }
+    },
+    "/api/hardware-probe": {
+      "get": {
+        "summary": "Probe local host GPU/CPU/memory hardware capabilities"
+      }
+    },
+    "/api/compliance-audit": {
+      "get": {
+        "summary": "Run SOC2/sovereign compliance & epistemic boundary audit"
+      }
+    },
     "/openapi.json": {
       "get": {
         "summary": "OpenAPI 3.1.0 specification"
@@ -39,6 +67,11 @@
     "/metrics": {
       "get": {
         "summary": "Prometheus exposition format metrics"
+      }
+    },
+    "/ops.html": {
+      "get": {
+        "summary": "Live operator & SRE control plane dashboard"
       }
     },
     "/api/simulate": {
@@ -86,6 +119,46 @@
         "summary": "Run live concurrent HTTP load test & Prometheus reconciliation"
       }
     },
+    "/api/shadow-audit": {
+      "post": {
+        "summary": "Run customer shadow-traffic audit & savings estimation"
+      }
+    },
+    "/api/bringup-gate": {
+      "post": {
+        "summary": "Evaluate silicon bring-up readiness gate & sign-off criteria"
+      }
+    },
+    "/api/fleet-route": {
+      "post": {
+        "summary": "Route inference request across multi-region sovereign fleet"
+      }
+    },
+    "/api/eval-harness": {
+      "post": {
+        "summary": "Run partner model quality & drift evaluation harness"
+      }
+    },
+    "/api/pilot-kit": {
+      "post": {
+        "summary": "Generate customer pilot deployment kit & ROI dossier"
+      }
+    },
+    "/api/precision-plan": {
+      "post": {
+        "summary": "Optimize serving precision (FP8/BF16/INT4) & speculative decoding plan"
+      }
+    },
+    "/api/slo-heal": {
+      "post": {
+        "summary": "Trigger autonomous SLO incident diagnosis & self-healing remediation"
+      }
+    },
+    "/api/kv-tier": {
+      "post": {
+        "summary": "Plan multi-tier KV-cache placement (HBM, CPU DRAM, NVMe)"
+      }
+    },
     "/v1/chat/completions": {
       "post": {
         "summary": "OpenAI-compatible disaggregated gateway (stream=true SSE + model=auto)"
@@ -93,7 +166,7 @@
     },
     "/mcp": {
       "post": {
-        "summary": "Native MCP JSON-RPC 2.0 endpoint (12 live tools)"
+        "summary": "Native MCP JSON-RPC 2.0 endpoint (22 live tools)"
       }
     }
   }
