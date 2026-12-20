@@ -9,6 +9,7 @@ Serves:
 from __future__ import annotations
 
 import json
+import math
 import os
 import uuid
 from http import HTTPStatus
@@ -33,7 +34,13 @@ from mcp_server import handle_mcp_request
 from pilot_kit_generator import generate_customer_pilot_kit
 from precision_spec_planner import optimize_serving_plan
 from rack_physics import audit_rack_physics
-from security_middleware import SECURITY_HEADERS, HashChainedAuditLogger, verify_chain
+from security_middleware import (
+    SECURITY_HEADERS,
+    APIKeyAuth,
+    HashChainedAuditLogger,
+    TokenBucketRateLimiter,
+    verify_chain,
+)
 from shadow_audit import run_customer_shadow_audit
 from silicon_bringup_gate import evaluate_silicon_bringup_gate
 from slo_healer import heal_slo_incident
@@ -44,6 +51,29 @@ from upstream_connector import UpstreamPool, UpstreamTarget
 
 APP_DIR = Path(__file__).resolve().parent
 AUDIT_LOGGER = HashChainedAuditLogger()
+AUTH_GUARD = APIKeyAuth()
+_RATE_LIMIT_RPS = os.environ.get("NORTH_STAR_RATE_LIMIT_RPS", "").strip()
+RATE_LIMITER: TokenBucketRateLimiter | None = (
+    TokenBucketRateLimiter(
+        rate_per_sec=float(_RATE_LIMIT_RPS),
+        burst=float(os.environ.get("NORTH_STAR_RATE_LIMIT_BURST", _RATE_LIMIT_RPS)),
+    )
+    if _RATE_LIMIT_RPS
+    else None
+)
+_GUARD_EXEMPT_PATHS: frozenset[str] = frozenset(
+    {
+        "/api/health",
+        "/metrics",
+        "/",
+        "/index.html",
+        "/ops.html",
+        "/styles.css",
+        "/app.js",
+        "styles.css",
+        "app.js",
+    }
+)
 STATE_STORE = NorthStarStateStore()
 FLEET_ROUTER = build_default_fleet()
 UPSTREAM_POOL = UpstreamPool(
@@ -81,7 +111,7 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
         try:
             AUDIT_LOGGER.log(
                 request_id=req_id,
-                tenant_id=self.headers.get("X-Tenant-ID", "anonymous"),
+                tenant_id=getattr(self, "_tenant_id", None) or self.headers.get("X-Tenant-ID", "anonymous"),
                 method=self.command,
                 path=self.path.split("?")[0],
                 status=int(status),
@@ -89,7 +119,38 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
         except Exception:
             pass
 
+    def _enforce_request_guards(self) -> tuple[bool, str]:
+        path = self.path.split("?")[0]
+        tenant_id = self.headers.get("X-Tenant-ID", "anonymous")
+        if path in _GUARD_EXEMPT_PATHS:
+            self._tenant_id = tenant_id
+            return (True, tenant_id)
+
+        if AUTH_GUARD is not None and AUTH_GUARD.enabled:
+            identity = AUTH_GUARD.authenticate(self.headers.get("Authorization"))
+            if identity is None:
+                self._tenant_id = "anonymous"
+                self._send_json({"error": "UNAUTHORIZED"}, status=HTTPStatus.UNAUTHORIZED)
+                return (False, "anonymous")
+            tenant_id = identity[0]
+
+        self._tenant_id = tenant_id
+        if RATE_LIMITER is not None:
+            allowed, retry_after = RATE_LIMITER.allow(tenant_id)
+            if not allowed:
+                self._send_json(
+                    {"error": "RATE_LIMIT_EXCEEDED", "retry_after_s": retry_after},
+                    status=HTTPStatus.TOO_MANY_REQUESTS,
+                    extra_headers={"Retry-After": str(max(1, math.ceil(retry_after)))},
+                )
+                return (False, tenant_id)
+
+        return (True, tenant_id)
+
     def do_GET(self) -> None:
+        allowed, _tenant_id = self._enforce_request_guards()
+        if not allowed:
+            return
         path = self.path.split("?")[0]
         if path == "/api/health":
             self._send_json(get_ecosystem_health())
@@ -140,6 +201,9 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self) -> None:
+        allowed, _tenant_id = self._enforce_request_guards()
+        if not allowed:
+            return
         path = self.path.split("?")[0]
         if path in (
             "/api/simulate",

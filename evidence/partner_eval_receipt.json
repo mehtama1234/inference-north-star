@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.partner_eval.v1",
-  "generated_unix_ts": 1797754712,
+  "generated_unix_ts": 1797790782,
   "preset_key": "kimi-k3-mla",
   "inject_drift": false,
   "champion_precision": "BF16",
@@ -258,5 +258,5 @@
     "measured_on_silicon": false,
     "note": "Deterministic partner accuracy evaluation harness comparing BF16 champion vs. AFD FP8/FP4 candidate across curated enterprise tasks in simulation."
   },
-  "eval_sha256": "0ea47699b78e92f351a6d2e68f397580bc16bb4a03c1fcf9960064ce967e0f79"
+  "eval_sha256": "0397fcaefbbe5acd23f81d77086725dc7045ff95b58719b8584ba5fb24341606"
 }

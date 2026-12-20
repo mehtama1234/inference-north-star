@@ -22,8 +22,11 @@ from bridge_engine import run_unified_simulation
 from telemetry_bandit import GLOBAL_TELEMETRY
 from upstream_connector import (
     SovereignRouteViolationError,
+    UpstreamPool,
     UpstreamTarget,
     forward_chat_completion,
+    forward_with_failover,
+    is_private_or_local_url,
 )
 
 MODEL_TO_PRESET: dict[str, str] = {
@@ -62,11 +65,39 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
     inject_drift = bool(payload.get("inject_drift", False))
     max_tokens = max(16, min(4096, int(payload.get("max_tokens", 256))))
 
+    raw_upstream_urls = payload.get("upstream_urls")
+    upstream_urls: list[str] = []
+    if isinstance(raw_upstream_urls, list):
+        upstream_urls = [str(u).strip() for u in raw_upstream_urls if str(u).strip()]
+    elif raw_upstream_urls is None:
+        env_urls = os.environ.get("NORTH_STAR_LIVE_UPSTREAM_URLS", "")
+        if env_urls.strip():
+            upstream_urls = [u.strip() for u in env_urls.split(",") if u.strip()]
+
     raw_upstream_url = payload.get("upstream_url") or os.environ.get("NORTH_STAR_LIVE_UPSTREAM_URL")
     upstream_url = str(raw_upstream_url).strip() if raw_upstream_url else ""
 
     upstream_resp: dict[str, Any] | None = None
-    if upstream_url:
+    chosen_target: UpstreamTarget | None = None
+    upstream_mode = "LOCAL_SIMULATED"
+    if upstream_urls:
+        targets = [
+            UpstreamTarget(
+                name=f"upstream-{idx}",
+                base_url=url,
+                silicon_class="h100_gpu",
+                is_on_prem=is_private_or_local_url(url),
+            )
+            for idx, url in enumerate(upstream_urls)
+        ]
+        pool = UpstreamPool(targets)
+        upstream_resp, chosen_target = forward_with_failover(
+            pool,
+            {"model": model_req, "messages": messages, "max_tokens": max_tokens},
+            sovereign_tier=sovereign_tier,
+        )
+        upstream_mode = "LIVE_FAILOVER"
+    elif upstream_url:
         target = UpstreamTarget(
             name="live-upstream",
             base_url=str(upstream_url),
@@ -78,6 +109,7 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
             {"model": model_req, "messages": messages, "max_tokens": max_tokens},
             sovereign_tier=sovereign_tier,
         )
+        upstream_mode = "LIVE_FORWARD"
 
     # Estimate prompt tokens from message content
     raw_text = " ".join(str(m.get("content", "")) for m in messages if isinstance(m, dict))
@@ -123,7 +155,6 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
     created_ts = int(time.time())
 
     if upstream_resp is not None:
-        upstream_mode = "LIVE_FORWARD"
         if upstream_resp.get("id"):
             response_id = str(upstream_resp["id"])
         if isinstance(upstream_resp.get("created"), int):
@@ -154,7 +185,6 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
                 f"Epistemic Mode: Live Upstream Forward."
             )
     else:
-        upstream_mode = "LOCAL_SIMULATED"
         assistant_text = (
             f"[Autonomous AFD Gateway · {preset.model.name}] "
             f"Executed on {placement} | Decode: {metrics['afd_decode_tok_s']} tok/s "
@@ -221,6 +251,9 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
         "X-NorthStar-Tenant-Spend-USD": f"{tenant_rec['total_cost_usd']:.8f}",
         "X-NorthStar-Upstream-Mode": upstream_mode,
     }
+    if chosen_target is not None:
+        headers["X-NorthStar-Upstream-Target"] = chosen_target.name
+        response_body["north_star_telemetry"]["upstream_target"] = chosen_target.name
 
     return response_body, headers
 

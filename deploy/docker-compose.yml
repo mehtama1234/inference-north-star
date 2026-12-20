@@ -1,0 +1,33 @@
+services:
+  north-star-gateway:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: north-star-gateway
+    ports:
+      - "8765:8765"
+    environment:
+      NORTH_STAR_HOST: "0.0.0.0"
+      NORTH_STAR_PORT: "8765"
+      NORTH_STAR_REQUIRE_AUTH: "0"
+    volumes:
+      - ../evidence:/app/evidence
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: north-star-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus-scrape.yaml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      north-star-gateway:
+        condition: service_healthy
+    restart: unless-stopped

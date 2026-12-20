@@ -440,3 +440,56 @@ def forward_chat_completion(
     latency_ms = (time.perf_counter() - started) * 1000.0
     active_pool.record_success(target.name, latency_ms)
     return parsed
+
+
+def forward_with_failover(
+    pool: UpstreamPool,
+    payload: dict[str, Any],
+    *,
+    sovereign_tier: str = "global",
+) -> tuple[dict[str, Any], UpstreamTarget]:
+    """Forward a chat completion payload across eligible targets in `pool` with failover.
+
+    Skips targets with open circuits. For `sovereign_tier == "air_gapped"`,
+    strictly restricts candidates to targets with `is_on_prem=True` and
+    `is_private_or_local_url(base_url)` — raising `SovereignRouteViolationError`
+    pre-flight if no targets satisfy the sovereignty constraint.
+
+    Attempts each eligible target via `forward_chat_completion`, automatically
+    failing over to the next healthy target on request/circuit errors. Raises
+    `RuntimeError("ALL_UPSTREAMS_FAILED")` if all eligible targets fail.
+    """
+    tier = str(sovereign_tier).strip().lower()
+    with pool._lock:
+        all_targets = list(pool._targets.values())
+
+    if tier == "air_gapped":
+        candidates = [
+            t for t in all_targets if t.is_on_prem and is_private_or_local_url(t.base_url)
+        ]
+        if not candidates:
+            raise SovereignRouteViolationError(
+                "Sovereign route violation: no on-prem private/local upstream "
+                "targets available for air_gapped tier."
+            )
+    else:
+        candidates = all_targets
+
+    eligible = [t for t in candidates if not pool.is_circuit_open(t.name)]
+    last_exc: Exception | None = None
+    for target in eligible:
+        try:
+            resp = forward_chat_completion(
+                target,
+                payload,
+                sovereign_tier=sovereign_tier,
+                pool=pool,
+            )
+            return resp, target
+        except (UpstreamRequestError, CircuitOpenError) as exc:
+            last_exc = exc
+            continue
+
+    if last_exc is not None:
+        raise RuntimeError("ALL_UPSTREAMS_FAILED") from last_exc
+    raise RuntimeError("ALL_UPSTREAMS_FAILED")
