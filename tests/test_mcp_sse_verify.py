@@ -19,7 +19,7 @@ def test_mcp_initialize_list_and_call_tools() -> None:
 
     list_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     names = [t["name"] for t in list_resp["result"]["tools"]]
-    assert len(names) == 16
+    assert len(names) == 18
     assert "north_star_compile_kernel" in names
     assert "north_star_verify_bundle" in names
     assert "north_star_underwrite_spv" in names
@@ -33,6 +33,8 @@ def test_mcp_initialize_list_and_call_tools() -> None:
     assert "north_star_eval_bringup_gate" in names
     assert "north_star_fleet_route" in names
     assert "north_star_run_eval" in names
+    assert "north_star_generate_pilot_kit" in names
+    assert "north_star_optimize_precision_spec" in names
 
     call_resp = handle_mcp_request(
         {

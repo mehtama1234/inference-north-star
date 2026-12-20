@@ -27,6 +27,8 @@ from fleet_federator import build_default_fleet
 from gateway_proxy import format_sse_stream, handle_chat_completion
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
+from pilot_kit_generator import generate_customer_pilot_kit
+from precision_spec_planner import optimize_serving_plan
 from rack_physics import audit_rack_physics
 from security_middleware import SECURITY_HEADERS, HashChainedAuditLogger, verify_chain
 from shadow_audit import run_customer_shadow_audit
@@ -144,6 +146,8 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             "/api/signoffs",
             "/api/fleet-route",
             "/api/eval-harness",
+            "/api/pilot-kit",
+            "/api/precision-plan",
             "/v1/chat/completions",
             "/mcp",
         ):
@@ -153,6 +157,25 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
                 req = json.loads(body.decode("utf-8"))
                 if path == "/mcp":
                     self._send_json(handle_mcp_request(req))
+                    return
+                if path == "/api/pilot-kit":
+                    kit = generate_customer_pilot_kit(
+                        customer_name=str(req.get("customer_name", "AcmeAI")),
+                        monthly_spend_usd=float(req.get("monthly_spend_usd", 120000.0)),
+                        sovereign_tier=str(req.get("sovereign_tier", "air_gapped")),
+                        preset_key=str(req.get("preset_key", "gpt-oss-120b")),
+                        write_disk=bool(req.get("write_disk", False)),
+                    )
+                    self._send_json(kit)
+                    return
+                if path == "/api/precision-plan":
+                    plan = optimize_serving_plan(
+                        model_params_b=float(req.get("model_params_b", 120.0)),
+                        batch_size=int(req.get("batch_size", 1)),
+                        target_tpot_ms=float(req.get("target_tpot_ms", 15.0)),
+                        max_accuracy_delta_pct=float(req.get("max_accuracy_delta_pct", 1.0)),
+                    )
+                    self._send_json(plan)
                     return
                 if path == "/api/fleet-route":
                     routed = FLEET_ROUTER.route_request(

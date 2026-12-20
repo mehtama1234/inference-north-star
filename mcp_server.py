@@ -28,6 +28,8 @@ from eval_harness import run_partner_eval
 from fleet_federator import build_default_fleet
 from load_benchmark import run_concurrent_load_benchmark
 from north_star_cli import cmd_verify_bundle
+from pilot_kit_generator import generate_customer_pilot_kit
+from precision_spec_planner import optimize_serving_plan
 from rack_physics import audit_rack_physics
 from shadow_audit import run_customer_shadow_audit
 from silicon_bringup_gate import evaluate_silicon_bringup_gate
@@ -201,6 +203,31 @@ TOOLS_SPEC: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "north_star_generate_pilot_kit",
+        "description": "Generate a personalized Customer Pilot Proposal and 3-Gate LOI packet backed by live shadow audit, eval harness, and geo-sovereign routing.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "customer_name": {"type": "string", "default": "AcmeAI"},
+                "monthly_spend_usd": {"type": "number", "default": 120000.0},
+                "sovereign_tier": {"type": "string", "default": "air_gapped"},
+            },
+        },
+    },
+    {
+        "name": "north_star_optimize_precision_spec",
+        "description": "Optimize BF16/FP8/NVFP4/MXFP4 precision and adaptive EAGLE-3/MTP speculative decoding depth with automatic compute-bound batch cutoff.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "model_params_b": {"type": "number", "default": 120.0},
+                "batch_size": {"type": "integer", "default": 1},
+                "target_tpot_ms": {"type": "number", "default": 15.0},
+                "max_accuracy_delta_pct": {"type": "number", "default": 1.0},
+            },
+        },
+    },
 ]
 
 
@@ -290,6 +317,20 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
             preset_key=str(args.get("preset_key", "kimi-k3-mla")),
             inject_drift=bool(args.get("inject_drift", False)),
             write_receipt=False,
+        )
+    if name == "north_star_generate_pilot_kit":
+        return generate_customer_pilot_kit(
+            customer_name=str(args.get("customer_name", "AcmeAI")),
+            monthly_spend_usd=float(args.get("monthly_spend_usd", 120000.0)),
+            sovereign_tier=str(args.get("sovereign_tier", "air_gapped")),
+            write_disk=False,
+        )
+    if name == "north_star_optimize_precision_spec":
+        return optimize_serving_plan(
+            model_params_b=float(args.get("model_params_b", 120.0)),
+            batch_size=int(args.get("batch_size", 1)),
+            target_tpot_ms=float(args.get("target_tpot_ms", 15.0)),
+            max_accuracy_delta_pct=float(args.get("max_accuracy_delta_pct", 1.0)),
         )
     raise ValueError(f"Unknown MCP tool: {name}")
 

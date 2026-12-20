@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inference North Star — Live Operations &amp; Multi-Region Fleet Glass Cockpit</title>
+  <style>
+    :root {
+      --paper: #f3ede2;
+      --card: #fbf7f0;
+      --sand: #ece4d5;
+      --ink: #2b2622;
+      --muted: #5a5047;
+      --espresso: #3a2e26;
+      --accent: #9a4a22;
+      --border: rgba(43, 38, 34, 0.22);
+      --border-strong: rgba(43, 38, 34, 0.55);
+      --shadow: 0 2px 10px rgba(43, 38, 34, 0.06);
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-body: Georgia, "Source Serif 4", serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Slim Single-Line Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 48px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--sand);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .back-link:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-mark {
+      color: var(--accent);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .health-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--espresso);
+    }
+
+    .health-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--sand);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
+    .btn-accent:hover {
+      background: var(--espresso);
+      border-color: var(--espresso);
+    }
+
+    .btn-sm {
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    .btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 20px 40px;
+    }
+
+    .cockpit-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .cockpit-header h1 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .cockpit-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-tag {
+      padding: 4px 8px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    /* 2x2 Panel Grid */
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .panel-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-subtitle {
+        display: none;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .panel-head {
+      padding: 12px 16px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .panel-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .panel-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Cards & Sub-Grids */
+    .fleet-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .fleet-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subcard {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 12px;
+    }
+
+    .subcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tier-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    .badge-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fbf7f0;
+    }
+
+    .badge-ink {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .cluster-id {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kv-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+      border-bottom: 1px dotted var(--border);
+    }
+
+    .kv-list li:last-child {
+      border-bottom: none;
+    }
+
+    .kv-val {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* KPI Row */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 10px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .kpi-value.accent {
+      color: var(--accent);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--paper);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 7px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--sand);
+      color: var(--espresso);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      width: 72px;
+      height: 8px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    /* Select & Audit Box */
+    select {
+      height: 28px;
+      padding: 0 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .audit-box {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: 2px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .audit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .hash-code {
+      display: block;
+      margin-top: 4px;
+      padding: 4px 6px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      word-break: break-all;
+      color: var(--espresso);
+    }
+
+    .boundary-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--sand);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 2px;
+    }
+
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    .error-banner {
+      padding: 8px 10px;
+      background: var(--sand);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="/">&larr; Main Explorer</a>
+        <div class="brand">
+          <span class="brand-mark">&#9670;</span>
+          <span>Inference North Star</span>
+          <span class="brand-subtitle">/ Live Operations Glass Cockpit</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="healthPill" class="health-pill" title="Live /api/health status">
+          <span class="health-dot"></span>
+          <span id="healthText">Checking /api/health...</span>
+        </span>
+        <button id="refreshAllBtn" class="btn btn-accent" type="button">Refresh All Live Panels</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cockpit-header">
+      <div>
+        <h1>Live Operations &amp; Multi-Region Fleet Glass Cockpit</h1>
+        <p class="cockpit-subtitle">
+          Direct operational telemetry against <code>server.py</code> &mdash; geo-sovereign fleet routing, upstream circuit breakers, multi-tenant FinOps &amp; bandit posteriors, partner evaluation gates, and SHA-256 hash-chained audit verification.
+        </p>
+      </div>
+      <div class="meta-strip">
+        <span class="meta-tag" id="lastRefreshTag">Last sync: pending</span>
+        <span class="meta-tag" id="reposConnectedTag">Repos: --</span>
+      </div>
+    </section>
+
+    <div class="panel-grid">
+      <!-- PANEL 1: Multi-Region Geo-Sovereign Fleet -->
+      <article class="panel" id="panel-fleet">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-kicker">Panel 01 &middot; POST /api/fleet-route</span>
+            <h2 class="panel-title">Multi-Region Geo-Sovereign Fleet</h2>
+          </div>
+          <div class="panel-controls" role="group" aria-label="Fleet routing preference">
+            <button id="preferLatencyBtn" class="btn btn-sm active" type="button">Prefer Latency</button>
+            <button id="preferCostBtn" class="btn btn-sm" type="button">Prefer Cost</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="fleetCards" class="fleet-cards">
+            <div class="subcard">Loading fleet routes...</div>
+          </div>
+          <div class="boundary-note">
+            <strong>Fail-closed sovereignty invariant:</strong> <code>eu_sovereign</code> restricts candidates strictly to EU jurisdiction; <code>air_gapped</code> restricts candidates strictly to on-prem air-gapped clusters with zero public spillover.
+          </div>
+        </div>
+      </article>
+
+      <!-- PANEL 2: Live Upstreams & Circuit Breakers -->
+      <article class="panel" id="panel-upstreams">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-kicker">Panel 02 &middot; GET /api/upstreams</span>
+            <h2 class="panel-title">Live Upstreams &amp; Circuit Breakers</h2>
+          </div>
+          <div class="panel-controls">
+            <span id="upstreamCountBadge" class="badge">0 targets</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Target</th>
+                  <th>Silicon</th>
+                  <th>Scope</th>
+                  <th>Circuit</th>
+                  <th class="num">EWMA ms</th>
+                  <th class="num">Req / Fail</th>
+                </tr>
+              </thead>
+              <tbody id="upstreamsTableBody">
+                <tr><td colspan="6">Loading upstream pool...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="boundary-note">
+            Per-target circuit breaker opens automatically after consecutive transport failures and enters <code>half_open</code> probe recovery after cooldown.
+          </div>
+        </div>
+      </article>
+
+      <!-- PANEL 3: Multi-Tenant FinOps & Bandit Telemetry -->
+      <article class="panel" id="panel-telemetry">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-kicker">Panel 03 &middot; GET /api/telemetry</span>
+            <h2 class="panel-title">Multi-Tenant FinOps &amp; Bandit Telemetry</h2>
+          </div>
+          <div class="panel-controls">
+            <span id="tenantCountBadge" class="badge">0 tenants</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="telemetryKpis" class="kpi-row">
+            <div class="kpi-box"><div class="kpi-label">Requests</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Tokens</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">COGS (USD)</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Air-Gapped</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Rollbacks</div><div class="kpi-value">--</div></div>
+          </div>
+
+          <div>
+            <p class="section-label">Thompson-Sampling Silicon Bandit Arms</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Preset</th>
+                    <th class="num">Beta (&alpha;/&beta;)</th>
+                    <th class="num">Pulls</th>
+                    <th class="num">EWMA tok/s</th>
+                    <th class="num">$/1M</th>
+                  </tr>
+                </thead>
+                <tbody id="banditTableBody">
+                  <tr><td colspan="5">Loading bandit posteriors...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-label">Multi-Tenant FinOps Ledger</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tenant</th>
+                    <th class="num">Req</th>
+                    <th class="num">Tokens</th>
+                    <th class="num">Spend USD</th>
+                    <th class="num">Budget Cap</th>
+                  </tr>
+                </thead>
+                <tbody id="tenantsTableBody">
+                  <tr><td colspan="5">Loading tenant ledger...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PANEL 4: Partner Eval & Tamper-Evident Audit Chain -->
+      <article class="panel" id="panel-eval-audit">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-kicker">Panel 04 &middot; POST /api/eval-harness + GET /api/audit-verify</span>
+            <h2 class="panel-title">Partner Eval &amp; Tamper-Evident Audit Chain</h2>
+          </div>
+          <div class="panel-controls">
+            <select id="evalPresetSelect" aria-label="Evaluation preset">
+              <option value="kimi-k3-mla">kimi-k3-mla</option>
+              <option value="gpt-oss-120b">gpt-oss-120b</option>
+              <option value="gpt-oss-20b">gpt-oss-20b</option>
+              <option value="s2s-32b-chiplet">s2s-32b-chiplet</option>
+            </select>
+            <button id="evalCleanBtn" class="btn btn-sm active" type="button">Clean Candidate</button>
+            <button id="evalDriftBtn" class="btn btn-sm" type="button">Inject Drift</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="evalSummaryKpis" class="kpi-row">
+            <div class="kpi-box"><div class="kpi-label">Champion (BF16)</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Candidate (AFD)</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Delta</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">JSON Schema</div><div class="kpi-value">--</div></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th class="num">Tasks</th>
+                  <th class="num">Champion %</th>
+                  <th class="num">Candidate %</th>
+                  <th class="num">Delta %</th>
+                </tr>
+              </thead>
+              <tbody id="evalDomainsBody">
+                <tr><td colspan="5">Running partner evaluation harness...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="evalReceiptBox" class="audit-box">
+            <div class="audit-head">
+              <span>Partner Eval Gate</span>
+              <span class="badge">PENDING</span>
+            </div>
+            <div>Waiting for <code>POST /api/eval-harness</code>...</div>
+          </div>
+
+          <div id="auditChainBox" class="audit-box">
+            <div class="audit-head">
+              <span>Tamper-Evident SHA-256 Audit Chain</span>
+              <span class="badge">CHECKING</span>
+            </div>
+            <div>Waiting for <code>GET /api/audit-verify</code>...</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const state = {
+        fleetPrefer: "latency",
+        evalPreset: "kimi-k3-mla",
+        evalInjectDrift: false,
+      };
+
+      function esc(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function fetchJson(url, options) {
+        const res = await fetch(url, options);
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (_err) {
+          throw new Error(`Invalid JSON from ${url} (HTTP ${res.status})`);
+        }
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status} from ${url}`);
+        }
+        return data;
+      }
+
+      async function loadHealth() {
+        const pillText = document.getElementById("healthText");
+        const reposTag = document.getElementById("reposConnectedTag");
+        try {
+          const data = await fetchJson("/api/health", { cache: "no-store" });
+          const repos = data.repos || {};
+          const keys = Object.keys(repos);
+          const connected = keys.filter((k) => repos[k] && repos[k].connected).length;
+          pillText.textContent = `HEALTH: ${String(data.status || "ok").toUpperCase()} (${connected}/${keys.length} repos)`;
+          reposTag.textContent = `Repos connected: ${connected}/${keys.length}`;
+        } catch (err) {
+          pillText.textContent = `HEALTH ERROR: ${err.message}`;
+          reposTag.textContent = "Repos: unavailable";
+        }
+      }
+
+      async function loadFleet() {
+        const container = document.getElementById("fleetCards");
+        const tiers = ["global", "eu_sovereign", "air_gapped"];
+        try {
+          const results = await Promise.all(
+            tiers.map((tier) =>
+              fetchJson("/api/fleet-route", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  sovereign_tier: tier,
+                  prefer: state.fleetPrefer,
+                }),
+              })
+            )
+          );
+
+          container.innerHTML = results
+            .map((r) => {
+              const airBadge = r.is_air_gapped
+                ? '<span class="badge badge-accent">AIR-GAPPED</span>'
+                : `<span class="badge">${esc(r.jurisdiction)}</span>`;
+              return `
+                <div class="subcard">
+                  <div class="subcard-head">
+                    <span class="tier-label">${esc(r.sovereign_tier)}</span>
+                    ${airBadge}
+                  </div>
+                  <div class="cluster-id">${esc(r.cluster_id)}</div>
+                  <ul class="kv-list">
+                    <li><span>Region</span><span class="kv-val">${esc(r.region)}</span></li>
+                    <li><span>Silicon</span><span class="kv-val">${esc(r.silicon_mix)}</span></li>
+                    <li><span>Latency</span><span class="kv-val">${Number(r.latency_ms).toFixed(1)} ms</span></li>
+                    <li><span>Cost / 1M</span><span class="kv-val">$${Number(r.cost_per_1m_usd).toFixed(2)}</span></li>
+                    <li><span>Utilization</span><span class="kv-val">${Number(r.utilization_pct).toFixed(0)}%</span></li>
+                    <li><span>Eligible</span><span class="kv-val">${esc(r.eligible_cluster_count)} cluster(s)</span></li>
+                  </ul>
+                </div>
+              `;
+            })
+            .join("");
+        } catch (err) {
+          container.innerHTML = `<div class="error-banner">Fleet route error: ${esc(err.message)}</div>`;
+        }
+      }
+
+      async function loadUpstreams() {
+        const tbody = document.getElementById("upstreamsTableBody");
+        const badge = document.getElementById("upstreamCountBadge");
+        try {
+          const data = await fetchJson("/api/upstreams", { cache: "no-store" });
+          const rows = Array.isArray(data.upstreams) ? data.upstreams : [];
+          badge.textContent = `${rows.length} target${rows.length === 1 ? "" : "s"}`;
+          if (rows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6">No upstream targets registered.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = rows
+            .map((u) => {
+              const circuit = String(u.circuit || "closed").toLowerCase();
+              const circuitCls = circuit === "closed" ? "badge" : "badge badge-accent";
+              const scope = u.is_on_prem ? "ON-PREM" : "CLOUD";
+              const ewma =
+                u.ewma_latency_ms === null || u.ewma_latency_ms === undefined
+                  ? "--"
+                  : Number(u.ewma_latency_ms).toFixed(2);
+              return `
+                <tr>
+                  <td>
+                    <strong>${esc(u.name)}</strong><br />
+                    <span style="color: var(--muted); font-size: 11px;">${esc(u.base_url)}</span>
+                  </td>
+                  <td>${esc(u.silicon_class)}</td>
+                  <td><span class="badge">${scope}</span></td>
+                  <td><span class="${circuitCls}">${esc(circuit.toUpperCase())}</span></td>
+                  <td class="num">${ewma}</td>
+                  <td class="num">${esc(u.total_requests)} / ${esc(u.total_failures)}</td>
+                </tr>
+              `;
+            })
+            .join("");
+        } catch (err) {
+          tbody.innerHTML = `<tr><td colspan="6"><div class="error-banner">Upstreams error: ${esc(err.message)}</div></td></tr>`;
+        }
+      }
+
+      async function loadTelemetry() {
+        const kpiEl = document.getElementById("telemetryKpis");
+        const banditBody = document.getElementById("banditTableBody");
+        const tenantsBody = document.getElementById("tenantsTableBody");
+        const tenantBadge = document.getElementById("tenantCountBadge");
+
+        try {
+          const data = await fetchJson("/api/telemetry", { cache: "no-store" });
+          const totals = data.totals || {};
+          kpiEl.innerHTML = `
+            <div class="kpi-box"><div class="kpi-label">Requests</div><div class="kpi-value">${esc(totals.requests ?? 0)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Tokens</div><div class="kpi-value">${esc(totals.tokens ?? 0)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">COGS (USD)</div><div class="kpi-value">$${Number(totals.cost_usd ?? 0).toFixed(4)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Air-Gapped</div><div class="kpi-value">${esc(totals.air_gapped_pinned ?? 0)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Rollbacks</div><div class="kpi-value ${Number(totals.kernel_rollbacks ?? 0) > 0 ? "accent" : ""}">${esc(totals.kernel_rollbacks ?? 0)}</div></div>
+          `;
+
+          const arms = Object.values(data.bandit_arms || {});
+          const maxTok = Math.max(1, ...arms.map((a) => Number(a.ewma_tok_s || 0)));
+          banditBody.innerHTML = arms.length
+            ? arms
+                .map((arm) => {
+                  const pct = Math.min(100, Math.round((Number(arm.ewma_tok_s || 0) / maxTok) * 100));
+                  return `
+                    <tr>
+                      <td><strong>${esc(arm.preset_key)}</strong></td>
+                      <td class="num">${Number(arm.alpha).toFixed(1)} / ${Number(arm.beta).toFixed(1)}</td>
+                      <td class="num">${esc(arm.pulls)}</td>
+                      <td class="num">
+                        <span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span>
+                        ${Number(arm.ewma_tok_s).toFixed(1)}
+                      </td>
+                      <td class="num">$${Number(arm.ewma_cost_per_1m).toFixed(3)}</td>
+                    </tr>
+                  `;
+                })
+                .join("")
+            : '<tr><td colspan="5">No bandit arms initialized.</td></tr>';
+
+          const tenants = Object.values(data.tenants || {});
+          tenantBadge.textContent = `${tenants.length} tenant${tenants.length === 1 ? "" : "s"}`;
+          tenantsBody.innerHTML = tenants.length
+            ? tenants
+                .map((t) => {
+                  const cap =
+                    t.budget_cap_usd === null || t.budget_cap_usd === undefined
+                      ? "Unbounded"
+                      : `$${Number(t.budget_cap_usd).toFixed(4)}`;
+                  return `
+                    <tr>
+                      <td><strong>${esc(t.tenant_id)}</strong></td>
+                      <td class="num">${esc(t.requests)}</td>
+                      <td class="num">${esc(t.total_tokens)}</td>
+                      <td class="num">$${Number(t.total_cost_usd).toFixed(5)}</td>
+                      <td class="num">${cap}</td>
+                    </tr>
+                  `;
+                })
+                .join("")
+            : '<tr><td colspan="5">No tenant completions recorded yet in this process.</td></tr>';
+        } catch (err) {
+          banditBody.innerHTML = `<tr><td colspan="5"><div class="error-banner">Telemetry error: ${esc(err.message)}</div></td></tr>`;
+          tenantsBody.innerHTML = "";
+        }
+      }
+
+      async function loadEvalAndAudit() {
+        const evalKpis = document.getElementById("evalSummaryKpis");
+        const domainsBody = document.getElementById("evalDomainsBody");
+        const receiptBox = document.getElementById("evalReceiptBox");
+        const auditBox = document.getElementById("auditChainBox");
+
+        try {
+          const ev = await fetchJson("/api/eval-harness", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              preset_key: state.evalPreset,
+              inject_drift: state.evalInjectDrift,
+              write_receipt: false,
+            }),
+          });
+
+          const passed = Boolean(ev.eval_passed);
+          evalKpis.innerHTML = `
+            <div class="kpi-box"><div class="kpi-label">Champion (${esc(ev.champion_precision)})</div><div class="kpi-value">${Number(ev.champion_accuracy_pct).toFixed(1)}%</div></div>
+            <div class="kpi-box"><div class="kpi-label">Candidate (${esc(ev.candidate_precision)})</div><div class="kpi-value ${passed ? "" : "accent"}">${Number(ev.candidate_accuracy_pct).toFixed(1)}%</div></div>
+            <div class="kpi-box"><div class="kpi-label">Delta</div><div class="kpi-value ${Number(ev.accuracy_delta_pct) > 1.0 ? "accent" : ""}">${Number(ev.accuracy_delta_pct).toFixed(2)}%</div></div>
+            <div class="kpi-box"><div class="kpi-label">JSON Schema</div><div class="kpi-value ${Number(ev.json_schema_pass_rate) < 100.0 ? "accent" : ""}">${Number(ev.json_schema_pass_rate).toFixed(1)}%</div></div>
+          `;
+
+          const breakdown = ev.domain_breakdown || {};
+          domainsBody.innerHTML = Object.entries(breakdown)
+            .map(([domain, row]) => `
+              <tr>
+                <td><strong>${esc(domain)}</strong></td>
+                <td class="num">${esc(row.task_count)}</td>
+                <td class="num">${Number(row.champion_accuracy_pct).toFixed(1)}%</td>
+                <td class="num">${Number(row.candidate_accuracy_pct).toFixed(1)}%</td>
+                <td class="num">${Number(row.accuracy_delta_pct).toFixed(2)}%</td>
+              </tr>
+            `)
+            .join("");
+
+          const actionBadge = passed
+            ? `<span class="badge badge-ink">${esc(ev.action)}</span>`
+            : `<span class="badge badge-accent">${esc(ev.action)}</span>`;
+          const ep = ev.epistemic_boundary || {};
+          receiptBox.innerHTML = `
+            <div class="audit-head">
+              <span>Partner Eval Gate (${esc(ev.preset_key)} &middot; ${esc(ev.total_tasks)} tasks)</span>
+              ${actionBadge}
+            </div>
+            <div>Boundary: simulation=${esc(ep.checked_in_simulation)}, measured_on_silicon=${esc(ep.measured_on_silicon)}</div>
+            <code class="hash-code">eval_sha256: ${esc(ev.eval_sha256)}</code>
+          `;
+        } catch (err) {
+          receiptBox.innerHTML = `<div class="error-banner">Eval harness error: ${esc(err.message)}</div>`;
+        }
+
+        try {
+          const audit = await fetchJson("/api/audit-verify", { cache: "no-store" });
+          const valid = Boolean(audit.valid);
+          const badge = valid
+            ? '<span class="badge badge-ink">CHAIN VERIFIED</span>'
+            : '<span class="badge badge-accent">TAMPER DETECTED</span>';
+          auditBox.innerHTML = `
+            <div class="audit-head">
+              <span>Tamper-Evident SHA-256 Audit Chain</span>
+              ${badge}
+            </div>
+            <div>Verified entries: <strong>${esc(audit.entries)}</strong> &middot; Tampered line: <strong>${audit.tampered_line === null ? "none" : esc(audit.tampered_line)}</strong></div>
+            ${audit.error ? `<div style="color: var(--accent); margin-top: 4px;">${esc(audit.error)}</div>` : ""}
+            <code class="hash-code">head_sha256: ${esc(audit.head_sha256)}</code>
+          `;
+        } catch (err) {
+          auditBox.innerHTML = `<div class="error-banner">Audit verify error: ${esc(err.message)}</div>`;
+        }
+      }
+
+      async function refreshAll() {
+        const btn = document.getElementById("refreshAllBtn");
+        btn.disabled = true;
+        btn.textContent = "Refreshing...";
+        try {
+          await Promise.all([
+            loadHealth(),
+            loadFleet(),
+            loadUpstreams(),
+            loadTelemetry(),
+            loadEvalAndAudit(),
+          ]);
+          document.getElementById("lastRefreshTag").textContent =
+            "Last sync: " + new Date().toLocaleTimeString();
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Refresh All Live Panels";
+        }
+      }
+
+      document.getElementById("refreshAllBtn").addEventListener("click", refreshAll);
+
+      document.getElementById("preferLatencyBtn").addEventListener("click", function () {
+        state.fleetPrefer = "latency";
+        this.classList.add("active");
+        document.getElementById("preferCostBtn").classList.remove("active");
+        loadFleet();
+      });
+
+      document.getElementById("preferCostBtn").addEventListener("click", function () {
+        state.fleetPrefer = "cost";
+        this.classList.add("active");
+        document.getElementById("preferLatencyBtn").classList.remove("active");
+        loadFleet();
+      });
+
+      document.getElementById("evalPresetSelect").addEventListener("change", function () {
+        state.evalPreset = this.value;
+        loadEvalAndAudit();
+      });
+
+      document.getElementById("evalCleanBtn").addEventListener("click", function () {
+        state.evalInjectDrift = false;
+        this.classList.add("active");
+        document.getElementById("evalDriftBtn").classList.remove("active");
+        loadEvalAndAudit();
+      });
+
+      document.getElementById("evalDriftBtn").addEventListener("click", function () {
+        state.evalInjectDrift = true;
+        this.classList.add("active");
+        document.getElementById("evalCleanBtn").classList.remove("active");
+        loadEvalAndAudit();
+      });
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>
