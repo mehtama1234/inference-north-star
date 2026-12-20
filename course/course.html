@@ -905,218 +905,218 @@
         tech: "The Memory Wall: Roofline Bottlenecks in Autoregressive Decode"
       },
       lead: {
-        plain: "Modern AI chips multiply numbers hundreds of times faster than their memory wires can move model weights from chip memory to the math circuits. When generating a reply for one user, 99% of the math circuits sit idle waiting for bytes to arrive.",
-        tech: "Decode has arithmetic intensity ~1–2 FLOP/byte per user, while H100/B200 ridge points sit at ~295–500 FLOP/byte. Until batching raises weight reuse, Tensor Cores stall on HBM3e bandwidth."
+        plain: "An AI program answers your question by multiplying billions of saved numbers (learned during training) against your words. Modern AI chips multiply numbers 295 times faster than their copper memory wires can carry those saved numbers to the math circuits. When answering 1 user, 99% of the math circuits sit idle waiting for bytes to arrive.",
+        tech: "Autoregressive decode has arithmetic intensity ~2 FLOP/byte per user, while an H100 roofline ridge point sits at ~295 FLOP/byte (989 TFLOPS / 3.35 TB/s). Until batching raises weight reuse, Tensor Cores stall on HBM3e bandwidth."
       },
       whys: [
         {
-          q: { plain: "Why is generating one word at a time slow on a $30,000 chip?", tech: "Why is single-stream autoregressive decode memory-bandwidth bound?" },
+          q: { plain: "Why is writing one word at a time slow on a $30,000 chip?", tech: "Why is single-stream autoregressive decode memory-bandwidth bound?" },
           a: {
-            plain: "To output one next word, the chip must read every weight in the model (70B to 400B numbers, or 70 to 400 GB at 1 byte per number) from chip memory, do 2 math operations per weight, and discard the loaded weights before reading all of them again for the next word.",
+            plain: "An AI's knowledge is stored as 70 billion to 400 billion fixed numbers (70 to 400 billion bytes when each number uses 1 byte). To choose just 1 next word, the chip must carry every single one of those saved numbers from stacked side memory across copper wires to the math circuits, do only 2 math steps per number, and then read all 70 to 400 billion numbers all over again for the next word.",
             tech: "Each decode token executes matrix-vector products (GEMV) touching the full parameter set (70B–400B weights) once per forward pass, yielding ~2 FLOPs per weight loaded."
           }
         },
         {
-          q: { plain: "Why can't the chip keep the entire model right next to the math circuits?", tech: "Why can't weights reside permanently in on-chip SRAM?" },
+          q: { plain: "Why can't the chip store all of the AI's saved numbers right next to the math circuits?", tech: "Why can't weights reside permanently in on-chip SRAM?" },
           a: {
-            plain: "Fast memory placed directly next to the math circuits uses 6 transistors per bit and takes large silicon area. A standard GPU holds only ~50 MB right next to its math circuits, while a large model needs 70 to 400 GB in separate stacked memory chips.",
-            tech: "On-die L2/SRAM is ~50–128 MB on conventional GPUs due to 6T SRAM cell density (~0.02–0.03 um^2/bit), whereas FP8/FP4 frontier weights require 80–400+ GB in stacked HBM."
+            plain: "Fast on-chip memory placed directly beside the math circuits needs 6 tiny electronic switches (transistors) to hold a single 0 or 1 bit, taking about 20× more silicon area per bit than stacked side memory (which uses 1 switch and 1 charge cell per bit). Because silicon area is physically limited, a large-memory chip (NVIDIA H100) fits only ~50 million bytes (50 MB) of fast on-chip memory, while the AI's saved numbers need 70 to 400 billion bytes (70–400 GB) in stacked side memory.",
+            tech: "6T on-die SRAM requires ~20x more silicon area per bit than 1T1C stacked HBM DRAM. A conventional GPU fits ~50–128 MB of L2/SRAM on-die, whereas 70B–400B FP8/FP4 weights require 70–400+ GB in stacked HBM."
           }
         },
         {
-          q: { plain: "Why doesn't adding more math circuits make a single user's reply faster?", tech: "Why does scaling peak TFLOPS fail to improve single-user TPOT?" },
+          q: { plain: "Why doesn't adding more math circuits make 1 user's answer faster?", tech: "Why does scaling peak TFLOPS fail to improve single-user TPOT?" },
           a: {
-            plain: "An NVIDIA H100 can perform 989 trillion 8-bit multiplies per second, but its memory wires transfer only 3.35 trillion bytes per second. Because each byte must be multiplied ~295 times to keep the circuits full, adding more math circuits leaves them waiting on the same 3.35 TB/s wires.",
-            tech: "Compute density scaled ~3x per generation via lower precision and systolic arrays, while HBM pin count and PHY energy per bit scaled far slower, pushing the hardware ridge point above 295 FLOP/B."
+            plain: "A large-memory chip (NVIDIA H100) can run 989 trillion multiplications per second, but its copper memory wires carry only 3.35 trillion bytes per second. Divide 989 by 3.35 and you get a 295:1 ratio: the chip's physical speed limit requires ~295 math steps per byte carried to keep every math circuit busy. For 1 user, the chip only does 2 math steps per byte, so adding more math circuits only adds more idle silicon waiting on the same 3.35 trillion bytes/sec wires.",
+            tech: "H100 delivers 989 TFLOPS FP8 against 3.35 TB/s HBM3e bandwidth—a 295:1 FLOP/byte ridge point. Compute scaled faster than HBM pin count and PHY energy per bit, leaving single-user decode (2 FLOP/byte) strictly wire-bound."
           }
         },
         {
-          q: { plain: "Why does serving 32 users at once make each loaded weight 32× more useful?", tech: "How does continuous batching shift decode toward compute-bound?" },
+          q: { plain: "Why does answering 32 users at once make each carried byte 32× more useful?", tech: "How does continuous batching shift decode toward compute-bound?" },
           a: {
-            plain: "When 32 users generate a word together, the chip reads each model weight over the memory wires once and multiplies it against all 32 users' inputs before moving to the next weight. That raises work from 2 to 64 multiplies per byte loaded; at 148 users it reaches 296 multiplies per byte and fills the math circuits.",
-            tech: "Batching turns GEMV into GEMM: loading weights once across B concurrent sequences multiplies arithmetic intensity by B, lifting Tensor Core utilization toward the 295 FLOP/B roofline."
+            plain: "When 32 users need their next word at the same moment, the chip carries each of the AI's saved numbers over the memory wires once and multiplies it against all 32 users' working numbers before moving on. That raises work from 2 to 64 math steps per byte carried. At 148 users at once, the chip reaches 296 math steps per byte carried—crossing the 295:1 physical speed limit and filling the math circuits.",
+            tech: "Batching converts GEMV into GEMM: loading weights once across B concurrent sequences multiplies arithmetic intensity by B, lifting Tensor Core utilization to the 295 FLOP/byte roofline at B ≈ 148."
           }
         },
         {
-          q: { plain: "Why can't we simply run 1,000 users at once to keep the chip busy?", tech: "What caps maximum batch size before compute saturation?" },
+          q: { plain: "Why can't we just answer 1,000 users at once on one chip?", tech: "What caps maximum batch size before compute saturation?" },
           a: {
-            plain: "Each active user needs saved data for every earlier word in their conversation stored in that same 80 GB chip memory. Long conversations fill chip memory completely long before enough users can fit to saturate the math circuits.",
-            tech: "Per-sequence KV-Cache grows linearly with batch size and context length, exhausting HBM capacity and keeping attention reads bandwidth-bound even when FFN layers saturate."
+            plain: "Every active user also needs space in that same 80-billion-byte (80 GB) stacked side memory to hold saved notes from earlier in their chat. Long chats fill the 80 GB of stacked side memory completely long before 148 or 1,000 users can fit on one chip.",
+            tech: "Per-sequence KV-Cache grows linearly with batch size and context length, exhausting 80 GB HBM capacity and keeping attention reads bandwidth-bound even when FFN layers saturate."
           }
         }
       ],
       quiz: {
         question: {
-          plain: "A chip can execute 989 trillion math operations per second, yet generating words for 1 user uses only ~1% of its math circuits. What is the physical limit?",
+          plain: "A chip can execute 989 trillion multiplications per second, yet writing words for 1 user uses only ~1% of its math circuits. What is the physical reason?",
           tech: "In single-user decode (batch = 1), Tensor Core utilization sits under 2% on H100. What limits tokens per second?"
         },
         options: [
           {
-            plain: "The math circuits overheat and slow their clock speed down.",
+            plain: "The math circuits overheat and cut their speed by 99%.",
             tech: "Thermal throttling of the streaming multiprocessors during GEMV."
           },
           {
-            plain: "The memory wires (3.35 TB/s) cannot transfer 70B–400B model weights from chip memory fast enough to feed the math circuits.",
-            tech: "HBM bandwidth saturation while streaming model weights at ~1–2 FLOP/byte arithmetic intensity."
+            plain: "The memory wires (3.35 trillion bytes/sec) cannot carry 70B–400B of the AI's saved numbers from stacked side memory fast enough to feed the math circuits.",
+            tech: "HBM bandwidth saturation while streaming model weights at ~2 FLOP/byte arithmetic intensity (vs. 295 FLOP/byte roofline)."
           },
           {
-            plain: "The network cable between the user and the data center is too slow.",
+            plain: "The internet cable between the user's laptop and the data center is too slow.",
             tech: "Network egress latency between the inference server and client."
           }
         ],
         correct: 1,
         explanation: {
-          plain: "Correct. Generating one word requires reading the entire model across 3.35 TB/s memory wires for only 2 multiplies per byte, leaving 99% of the math circuits idle.",
-          tech: "Correct. Single-user decode is strictly HBM-bandwidth bound: moving weights across the HBM interface takes ~50x longer than executing the resulting MACs."
+          plain: "Correct. Choosing 1 word requires carrying all of the AI's saved numbers over 3.35 trillion bytes/sec memory wires for only 2 math steps per byte—far below the chip's 295:1 physical speed limit—leaving 99% of the math circuits idle.",
+          tech: "Correct. Single-user decode is strictly HBM-bandwidth bound: moving weights across the 3.35 TB/s HBM interface takes far longer than executing 2 FLOPs per weight."
         }
       }
     },
     {
       id: 1,
       short: { plain: "Two Different Jobs", tech: "P/D & AFD Split" },
-      kicker: { plain: "MODULE 02 · SEPARATING MEMORY WORK FROM MATH WORK", tech: "MODULE 02 · PREFILL/DECODE & ATTENTION-FFN DISAGGREGATION" },
+      kicker: { plain: "MODULE 02 · SPLITTING LARGE-MEMORY CHIPS FROM FAST-MEMORY CHIPS", tech: "MODULE 02 · PREFILL/DECODE & ATTENTION-FFN DISAGGREGATION" },
       title: {
-        plain: "Two Different Jobs: Splitting Memory Chips from Math Chips",
+        plain: "Two Different Jobs: Splitting Large-Memory Chips from Fast-Memory Chips",
         tech: "Heterogeneous Disaggregation: 2x H100 Attention + 24x SRAM FFN Pool"
       },
       lead: {
-        plain: "Reading a long prompt multiplies thousands of words at once, while writing a reply reads past words one step at a time. Inside every model layer, checking past conversation words needs large memory capacity, while multiplying fixed model weights needs fast memory right next to the math circuits. Running each job on matched chips cuts cost and delay.",
-        tech: "Disaggregating Prefill from Decode (P/D) and Attention from FFN (AFD) pairs high-capacity HBM GPUs (2x H100 for KV-heavy Attention) with ultra-high-bandwidth SRAM accelerators (24x Corsair-class units for weight-heavy FFN)."
+        plain: "Every step of answering a user has two physically different jobs. Checking earlier chat words needs huge memory capacity to hold each user's unique history. Multiplying the AI's saved numbers uses the exact same numbers for everyone and runs 2× faster at 42% lower cost when placed on fast on-chip memory chips.",
+        tech: "Disaggregating Prefill/Decode (P/D) and Attention/FFN (AFD) pairs high-capacity HBM GPUs (2x H100 for KV-heavy Attention) with on-die SRAM accelerators (24x d-Matrix Corsair for weight-heavy FFN), delivering ~2x speed at ~42% lower cost."
       },
       whys: [
         {
-          q: { plain: "Why do reading a long prompt and writing a reply interfere on one chip?", tech: "Why does co-locating Prefill and Decode cause tail-latency interference?" },
+          q: { plain: "Why do reading a long question and writing a reply slow each other down on one chip?", tech: "Why does co-locating Prefill and Decode cause tail-latency interference?" },
           a: {
-            plain: "Reading a 50-page prompt multiplies thousands of words in parallel, occupying 100% of the math circuits for hundreds of milliseconds. Any user waiting for the next output word on that same chip must wait until the entire prompt finishes processing.",
+            plain: "Reading a 50-page document multiplies thousands of words at the same time, using 100% of the chip's math circuits for hundreds of milliseconds. Any other user waiting for their next reply word on that same chip is stuck waiting until the 50-page read finishes.",
             tech: "Compute-heavy Prefill chunks stall memory-bound Decode iterations on shared SMs, spiking inter-token latency (ITL/TPOT) and violating interactive SLAs."
           }
         },
         {
-          q: { plain: "Why split checking past conversation words from multiplying fixed model weights?", tech: "Why disaggregate Attention from Feed-Forward Networks (AFD)?" },
+          q: { plain: "Why separate checking earlier chat words from multiplying the AI's saved numbers?", tech: "Why disaggregate Attention from Feed-Forward Networks (AFD)?" },
           a: {
-            plain: "Checking past conversation words requires holding gigabytes of unique per-user history in large chip memory. Multiplying fixed model weights uses the exact same numbers for every user and runs fastest when those fixed weights sit in small, fast on-chip memory right next to the math circuits.",
+            plain: "Checking earlier chat words requires holding billions of bytes of unique per-user notes in large stacked side memory. Multiplying the AI's saved numbers uses the exact same fixed numbers for every user and runs fastest when those numbers sit in fast on-chip memory right next to the math circuits (with zero trips over slow side-memory wires).",
             tech: "Attention is KV-capacity and HBM-bandwidth bound per sequence, whereas FFN/MoE weights are shared across tokens and thrive on deterministic on-chip SRAM bandwidth."
           }
         },
         {
-          q: { plain: "Why pair 2 NVIDIA H100 chips with 24 d-Matrix Corsair SRAM chips instead of 26 identical GPUs?", tech: "What is the economic logic of a 2x H100 + 24x Corsair SRAM ratio?" },
+          q: { plain: "Why connect 2 large-memory chips (NVIDIA H100) to 24 fast-memory chips (d-Matrix Corsair)?", tech: "What is the physics and economic logic of a 2x H100 + 24x Corsair SRAM ratio?" },
           a: {
-            plain: "The 2 NVIDIA H100 chips provide 160 GB of high-capacity chip memory strictly for storing past conversation words and computing which words matter. The 24 d-Matrix Corsair SRAM chips keep fixed model weights directly beside their math circuits at lower purchase cost and lower power per word.",
-            tech: "2x H100s provide 160 GB of pooled HBM for Attention/KV state, while 24x SRAM-native chips (Corsair-class) keep FFN weights resident on-die at >10x effective bandwidth per dollar."
+            plain: "Because fast on-chip memory takes 20× more silicon area per bit than stacked side memory, you spread the AI's saved numbers across 24 low-power fast-memory chips (d-Matrix Corsair) so every saved number stays right next to a math circuit. Meanwhile, just 2 large-memory chips (NVIDIA H100) give 160 GB of stacked side memory strictly for checking earlier chat words. Together, this split reaches 2× the speed at 42% lower cost than buying a uniform bank of large-memory chips.",
+            tech: "2x H100s supply 160 GB of pooled HBM for Attention/KV state, while 24x Corsair SRAM chips keep FFN weights resident on-die (compensating for 20x larger 6T SRAM cell area via chiplet count), delivering ~2x speed and ~42% lower $/token."
           }
         },
         {
-          q: { plain: "Why doesn't sending data between the two chip groups cancel out the speed gain?", tech: "Why does inter-pool activation transfer stay under the latency budget?" },
+          q: { plain: "Why doesn't sending numbers between the two chip groups cancel out the 2× speed gain?", tech: "Why does inter-pool activation transfer stay under the latency budget?" },
           a: {
-            plain: "Between layers, the two chip groups exchange only the current word's intermediate vector—about 16 kilobytes per word—instead of moving tens of gigabytes of model weights. Fast server links transfer 16 kilobytes in microseconds.",
-            tech: "Hidden-state activations are small (B x d_model x 2 bytes, kilobytes to low megabytes), easily hidden over RDMA/NVLink/Ethernet micro-batch pipelining."
+            plain: "Between steps, the two chip groups do NOT send the AI's 70–400 billion saved numbers. They only send the working numbers passed between steps—about 16,000 bytes per word. High-speed server cables carry 16,000 bytes in a few millionths of a second.",
+            tech: "Hidden-state activations are tiny (~16 KB per token, B x d_model x 2 bytes), easily overlapped over RDMA/NVLink/Ethernet micro-batch scheduling."
           }
         },
         {
-          q: { plain: "Why does the right ratio of memory chips to math chips change across workloads?", tech: "How do workload profiles shift the Attention-to-FFN balance?" },
+          q: { plain: "Why does the workload decide which chip group works harder?", tech: "How do workload profiles shift the Attention-to-FFN balance?" },
           a: {
-            plain: "A 128,000-word coding agent scans 64× more past words per output word than a 2,000-word chat, loading the 2 NVIDIA H100 chips to 91%. Short chat and large overnight batches spend most time multiplying fixed weights, loading the 24 Corsair SRAM chips to 82–96%.",
-            tech: "At 128K context, Attention FLOPs and KV reads scale linearly with sequence length, saturating the H100 pool, while short-context or large-batch workloads shift the bottleneck onto the SRAM FFN tier."
+            plain: "A 128,000-word long reading session scans 64× more earlier chat words per new word than a 2,000-word short chat, pushing the 2 large-memory chips (NVIDIA H100) to 91% load. Short chats and 64 users at once spend most time multiplying the AI's saved numbers, pushing the 24 fast-memory chips (d-Matrix Corsair) to 82–96% load.",
+            tech: "At 128K context, Attention FLOPs and KV reads scale linearly with sequence length, saturating the 2x H100 HBM pool, while short-context or 64-user batch workloads saturate the 24x SRAM FFN tier."
           }
         }
       ],
       quiz: {
         question: {
-          plain: "In a split 2× NVIDIA H100 + 24× d-Matrix Corsair SRAM cluster, why do the 2 H100 chips handle past conversation words while the 24 SRAM chips handle fixed model weights?",
-          tech: "In an Attention-FFN Disaggregated (AFD) cluster, why are H100s assigned to Attention and SRAM chips to FFN?"
+          plain: "In a split cluster of 2 large-memory chips (NVIDIA H100) + 24 fast-memory chips (d-Matrix Corsair), why do the 2 large-memory chips check earlier chat words while the 24 fast-memory chips multiply the AI's saved numbers?",
+          tech: "In an Attention-FFN Disaggregated (AFD) cluster, why are 2x H100s assigned to Attention and 24x Corsair SRAM chips to FFN?"
         },
         options: [
           {
-            plain: "Because H100 chips hold 160 GB of growing per-user conversation data, while the 24 SRAM chips keep fixed model weights right next to their math circuits for fast reads.",
-            tech: "H100 HBM provides large capacity for per-sequence KV-Cache, while SRAM accelerators deliver extreme on-die bandwidth for shared FFN weights."
+            plain: "Because the 2 large-memory chips hold 160 GB of growing per-user chat notes in stacked side memory, while the 24 fast-memory chips hold the AI's saved numbers right next to their math circuits—reaching 2× speed at 42% lower cost.",
+            tech: "H100 HBM provides large capacity for per-sequence KV-Cache, while 24x SRAM chips deliver high on-die bandwidth for shared FFN weights (~2x speed, ~42% lower cost)."
           },
           {
-            plain: "Because SRAM chips can only add numbers and cannot multiply them.",
+            plain: "Because fast-memory chips can only add numbers and cannot multiply them.",
             tech: "SRAM-based accelerators lack matrix multiply-accumulate units."
           },
           {
-            plain: "Because NVIDIA H100 chips only operate when wired in pairs of two.",
+            plain: "Because large-memory chips only turn on when wired in pairs of two.",
             tech: "NVLink topology strictly limits H100 clusters to two devices."
           }
         ],
         correct: 0,
         explanation: {
-          plain: "Correct. Matching each job to the memory architecture it physically requires avoids buying expensive high-capacity memory stacks on chips that only read fixed weights.",
+          plain: "Correct. Matching each job to the memory physics it needs avoids buying costly stacked side memory on chips that only read the AI's fixed saved numbers.",
           tech: "Correct. AFD aligns hardware specialization with layer physics: HBM capacity for dynamic KV state, on-chip SRAM bandwidth for static FFN parameters."
         }
       }
     },
     {
       id: 2,
-      short: { plain: "Storing Past Words", tech: "KV-Cache & MLA" },
+      short: { plain: "Saved Chat Notes", tech: "KV-Cache & MLA" },
       kicker: { plain: "MODULE 03 · THREE-TIER MEMORY & LOAD VS. RE-READ", tech: "MODULE 03 · KV-CACHE HIERARCHY, MLA & RECOMPUTE VS. FETCH" },
       title: {
-        plain: "Storing Past Words: Compression, Tiered Memory & Re-Read Crossover",
+        plain: "Saved Chat Notes: 93–96% Shrinking, Three Memory Tiers & When to Re-Read",
         tech: "Tiered KV-Cache Offloading, Multi-Head Latent Attention (MLA) & Recompute Crossover"
       },
       lead: {
-        plain: "To avoid re-processing every earlier word in a chat for each new output word, the model saves intermediate values for past words. When those saved values exceed chip memory, the system compresses them by 87% or moves inactive sessions to cheaper server memory and storage drives.",
-        tech: "KV-Cache grows with sequence length and concurrency. Tiering across HBM -> CPU DRAM -> NVMe, paired with MLA latent compression, lets routers choose dynamically between fetching cached KV or recomputing prefill."
+        plain: "To avoid re-reading every earlier word in your chat before writing each new word, the AI saves working notes from earlier in the chat. When those saved notes outgrow stacked side memory, the AI shrinks them by 93–96% or stores paused chats in cheaper server memory and storage drives.",
+        tech: "KV-Cache grows linearly with sequence length and concurrency. MLA compresses KV state by 93–96%, while tiering across HBM -> CPU DRAM -> NVMe lets routers choose dynamically between fetching cached KV or recomputing prefill."
       },
       whys: [
         {
-          q: { plain: "Why save intermediate values for past words after reading the prompt?", tech: "Why do transformer decoders materialize a KV-Cache?" },
+          q: { plain: "Why save notes from earlier in the chat after reading the user's input text?", tech: "Why do transformer decoders materialize a KV-Cache?" },
           a: {
-            plain: "Without saving those intermediate values, generating each new word would require re-running every earlier word through the entire model. Saving them cuts per-word work from proportional to total length squared down to proportional to length.",
+            plain: "Without saved notes from earlier in the chat, choosing each new word would force the chip to re-run every single earlier word through all billions of saved numbers from scratch. Saving those working numbers once cuts the math for a 10,000-word chat by thousands of times.",
             tech: "Caching Key and Value projections avoids O(N^2) redundant attention prefill across every decode step, reducing per-token attention work to O(N)."
           }
         },
         {
-          q: { plain: "Why do saved past-word values fill up an 80 GB chip so fast?", tech: "What drives KV-Cache capacity exhaustion at long contexts?" },
+          q: { plain: "Why do uncompressed saved chat notes fill an 80 GB chip so quickly?", tech: "What drives KV-Cache capacity exhaustion at long contexts?" },
           a: {
-            plain: "Without compression, a 70B-class model stores ~0.32 MB per word across all layers. One 128,000-word session uses ~41 GB—meaning just 2 long sessions exhaust an 80 GB chip before leaving space for model weights.",
+            plain: "Without compression, a 70-billion-number AI stores about 320,000 bytes (0.32 MB) of saved chat notes for every single word. One 128,000-word long reading session takes ~41 GB—meaning just 2 long sessions completely fill an 80 GB large-memory chip before leaving room for the AI's saved numbers.",
             tech: "Standard MHA/GQA caches store 2 * layers * kv_heads * head_dim * bytes per token—reaching 10–41 GB per 128K sequence before compression."
           }
         },
         {
-          q: { plain: "How does compact compression cut past-word storage by 87% without losing accuracy?", tech: "How does Multi-Head Latent Attention (MLA) compress KV state?" },
+          q: { plain: "How does compact math shrink saved chat notes by 93–96% without hurting answer quality?", tech: "How does Multi-Head Latent Attention (MLA) compress KV state by 93–96%?" },
           a: {
-            plain: "Instead of storing separate full-sized vectors for every attention head, the model projects each word into one compact shared vector (~0.042 MB per word) and reconstructs the full values during multiplication. A 128,000-word session shrinks from ~41 GB down to ~5.4 GB.",
-            tech: "MLA projects Keys and Values jointly into a low-rank latent vector (c_KV) and absorbs up-projection matrices into attention weights, cutting KV footprint by ~85–93%."
+            plain: "Normally the AI saves dozens of separate lists of numbers for every word. Instead, it compresses each word into one shared compact list of numbers (~22,000 bytes per word instead of 320,000 bytes) and expands it on the fly during multiplication. That shrinks saved notes from earlier in the chat by 93–96%: a 128,000-word session drops from ~41 GB down to ~2.8 GB.",
+            tech: "MLA projects Keys and Values jointly into a low-rank latent vector (c_KV) and absorbs up-projection matrices into attention weights, cutting KV footprint by 93–96% (41 GB -> ~2.8 GB at 128K)."
           }
         },
         {
-          q: { plain: "Why move inactive conversation data to server memory or storage drives instead of deleting it?", tech: "Why offload inactive KV prefixes to CPU DRAM and NVMe?" },
+          q: { plain: "Why move paused chat notes to server memory or storage drives instead of deleting them?", tech: "Why offload inactive KV prefixes to CPU DRAM and NVMe?" },
           a: {
-            plain: "Chip memory costs $350+ per GB, while server memory costs ~$4/GB (55 GB/s transfer) and storage drives cost ~$0.08/GB (10 GB/s transfer). Keeping shared system prompts or paused chats in cheaper tiers avoids re-reading long prompts when users return.",
+            plain: "Stacked side memory on an AI chip costs $350+ per GB, while regular server main memory costs ~$4/GB (55 GB/s copper link) and storage drives cost ~$0.08/GB (10 GB/s link). Moving paused chats or repeated company documents to cheaper memory avoids wasting math circuits re-reading them when the user sends a follow-up.",
             tech: "Prefix caching in CPU DRAM (~55–64 GB/s PCIe Gen5) or NVMe (~10–12 GB/s) preserves warm KV state at 10x–100x lower $/GB than HBM."
           }
         },
         {
-          q: { plain: "When is it faster to discard saved data and re-read the prompt from scratch?", tech: "Where is the Recompute-vs-Fetch crossover point?" },
+          q: { plain: "When is it faster to throw away saved chat notes and re-read the input text from scratch?", tech: "Where is the Recompute-vs-Fetch crossover point?" },
           a: {
-            plain: "Compare two exact times: loading saved bytes (`saved GB ÷ link speed in GB/s`) versus re-running the prompt through the chip's math circuits. If loading 30 GB over a 10 GB/s drive takes 3,000 ms while re-reading takes 1,500 ms, re-reading is 2× faster.",
+            plain: "Compare two exact times in milliseconds (thousandths of a second): loading saved bytes (`saved GB ÷ cable speed in GB/s`) versus re-running the words through the chip's math circuits. If loading 30 GB from a 10 GB/s storage drive takes 3,000 ms while re-reading takes 1,500 ms, re-reading is 2× faster.",
             tech: "When KV transfer time (KV_bytes / link_BW) exceeds prefill compute time (2 * N * params / TFLOPS), recomputation beats remote fetch—making context length, MLA ratio, and hit rate decisive."
           }
         }
       ],
       quiz: {
         question: {
-          plain: "Saved past-word data sits on a 10 GB/s storage drive. When should the serving system re-read the prompt instead of loading the saved data?",
+          plain: "Saved notes from earlier in the chat sit on a 10 GB/s storage drive. When should the system re-read the user's input text instead of loading those saved notes?",
           tech: "Under what condition should an inference router choose prefill recomputation over fetching offloaded KV-Cache from NVMe?"
         },
         options: [
           {
-            plain: "Always—loading from storage is never faster than re-reading.",
+            plain: "Always—loading from a storage drive is never faster than re-reading.",
             tech: "Always, because PCIe/NVMe bandwidth is strictly slower than HBM."
           },
           {
-            plain: "Whenever transferring the saved bytes over the slower link takes longer than re-computing the prompt on the chip's math circuits.",
+            plain: "Whenever carrying the saved bytes over the slower link takes more milliseconds than re-running the input text through the chip's math circuits.",
             tech: "When KV transfer latency (bytes / NVMe link bandwidth) exceeds GPU prefill compute latency for that context length and prefix hit rate."
           },
           {
-            plain: "Only when the prompt is written in a different language.",
+            plain: "Only when the user writes in a different human language.",
             tech: "Only when tokenization density changes across multilingual prompts."
           }
         ],
         correct: 1,
         explanation: {
-          plain: "Correct. Loading saved data only wins when `bytes ÷ link speed` is strictly smaller than the chip's prompt re-read time.",
+          plain: "Correct. Loading saved chat notes only wins when `saved bytes ÷ link speed` takes fewer milliseconds than re-reading the input text on the chip's math circuits.",
           tech: "Correct. Optimal KV tiering compares T_fetch = (KV_size / tier_BW) against T_recompute = (Prefill_FLOPs / effective_TFLOPS)."
         }
       }
@@ -1124,74 +1124,74 @@
     {
       id: 3,
       short: { plain: "Smaller Numbers & Guessing", tech: "NVFP4 + EAGLE-3" },
-      kicker: { plain: "MODULE 04 · 4-BIT WEIGHTS & THE 24-USER GUESSING CUTOFF", tech: "MODULE 04 · NVFP4 QUANTIZATION & EAGLE-3 SPECULATIVE DECODING" },
+      kicker: { plain: "MODULE 04 · HALF-BYTE NUMBERS & THE 24-USER GUESSING CUTOFF", tech: "MODULE 04 · NVFP4 QUANTIZATION & EAGLE-3 SPECULATIVE DECODING" },
       title: {
-        plain: "Smaller Numbers & Guessing Ahead (4-Bit Weights + 24-User Cutoff)",
+        plain: "Storing Fewer Digits & Guessing 5 Words Ahead (The 24-User Cutoff)",
         tech: "4-Bit Floating Point (NVFP4) & Batch-Aware EAGLE-3 Speculation Cliff"
       },
       lead: {
-        plain: "Storing each model weight in 4 bits instead of 16 bits cuts bytes moved across memory wires by 4×. Then a small helper model guesses 4 to 5 words ahead so the main model checks them in one weight read—until 24+ concurrent users fill the math circuits and make guessing slower.",
-        tech: "NVFP4 cuts weight traffic by 4x vs BF16 with micro-block scaling. EAGLE-3 speculative decoding amortizes HBM reads by verifying K draft tokens in parallel—until batch size >= 24 hits the compute roofline and collapses speedup."
+        plain: "Storing each of the AI's saved numbers with fewer digits—half a byte (4 bits) instead of 2 bytes (16 bits)—cuts bytes carried over memory wires by 4×. Then a small AI guesses 5 words and the big AI checks all 5 at once—until 24+ active users fill the math circuits and make guessing slower.",
+        tech: "NVFP4 quantization cuts weight bytes moved by 4x vs BF16 with micro-block scaling. EAGLE-3 speculative decoding amortizes HBM reads by verifying K draft tokens in parallel—until batch size >= 24 hits the compute roofline and collapses speedup."
       },
       whys: [
         {
-          q: { plain: "Why doesn't shrinking model weights from 16 bits to 4 bits ruin output accuracy?", tech: "How does NVFP4 preserve model quality at 4 bits per weight?" },
+          q: { plain: "Why doesn't storing each number with fewer digits (half a byte instead of 2 bytes) ruin the AI's answers?", tech: "How does NVFP4 preserve model quality at 4 bits per weight?" },
           a: {
-            plain: "A 70B model shrinks from 140 GB (16-bit) to ~35 GB (4-bit), moving 4× fewer bytes per word. To avoid rounding away small weights next to large ones, the chip stores one shared scale factor for every 16 numbers so each small group keeps its precision.",
+            plain: "Shrinking a 70-billion-number AI from 2 bytes per number (140 GB) to half a byte per number (~35 GB) cuts the bytes carried across copper memory wires by 4×. To avoid rounding tiny numbers to zero next to large ones, the chip stores one shared scale number for every 16 saved numbers so each small group keeps its accuracy.",
             tech: "NVFP4 uses fine-grained block scaling (FP8 E4M3 scale per 16-element micro-block plus a tensor-level FP32 scale), preventing outlier clipping that breaks naive INT4."
           }
         },
         {
-          q: { plain: "How does guessing 4–5 words ahead speed up the main model without changing its answer?", tech: "Why is EAGLE-3 speculative decoding mathematically lossless?" },
+          q: { plain: "How does a small AI guessing 5 words while the big AI checks all 5 at once keep the exact same answer?", tech: "Why is EAGLE-3 speculative decoding mathematically lossless?" },
           a: {
-            plain: "A tiny helper model proposes the next 4 to 5 words. The main model checks all 5 candidate words in one parallel pass, accepts every word that matches its own probabilities, and replaces the first mismatch—producing the exact same output distribution.",
+            plain: "A tiny, fast AI guesses the next 5 words in sequence. The big AI then checks all 5 guessed words in one single pass through its saved numbers, keeps every word that matches its own exact math, and replaces the first wrong guess. The final output words are mathematically identical to the big AI working alone.",
             tech: "EAGLE-3 fuses multi-layer hidden features to draft a token tree; the target model verifies all candidate tokens in one forward pass using rejection sampling, preserving exact target probabilities."
           }
         },
         {
-          q: { plain: "Why does checking 5 guessed words take nearly the same time as generating 1 word?", tech: "Why is draft verification nearly free at low batch sizes?" },
+          q: { plain: "Why does checking 5 guessed words take almost the same time as writing 1 word?", tech: "Why is draft verification nearly free at low batch sizes?" },
           a: {
-            plain: "At 1 user, 99% of the math circuits sit idle while the memory wires load the model weights. Checking 5 candidate words uses those idle math circuits during the exact same single weight read, yielding up to 2.65× faster word output.",
+            plain: "At 1 user, 99% of the chip's math circuits sit idle while the copper memory wires carry the AI's saved numbers. Checking 5 guessed words at once uses those otherwise idle math circuits during the exact same single memory read—producing words up to 2.65× faster.",
             tech: "At batch < 16, decode is deeply memory-bound; verifying K draft tokens increases FLOPs while keeping HBM weight reads constant, filling unused Tensor Core cycles."
           }
         },
         {
-          q: { plain: "Why does guessing 4–5 words stop helping and slow replies down past ~24 users?", tech: "What causes the Batch-Size Speculation Cliff at Batch >= 24?" },
+          q: { plain: "Why does guessing 5 words stop helping and actually slow answers down past 24 users?", tech: "What causes the Batch-Size Speculation Cliff at Batch >= 24?" },
           a: {
-            plain: "At 24+ concurrent users, checking 5 candidate words per user means multiplying 120+ words at once. That saturates the math circuits; now every rejected guess wastes active compute cycles and pushes net speed below 1.0× (down to 0.72× at 64 users).",
+            plain: "At 24 or more users at once, checking 5 guessed words per user means multiplying 120+ words simultaneously. That fills the math circuits to their physical speed limit. Now every wrong guess wastes busy math circuits instead of idle ones, dragging net speed below 1.0× (down to 0.72× at 64 users).",
             tech: "At B >= 24, B * (K + 1) verification tokens push arithmetic intensity past the compute ridge point; rejected draft FLOPs and draft-head overhead become pure latency tax, dropping speedup below 1.0x."
           }
         },
         {
-          q: { plain: "What should the serving controller do when user count crosses 24?", tech: "How should an inference autopilot manage speculative decoding across load?" },
+          q: { plain: "What should the controller do the instant active users reach 24?", tech: "How should an inference autopilot manage speculative decoding across load?" },
           a: {
-            plain: "Automatically switch guessing off the instant concurrent users reach 24, and switch it back on when traffic drops below 24. That keeps up to 2.65× speed at low traffic without paying up to a 28% slowdown during peak load.",
+            plain: "Automatically switch 5-word guessing off at 24+ users, and switch it back on when active users drop below 24. That keeps up to 2.65× faster answers during light load without paying up to a 28% slowdown during heavy load.",
             tech: "Dynamically gate EAGLE-3 per iteration: enable tree speculation at low concurrency (B < 24) for 2.1x–2.65x gains, and auto-bypass at B >= 24 to protect peak throughput."
           }
         }
       ],
       quiz: {
         question: {
-          plain: "Your cluster uses a helper model to guess 4–5 words ahead. At 4 users it runs more than 2× faster, but at 36 users replies become slower than turning guessing off. Why?",
+          plain: "Your system uses a small AI to guess 5 words while the big AI checks all 5 at once. At 4 users it runs over 2× faster, but at 36 users answers become slower than turning guessing off. Why?",
           tech: "Why does EAGLE-3 degrade throughput and latency when concurrent batch size rises to 36?"
         },
         options: [
           {
-            plain: "Because at 36 users the math circuits are already saturated, so checking extra guessed words (and discarding wrong guesses) adds compute wait time.",
+            plain: "Because at 36 users the math circuits are already full, so checking extra guessed words (and throwing away wrong guesses) adds math wait time.",
             tech: "At B = 36, verifying B*(K+1) draft tokens crosses the compute roofline, turning rejected speculative work into direct FLOP contention."
           },
           {
-            plain: "Because 4-bit numbers automatically turn off above 24 users.",
+            plain: "Because half-byte (4-bit) numbers automatically switch off above 24 users.",
             tech: "NVFP4 block scaling is hardware-disabled above batch size 24."
           },
           {
-            plain: "Because the helper model stops generating valid English words at high traffic.",
+            plain: "Because the small AI stops knowing English words when 36 people ask questions.",
             tech: "Draft acceptance rate drops to zero as a function of concurrency."
           }
         ],
         correct: 0,
         explanation: {
-          plain: "Correct. Guessing ahead only helps when math circuits have spare capacity during weight reads. At 24+ users, the controller must turn guessing off.",
+          plain: "Correct. Guessing 5 words ahead only helps while math circuits have idle cycles during memory reads. At 24+ users, the controller must switch guessing off.",
           tech: "Correct. Speculative decoding trades spare FLOPs for HBM bandwidth; once batching saturates compute (~B >= 24), speculation overhead becomes net-negative."
         }
       }
@@ -1199,74 +1199,74 @@
     {
       id: 4,
       short: { plain: "AI Writing Chip Code", tech: "28h Kernels & Gates" },
-      kicker: { plain: "MODULE 05 · 28-HOUR CODE GENERATION & 5% DRIFT CHECK", tech: "MODULE 05 · 28-HOUR AI KERNEL SYNTHESIS & CANARY SAFETY GATES" },
+      kicker: { plain: "MODULE 05 · 28-HOUR CHIP CODE & 5% LIVE SAFETY CHECK", tech: "MODULE 05 · 28-HOUR AI KERNEL SYNTHESIS & CANARY SAFETY GATES" },
       title: {
-        plain: "AI Writing Chip Code: 28-Hour Bringup & 5% Safety Gates",
-        tech: "Autonomous Kernel Synthesis, Formal Math Equivalence & 5% Canary Drift Abort"
+        plain: "AI Writing Chip Step-by-Step Code: 28 Hours, 97% Speed Limit & 5% Safety Gate",
+        tech: "Autonomous Kernel Synthesis (28h / 97% Roofline), Math Proofs & 5% Canary Abort"
       },
       lead: {
-        plain: "Hand-writing low-level math code for a new AI chip used to take an engineering team 6 months. Automated AI systems now read the chip hardware manual and generate fast, checked code in ~28 hours—guarded by a 5% live traffic gate that stops rollout if answer probabilities drift.",
-        tech: "LLM-driven kernel synthesis compresses new-silicon bringup from months to ~28 hours via hardware-manual ingestion and autotuning, guarded by numerical equivalence proofs and a 5% canary KL-divergence circuit breaker."
+        plain: "Hand-writing chip step-by-step code for a new AI chip used to take engineers 6 months. Automated AI systems now read the chip hardware manual and produce checked code reaching 97% of the chip's physical speed limit in 28 hours—guarded by a 5% live test that stops rollout if word choices shift.",
+        tech: "LLM-driven kernel synthesis compresses new-silicon bringup from 6 months to ~28 hours while reaching ~97% of hardware roofline, guarded by numerical equivalence checks and a 5% canary KL-divergence circuit breaker."
       },
       whys: [
         {
-          q: { plain: "Why did porting AI models to a new chip brand used to take 6 months?", tech: "Why has kernel engineering historically been the primary moat for incumbent silicon?" },
+          q: { plain: "Why did moving an AI program to a new chip brand used to take 6 months?", tech: "Why has kernel engineering historically locked buyers into incumbent silicon?" },
           a: {
-            plain: "Each chip has its own memory layout, data block sizes, and low-level math instructions. Engineers had to hand-write and tune thousands of lines of hardware-specific code for every new chip and model architecture.",
-            tech: "Peak utilization requires hand-scheduled warp/tile layouts, async TMA copies, and fused epilogues tailored to each ISA—a multi-quarter CUDA/Triton/MLIR engineering bottleneck."
+            plain: "Every chip brand wires its memory cells, data block sizes, and math instructions differently. Human engineers had to hand-write and test thousands of lines of exact chip step-by-step code for each new chip and AI design.",
+            tech: "Peak utilization requires hand-scheduled warp/tile layouts, async memory copies, and fused epilogues tailored to each ISA—a multi-quarter CUDA/Triton/MLIR engineering bottleneck."
           }
         },
         {
-          q: { plain: "How can an AI system generate that chip code in 28 hours instead of 6 months?", tech: "How does automated kernel synthesis compress bringup to ~28 hours?" },
+          q: { plain: "How does an AI system write that chip step-by-step code in 28 hours and hit 97% of the chip's physical speed limit?", tech: "How does automated kernel synthesis reach ~97% of roofline in ~28 hours?" },
           a: {
-            plain: "It parses the chip's hardware manual, writes hundreds of candidate math routines, benchmarks each routine on real silicon, verifies exact numeric outputs, and iterates until throughput converges in ~28 hours.",
-            tech: "Evolutionary/agentic codegen parses ISA/memory specs, emits candidate Triton/PTX/tile-IR kernels, profiles hardware counters in closed-loop autotuning, and converges in ~28 hours."
+            plain: "It reads the chip's hardware manual, writes hundreds of candidate step-by-step math routines, times every routine on the real physical chip, checks that the math matches exact reference numbers, and refines the fastest versions until it reaches 97% of the chip's physical speed limit in ~28 hours.",
+            tech: "Agentic codegen parses ISA/memory specs, emits candidate Triton/PTX/tile-IR kernels, profiles hardware counters in closed-loop autotuning, and converges near ~97% of theoretical roofline in ~28 hours."
           }
         },
         {
-          q: { plain: "Why isn't passing a single-layer numeric test enough before shipping to 100% of users?", tech: "Why do unit tests miss subtle quantization or accumulation drift?" },
+          q: { plain: "Why isn't passing a single-step math check enough before turning the code on for 100% of users?", tech: "Why do unit tests miss subtle quantization or accumulation drift?" },
           a: {
-            plain: "A tiny 4-bit rounding bias that passes a tolerance check on one matrix multiply can compound across 80 stacked model layers, shifting word probabilities and degrading reasoning quality without throwing any crash error.",
+            plain: "A tiny rounding error from storing numbers with fewer digits (half a byte) can look harmless in 1 step, yet multiply across 80 stacked steps inside the AI. That shifts which words the AI picks and lowers answer quality without ever crashing the program.",
             tech: "Fused FP4/FP8 kernels can pass loose allclose tolerances on synthetic tensors while introducing systematic rounding bias that compounds across deep residual streams."
           }
         },
         {
-          q: { plain: "What does the 5% live test group actually check?", tech: "What signals trigger an automatic abort at the 5% Canary gate?" },
+          q: { plain: "What does the 5% live test actually measure?", tech: "What signals trigger an automatic abort at the 5% Canary gate?" },
           a: {
-            plain: "It routes 5% of live requests through the new chip code while comparing output word probabilities against the verified reference code. If probability drift exceeds 0.015, the gate stops rollout immediately and reverts traffic before 95% of users are affected.",
+            plain: "It sends 5% of real user questions through the new chip step-by-step code while comparing its word-choice probabilities against the trusted reference code. If the probability shift exceeds 0.015, the gate immediately stops rollout and sends those 5% of requests back to the trusted code—so 95% of users are never touched.",
             tech: "The 5% canary monitors token-level KL-divergence, logit max-abs error, and tail-latency p99 against a shadow reference; exceeding KL > 0.015 triggers instant rollback."
           }
         },
         {
-          q: { plain: "Why does 28-hour verified code generation change how companies buy AI chips?", tech: "How does 28-hour verified kernel synthesis erode software lock-in?" },
+          q: { plain: "Why does 28-hour verified chip code change how companies buy AI hardware?", tech: "How does 28-hour verified kernel synthesis erode software lock-in?" },
           a: {
-            plain: "When moving a model to a lower-cost chip takes 28 automated, checked hours instead of 6 engineer-months, buyers are no longer stuck with one chip vendor's software library and can choose hardware by cost and watts per word.",
+            plain: "When bringing up a new, cheaper chip takes 28 automated, checked hours instead of 6 months of human coding, companies are no longer stuck buying from one chip brand just for its software. They can pick whichever chip answers users for the lowest dollars and watts per word.",
             tech: "Lowering switching cost from 6 engineer-months to 28 automated, canary-verified hours commoditizes single-vendor kernel libraries and enables multi-silicon fleets."
           }
         }
       ],
       quiz: {
         question: {
-          plain: "AI-generated chip code runs 35% faster and passes single-layer checks, but during the 5% live test it causes output probability drift of 0.048 (above the 0.015 limit). What must the system do?",
-          tech: "A newly synthesized NVFP4 kernel beats baseline throughput by 35% but spikes token KL-divergence during the 5% Canary stage. What is the required gate action?"
+          plain: "AI-written chip step-by-step code runs 35% faster and passes single-step math checks, but during the 5% live test it causes a word-choice shift of 0.048 (above the 0.015 limit). What must happen?",
+          tech: "A newly synthesized NVFP4 kernel beats baseline throughput by 35% but spikes token KL-divergence to 0.048 during the 5% Canary stage. What is the required gate action?"
         },
         options: [
           {
-            plain: "Roll it out to 100% of users anyway to capture the 35% speed gain.",
+            plain: "Turn it on for 100% of users anyway to keep the 35% speed gain.",
             tech: "Promote to 100% fleet to capture the throughput gain and patch rounding later."
           },
           {
-            plain: "Automatically stop rollout at 5%, revert traffic to the verified code, and send the failing layer trace back to code generation.",
+            plain: "Automatically stop rollout at 5%, switch those users back to the trusted code, and send the failing step trace back to the code writer.",
             tech: "Trip the canary circuit breaker, roll back the 5% slice to the golden kernel, and log the failing layer trace for re-synthesis."
           },
           {
-            plain: "Raise the drift limit above 0.048 so the alarm stops firing.",
+            plain: "Raise the allowed shift limit above 0.048 so the alarm stops firing.",
             tech: "Relax the KL-divergence threshold to allow the faster kernel through."
           }
         ],
         correct: 1,
         explanation: {
-          plain: "Correct. Higher speed never justifies silent answer degradation. Stopping at 5% protects 95% of users and gives the code generator the exact trace needed to fix the rounding error.",
+          plain: "Correct. Speed never justifies silent answer errors. Stopping at 5% protects 95% of users and gives the automated code writer the exact math trace needed to fix the rounding error.",
           tech: "Correct. Automated rollback at the 5% canary isolates silent quantization drift and closes the loop back to kernel synthesis with zero fleet-wide blast radius."
         }
       }
@@ -1274,74 +1274,74 @@
     {
       id: 5,
       short: { plain: "Who Owns What (2026)", tech: "Neutral Autopilot" },
-      kicker: { plain: "MODULE 06 · 2026 CHIP MAKERS, ACQUIRED SOFTWARE & OPEN LAYER", tech: "MODULE 06 · 2026 SILICON CHALLENGERS, ACQUIRED COMPILERS & WHITE SPACE" },
+      kicker: { plain: "MODULE 06 · 2026 CHIP CHALLENGERS, ACQUIRED SOFTWARE & OPEN LAYER", tech: "MODULE 06 · 2026 SILICON CHALLENGERS, ACQUIRED COMPILERS & WHITE SPACE" },
       title: {
-        plain: "Who Owns What (2026): 7 Chip Challengers & The Open Neutral Layer",
+        plain: "Who Owns What (2026): 7 Chip Challengers & The Open Neutral Controller",
         tech: "2026 Inference Landscape: Silicon Fragmentation, Stack Consolidation & The Neutral Autopilot"
       },
       lead: {
-        plain: "Seven specialized chip makers now compete directly on memory bandwidth and watts per word—yet NVIDIA and Qualcomm acquired nearly every independent compiler and serving startup. That leaves one unoccupied layer: an independent controller that works across all chips.",
+        plain: "Seven specialized chip makers now compete directly on memory wire speed and watts per word—yet NVIDIA and Qualcomm bought almost every independent translator and answering-software startup. That leaves one open layer: an independent controller that works across every brand of chip.",
         tech: "Hardware innovation is fragmenting across SRAM, wafer-scale, and transformer ASICs while NVIDIA and Qualcomm absorbed independent compiler layers (CentML, Deci, OctoAI, Run:ai, Groq, HF; Modular -> Qualcomm), leaving the hardware-neutral control plane unoccupied."
       },
       whys: [
         {
-          q: { plain: "Why are 7 specialized AI chip makers viable in 2026?", tech: "Why are 7+ specialized silicon challengers viable in 2026?" },
+          q: { plain: "Why can 7 specialized AI chip makers beat general-purpose chips at answering users in 2026?", tech: "Why are 7+ specialized silicon challengers viable in 2026?" },
           a: {
-            plain: "General-purpose GPUs include circuits for graphics and model training that serving does not need. Chips built strictly for serving—placing memory beside math circuits or wiring matrix engines across a full wafer—deliver higher memory bandwidth per watt and lower cost per word.",
+            plain: "General-purpose graphics chips include extra circuits for video rendering and AI training that answering users does not need. Chips designed strictly for answering users—placing fast on-chip memory right beside math circuits or wiring math grids across an entire round disc of silicon—deliver more bytes per watt and cut cost per word by 42% or more.",
             tech: "Inference workloads have predictable operator graphs and memory walls; specialized silicon (d-Matrix, Etched, Cerebras, Positron, MatX, SambaNova, Tenstorrent) optimizes directly for SRAM bandwidth and watts/token."
           }
         },
         {
-          q: { plain: "Why did NVIDIA and Qualcomm acquire nearly every independent compiler and serving startup?", tech: "What strategic motive drove the Modular, CentML, Deci, OctoAI, Run:ai, Groq, and HF acquisitions?" },
+          q: { plain: "Why did NVIDIA and Qualcomm buy almost every independent translator and answering-software startup?", tech: "What strategic motive drove the Modular, CentML, Deci, OctoAI, Run:ai, Groq, and HF acquisitions?" },
           a: {
-            plain: "If independent software lets customers switch models between chip brands in 28 hours, hardware prices fall toward component cost. Acquiring compiler, scheduler, and serving teams keeps developers tied to the buyer's own chips.",
+            plain: "If independent software lets buyers move their AI to a rival chip in 28 hours, chip prices fall toward manufacturing cost. Buying the translator, scheduling, and hosting software keeps developers tied to the buyer's own silicon.",
             tech: "Vertical consolidation of compilers, schedulers, and model hubs protects silicon gross margins by tying orchestration, quantization, and kernel libraries to proprietary hardware."
           }
         },
         {
-          q: { plain: "Why can't a chip maker's own software act as a neutral multi-chip controller?", tech: "Why do vendor-owned stacks fail as multi-silicon control planes?" },
+          q: { plain: "Why can't a chip maker's own software act as a fair multi-chip controller?", tech: "Why do vendor-owned stacks fail as multi-silicon control planes?" },
           a: {
-            plain: "A chip vendor earns its margin by selling its own hardware. Its software will not route your traffic off its own chips onto a rival's cheaper memory-adjacent chip, even when the rival cuts your serving cost by 50%.",
+            plain: "A chip maker earns its profit by selling its own chips. Its software will not send your user requests off its own chips onto a competitor's cheaper fast-memory chip, even when the competitor cuts your bill by 42%.",
             tech: "Vendor-controlled orchestration has a structural incentive conflict: it optimizes utilization of its own silicon rather than global cost-per-token across heterogeneous fleets."
           }
         },
         {
-          q: { plain: "What does an independent neutral controller actually run?", tech: "What are the core responsibilities of a hardware-neutral inference autopilot?" },
+          q: { plain: "What does an independent neutral controller actually do?", tech: "What are the core responsibilities of a hardware-neutral inference autopilot?" },
           a: {
-            plain: "It combines every mechanism from Modules 1–5 across any mix of chips: generating verified chip code in 28 hours, splitting past-word memory from fixed-weight math, managing three-tier past-word storage, switching guessing off at 24+ users, and blocking drift at 5% traffic.",
-            tech: "It unifies automated kernel synthesis, AFD/P-D placement, tiered KV-Cache routing, batch-aware EAGLE-3 gating, and canary quality verification across NVIDIA and challenger silicon alike."
+            plain: "It runs all five physical methods from Modules 1–5 across any mix of chips: writing checked chip step-by-step code in 28 hours (reaching 97% of the chip's physical speed limit), splitting earlier-chat checks from saved-number math across mixed chips, managing three-tier saved chat notes, switching 5-word guessing off at 24+ users, and stopping rounding errors at 5%.",
+            tech: "It unifies 28h verified kernel synthesis (~97% roofline), AFD/P-D placement, tiered KV-Cache routing, batch-aware EAGLE-3 gating, and 5% canary quality verification across NVIDIA and challenger silicon alike."
           }
         },
         {
-          q: { plain: "What happens to serving economics when an independent controller connects all 7 challengers and GPUs?", tech: "How does a neutral control plane change enterprise inference economics?" },
+          q: { plain: "What happens to AI answering costs when an independent controller links all 7 challengers and large-memory chips?", tech: "How does a neutral control plane change enterprise inference economics?" },
           a: {
-            plain: "AI operators cut serving cost per word by 40–70% by placing each workload on the cheapest chip for its memory and math ratio, while challenger chip makers gain immediate production adoption without each rebuilding the full serving stack.",
-            tech: "Enterprises achieve 40–70% TCO reduction via live arbitrage across HBM GPUs and SRAM/ASIC pools, while challenger silicon gains turnkey production reach."
+            plain: "Companies answering users cut cost per word by 42–70% by sending each job to the cheapest chip for its memory and math needs, while challenger chip makers reach real customers immediately without each rebuilding the entire software stack.",
+            tech: "Enterprises achieve 42–70% TCO reduction via live arbitrage across HBM GPUs and SRAM/ASIC pools, while challenger silicon gains turnkey production reach."
           }
         }
       ],
       quiz: {
         question: {
-          plain: "With 7 specialized chip makers competing on memory speed and power, and major compiler startups acquired by NVIDIA and Qualcomm, what is the main unoccupied layer in 2026?",
+          plain: "With 7 specialized chip makers competing on memory speed and power, and major translator software startups bought by NVIDIA and Qualcomm, what is the main open layer in 2026?",
           tech: "Given silicon fragmentation and vendor consolidation of compiler stacks, where is the structural white space in the 2026 inference stack?"
         },
         options: [
           {
-            plain: "Building another compiler locked to a single brand of GPU.",
+            plain: "Building another translator locked to a single brand of large-memory chip.",
             tech: "Launching another proprietary single-vendor CUDA wrapper."
           },
           {
-            plain: "An independent multi-chip controller that generates verified code, splits memory and math jobs, manages past-word storage, and routes traffic across any mix of chips.",
+            plain: "An independent multi-chip controller that writes checked chip code in 28 hours, splits memory and math jobs, manages saved chat notes, and routes user requests across any mix of chips.",
             tech: "A hardware-agnostic inference control plane combining automated kernel synthesis, disaggregation, KV tiering, and canary verification across heterogeneous silicon."
           },
           {
-            plain: "Deleting all saved past-word data so every new word re-reads the entire chat.",
+            plain: "Deleting all saved chat notes so every new word re-reads the entire chat from word one.",
             tech: "Eliminating prefix caching to simplify cluster routing."
           }
         ],
         correct: 1,
         explanation: {
-          plain: "Correct. Because chip vendors acquired the independent compilers, the hardware-neutral control layer that routes workloads to the lowest-cost chip per job remains open.",
+          plain: "Correct. Because chip vendors bought the independent software startups, the neutral multi-chip control layer that places each job on the lowest-cost chip remains open.",
           tech: "Correct. Vendor consolidation left the multi-silicon control plane unoccupied—making a neutral autopilot the highest-leverage layer in the 2026 stack."
         }
       }
@@ -1352,55 +1352,55 @@
     "d-matrix": {
       cat: { plain: "Chip Challenger", tech: "Silicon Challenger" },
       name: "d-Matrix",
-      tag: { plain: "Memory-Adjacent Math", tech: "In-Memory Compute" },
-      plain: "Places digital math circuits directly beside fast on-chip memory on chiplets so fixed model weights read at high speed with low power.",
+      tag: { plain: "Fast On-Chip Memory", tech: "In-Memory Compute" },
+      plain: "Places digital math circuits directly beside fast on-chip memory on small silicon pieces wired on one board so the AI's saved numbers read at high speed with low power.",
       tech: "Corsair-class DIMC (Digital In-Memory Compute) chiplet architecture delivering high SRAM bandwidth/watt for decode FFN/MoE tiers.",
       lockin: {
-        plain: "Needs automated 28-hour code generation and split-job routing to run smoothly alongside high-memory GPUs.",
+        plain: "Needs 28-hour automated chip step-by-step code and split-job routing to run smoothly alongside large-memory chips (NVIDIA H100).",
         tech: "Needs automated kernel bringup & disaggregation routing to slot cleanly alongside HBM GPUs."
       }
     },
     "etched": {
       cat: { plain: "Chip Challenger", tech: "Silicon Challenger" },
       name: "Etched (Sohu)",
-      tag: { plain: "Fixed Transformer Chip", tech: "Transformer ASIC" },
-      plain: "Hardwires transformer matrix math directly into silicon, dedicating over 90% of chip area to math circuits for one model family.",
+      tag: { plain: "Single-Design AI Chip", tech: "Transformer ASIC" },
+      plain: "Hardwires the standard modern AI design (transformer) directly into silicon, dedicating over 90% of chip area to grid-multiplication circuits for that one design.",
       tech: "Fixed-function Transformer ASIC (Sohu) dedicating >90% of die area to matmul arrays for high token throughput.",
       lockin: {
-        plain: "Very fast on standard transformers, but needs a neutral router to handle non-transformer or changing model architectures.",
+        plain: "Very fast on standard AI designs, but needs a neutral controller to send other AI designs to flexible chips.",
         tech: "High speed on standard transformers, but requires a neutral router to handle non-transformer or shifting workloads."
       }
     },
     "cerebras": {
       cat: { plain: "Chip Challenger", tech: "Silicon Challenger" },
       name: "Cerebras",
-      tag: { plain: "Full-Wafer Chip", tech: "Wafer-Scale SRAM" },
-      plain: "Builds one single processor across an entire silicon wafer with 44 GB of on-chip memory and 21,000 TB/s internal bandwidth, outputting 2,000+ words/sec for 1 user.",
+      tag: { plain: "Full Silicon Disc", tech: "Wafer-Scale SRAM" },
+      plain: "Builds one single processor across an entire unbroken round disc of silicon with 44 GB of fast on-chip memory and 21,000 TB/s internal wire speed, writing 2,000+ words/sec for 1 user.",
       tech: "WSE-3 wafer-scale engine with 44 GB on-wafer SRAM and 21 PB/s internal bandwidth, achieving >2,000 tok/s single-stream decode.",
       lockin: {
-        plain: "Highest single-user word speed; needs neutral routing to pair with larger-memory GPUs for very long conversation histories.",
+        plain: "Fastest single-user word speed; needs neutral routing to pair with large-memory chips for very long saved chat notes.",
         tech: "Unmatched single-stream speed; needs neutral orchestration to pair with cheaper HBM pools for long-context KV storage."
       }
     },
     "positron": {
       cat: { plain: "Chip Challenger", tech: "Silicon Challenger" },
       name: "Positron",
-      tag: { plain: "Bandwidth-First Chip", tech: "Bandwidth-First FPGA/ASIC" },
-      plain: "Engineered around memory wire utilization so serving hardware uses over 90% of its memory bandwidth at lower power than general GPUs.",
+      tag: { plain: "Wire-Speed First", tech: "Bandwidth-First FPGA/ASIC" },
+      plain: "Designed around copper memory-wire efficiency so answering hardware uses over 90% of its wire speed at lower electrical power than general-purpose chips.",
       tech: "Memory-bandwidth-optimized inference appliances targeting >90% HBM utilization and 3x+ perf/watt over general GPUs.",
       lockin: {
-        plain: "Benefits directly from split-job routing and 28-hour automated chip code generation.",
+        plain: "Benefits directly from split-job routing and 28-hour automated chip step-by-step code.",
         tech: "Benefits directly from neutral P/D routing and 28-hour automated kernel onboarding."
       }
     },
     "matx": {
       cat: { plain: "Chip Challenger", tech: "Silicon Challenger" },
       name: "MatX",
-      tag: { plain: "Split-Memory Matrix Chip", tech: "LLM-Native Systolic" },
-      plain: "Built by former Google chip architects around dense matrix engines with split fast on-chip memory and large off-chip memory for large language models.",
+      tag: { plain: "Split-Memory Math Chip", tech: "LLM-Native Systolic" },
+      plain: "Built by former Google chip architects around dense grid-multiplication circuits with both fast on-chip memory and stacked side memory for large AI programs.",
       tech: "High-density systolic LLM accelerator optimizing both prefill FLOPs and low-latency decode weight streaming.",
       lockin: {
-        plain: "Needs turnkey compiler and serving software integration to enter production fleets quickly.",
+        plain: "Needs ready-to-run translator and answering software to enter real data centers quickly.",
         tech: "Requires turnkey compiler and serving integration to win enterprise fleets."
       }
     },
@@ -1408,32 +1408,32 @@
       cat: { plain: "Chip Challenger", tech: "Silicon Challenger" },
       name: "SambaNova",
       tag: { plain: "3-Tier Memory Chip", tech: "3-Tier RDU" },
-      plain: "Combines fast on-chip memory, high-bandwidth stacked memory, and terabyte host memory so operators can swap among hundreds of models in milliseconds.",
+      plain: "Combines fast on-chip memory, stacked side memory, and terabyte server memory so operators can switch among hundreds of AI programs in milliseconds.",
       tech: "Reconfigurable Dataflow Unit (SN40L) with tiered SRAM + HBM + terabyte DDR for rapid multi-model serving.",
       lockin: {
-        plain: "Strong hardware memory tiering, but its vendor-specific software limits cross-brand portability.",
+        plain: "Strong three-tier memory hardware, but its vendor-specific software limits mixing with other chip brands.",
         tech: "Strong hardware tiering, but proprietary RDU stack limits cross-vendor portability."
       }
     },
     "tenstorrent": {
       cat: { plain: "Chip Challenger", tech: "Silicon Challenger" },
       name: "Tenstorrent",
-      tag: { plain: "Open Chiplet Mesh", tech: "RISC-V Mesh" },
-      plain: "Wires open-standard compute tiles in an Ethernet mesh to cut proprietary GPU pricing with transparent hardware specifications.",
-      tech: "Blackhole/Wormhole RISC-V Tensix mesh with Ethernet-native scale-out and open software ethos.",
+      tag: { plain: "Open Network Grid", tech: "RISC-V Mesh" },
+      plain: "Links open-standard math chips using standard network cables in a grid, publishing open hardware manuals to lower costs versus proprietary chips.",
+      tech: "Blackhole/Wormhole RISC-V Tensix mesh with Ethernet-native scale-out and open software design.",
       lockin: {
-        plain: "Open hardware documentation makes it a direct fit for 28-hour automated AI code generation.",
+        plain: "Open hardware manuals make it a direct fit for 28-hour automated AI chip code generation.",
         tech: "Open ISA makes it an ideal target for automated AI kernel synthesis."
       }
     },
     "modular": {
       cat: { plain: "Acquired Software", tech: "Acquired Stack" },
       name: "Modular → Qualcomm",
-      tag: { plain: "Compiler Acquired", tech: "Compiler Acquired" },
-      plain: "Built the Mojo and MAX compiler stack to run models across different chips, then joined Qualcomm—aligning its roadmap with Qualcomm hardware.",
-      tech: "MAX/Mojo compiler stack folded into Qualcomm ecosystem, shifting incentives toward Qualcomm accelerators and edge/cloud silicon.",
+      tag: { plain: "Translator Acquired", tech: "Compiler Acquired" },
+      plain: "Built translator software (Mojo and MAX) to run AI programs across different chip brands, then joined Qualcomm—aligning its roadmap with Qualcomm silicon.",
+      tech: "MAX/Mojo compiler stack folded into Qualcomm, shifting incentives toward Qualcomm accelerators and edge/cloud silicon.",
       lockin: {
-        plain: "Vendor-owned compiler: prioritizes its parent company's chips over routing to competing hardware.",
+        plain: "Vendor-owned translator: prioritizes its parent company's chips over sending jobs to competing hardware.",
         tech: "Vendor-aligned compiler: prioritizes parent silicon roadmap over neutral cross-vendor arbitrage."
       }
     },
@@ -1441,22 +1441,22 @@
       cat: { plain: "Acquired Software", tech: "Acquired Stack" },
       name: "CentML / Deci / OctoAI / Run:ai / Groq / HF → NVIDIA",
       tag: { plain: "NVIDIA Consolidation", tech: "NVIDIA Consolidation" },
-      plain: "Compiler optimizers, model compressors, cluster schedulers, fast serving chips, and model hosting tools consolidated under NVIDIA.",
-      tech: "Vertical consolidation spanning compilation (CentML), NAS/quantization (Deci), serving (OctoAI), GPU orchestration (Run:ai), deterministic LPU IP (Groq), and ecosystem hub alignment (HF).",
+      plain: "Code optimizers, number-shrinking tools, cluster schedulers, fast answering chips, and AI hosting tools consolidated under NVIDIA.",
+      tech: "Vertical consolidation spanning compilation (CentML), NAS/quantization (Deci), serving (OctoAI), GPU orchestration (Run:ai), deterministic LPU IP (Groq), and model hub alignment (HF).",
       lockin: {
-        plain: "Reinforces single-vendor lock-in; cannot route workloads off NVIDIA onto lower-cost competing chips.",
+        plain: "Reinforces single-vendor lock-in; cannot send user requests off NVIDIA onto lower-cost competing chips.",
         tech: "Reinforces CUDA/Blackwell lock-in; structurally cannot route workloads off NVIDIA onto rival silicon."
       }
     },
     "neutral": {
-      cat: { plain: "Unoccupied Layer", tech: "Unoccupied White Space" },
+      cat: { plain: "Open Layer", tech: "Unoccupied White Space" },
       name: "Neutral Autopilot (Open Layer)",
       tag: { plain: "Hardware-Neutral Controller", tech: "Hardware-Agnostic Control Plane" },
-      plain: "The unoccupied control layer: generates verified chip code in 28 hours, splits past-word memory from fixed-weight math across mixed chips, manages three-tier storage, switches guessing off at 24+ users, and stops drift at 5%.",
-      tech: "Vendor-neutral inference operating system combining 28h verified kernel synthesis, heterogeneous AFD/P-D placement, tiered KV-Cache routing, batch-aware EAGLE-3 gating, and 5% canary KL circuit breakers.",
+      plain: "The open control layer: writes checked chip step-by-step code in 28 hours, splits earlier-chat checks from saved-number math across mixed chips, manages three-tier saved chat notes, switches 5-word guessing off at 24+ users, and stops rounding errors at 5%.",
+      tech: "Vendor-neutral inference operating system combining 28h verified kernel synthesis (~97% roofline), heterogeneous AFD/P-D placement, tiered KV-Cache routing, batch-aware EAGLE-3 gating, and 5% canary KL circuit breakers.",
       lockin: {
-        plain: "Zero chip lock-in. Routes every job for lowest cost per word and lowest delay across NVIDIA and all 7 challengers.",
-        tech: "ZERO silicon lock-in. Optimizes strictly for lowest $/token and p99 latency across NVIDIA + every challenger."
+        plain: "Zero chip lock-in. Sends every user request to the lowest-cost, lowest-wait chip across NVIDIA and all 7 challengers (cutting cost by 42–70%).",
+        tech: "ZERO silicon lock-in. Optimizes strictly for lowest $/token and p99 latency across NVIDIA + every challenger (42–70% TCO reduction)."
       }
     }
   };
@@ -1632,16 +1632,18 @@
   /* MODULE 1: 2.5D Isometric Memory Wires vs. Math Circuits */
   function renderStage1(box) {
     const b = state.m1Batch;
-    // H100-like ridge point ~295 FLOP/byte; decode intensity ~ 2 * B
+    // H100-like physical speed limit ~295 math steps per byte carried; 1 user = 2 math steps per byte
     const intensity = b * 2;
     const utilPct = Math.min(96, Math.round((intensity / 295) * 100));
     const idlePct = 100 - utilPct;
     const activeCircuits = Math.max(1, Math.round((utilPct / 100) * 100));
-    const memLabel = state.mode === "tech" ? "HBM3e STACK (80 GB)" : "MODEL WEIGHTS IN MEMORY (70B–400B numbers)";
-    const wireLabel = state.mode === "tech" ? "HBM3e BUS (3.35 TB/s)" : "MEMORY WIRES (3.35 TB/s)";
+    const memLine1 = state.mode === "tech" ? "HBM3e STACK (80 GB)" : "AI SAVED NUMBERS (70B–400B)";
+    const memLine2 = state.mode === "tech" ? "Stacked Side Memory" : "Stored in stacked side memory";
+    const wireLine1 = state.mode === "tech" ? "HBM3e BUS" : "MEMORY WIRES";
+    const wireLine2 = "3.35 TB/s";
     const circuitsLabel = state.mode === "tech"
       ? "TENSOR CORE ARRAY (989 TFLOPS FP8)"
-      : (b === 1 ? "MATH CIRCUITS (99% idle at 1 user)" : "MATH CIRCUITS (" + idlePct + "% idle at " + b + " users)");
+      : "MATH CIRCUITS (989 trillion multiplies/sec)";
 
     // Build 10x10 isometric tile grid for the 100 math circuit blocks
     let tiles = "";
@@ -1660,10 +1662,10 @@
 
     box.innerHTML = `
       <div class="stage-bar">
-        <span class="stage-label">${state.mode === "tech" ? "2.5D ISOMETRIC ROOFLINE MODEL · HBM3e VS. TENSOR CORES" : "2.5D HARDWARE VIEW · MEMORY WIRES VS. MATH CIRCUITS"}</span>
+        <span class="stage-label">${state.mode === "tech" ? "2.5D ISOMETRIC ROOFLINE MODEL · HBM3e VS. TENSOR CORES" : "2.5D CHIP VIEW · MEMORY WIRES VS. MATH CIRCUITS"}</span>
         <div class="controls-row">
           <div class="slider-group">
-            <label for="m1Slider">${state.mode === "tech" ? "Batch Size (B):" : "Concurrent Users:"} <strong>${b}</strong></label>
+            <label for="m1Slider">${state.mode === "tech" ? "Batch Size (B):" : "Users at Once:"} <strong>${b}</strong></label>
             <input id="m1Slider" type="range" min="1" max="160" value="${b}" />
           </div>
           <button type="button" class="btn-ctrl ${b === 1 ? 'active' : ''}" data-b="1">1 User</button>
@@ -1672,33 +1674,35 @@
         </div>
       </div>
       <div class="svg-frame">
-        <svg viewBox="0 0 760 290" role="img" aria-label="Isometric comparison of model weights in memory, 3.35 TB/s memory wires, and math circuits">
-          <!-- Left: Model Weights in Memory Isometric Block -->
+        <svg viewBox="0 0 760 290" role="img" aria-label="Isometric comparison of AI saved numbers in stacked side memory, 3.35 TB/s memory wires, and math circuits">
+          <!-- Left: AI Saved Numbers in Stacked Side Memory Isometric Block -->
           <polygon points="120,92 205,134 120,176 35,134" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.6"/>
           <polygon points="35,134 120,176 120,234 35,192" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.6"/>
           <polygon points="205,134 120,176 120,234 205,192" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
-          <!-- Stack lines on chip memory -->
+          <!-- Stack lines on stacked side memory -->
           <line x1="35" y1="154" x2="120" y2="196" stroke="var(--rule-strong)" stroke-width="1"/>
           <line x1="35" y1="173" x2="120" y2="215" stroke="var(--rule-strong)" stroke-width="1"/>
           <line x1="120" y1="196" x2="205" y2="154" stroke="var(--rule-strong)" stroke-width="1"/>
           <line x1="120" y1="215" x2="205" y2="173" stroke="var(--rule-strong)" stroke-width="1"/>
-          <text x="12" y="72" text-anchor="start" class="svg-label" style="font-size:10px;">${memLabel}</text>
-          <text x="120" y="138" text-anchor="middle" class="svg-sub">70B–400B</text>
-          <text x="120" y="152" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "Weights" : "Numbers"}</text>
+          <text x="120" y="54" text-anchor="middle" class="svg-label" style="font-size:10.5px;">${memLine1}</text>
+          <text x="120" y="70" text-anchor="middle" class="svg-sub" style="font-size:10.5px;">${memLine2}</text>
+          <text x="120" y="136" text-anchor="middle" class="svg-sub">70B–400B</text>
+          <text x="120" y="150" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "Weights" : "Saved Numbers"}</text>
 
           <!-- Middle: Memory Wires (3.35 TB/s) -->
           <polygon points="205,156 345,156 345,176 205,176" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.5"/>
           <line x1="212" y1="166" x2="338" y2="166" stroke="var(--rust)" stroke-width="3" class="pulse-dash"/>
           <polygon points="335,159 348,166 335,173" fill="var(--rust)"/>
-          <text x="275" y="142" text-anchor="middle" class="svg-rust" style="font-size:10px;">${wireLabel}</text>
-          <text x="275" y="195" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "100% BW Saturated" : "100% wire speed used"}</text>
+          <text x="275" y="132" text-anchor="middle" class="svg-rust" style="font-size:10.5px;">${wireLine1}</text>
+          <text x="275" y="147" text-anchor="middle" class="svg-rust" style="font-size:10.5px;">${wireLine2}</text>
+          <text x="275" y="195" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "100% BW Saturated" : "100% wire speed full"}</text>
 
           <!-- Right: Math Circuits Isometric Array -->
           <polygon points="505,80 670,163 505,246 340,163" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.8"/>
           <polygon points="340,163 505,246 505,262 340,179" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
           <polygon points="670,163 505,246 505,262 670,179" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.4"/>
           ${tiles}
-          <text x="505" y="42" text-anchor="middle" class="svg-label">${circuitsLabel}</text>
+          <text x="505" y="40" text-anchor="middle" class="svg-label" style="font-size:10.5px;">${circuitsLabel}</text>
           <text x="505" y="58" text-anchor="middle" class="svg-rust">${activeCircuits} of 100 circuits busy · ${idlePct}% idle</text>
         </svg>
       </div>
@@ -1706,17 +1710,17 @@
         <div class="metric-cell ${utilPct < 20 ? 'alert' : ''}">
           <div class="metric-k">${state.mode === "tech" ? "Tensor Core Utilization" : "Math Circuits Busy"}</div>
           <div class="metric-v">${utilPct}%</div>
-          <div class="metric-note">${utilPct < 20 ? "Waiting on memory wires" : utilPct < 75 ? "Still memory-wire limited" : "Near full math capacity"}</div>
+          <div class="metric-note">${utilPct < 20 ? "Waiting on copper memory wires" : utilPct < 75 ? "Still memory-wire limited" : "Near full math speed limit"}</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-k">${state.mode === "tech" ? "Arithmetic Intensity" : "Multiplies Per Byte Read"}</div>
-          <div class="metric-v">${state.mode === "tech" ? intensity + " FLOP/B" : intensity + " ops/byte"}</div>
-          <div class="metric-note">${state.mode === "tech" ? "H100 ridge point ~295 FLOP/B" : "Needs ~295 ops/byte to fill all math circuits"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "Arithmetic Intensity" : "Math Steps Per Byte Carried"}</div>
+          <div class="metric-v">${state.mode === "tech" ? intensity + " FLOP/B" : intensity + " steps / byte"}</div>
+          <div class="metric-note">${state.mode === "tech" ? "H100 ridge point ~295 FLOP/B" : "Needs 295:1 ratio to fill all math circuits"}</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-k">${state.mode === "tech" ? "Bottleneck Regime" : "What Limits Speed"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "Bottleneck Regime" : "What Sets the Speed Limit"}</div>
           <div class="metric-v">${intensity < 295 ? (state.mode === "tech" ? "HBM-BOUND" : "MEMORY-WIRE LIMITED") : (state.mode === "tech" ? "COMPUTE-BOUND" : "MATH-CIRCUIT FULL")}</div>
-          <div class="metric-note">${intensity < 295 ? "Wires move weights slower than math circuits multiply" : "Math circuits fully saturated"}</div>
+          <div class="metric-note">${intensity < 295 ? "Wires carry bytes slower than circuits multiply" : "All math circuits running at physical speed limit"}</div>
         </div>
       </div>
     `;
@@ -1733,37 +1737,37 @@
     });
   }
 
-  /* MODULE 2: 2.5D Isometric Cutaway — 2x NVIDIA H100 + 24x d-Matrix Corsair SRAM */
+  /* MODULE 2: 2.5D Isometric Cutaway — 2 Large-Memory Chips (NVIDIA H100) + 24 Fast-Memory Chips (d-Matrix Corsair) */
   function renderStage2(box) {
     const profiles = {
       chat: {
-        label: { plain: "Interactive Chat (2,000 words)", tech: "Short Chat (2K ctx, B=16)" },
+        label: { plain: "Short Chat (2,000 words)", tech: "Short Chat (2K ctx, B=16)" },
         h100Load: 28,
         sramLoad: 82,
         tpot: "9.4 ms",
-        costDelta: { plain: "−58% cost/word", tech: "−58% $/tok" },
-        flowNote: { plain: "Small past-word state · heavy fixed-weight math", tech: "Low KV pressure · SRAM FFN dominant" }
+        costDelta: { plain: "2× speed · 42% lower cost", tech: "2x speed · −42% $/tok" },
+        flowNote: { plain: "Small saved chat notes · heavy multiplying of AI saved numbers", tech: "Low KV pressure · SRAM FFN dominant" }
       },
       agent: {
-        label: { plain: "128,000-Word Coding Agent", tech: "128K Agent (Long KV, B=8)" },
+        label: { plain: "128,000-Word Long Reading", tech: "128K Agent (Long KV, B=8)" },
         h100Load: 91,
         sramLoad: 54,
         tpot: "16.2 ms",
-        costDelta: { plain: "−47% cost/word", tech: "−47% $/tok" },
-        flowNote: { plain: "Heavy past-word scanning on 2× NVIDIA H100", tech: "KV Attention saturates 2x H100 HBM pool" }
+        costDelta: { plain: "−42% to −47% cost/word", tech: "−42% to −47% $/tok" },
+        flowNote: { plain: "Heavy checking of earlier chat words on 2 large-memory chips", tech: "KV Attention saturates 2x H100 HBM pool" }
       },
       batch: {
-        label: { plain: "Overnight Batch (128 users)", tech: "Offline Batch (4K ctx, B=128)" },
+        label: { plain: "64 Users at Once", tech: "Offline Batch (4K ctx, B=64)" },
         h100Load: 46,
         sramLoad: 96,
         tpot: "21.0 ms",
-        costDelta: { plain: "−66% cost/word", tech: "−66% $/tok" },
-        flowNote: { plain: "All 24 Corsair SRAM chips multiplying fixed weights", tech: "24x SRAM FFN pool saturated at peak tok/W" }
+        costDelta: { plain: "2× speed · −58% cost/word", tech: "2x speed · −58% $/tok" },
+        flowNote: { plain: "All 24 fast-memory chips multiplying the AI's saved numbers", tech: "24x SRAM FFN pool saturated at peak tok/W" }
       }
     };
     const p = profiles[state.m2Workload];
 
-    // Draw 24 isometric Corsair SRAM mini-blocks (6 cols x 4 rows)
+    // Draw 24 isometric fast-memory chip mini-blocks (6 cols x 4 rows)
     let sramBlocks = "";
     const activeCount = Math.round((p.sramLoad / 100) * 24);
     for (let r = 0; r < 4; r++) {
@@ -1771,7 +1775,7 @@
         const idx = r * 6 + c;
         const on = idx < activeCount;
         const bx = 540 + (c - r) * 24;
-        const by = 102 + (c + r) * 13;
+        const by = 114 + (c + r) * 13;
         const fillTop = on ? "var(--rust)" : "var(--sand-deep)";
         const fillSide = on ? "var(--coffee)" : "var(--sand)";
         sramBlocks += `
@@ -1783,54 +1787,55 @@
     }
 
     const h100Fill = p.h100Load > 80 ? "var(--rust)" : "var(--ochre)";
-    const leftHeading = state.mode === "tech"
-      ? "2× NVIDIA H100 · ATTENTION / KV HBM POOL"
-      : "2× NVIDIA H100 — Holds past conversation words & finds which words matter";
-    const rightHeading = state.mode === "tech"
-      ? "24× d-Matrix Corsair SRAM · FFN / MoE WEIGHT POOL"
-      : "24× d-Matrix Corsair SRAM — Holds fixed model weights right next to math circuits";
+    const leftTitle = state.mode === "tech" ? "2× NVIDIA H100 (HBM3)" : "2 LARGE-MEMORY CHIPS (NVIDIA H100)";
+    const leftSub = state.mode === "tech" ? "Attention / KV-Cache Pool (160 GB)" : "Checking earlier chat words · 160 GB side memory";
+    const rightTitle = state.mode === "tech" ? "24× d-Matrix Corsair (SRAM)" : "24 FAST-MEMORY CHIPS (d-Matrix Corsair)";
+    const rightSub = state.mode === "tech" ? "FFN / MoE Weight Pool (On-Die SRAM)" : "Multiplying the AI's saved numbers · fast on-chip memory";
 
     box.innerHTML = `
       <div class="stage-bar">
-        <span class="stage-label">${state.mode === "tech" ? "2.5D CUTAWAY · 2x H100 ATTENTION POOL + 24x CORSAIR SRAM FFN POOL" : "2.5D HARDWARE SPLIT · 2× NVIDIA H100 + 24× d-MATRIX CORSAIR SRAM"}</span>
+        <span class="stage-label">${state.mode === "tech" ? "2.5D CUTAWAY · 2x H100 ATTENTION POOL + 24x CORSAIR SRAM FFN POOL" : "2.5D SPLIT · 2 LARGE-MEMORY CHIPS + 24 FAST-MEMORY CHIPS"}</span>
         <div class="controls-row">
           <button type="button" class="btn-ctrl ${state.m2Workload === 'chat' ? 'active' : ''}" data-w="chat">Chat</button>
-          <button type="button" class="btn-ctrl ${state.m2Workload === 'agent' ? 'active' : ''}" data-w="agent">${state.mode === "tech" ? "128K Agent" : "128,000-Word Agent"}</button>
-          <button type="button" class="btn-ctrl ${state.m2Workload === 'batch' ? 'active' : ''}" data-w="batch">Batch</button>
+          <button type="button" class="btn-ctrl ${state.m2Workload === 'agent' ? 'active' : ''}" data-w="agent">${state.mode === "tech" ? "128K Agent" : "128,000-Word Long Reading"}</button>
+          <button type="button" class="btn-ctrl ${state.m2Workload === 'batch' ? 'active' : ''}" data-w="batch">${state.mode === "tech" ? "Batch (64)" : "64 Users at Once"}</button>
         </div>
       </div>
       <div class="svg-frame">
-        <svg viewBox="0 0 860 305" role="img" aria-label="2.5D isometric cutaway showing 2x NVIDIA H100 connected to 24x d-Matrix Corsair SRAM">
-          <!-- Left Platform: 2x NVIDIA H100 -->
-          <polygon points="155,86 275,146 155,206 35,146" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
-          <polygon points="35,146 155,206 155,224 35,164" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
-          <polygon points="275,146 155,206 155,224 275,164" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.4"/>
-          <!-- H100 #1 -->
-          <polygon points="120,110 170,135 120,160 70,135" fill="${h100Fill}" stroke="var(--coffee)" stroke-width="1.3"/>
-          <polygon points="70,135 120,160 120,178 70,153" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.1"/>
-          <polygon points="170,135 120,160 120,178 170,153" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.1"/>
-          <!-- H100 #2 -->
-          <polygon points="190,132 240,157 190,182 140,157" fill="${h100Fill}" stroke="var(--coffee)" stroke-width="1.3"/>
-          <polygon points="140,157 190,182 190,200 140,175" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.1"/>
-          <polygon points="240,157 190,182 190,200 240,175" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.1"/>
+        <svg viewBox="0 0 860 320" role="img" aria-label="2.5D isometric cutaway showing 2 large-memory chips (NVIDIA H100) connected to 24 fast-memory chips (d-Matrix Corsair)">
+          <!-- Left Platform: 2 Large-Memory Chips (NVIDIA H100) -->
+          <polygon points="155,98 275,158 155,218 35,158" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="35,158 155,218 155,236 35,176" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
+          <polygon points="275,158 155,218 155,236 275,176" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.4"/>
+          <!-- Chip #1 -->
+          <polygon points="120,122 170,147 120,172 70,147" fill="${h100Fill}" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="70,147 120,172 120,190 70,165" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.1"/>
+          <polygon points="170,147 120,172 120,190 170,165" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.1"/>
+          <!-- Chip #2 -->
+          <polygon points="190,144 240,169 190,194 140,169" fill="${h100Fill}" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="140,169 190,194 190,212 140,187" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.1"/>
+          <polygon points="240,169 190,194 190,212 240,187" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.1"/>
 
-          <text x="14" y="26" text-anchor="start" class="svg-label" style="font-size:9.3px;">${leftHeading}</text>
-          <text x="155" y="48" text-anchor="middle" class="svg-rust">Load: ${p.h100Load}% · ${state.mode === "tech" ? "160 GB HBM3" : "160 GB chip memory"}</text>
+          <text x="155" y="24" text-anchor="middle" class="svg-label" style="font-size:10px;">${leftTitle}</text>
+          <text x="155" y="40" text-anchor="middle" class="svg-sub" style="font-size:10.5px;">${leftSub}</text>
+          <text x="155" y="58" text-anchor="middle" class="svg-rust">Load: ${p.h100Load}%</text>
 
           <!-- Interconnect Bridge -->
-          <path d="M 266 158 Q 350 120 432 158" fill="none" stroke="var(--rust)" stroke-width="2.5" class="pulse-dash"/>
-          <path d="M 432 176 Q 350 214 266 176" fill="none" stroke="var(--coffee)" stroke-width="2.2" class="pulse-dash"/>
-          <text x="350" y="124" text-anchor="middle" class="svg-label">${state.mode === "tech" ? "Hidden Activations" : "Layer Vectors"}</text>
-          <text x="350" y="220" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "KB-scale RDMA" : "~16 KB per word"}</text>
+          <path d="M 266 170 Q 350 132 432 170" fill="none" stroke="var(--rust)" stroke-width="2.5" class="pulse-dash"/>
+          <path d="M 432 188 Q 350 226 266 188" fill="none" stroke="var(--coffee)" stroke-width="2.2" class="pulse-dash"/>
+          <text x="350" y="122" text-anchor="middle" class="svg-label" style="font-size:10px;">${state.mode === "tech" ? "HIDDEN ACTIVATIONS" : "WORKING NUMBERS"}</text>
+          <text x="350" y="136" text-anchor="middle" class="svg-sub" style="font-size:10px;">${state.mode === "tech" ? "between layers" : "passed between steps"}</text>
+          <text x="350" y="236" text-anchor="middle" class="svg-sub" style="font-size:10.5px;">${state.mode === "tech" ? "~16 KB/token RDMA" : "~16,000 bytes per word"}</text>
 
-          <!-- Right Platform: 24x d-Matrix Corsair SRAM -->
-          <polygon points="610,78 785,166 610,254 435,166" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
-          <polygon points="435,166 610,254 610,270 435,182" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
-          <polygon points="785,166 610,254 610,270 785,182" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.4"/>
+          <!-- Right Platform: 24 Fast-Memory Chips (d-Matrix Corsair) -->
+          <polygon points="610,90 785,178 610,266 435,178" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="435,178 610,266 610,282 435,194" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.4"/>
+          <polygon points="785,178 610,266 610,282 785,194" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.4"/>
           ${sramBlocks}
 
-          <text x="846" y="42" text-anchor="end" class="svg-label" style="font-size:9.3px;">${rightHeading}</text>
-          <text x="610" y="62" text-anchor="middle" class="svg-rust">Load: ${p.sramLoad}% · ${activeCount}/24 chips active</text>
+          <text x="610" y="24" text-anchor="middle" class="svg-label" style="font-size:10px;">${rightTitle}</text>
+          <text x="610" y="40" text-anchor="middle" class="svg-sub" style="font-size:10.5px;">${rightSub}</text>
+          <text x="610" y="58" text-anchor="middle" class="svg-rust">Load: ${p.sramLoad}% · ${activeCount}/24 chips active</text>
         </svg>
       </div>
       <div class="metrics-strip">
@@ -1840,14 +1845,14 @@
           <div class="metric-note">${t(p.flowNote)}</div>
         </div>
         <div class="metric-cell ${p.h100Load > 85 ? 'alert' : ''}">
-          <div class="metric-k">${state.mode === "tech" ? "Attention Pool (2x H100)" : "Past-Word Pool (2× H100)"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "Attention Pool (2x H100)" : "Checking Earlier Chat Words (2 Chips)"}</div>
           <div class="metric-v">${p.h100Load}%</div>
-          <div class="metric-note">${p.h100Load > 85 ? "Add H100 memory capacity for 128,000+ words" : "Memory capacity within target"}</div>
+          <div class="metric-note">${p.h100Load > 85 ? "Add large-memory chips for 128,000+ words" : "Stacked side memory capacity within target"}</div>
         </div>
         <div class="metric-cell ${p.sramLoad > 90 ? 'alert' : ''}">
-          <div class="metric-k">${state.mode === "tech" ? "FFN Pool (24x SRAM)" : "Fixed-Weight Pool (24× Corsair)"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "FFN Pool (24x SRAM)" : "Multiplying AI Saved Numbers (24 Chips)"}</div>
           <div class="metric-v">${p.sramLoad}%</div>
-          <div class="metric-note">Time per word: ${p.tpot} · ${t(p.costDelta)} vs. all-GPU cluster</div>
+          <div class="metric-note">Wait per word: ${p.tpot} · ${t(p.costDelta)}</div>
         </div>
       </div>
     `;
@@ -1866,18 +1871,18 @@
     const hit = state.m3HitRate;
     const useMLA = state.m3UseMLA;
 
-    // Approximate saved-word size in GB for 70B-class model: ~0.32 MB/word standard, ~0.042 MB/word compressed
-    const mbPerTok = useMLA ? 0.042 : 0.32;
+    // Saved chat notes size in GB for 70B-class AI: ~0.32 MB/word standard, ~0.022 MB/word compressed (93% smaller)
+    const mbPerTok = useMLA ? 0.022 : 0.32;
     const kvGB = +(ctxK * 1024 * mbPerTok / 1024).toFixed(2);
     const cachedGB = +(kvGB * (hit / 100)).toFixed(2);
 
-    // Effective tier based on size: Chip Memory (<=4 GB), Server Memory (<=24 GB), Storage Drive (>24 GB)
+    // Effective tier based on size: Stacked Side Memory (<=4 GB), Server Main Memory (<=24 GB), Storage Drive (>24 GB)
     const tier = cachedGB <= 4 ? "HBM" : cachedGB <= 24 ? "DRAM" : "NVME";
-    const tierPlain = tier === "HBM" ? "CHIP MEMORY" : tier === "DRAM" ? "SERVER MEMORY" : "STORAGE DRIVE";
+    const tierPlain = tier === "HBM" ? "SIDE MEMORY" : tier === "DRAM" ? "SERVER MEMORY" : "STORAGE DRIVE";
     const tierBW = tier === "HBM" ? 3000 : tier === "DRAM" ? 55 : 10; // GB/s realistic effective
     const fetchMs = Math.round((cachedGB / tierBW) * 1000) + (tier === "NVME" ? 18 : tier === "DRAM" ? 4 : 1);
 
-    // Prompt re-read time for the cached portion
+    // Input text re-read time for the shared portion
     const cachedTokensK = ctxK * (hit / 100);
     const recomputeMs = Math.round(cachedTokensK * 14.5 + (cachedTokensK * cachedTokensK) * 0.045);
 
@@ -1890,71 +1895,71 @@
 
     const verdictText = winner === "FETCH"
       ? (state.mode === "tech" ? "FETCH FROM " + tier : "LOAD FROM " + tierPlain)
-      : (state.mode === "tech" ? "RECOMPUTE PREFILL" : "RE-READ PROMPT");
+      : (state.mode === "tech" ? "RECOMPUTE PREFILL" : "RE-READ INPUT TEXT");
 
     box.innerHTML = `
       <div class="stage-bar">
-        <span class="stage-label">${state.mode === "tech" ? "2.5D TIERED KV TOWER · HBM -> CPU DRAM -> NVMe + RECOMPUTE CROSSOVER" : "2.5D THREE-TIER STORAGE · CHIP MEMORY -> SERVER MEMORY -> STORAGE DRIVE"}</span>
+        <span class="stage-label">${state.mode === "tech" ? "2.5D TIERED KV TOWER · HBM -> CPU DRAM -> NVMe + RECOMPUTE CROSSOVER" : "2.5D THREE MEMORY TIERS · STACKED SIDE MEMORY -> SERVER MEMORY -> STORAGE DRIVE"}</span>
         <div class="controls-row">
           <div class="slider-group">
-            <label for="m3Ctx">${state.mode === "tech" ? "Context:" : "Conversation Length:"} <strong>${ctxK}K</strong></label>
+            <label for="m3Ctx">${state.mode === "tech" ? "Context:" : "Chat Length:"} <strong>${ctxK},000 words</strong></label>
             <input id="m3Ctx" type="range" min="4" max="128" step="4" value="${ctxK}" />
           </div>
           <div class="slider-group">
-            <label for="m3Hit">${state.mode === "tech" ? "Prefix Hit:" : "Shared Opening:"} <strong>${hit}%</strong></label>
+            <label for="m3Hit">${state.mode === "tech" ? "Prefix Hit:" : "Shared Earlier Words:"} <strong>${hit}%</strong></label>
             <input id="m3Hit" type="range" min="0" max="100" step="5" value="${hit}" />
           </div>
-          <button type="button" class="btn-ctrl ${useMLA ? 'active' : ''}" id="btnMLA">${state.mode === "tech" ? (useMLA ? "MLA On (−87% KV)" : "Standard GQA") : (useMLA ? "Compression On (−87% size)" : "Uncompressed Storage")}</button>
+          <button type="button" class="btn-ctrl ${useMLA ? 'active' : ''}" id="btnMLA">${state.mode === "tech" ? (useMLA ? "MLA On (−93% KV)" : "Standard GQA") : (useMLA ? "Shrunk Notes On (−93%)" : "Full-Size Notes")}</button>
         </div>
       </div>
       <div class="svg-frame">
-        <svg viewBox="0 0 740 290" role="img" aria-label="2.5D isometric three-tier memory diagram from chip memory to server memory to storage drive">
+        <svg viewBox="0 0 760 295" role="img" aria-label="2.5D isometric three-tier memory diagram from stacked side memory to server memory to storage drive">
           <!-- Bottom Tier: Storage Drive -->
-          <polygon points="210,188 335,232 210,276 85,232" fill="${nvmeFill}" stroke="var(--coffee)" stroke-width="1.6"/>
-          <polygon points="85,232 210,276 210,286 85,242" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.3"/>
-          <polygon points="335,232 210,276 210,286 335,242" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.3"/>
-          <text x="355" y="242" class="svg-label">${state.mode === "tech" ? "TIER 3 · NVMe SSD (~10 GB/s)" : "TIER 3 · STORAGE DRIVE (~10 GB/s)"}</text>
-          <text x="355" y="258" class="svg-sub">${state.mode === "tech" ? "Cold prefix archive · $0.08/GB" : "Inactive sessions · $0.08/GB · slow link"}</text>
+          <polygon points="200,188 325,232 200,276 75,232" fill="${nvmeFill}" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="75,232 200,276 200,286 75,242" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="325,232 200,276 200,286 325,242" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <text x="345" y="242" class="svg-label">${state.mode === "tech" ? "TIER 3 · NVMe SSD (~10 GB/s)" : "TIER 3 · STORAGE DRIVE (~10 GB/s)"}</text>
+          <text x="345" y="258" class="svg-sub">${state.mode === "tech" ? "Cold prefix archive · $0.08/GB" : "Idle chat notes · $0.08/GB · slow cable"}</text>
 
-          <!-- Middle Tier: Server Memory -->
-          <polygon points="210,120 315,158 210,196 105,158" fill="${dramFill}" stroke="var(--coffee)" stroke-width="1.6"/>
-          <polygon points="105,158 210,196 210,210 105,172" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.3"/>
-          <polygon points="315,158 210,196 210,210 315,172" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.3"/>
-          <text x="355" y="168" class="svg-label">${state.mode === "tech" ? "TIER 2 · CPU DRAM (~55 GB/s PCIe5)" : "TIER 2 · SERVER MEMORY (~55 GB/s)"}</text>
-          <text x="355" y="184" class="svg-sub">${state.mode === "tech" ? "Warm session pool · $4/GB" : "Paused sessions · $4/GB · medium link"}</text>
+          <!-- Middle Tier: Server Main Memory -->
+          <polygon points="200,120 305,158 200,196 95,158" fill="${dramFill}" stroke="var(--coffee)" stroke-width="1.6"/>
+          <polygon points="95,158 200,196 200,210 95,172" fill="var(--sand-deep)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="305,158 200,196 200,210 305,172" fill="var(--paper)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <text x="345" y="168" class="svg-label">${state.mode === "tech" ? "TIER 2 · CPU DRAM (~55 GB/s PCIe5)" : "TIER 2 · SERVER MAIN MEMORY (~55 GB/s)"}</text>
+          <text x="345" y="184" class="svg-sub">${state.mode === "tech" ? "Warm session pool · $4/GB" : "Paused chat notes · $4/GB · medium cable"}</text>
 
-          <!-- Top Tier: On-Chip Memory -->
-          <polygon points="210,50 290,80 210,110 130,80" fill="${hbmFill}" stroke="var(--coffee)" stroke-width="1.8"/>
-          <polygon points="130,80 210,110 210,126 130,96" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.3"/>
-          <polygon points="290,80 210,110 210,126 290,96" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.3"/>
-          <text x="355" y="84" class="svg-label">${state.mode === "tech" ? "TIER 1 · GPU HBM (3,000+ GB/s)" : "TIER 1 · CHIP MEMORY (3,000+ GB/s)"}</text>
-          <text x="355" y="100" class="svg-sub">${state.mode === "tech" ? "Active decode KV · $350+/GB" : "Active replies · $350+/GB · limited capacity"}</text>
+          <!-- Top Tier: Stacked Side Memory -->
+          <polygon points="200,50 280,80 200,110 120,80" fill="${hbmFill}" stroke="var(--coffee)" stroke-width="1.8"/>
+          <polygon points="120,80 200,110 200,126 120,96" fill="var(--coffee)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <polygon points="280,80 200,110 200,126 280,96" fill="var(--sand)" stroke="var(--coffee)" stroke-width="1.3"/>
+          <text x="345" y="78" class="svg-label" style="font-size:10.5px;">${state.mode === "tech" ? "TIER 1 · GPU HBM" : "TIER 1 · STACKED SIDE MEMORY"}</text>
+          <text x="345" y="95" class="svg-sub">${state.mode === "tech" ? "3,000+ GB/s · $350+/GB" : "3,000+ GB/s · $350+/GB · tiny room"}</text>
 
           <!-- Vertical Transfer Spine -->
-          <line x1="210" y1="110" x2="210" y2="232" stroke="var(--rust)" stroke-width="2.5" class="pulse-dash"/>
+          <line x1="200" y1="110" x2="200" y2="232" stroke="var(--rust)" stroke-width="2.5" class="pulse-dash"/>
 
           <!-- Decision Stamp Box -->
-          <rect x="525" y="42" width="198" height="84" rx="3" fill="var(--paper)" stroke="var(--rust)" stroke-width="2"/>
-          <text x="624" y="64" text-anchor="middle" class="svg-sub">CONTROLLER CHOICE</text>
-          <text x="624" y="88" text-anchor="middle" class="svg-rust" style="font-size:12.5px;">${verdictText}</text>
-          <text x="624" y="109" text-anchor="middle" class="svg-sub">Saves ~${savedMs} ms</text>
+          <rect x="545" y="34" width="204" height="86" rx="3" fill="var(--paper)" stroke="var(--rust)" stroke-width="2"/>
+          <text x="647" y="56" text-anchor="middle" class="svg-sub">CONTROLLER CHOICE</text>
+          <text x="647" y="81" text-anchor="middle" class="svg-rust" style="font-size:11.5px;">${verdictText}</text>
+          <text x="647" y="103" text-anchor="middle" class="svg-sub">Saves ~${savedMs} ms</text>
         </svg>
       </div>
       <div class="metrics-strip">
         <div class="metric-cell">
-          <div class="metric-k">${state.mode === "tech" ? "KV-Cache Footprint" : "Saved Past-Word Size"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "KV-Cache Footprint" : "Saved Chat Notes Size"}</div>
           <div class="metric-v">${kvGB} GB</div>
-          <div class="metric-note">${state.mode === "tech" ? (useMLA ? "MLA compressed (−87%)" : "Uncompressed GQA") : (useMLA ? "Compact vector (−87% bytes)" : "Uncompressed (toggle compression)")}</div>
+          <div class="metric-note">${state.mode === "tech" ? (useMLA ? "MLA compressed (−93%)" : "Uncompressed GQA") : (useMLA ? "93–96% smaller saved chat notes" : "Full-size notes (click to shrink 93%)")}</div>
         </div>
         <div class="metric-cell ${winner === 'FETCH' ? 'alert' : ''}">
-          <div class="metric-k">${state.mode === "tech" ? "Fetch Latency (" + tier + ")" : "Time to Load Saved Data"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "Fetch Latency (" + tier + ")" : "Time to Load Saved Notes"}</div>
           <div class="metric-v">${fetchMs} ms</div>
           <div class="metric-note">${cachedGB} GB over ${tierBW} GB/s link</div>
         </div>
         <div class="metric-cell ${winner === 'RECOMPUTE' ? 'alert' : ''}">
-          <div class="metric-k">${state.mode === "tech" ? "Prefill Recompute Time" : "Time to Re-Read Prompt"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "Prefill Recompute Time" : "Time to Re-Read Input Text"}</div>
           <div class="metric-v">${recomputeMs} ms</div>
-          <div class="metric-note">${winner === "FETCH" ? "Loading saved bytes is faster" : "Re-reading on math circuits is faster"}</div>
+          <div class="metric-note">${winner === "FETCH" ? "Loading saved chat notes is faster" : "Re-reading on math circuits is faster"}</div>
         </div>
       </div>
     `;
@@ -2003,10 +2008,10 @@
 
     box.innerHTML = `
       <div class="stage-bar">
-        <span class="stage-label">${state.mode === "tech" ? "BATCH-SIZE SPECULATION CLIFF · NVFP4 + EAGLE-3 AUTO-BYPASS AT B >= 24" : "GUESSING-AHEAD CUTOFF · AUTO-SWITCHES OFF AT 24+ USERS"}</span>
+        <span class="stage-label">${state.mode === "tech" ? "BATCH-SIZE SPECULATION CLIFF · NVFP4 + EAGLE-3 AUTO-BYPASS AT B >= 24" : "5-WORD GUESSING CUTOFF · AUTO-SWITCHES OFF AT 24+ USERS"}</span>
         <div class="controls-row">
           <div class="slider-group">
-            <label for="m4Slider">${state.mode === "tech" ? "Batch Size (B):" : "Active Users:"} <strong>${b}</strong></label>
+            <label for="m4Slider">${state.mode === "tech" ? "Batch Size (B):" : "Users at Once:"} <strong>${b}</strong></label>
             <input id="m4Slider" type="range" min="1" max="64" value="${b}" />
           </div>
           <button type="button" class="btn-ctrl ${b === 1 ? 'active' : ''}" data-b4="1">${state.mode === "tech" ? "B=1" : "1 User"}</button>
@@ -2016,7 +2021,7 @@
         </div>
       </div>
       <div class="svg-frame">
-        <svg viewBox="0 0 740 275" role="img" aria-label="Chart of guessing-ahead speedup vs concurrent users showing auto-disable at 24 users">
+        <svg viewBox="0 0 740 275" role="img" aria-label="Chart of 5-word guessing speedup vs users at once showing auto-disable at 24 users">
           <!-- Slowdown Zone Shading (B >= 24) -->
           <rect x="${cliffX}" y="40" width="${(690 - cliffX).toFixed(1)}" height="190" fill="var(--rust-soft)" />
           <!-- Axes -->
@@ -2033,7 +2038,7 @@
           <!-- Cutoff Line at B = 24 -->
           <line x1="${cliffX}" y1="36" x2="${cliffX}" y2="230" stroke="var(--rust)" stroke-width="1.8" stroke-dasharray="4 3"/>
           <text x="${Number(cliffX) + 8}" y="56" class="svg-rust">${state.mode === "tech" ? "CLIFF: BATCH = 24" : "CUTOFF: 24 USERS"}</text>
-          <text x="${Number(cliffX) + 8}" y="72" class="svg-sub">${state.mode === "tech" ? "Auto-bypass EAGLE-3 (compute bound)" : "Auto-off: math circuits saturated"}</text>
+          <text x="${Number(cliffX) + 8}" y="72" class="svg-sub">${state.mode === "tech" ? "Auto-bypass EAGLE-3 (compute bound)" : "Auto-off: math circuits full"}</text>
 
           <!-- Speedup Curve -->
           <path d="${pathPts.join(" ")}" fill="none" stroke="var(--coffee)" stroke-width="3"/>
@@ -2048,29 +2053,29 @@
           <text x="${cliffX}" y="250" text-anchor="middle" class="svg-rust">24</text>
           <text x="${xOf(48).toFixed(1)}" y="250" text-anchor="middle" class="svg-sub">48</text>
           <text x="690" y="250" text-anchor="middle" class="svg-sub">64</text>
-          <text x="380" y="268" text-anchor="middle" class="svg-label">${state.mode === "tech" ? "CONCURRENT BATCH SIZE (SEQUENCES)" : "CONCURRENT USERS"}</text>
+          <text x="380" y="268" text-anchor="middle" class="svg-label">${state.mode === "tech" ? "CONCURRENT BATCH SIZE (SEQUENCES)" : "USERS AT ONCE"}</text>
 
           <!-- Status Stamp -->
-          <rect x="490" y="92" width="186" height="58" rx="3" fill="var(--card)" stroke="${bypassed ? 'var(--rust)' : 'var(--coffee)'}" stroke-width="2"/>
-          <text x="583" y="114" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "EAGLE-3 GATE" : "GUESSING SWITCH"}</text>
-          <text x="583" y="135" text-anchor="middle" class="${bypassed ? 'svg-rust' : 'svg-label'}">${bypassed ? "AUTO-OFF (1.00x)" : "ACTIVE (" + rawSpd.toFixed(2) + "x)"}</text>
+          <rect x="480" y="92" width="196" height="58" rx="3" fill="var(--card)" stroke="${bypassed ? 'var(--rust)' : 'var(--coffee)'}" stroke-width="2"/>
+          <text x="578" y="114" text-anchor="middle" class="svg-sub">${state.mode === "tech" ? "EAGLE-3 GATE" : "5-WORD GUESSING"}</text>
+          <text x="578" y="135" text-anchor="middle" class="${bypassed ? 'svg-rust' : 'svg-label'}">${bypassed ? "AUTO-OFF (1.00x)" : "ACTIVE (" + rawSpd.toFixed(2) + "x)"}</text>
         </svg>
       </div>
       <div class="metrics-strip">
         <div class="metric-cell ${bypassed ? 'alert' : ''}">
-          <div class="metric-k">${state.mode === "tech" ? "EAGLE-3 Gate State" : "Guessing-Ahead Status"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "EAGLE-3 Gate State" : "5-Word Guessing Switch"}</div>
           <div class="metric-v">${bypassed ? (state.mode === "tech" ? "BYPASSED (B ≥ 24)" : "AUTO-OFF (24+ users)") : "ACTIVE"}</div>
-          <div class="metric-note">${bypassed ? "Avoided " + Math.round((1 - rawSpd) * 100) + "% compute slowdown" : "Idle math circuits check 4–5 guesses per weight read"}</div>
+          <div class="metric-note">${bypassed ? "Avoided " + Math.round((1 - rawSpd) * 100) + "% slowdown on full math circuits" : "Idle math circuits check 5 guessed words per read"}</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k">${state.mode === "tech" ? "Effective Speedup (NVFP4 + Gate)" : "Total Speed Multiplier"}</div>
-          <div class="metric-v">${(effectiveSpd * 1.9).toFixed(2)}x ${state.mode === "tech" ? "vs BF16" : "vs 16-bit"}</div>
-          <div class="metric-note">${state.mode === "tech" ? "NVFP4 weight shrink (~1.9x) × EAGLE (" + effectiveSpd.toFixed(2) + "x)" : "4-bit weights (~1.9x) × Guessing (" + effectiveSpd.toFixed(2) + "x)"}</div>
+          <div class="metric-v">${(effectiveSpd * 1.9).toFixed(2)}x ${state.mode === "tech" ? "vs BF16" : "vs 2-byte"}</div>
+          <div class="metric-note">${state.mode === "tech" ? "NVFP4 weight shrink (~1.9x) × EAGLE (" + effectiveSpd.toFixed(2) + "x)" : "Half-byte numbers (~1.9x) × Guessing (" + effectiveSpd.toFixed(2) + "x)"}</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k">${state.mode === "tech" ? "Ungated EAGLE-3 Speedup" : "If Left On Above 24 Users"}</div>
           <div class="metric-v">${rawSpd.toFixed(2)}x</div>
-          <div class="metric-note">${rawSpd < 1 ? "Slower than standard 1-word generation" : "Net positive speedup"}</div>
+          <div class="metric-note">${rawSpd < 1 ? "Slower than standard 1-word-at-a-time writing" : "Net positive speedup"}</div>
         </div>
       </div>
     `;
@@ -2087,12 +2092,12 @@
     });
   }
 
-  /* MODULE 5: 2.5D Isometric Code Generation Pipeline + Simulate Rounding Drift */
+  /* MODULE 5: 2.5D Isometric Chip Code Sequence + Simulate Rounding Error */
   function renderStage5(box) {
     const drift = state.m5Drift;
     const stages = [
       { id: 1, plain: "Chip Manual", tech: "ISA / Spec", sub: "0h" },
-      { id: 2, plain: "AI Codegen", tech: "28h Codegen", sub: "28h" },
+      { id: 2, plain: "AI Chip Code", tech: "28h Codegen", sub: "28h · 97%" },
       { id: 3, plain: "Math Check", tech: "Equiv. Proof", sub: "PASS" },
       { id: 4, plain: "5% Live Test", tech: "5% KL Gate", sub: drift ? "STOP" : "PASS" },
       { id: 5, plain: "100% Users", tech: "Prod Rollout", sub: drift ? "PROTECTED" : "LIVE" }
@@ -2126,36 +2131,36 @@
         <polygon points="${cx},${cy - 34} ${cx + 54},${cy} ${cx},${cy + 34} ${cx - 54},${cy}" fill="${topFill}" stroke="${stroke}" stroke-width="1.7"/>
         <polygon points="${cx - 54},${cy} ${cx},${cy + 34} ${cx},${cy + 48} ${cx - 54},${cy + 14}" fill="var(--sand-deep)" stroke="${stroke}" stroke-width="1.2"/>
         <polygon points="${cx + 54},${cy} ${cx},${cy + 34} ${cx},${cy + 48} ${cx + 54},${cy + 14}" fill="var(--paper)" stroke="${stroke}" stroke-width="1.2"/>
-        <text x="${cx}" y="${cy - 4}" text-anchor="middle" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;fill:${textFill};">${state.mode === "tech" ? st.tech : st.plain}</text>
-        <text x="${cx}" y="${cy + 13}" text-anchor="middle" style="font-family:var(--font-mono);font-size:10px;fill:${textFill};opacity:0.9;">${st.sub}</text>
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" style="font-family:var(--font-mono);font-size:10px;font-weight:700;fill:${textFill};">${state.mode === "tech" ? st.tech : st.plain}</text>
+        <text x="${cx}" y="${cy + 13}" text-anchor="middle" style="font-family:var(--font-mono);font-size:9.5px;fill:${textFill};opacity:0.9;">${st.sub}</text>
       `;
     });
 
     const rollbackArc = drift
       ? `<path d="M 514 110 Q 370 36 226 110" fill="none" stroke="var(--rust)" stroke-width="2.4" stroke-dasharray="6 4"/>
          <polygon points="234,100 222,112 238,113" fill="var(--rust)"/>
-         <text x="370" y="54" text-anchor="middle" class="svg-rust">${state.mode === "tech" ? "AUTO-ABORT AT 5% · ROLLBACK TO GOLDEN KERNEL & RE-SYNTHESIZE" : "AUTO-STOP AT 5% · REVERT TO CHECKED CODE & REWRITE"}</text>`
-      : `<text x="370" y="54" text-anchor="middle" class="svg-label">${state.mode === "tech" ? "CLEAN VERIFIED ROLLOUT · KL DIVERGENCE 0.002 &lt; 0.015 LIMIT" : "CLEAN CHECKED ROLLOUT · PROBABILITY DRIFT 0.002 &lt; 0.015 LIMIT"}</text>`;
+         <text x="370" y="54" text-anchor="middle" class="svg-rust">${state.mode === "tech" ? "AUTO-ABORT AT 5% · ROLLBACK TO GOLDEN KERNEL & RE-SYNTHESIZE" : "AUTO-STOP AT 5% · REVERT TO TRUSTED CODE & REWRITE"}</text>`
+      : `<text x="370" y="54" text-anchor="middle" class="svg-label">${state.mode === "tech" ? "CLEAN VERIFIED ROLLOUT · KL DIVERGENCE 0.002 &lt; 0.015 LIMIT" : "CLEAN CHECKED ROLLOUT · WORD-CHOICE SHIFT 0.002 &lt; 0.015 LIMIT"}</text>`;
 
     box.innerHTML = `
       <div class="stage-bar">
-        <span class="stage-label">${state.mode === "tech" ? "2.5D KERNEL SYNTHESIS & CANARY CIRCUIT BREAKER" : "2.5D PIPELINE · CHIP MANUAL TO CHECKED 100% ROLLOUT"}</span>
+        <span class="stage-label">${state.mode === "tech" ? "2.5D KERNEL SYNTHESIS (97% ROOFLINE) & CANARY CIRCUIT BREAKER" : "2.5D 5-STEP PROCESS · CHIP MANUAL TO CHECKED 100% ROLLOUT"}</span>
         <div class="controls-row">
-          <button type="button" class="btn-ctrl rust-btn" id="btnSimDrift">${state.mode === "tech" ? "Simulate Quantization Drift" : "Simulate 4-Bit Rounding Error"}</button>
+          <button type="button" class="btn-ctrl rust-btn" id="btnSimDrift">${state.mode === "tech" ? "Simulate Quantization Drift" : "Simulate Half-Byte Rounding Error"}</button>
           <button type="button" class="btn-ctrl ${!drift ? 'active' : ''}" id="btnResetPipe">Run Clean Rollout</button>
         </div>
       </div>
       <div class="svg-frame">
-        <svg viewBox="0 0 740 235" role="img" aria-label="2.5D isometric chip code generation pipeline with 5% drift stop">
+        <svg viewBox="0 0 740 235" role="img" aria-label="2.5D isometric chip step-by-step code generation process with 5% safety stop">
           ${rollbackArc}
           ${nodes}
         </svg>
       </div>
       <div class="metrics-strip">
         <div class="metric-cell ${drift ? 'alert' : ''}">
-          <div class="metric-k">${state.mode === "tech" ? "Canary KL-Divergence" : "Word-Probability Drift"}</div>
+          <div class="metric-k">${state.mode === "tech" ? "Canary KL-Divergence" : "Word-Choice Shift"}</div>
           <div class="metric-v">${drift ? "0.048 (STOPPED)" : "0.002 (SAFE)"}</div>
-          <div class="metric-note">Limit: 0.015 max allowed drift</div>
+          <div class="metric-note">Limit: 0.015 max allowed shift</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k">${state.mode === "tech" ? "100% Fleet Exposure" : "Users Affected"}</div>
@@ -2163,9 +2168,9 @@
           <div class="metric-note">${drift ? "Stopped before reaching 95% of users" : "All 5 checks passed"}</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-k">${state.mode === "tech" ? "Kernel Bringup Time" : "Time to New Chip"}</div>
-          <div class="metric-v">28 Hours</div>
-          <div class="metric-note">vs. ~6 months manual chip coding</div>
+          <div class="metric-k">${state.mode === "tech" ? "Kernel Bringup Time" : "Time & Speed Limit Reached"}</div>
+          <div class="metric-v">28 Hours · 97%</div>
+          <div class="metric-note">97% of physical speed limit vs. 6 months manual coding</div>
         </div>
       </div>
     `;
@@ -2216,14 +2221,14 @@
           <div class="map-col-title">${state.mode === "tech" ? "2. Acquired Compilers & Stacks" : "2. Acquired Software Stacks"}</div>
           ${acquired.map(chipBtn).join("")}
           <div style="margin-top:6px;padding:10px;border:1px dashed var(--rule-strong);border-radius:3px;background:var(--paper);font-size:12.5px;color:var(--muted);">
-            <strong>Consolidation Fact:</strong> Every major independent compiler and serving layer has been acquired by a chip vendor.
+            <strong>Consolidation Fact:</strong> ${state.mode === "tech" ? "Every major independent compiler and serving layer has been acquired by a chip vendor." : "Almost every independent translator and answering-software startup has been bought by a chip maker."}
           </div>
         </div>
         <div class="map-col whitespace-col">
-          <div class="map-col-title">${state.mode === "tech" ? "3. Unoccupied White Space" : "3. Unoccupied Neutral Layer"}</div>
+          <div class="map-col-title">${state.mode === "tech" ? "3. Unoccupied White Space" : "3. Open Neutral Layer"}</div>
           ${chipBtn("neutral")}
           <div style="font-size:12.5px;color:var(--coffee);line-height:1.45;margin-top:4px;">
-            <strong>Why it stays open:</strong> Chip makers will not build a neutral router that sends workloads away from their own hardware.
+            <strong>Why it stays open:</strong> Chip makers will not build a neutral controller that sends user requests away from their own hardware.
           </div>
         </div>
       </div>

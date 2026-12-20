@@ -61,7 +61,7 @@ def test_conference_keynote_has_16_slides_speaker_notes_and_zero_green() -> None
 
 def test_zero_analogies_and_zero_cliches_across_all_course_deliverables() -> None:
     banned = re.compile(
-        r"\b(warehouse|factory floor|supply road|highway|hallway|shelves|scratchpad|half of the brain|math desk|game-changer|unlocks massive|supercharge)\b",
+        r"\b(warehouse|factory floor|supply road|highway|hallway|shelves|scratchpad|half of the brain|math desk|kitchen|library|chef|game-changer|unlocks? massive|supercharge|breakthroughs?|paradigm|inflection|drastically|seamless|next-gen|revolutionary|ecosystem|moat)\b",
         re.IGNORECASE,
     )
     for path in (WHITEPAPER_MD, WHITEPAPER_HTML, COURSE_HTML, KEYNOTE_HTML):

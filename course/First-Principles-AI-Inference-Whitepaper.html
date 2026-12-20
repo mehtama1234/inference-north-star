@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>First-Principles AI Inference — From Copper Wires to Mixed-Chip Fleets</title>
+  <title>First-Principles Guide to Running AI — From Copper Wires to Mixed-Chip Data Centers</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
@@ -83,7 +83,7 @@
 
     h1.doc-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(2.2rem, 4.8vw, 3.25rem);
+      font-size: clamp(2.15rem, 4.6vw, 3.15rem);
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.02em;
@@ -99,10 +99,10 @@
 
     .doc-subtitle {
       font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 1.15rem;
-      line-height: 1.55;
+      font-size: 1.12rem;
+      line-height: 1.58;
       color: var(--muted-roast);
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 0 22px;
     }
 
@@ -132,13 +132,22 @@
 
     .stat-value {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--dark-coffee);
+      line-height: 1.35;
     }
 
     .stat-value span {
       color: var(--rust-accent);
+    }
+
+    .stat-sub {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.78rem;
+      color: var(--muted-roast);
+      margin-top: 3px;
+      line-height: 1.3;
     }
 
     /* Table of Contents */
@@ -226,7 +235,7 @@
 
     h2.chapter-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      font-size: clamp(1.6rem, 3.1vw, 2.15rem);
       font-weight: 700;
       line-height: 1.18;
       color: var(--dark-coffee);
@@ -236,7 +245,7 @@
     .chapter-thesis {
       font-family: 'Source Serif 4', Georgia, serif;
       font-style: italic;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--muted-roast);
       margin: 0 0 26px;
       padding-bottom: 16px;
@@ -294,9 +303,10 @@
       padding: 14px 20px;
       margin: 18px 0 22px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--dark-coffee);
       overflow-x: auto;
+      line-height: 1.6;
     }
 
     .equation-box .eq-label {
@@ -341,7 +351,7 @@
 
     .figure-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       font-weight: 600;
       color: var(--dark-coffee);
     }
@@ -565,29 +575,33 @@
     <!-- MASTHEAD -->
     <header class="masthead">
       <div class="masthead-meta">
-        <span>Executive Technical Whitepaper &middot; Late 2026 Edition</span>
-        <span class="masthead-badge">7 First-Principles Chapters</span>
+        <span>Ground-Up Technical &amp; Economic Whitepaper &middot; Late 2026 Edition</span>
+        <span class="masthead-badge">Zero Background Required</span>
       </div>
-      <h1 class="doc-title">First-Principles AI Inference: <em>From Copper Wires to Mixed-Chip Fleets</em></h1>
+      <h1 class="doc-title">First-Principles Guide to Running AI: <em>From Copper Wires to Mixed-Chip Data Centers</em></h1>
       <p class="doc-subtitle">
-        A direct physical manual explaining why $40,000 GPUs sit idle waiting for bytes to cross memory wires, how mixed SRAM racks and 4-bit micro-block math change unit cost, and why late-2026 chip acquisitions created an open lane for a hardware-neutral control plane.
+        A plain-English manual built from ground zero explaining what an AI program physically does when it answers your message, why $40,000 chips sit over 99% idle waiting on copper memory wires, and how mixed-chip racks, 120 kW power limits, and borrowed-money chip loans govern modern AI economics.
       </p>
       <div class="masthead-stats">
         <div class="stat-box">
-          <div class="stat-label">Math-to-Memory Ratio</div>
-          <div class="stat-value"><span>295</span> ops/byte</div>
+          <div class="stat-label">Chip Balance Ratio</div>
+          <div class="stat-value"><span>295:1</span> math-to-wire</div>
+          <div class="stat-sub">295 math steps per 1 byte moved over wires</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Past-Word Memory Cut</div>
+          <div class="stat-label">Saved Chat Notes Cut</div>
           <div class="stat-value"><span>93–96%</span> smaller</div>
+          <div class="stat-sub">DeepSeek compression per conversation</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">AI-Written Chip Code</div>
-          <div class="stat-value"><span>97%</span> limit in 28h</div>
+          <div class="stat-value"><span>97%</span> speed limit</div>
+          <div class="stat-sub">Reached from scratch in 28 hours</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Mixed-Chip Speed</div>
-          <div class="stat-value"><span>2.0&times;</span> vs 8 GPUs</div>
+          <div class="stat-label">Mixed-Chip Rack</div>
+          <div class="stat-value"><span>2&times;</span> speed &middot; <span>42%</span> less</div>
+          <div class="stat-sub">2 large-memory + 24 fast-memory chips</div>
         </div>
       </div>
     </header>
@@ -596,47 +610,54 @@
     <nav class="toc-card" aria-label="Contents">
       <div class="toc-title">Whitepaper Structure &mdash; Seven Chapters</div>
       <ol class="toc-grid">
-        <li><span class="toc-num">01</span><a href="#ch1">The Memory Wall (Wire Speed vs. Math Speed)</a></li>
+        <li><span class="toc-num">01</span><a href="#ch1">Why a $40,000 Chip Waits Over 99% of the Time</a></li>
         <li><span class="toc-num">02</span><a href="#ch2">Reading vs. Writing &amp; Splitting Chips by Job</a></li>
-        <li><span class="toc-num">03</span><a href="#ch3">Storing Past Words (KV-Cache, MLA, Tiers)</a></li>
-        <li><span class="toc-num">04</span><a href="#ch4">Smaller Numbers, Same Accuracy (FP8, FP4, BitNet)</a></li>
-        <li><span class="toc-num">05</span><a href="#ch5">Guessing Ahead (EAGLE-3, MTP &amp; User Limit)</a></li>
-        <li><span class="toc-num">06</span><a href="#ch6">AI-Written Chip Code (97% of Chip Limit in 28h)</a></li>
-        <li><span class="toc-num">07</span><a href="#ch7">Late-2026 Industry Map &amp; Neutral Autopilot</a></li>
-        <li><span class="toc-num">REF</span><a href="#summary">Master First-Principles Reference Matrix</a></li>
+        <li><span class="toc-num">03</span><a href="#ch3">Remembering Earlier Words (93–96% Smaller Notes)</a></li>
+        <li><span class="toc-num">04</span><a href="#ch4">Storing Each Saved Number with Fewer Digits</a></li>
+        <li><span class="toc-num">05</span><a href="#ch5">Guessing 5 Words Ahead &amp; Checking All at Once</a></li>
+        <li><span class="toc-num">06</span><a href="#ch6">AI Writing Step-by-Step Chip Instructions (28h)</a></li>
+        <li><span class="toc-num">07</span><a href="#ch7">120 kW Racks, Chip Loans &amp; Neutral Controller</a></li>
+        <li><span class="toc-num">REF</span><a href="#summary">Master First-Principles Reference Table</a></li>
       </ol>
     </nav>
 
     <div class="lead-note">
-      <strong>How to Read This Paper:</strong> Running a trained language model&mdash;called <em>inference</em>&mdash;is governed by four physical measurements: bytes stored in memory, bytes moved across wires per second, multiplications performed per second, and electrical energy spent charging metal wires versus flipping transistor switches. Every chapter explains the physical mechanism in plain English, shows the exact arithmetic, identifies where it breaks, and drills down a <strong>5 Whys Ladder</strong> to physical or economic bedrock.
+      <strong>How to Read This Paper:</strong> This guide assumes zero background in artificial intelligence, computer chips, or corporate finance. Running an AI program to answer users (called <em>inference</em>) is governed by four literal physical measurements: bytes stored in memory, bytes moved across copper wires per second, multiplications performed per second, and electricity spent sending signals down wires versus flipping switches. Every chapter starts in plain English, shows the exact arithmetic, explains where simple designs break, and traces five consecutive <strong>Why 1 &rarr; Why 5</strong> questions down to root physical or financial causes.
     </div>
 
     <!-- ========================================================= -->
     <!-- CHAPTER 1 -->
     <!-- ========================================================= -->
     <section class="chapter" id="ch1">
-      <div class="chapter-kicker">Chapter 01 &middot; Silicon Physics</div>
-      <h2 class="chapter-title">The Memory Wall</h2>
-      <p class="chapter-thesis">Why a $40,000 GPU spends over 99% of its time waiting for bytes to arrive across memory wires.</p>
+      <div class="chapter-kicker">Chapter 01 &middot; Silicon Physics from Ground Zero</div>
+      <h2 class="chapter-title">Why a $40,000 AI Chip Spends Over 99% of Its Time Waiting</h2>
+      <p class="chapter-thesis">What an AI program physically is when it answers your message, why moving saved numbers across copper wires takes 42 milliseconds while the math takes 0.14 milliseconds, and why a 295:1 physical ratio rules modern AI hardware.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
       <p>
-        A language model is a fixed table of billions of decimal numbers called <strong>weights</strong>. To output a single piece of text&mdash;a <strong>token</strong> (roughly three-quarters of an English word)&mdash;the chip must read every weight from memory and multiply it by the numeric vector representing the current word.
+        Start from absolute ground zero: what actually happens inside a computer when an AI answers your message? An AI language program is not thinking in English. Physically, it is a giant table of tens of billions of fixed decimal numbers&mdash;<strong>the AI's saved numbers</strong> (fixed numbers learned during training; engineers call them <em>weights</em>). When you type a message, the computer converts each word (or word piece, called a <em>token</em>) into a list of numbers.
       </p>
       <p>
-        Inside a $40,000 graphics processing unit (GPU) such as an NVIDIA H100, two physical parts sit millimeters apart on the same package: the <strong>math circuits</strong> (which execute <code>989 trillion</code> 16-bit operations per second, or <code>989 TFLOP/s</code>) and the <strong>main memory stacks</strong> (High-Bandwidth Memory, or <code>HBM3</code>, which deliver <code>3.35 trillion bytes per second</code>, or <code>3.35 TB/s</code>, over microscopic copper wires).
+        To pick the <strong>single next word</strong> of its reply, the computer chip must read <strong>every single one</strong> of those billions of saved numbers out of memory, multiply each saved number with the numbers from your message, and add the results together. Then it outputs one word&mdash;and must read all tens of billions of saved numbers from memory <strong>all over again</strong> to pick the next word.
       </p>
       <p>
-        Writing one word for one user with a 70-billion-weight model stored in 16-bit precision (2 bytes per number) requires moving <strong>140 gigabytes</strong> of weights across those wires. At 3.35 TB/s, moving 140 GB takes <strong>42 milliseconds</strong>. Executing one multiply-add per weight takes <strong>0.14 milliseconds</strong>. Over <strong>99% of the math circuits sit idle</strong>, waiting for bytes to arrive from memory.
+        Inside a <strong>standard AI chip</strong> (such as an NVIDIA H100 graphics chip costing roughly <strong>$40,000</strong>), two separate physical parts sit millimeters apart on the same silicon base:
+      </p>
+      <ul class="clean-list">
+        <li><strong>The math circuits:</strong> Millions of microscopic switches that execute <code>989 trillion</code> 16-bit multiplications and additions per second.</li>
+        <li><strong>Large stacked memory attached to the side of the chip</strong> (called High-Bandwidth Memory, or <code>HBM3</code>): Vertical stacks of memory silicon connected to the math chip by thousands of microscopic copper traces that deliver <code>3.35 trillion bytes per second</code>.</li>
+      </ul>
+      <p>
+        Now do the exact arithmetic for writing <strong>one word</strong> for <strong>one person</strong> using a 70-billion-number AI stored at 2 bytes per number: the chip must move <strong>140 gigabytes</strong> (140 billion bytes) across those copper wires. At 3.35 trillion bytes per second, moving 140 gigabytes takes <strong>42 milliseconds</strong>. Doing one multiply and one add for each of those 70 billion saved numbers (140 billion math steps) at 989 trillion steps per second takes just <strong>0.14 milliseconds</strong>. Over <strong>99% of the math circuits sit completely idle</strong>, waiting for numbers to arrive over the wires.
       </p>
 
       <!-- ILLUSTRATION 1: 2.5D ISOMETRIC MEMORY WALL -->
       <figure class="figure-block">
         <div class="figure-header">
-          <span class="figure-tag">Figure 1.1 &middot; 2.5D Package Geometry</span>
-          <span class="figure-title">The Memory Wall: HBM3 Memory Stacks, Copper Interposer Wires &amp; Idle Math Circuits</span>
+          <span class="figure-tag">Figure 1.1 &middot; 2.5D Physical Chip Layout</span>
+          <span class="figure-title">Large Stacked Side Memory, Copper Wires &amp; Idle Math Circuits on a $40,000 AI Chip</span>
         </div>
-        <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric diagram comparing stacked HBM3 memory dies, the narrow copper interposer wire bus, and mostly idle matrix math circuits on an H100 package">
+        <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric diagram comparing large stacked memory attached to the side of the chip, the copper wires between them, and mostly idle math circuits on a 40,000 dollar NVIDIA H100 chip">
           <defs>
             <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M0,1 L9,5 L0,9 Z" fill="#9a4a22" />
@@ -645,17 +666,17 @@
               <circle cx="2" cy="2" r="0.8" fill="#d6c8b4" />
             </pattern>
           </defs>
-          <rect x="0" y="0" width="820" height="320" fill="#fbf7f0" />
-          <rect x="0" y="0" width="820" height="320" fill="url(#grid-dots)" opacity="0.55" />
+          <rect x="0" y="0" width="820" height="330" fill="#fbf7f0" />
+          <rect x="0" y="0" width="820" height="330" fill="url(#grid-dots)" opacity="0.55" />
 
-          <!-- Silicon Interposer Base Slab (2.5D Isometric) -->
-          <polygon points="48,215 390,95 772,190 430,305" fill="#ece4d5" stroke="#5a5047" stroke-width="1.3" />
-          <polygon points="48,215 430,305 430,316 48,226" fill="#d6c8b4" stroke="#5a5047" stroke-width="1.2" />
-          <polygon points="430,305 772,190 772,201 430,316" fill="#c4b49d" stroke="#5a5047" stroke-width="1.2" />
-          <text x="65" y="294" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#5a5047" letter-spacing="1">SILICON INTERPOSER SUBSTRATE (H100 PACKAGE)</text>
+          <!-- Silicon Interposer Base Slab -->
+          <polygon points="48,220 390,100 772,195 430,310" fill="#ece4d5" stroke="#5a5047" stroke-width="1.3" />
+          <polygon points="48,220 430,310 430,321 48,231" fill="#d6c8b4" stroke="#5a5047" stroke-width="1.2" />
+          <polygon points="430,310 772,195 772,206 430,321" fill="#c4b49d" stroke="#5a5047" stroke-width="1.2" />
+          <text x="58" y="302" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#5a5047" letter-spacing="0.8">SHARED SILICON BASE ($40,000 STANDARD AI CHIP)</text>
 
-          <!-- LEFT: HBM3 Stacked Memory Dies -->
-          <g transform="translate(105, 86)">
+          <!-- LEFT: Stacked Side Memory -->
+          <g transform="translate(105, 91)">
             <polygon points="0,30 56,10 112,30 56,50" fill="#d8ccb8" stroke="#3a2e26" stroke-width="1.2" />
             <polygon points="0,30 56,50 56,120 0,100" fill="#b7a48c" stroke="#3a2e26" stroke-width="1.2" />
             <polygon points="56,50 112,30 112,100 56,120" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2" />
@@ -668,7 +689,7 @@
             <line x1="0" y1="86" x2="56" y2="106" stroke="#3a2e26" stroke-width="0.9" />
             <line x1="56" y1="106" x2="112" y2="86" stroke="#3a2e26" stroke-width="0.9" />
           </g>
-          <g transform="translate(172, 118)">
+          <g transform="translate(172, 123)">
             <polygon points="0,28 54,9 108,28 54,47" fill="#e5dac7" stroke="#3a2e26" stroke-width="1.3" />
             <polygon points="0,28 54,47 54,115 0,96" fill="#c7b69e" stroke="#3a2e26" stroke-width="1.3" />
             <polygon points="54,47 108,28 108,96 54,115" fill="#9c8973" stroke="#3a2e26" stroke-width="1.3" />
@@ -682,15 +703,15 @@
             <line x1="54" y1="103" x2="108" y2="84" stroke="#3a2e26" stroke-width="0.9" />
           </g>
 
-          <!-- CENTER: Copper Interposer Wire Bus -->
-          <polygon points="282,190 452,148 470,156 300,198" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.4" />
-          <line x1="296" y1="191" x2="450" y2="152" stroke="#9a4a22" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-rust)" />
-          <rect x="330" y="176" width="12" height="7" transform="rotate(-14 336 179)" fill="#9a4a22" />
-          <rect x="368" y="166" width="12" height="7" transform="rotate(-14 374 169)" fill="#9a4a22" />
-          <rect x="406" y="157" width="12" height="7" transform="rotate(-14 412 160)" fill="#9a4a22" />
+          <!-- CENTER: Copper Wires -->
+          <polygon points="282,195 452,153 470,161 300,203" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.4" />
+          <line x1="296" y1="196" x2="450" y2="157" stroke="#9a4a22" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-rust)" />
+          <rect x="330" y="181" width="12" height="7" transform="rotate(-14 336 184)" fill="#9a4a22" />
+          <rect x="368" y="171" width="12" height="7" transform="rotate(-14 374 174)" fill="#9a4a22" />
+          <rect x="406" y="162" width="12" height="7" transform="rotate(-14 412 165)" fill="#9a4a22" />
 
-          <!-- RIGHT: Compute Die / Matrix Math Circuits -->
-          <g transform="translate(458, 96)">
+          <!-- RIGHT: Math Chip -->
+          <g transform="translate(458, 101)">
             <polygon points="0,58 135,10 266,54 131,102" fill="#3a2e26" stroke="#2b2622" stroke-width="1.5" />
             <polygon points="0,58 131,102 131,126 0,82" fill="#2b2622" stroke="#2b2622" stroke-width="1.2" />
             <polygon points="131,102 266,54 266,78 131,126" fill="#4f4137" stroke="#2b2622" stroke-width="1.2" />
@@ -698,59 +719,59 @@
             <polygon points="88,37 132,21 176,36 132,52" fill="#5a5047" stroke="#c4b49d" stroke-width="0.8" />
             <polygon points="90,74 134,58 178,73 134,89" fill="#5a5047" stroke="#c4b49d" stroke-width="0.8" />
             <polygon points="142,55 186,39 230,54 186,70" fill="#5a5047" stroke="#c4b49d" stroke-width="0.8" />
-            <!-- Active 1% slice -->
+            <!-- Active <1% slice -->
             <polygon points="36,56 54,49 72,55 54,62" fill="#9a4a22" />
           </g>
 
           <!-- Callout Annotations -->
-          <rect x="30" y="22" width="215" height="58" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
-          <text x="42" y="40" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#9a4a22" letter-spacing="0.8">1. HBM3 MEMORY STACKS</text>
-          <text x="42" y="56" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2b2622">140 GB Weights (70B FP16)</text>
-          <text x="42" y="71" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">Wire Limit: 3.35 TB/s</text>
-          <line x1="145" y1="80" x2="160" y2="98" stroke="#3a2e26" stroke-width="1" />
+          <rect x="24" y="16" width="248" height="62" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
+          <text x="36" y="34" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#9a4a22" letter-spacing="0.6">1. STACKED SIDE MEMORY (HBM3)</text>
+          <text x="36" y="51" font-family="IBM Plex Mono, monospace" font-size="10.8" fill="#2b2622">140 GB of AI's saved numbers</text>
+          <text x="36" y="67" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">Wire speed: 3.35 trillion bytes/s</text>
+          <line x1="145" y1="78" x2="160" y2="103" stroke="#3a2e26" stroke-width="1" />
 
-          <rect x="275" y="230" width="245" height="58" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.3" />
-          <text x="287" y="248" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#9a4a22" letter-spacing="0.8">2. INTERPOSER WIRE BUS (BOTTLENECK)</text>
-          <text x="287" y="264" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2b2622">Byte Transfer: 42.0 ms / token</text>
-          <text x="287" y="279" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#743416">100–1,000&times; more energy than math</text>
-          <line x1="378" y1="230" x2="378" y2="176" stroke="#9a4a22" stroke-width="1.1" stroke-dasharray="3,2" />
+          <rect x="275" y="232" width="268" height="60" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.3" />
+          <text x="287" y="250" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#9a4a22" letter-spacing="0.6">2. COPPER WIRES (THE BOTTLENECK)</text>
+          <text x="287" y="267" font-family="IBM Plex Mono, monospace" font-size="10.8" fill="#2b2622">Data move time: 42.0 ms per word</text>
+          <text x="287" y="283" font-family="IBM Plex Mono, monospace" font-size="10.3" fill="#743416">100&times;–1,000&times; more electricity than math</text>
+          <line x1="378" y1="232" x2="378" y2="181" stroke="#9a4a22" stroke-width="1.1" stroke-dasharray="3,2" />
 
-          <rect x="520" y="18" width="274" height="62" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
-          <text x="532" y="36" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26" letter-spacing="0.8">3. MATRIX MATH CIRCUITS (99% IDLE)</text>
-          <text x="532" y="52" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2b2622">Peak Math: 989 TFLOP/s (0.14 ms job)</text>
-          <text x="532" y="68" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9a4a22">Active Circuits at 1 User: &lt;1% (Rust tile)</text>
-          <line x1="620" y1="80" x2="598" y2="112" stroke="#3a2e26" stroke-width="1" />
+          <rect x="502" y="16" width="296" height="64" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
+          <text x="514" y="34" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26" letter-spacing="0.6">3. MATH CIRCUITS (&gt;99% SITTING IDLE)</text>
+          <text x="514" y="51" font-family="IBM Plex Mono, monospace" font-size="10.8" fill="#2b2622">989 trillion math steps/s (0.14 ms job)</text>
+          <text x="514" y="67" font-family="IBM Plex Mono, monospace" font-size="10.3" fill="#9a4a22">Active for 1 user: &lt;1% (rust tile)</text>
+          <line x1="620" y1="80" x2="598" y2="117" stroke="#3a2e26" stroke-width="1" />
         </svg>
         <figcaption class="figure-caption">
-          <strong>Physical Reality:</strong> Generating one output word requires moving 140 GB of weights across the silicon interposer wires (42 ms) to perform 0.14 ms of arithmetic. Less than 1% of the compute die is active at batch size 1.
+          <strong>Literal Physical Reality:</strong> Writing one word for one user moves 140 gigabytes of saved numbers across copper wires (42 ms) just to perform 0.14 ms of multiplication. Over 99% of the math circuits wait idle.
         </figcaption>
       </figure>
 
       <h3 class="section-label">Why It Works (First Principles)</h3>
       <p>
-        Every computing task has a measurable <strong>math-to-memory ratio</strong> (technically <strong>arithmetic intensity</strong>): how many math operations execute for every byte fetched from main memory. Every chip has a fixed <strong>hardware balance point</strong> (<strong>ridge point</strong>): its peak math speed divided by its peak memory wire speed.
+        Every computing task has a measurable physical ratio: how many math steps the chip executes for every 1 byte moved over the wires. Dividing an H100's peak math speed by its peak wire speed gives its fixed physical balance point:
       </p>
       <div class="equation-box">
-        <span class="eq-label">Math-to-Memory Ratio &amp; Hardware Balance Points</span>
-        Math-to-Memory Ratio = Total Math Operations (FLOPs) / Total Bytes Moved from Memory<br />
-        H100 (16-bit) Balance Point = 989 TFLOP/s &divide; 3.35 TB/s &approx; 295 operations per byte<br />
-        B200 (8-bit)&nbsp; Balance Point = 4,500 TFLOP/s &divide; 8.0 TB/s &approx; 562 operations per byte
+        <span class="eq-label">The 295:1 Physical Balance Point (Chip Speed Limit)</span>
+        Math-to-Wire Ratio = Total Math Steps Performed &divide; Total Bytes Moved Over the Wires<br />
+        NVIDIA H100 (2-byte numbers) = 989 trillion steps/s &divide; 3.35 trillion bytes/s &approx; 295 math steps per 1 byte moved<br />
+        NVIDIA B200 (1-byte numbers) = 4,500 trillion steps/s &divide; 8.0 trillion bytes/s &approx; 562 math steps per 1 byte moved
       </div>
       <p>
-        If a task performs fewer than 295 math operations per byte fetched on an H100, the chip is <strong>memory-bandwidth bound</strong>. Reading a 1,000-word prompt loads each weight once and reuses it across all 1,000 words in fast on-chip memory (<strong>SRAM</strong>), achieving <code>1,000 operations/byte</code> and saturating math speed. Writing one reply word for one user loads every weight for a single multiply-add, yielding just <code>1 operation/byte</code>.
+        If a job executes fewer than <strong>295 math steps for every 1 byte moved over the wires</strong> on an H100, buying faster math circuits saves zero milliseconds. Writing one word for one person executes just <strong>1 math step per byte moved</strong>.
       </p>
       <p>
-        <strong>Batching</strong> applies weight reuse across concurrent users: serving 64 users at the same millisecond reads the 140 GB of weights <em>once</em> from HBM and multiplies them against 64 user vectors in on-chip SRAM, lifting the ratio to <code>64 operations/byte</code> and dividing hardware cost by 64&times; in nearly the same 42 ms step time.
+        <strong>Answering many users at the exact same time</strong> (called <em>batching</em>) fixes this by reusing every wire read. If 64 people need their next word in the same millisecond, the chip reads the 140 gigabytes of saved numbers <em>once</em> from stacked side memory into <strong>fast memory built right onto the math chip</strong> (called <em>SRAM</em>) and multiplies them against all 64 users' words simultaneously. That lifts the ratio to <code>64 math steps per byte</code>&mdash;still below 295:1&mdash;so answering 64 people takes nearly the same 42 milliseconds as answering 1 person, splitting the $40,000 chip's cost 64 ways.
       </p>
 
-      <!-- QUANTITATIVE CHART 1: ROOFLINE INTENSITY CURVE -->
+      <!-- QUANTITATIVE CHART 1: PHYSICAL SPEED LIMIT -->
       <figure class="figure-block">
         <div class="figure-header">
-          <span class="figure-tag">Chart 1.2 &middot; Quantitative Performance Limit</span>
-          <span class="figure-title">Math-to-Memory Ratio vs. Achieved Speed (H100 16-bit &amp; 97% AI-Written Code)</span>
+          <span class="figure-tag">Chart 1.2 &middot; Physical Speed Limit</span>
+          <span class="figure-title">Math Steps per Byte Moved vs. Actual Speed (NVIDIA H100 &amp; 97% AI-Written Code)</span>
         </div>
-        <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Log-log performance chart showing memory-wire slope, math ceiling, 1-user decode, 32-user decode, prompt prefill, and 97 percent chip limit">
-          <rect x="0" y="0" width="820" height="330" fill="#fbf7f0" />
+        <svg viewBox="0 0 820 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Log-log chart showing the copper-wire speed slope, the 989 trillion math ceiling, 1-user reply, 32-user reply, reading a long message, and 97 percent physical speed limit reached by AI-written instructions">
+          <rect x="0" y="0" width="820" height="335" fill="#fbf7f0" />
           <polygon points="85,265 510,265 510,65 85,265" fill="#ece4d5" opacity="0.55" />
           <rect x="510" y="65" width="260" height="200" fill="#f2e2d6" opacity="0.35" />
 
@@ -768,46 +789,46 @@
           <line x1="510" y1="35" x2="510" y2="265" stroke="#9a4a22" stroke-width="1.1" stroke-dasharray="4,3" />
           <line x1="655" y1="35" x2="655" y2="265" stroke="#d6c8b4" stroke-width="0.8" stroke-dasharray="3,3" />
 
-          <!-- FP4 Shifted Memory Slope -->
+          <!-- Half-Byte Shifted Memory Slope -->
           <polyline points="85,222 396,65 770,65" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-dasharray="6,4" />
-          <text x="192" y="138" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22" transform="rotate(-26 192 138)">4-BIT (NVFP4/MXFP4): 4&times; FEWER BYTES</text>
+          <text x="178" y="138" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22" transform="rotate(-26 178 138)">HALF-BYTE NUMBERS (4-BIT): 4&times; LESS WIRE DATA</text>
 
-          <!-- Main H100 FP16 Curve -->
+          <!-- Main H100 2-Byte Curve -->
           <polyline points="85,265 510,65 770,65" fill="none" stroke="#2b2622" stroke-width="3" />
-          <text x="274" y="187" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26" transform="rotate(-25 274 187)">WIRE-SPEED LIMIT (3.35 TB/s)</text>
-          <text x="530" y="55" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">MATH-SPEED CEILING (989 TFLOP/s)</text>
+          <text x="266" y="191" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26" transform="rotate(-25 266 191)">WIRE-LIMITED (3.35 TRILLION BYTES/S)</text>
+          <text x="524" y="54" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26">MATH CEILING (989 TRILLION STEPS/S)</text>
 
           <!-- Balance Point Marker -->
           <circle cx="510" cy="65" r="5" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.5" />
-          <text x="510" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22">Balance: 295 ops/byte</text>
+          <text x="510" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22">295:1 Balance Point</text>
 
-          <!-- Data Point 1: 1-User Decode -->
+          <!-- Data Point 1: 1-User Reply -->
           <circle cx="155" cy="232" r="6" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.8" />
           <line x1="155" y1="232" x2="180" y2="246" stroke="#9a4a22" stroke-width="1" />
-          <text x="184" y="249" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">1-User Write (~3.3 TFLOP/s)</text>
-          <text x="184" y="261" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" fill="#9a4a22">99.6% Math Circuits Idle</text>
+          <text x="184" y="248" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">1-User Reply (~3.3T steps/s)</text>
+          <text x="184" y="261" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" fill="#9a4a22">99.6% of Math Circuits Idle</text>
 
-          <!-- Data Point 2: 32-User Decode -->
+          <!-- Data Point 2: 32-User Reply -->
           <circle cx="350" cy="140" r="6" fill="#3a2e26" stroke="#fbf7f0" stroke-width="1.8" />
-          <text x="364" y="144" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">32-User Write (~105 TFLOP/s)</text>
+          <text x="364" y="144" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">32 Users Together (~105T steps/s)</text>
 
-          <!-- Data Point 3: Prefill -->
-          <circle cx="660" cy="76" r="6" fill="#3a2e26" stroke="#fbf7f0" stroke-width="1.8" />
-          <text x="660" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">Prompt Read (~88% Peak)</text>
+          <!-- Data Point 3: Reading a Prompt -->
+          <circle cx="655" cy="76" r="6" fill="#3a2e26" stroke="#fbf7f0" stroke-width="1.8" />
+          <text x="655" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#2b2622">Reading Prompt (~88%)</text>
 
-          <!-- Data Point 4: AI Kernel Agent 97% -->
-          <circle cx="725" cy="68" r="6.5" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.8" />
-          <line x1="725" y1="74" x2="725" y2="122" stroke="#9a4a22" stroke-width="1" stroke-dasharray="2,2" />
-          <rect x="605" y="122" width="162" height="36" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.1" />
-          <text x="613" y="137" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">AI-WRITTEN CODE (CH. 6)</text>
-          <text x="613" y="151" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2b2622">97% of Chip Limit in 28h</text>
+          <!-- Data Point 4: AI-Written Instructions 97% -->
+          <circle cx="728" cy="68" r="6.5" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.8" />
+          <line x1="728" y1="74" x2="728" y2="124" stroke="#9a4a22" stroke-width="1" stroke-dasharray="2,2" />
+          <rect x="582" y="124" width="186" height="38" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.1" />
+          <text x="592" y="140" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">AI-WRITTEN CHIP CODE (CH. 6)</text>
+          <text x="592" y="154" font-family="IBM Plex Mono, monospace" font-size="10.3" fill="#2b2622">97% of Speed Limit in 28h</text>
 
           <!-- Y-Axis Labels -->
-          <text x="76" y="269" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">1</text>
-          <text x="76" y="202" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">10</text>
-          <text x="76" y="135" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">100</text>
-          <text x="76" y="69" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">1,000</text>
-          <text x="24" y="155" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26" transform="rotate(-90 24 155)">ACHIEVED MATH SPEED (TFLOP/s, LOG)</text>
+          <text x="76" y="269" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">1T</text>
+          <text x="76" y="202" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">10T</text>
+          <text x="76" y="135" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">100T</text>
+          <text x="76" y="69" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">1,000T</text>
+          <text x="22" y="155" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26" transform="rotate(-90 22 155)">ACHIEVED SPEED (TRILLION STEPS/S, LOG)</text>
 
           <!-- X-Axis Labels -->
           <text x="155" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">1</text>
@@ -815,55 +836,55 @@
           <text x="382" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">64</text>
           <text x="510" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">295</text>
           <text x="655" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">1,024</text>
-          <text x="428" y="312" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">MATH-TO-MEMORY RATIO (OPERATIONS PER BYTE FETCHED, LOG)</text>
+          <text x="428" y="314" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26">MATH STEPS FOR EVERY 1 BYTE MOVED OVER THE WIRES (LOG SCALE)</text>
         </svg>
         <figcaption class="figure-caption">
-          <strong>Reading the Chart:</strong> Any task to the left of 295 operations/byte cannot go faster by adding math circuits. Only widening memory wires, shrinking bytes per weight (4-bit shift), or batching users moves a task up the wire-speed slope.
+          <strong>Reading the Chart:</strong> Any job to the left of 295 math steps per byte cannot run faster by adding math switches. Only faster wires, storing numbers with fewer digits (4-bit shift), or answering many users at once moves a job up the wire-limited slope.
         </figcaption>
       </figure>
 
       <h3 class="section-label">Why It Is Hard / Where It Breaks</h3>
       <ul class="clean-list">
-        <li><strong>Wire energy dwarfs math energy:</strong> Moving a 64-bit number across millimeters of metal wire consumes 100&times; to 1,000&times; more electrical energy (picojoules) than multiplying two numbers in adjacent transistors.</li>
-        <li><strong>Batching increases wait time and fills HBM:</strong> Grouping users adds queue delay, and holding dozens of active conversations fills HBM capacity quickly (Chapter 3).</li>
-        <li><strong>Each GPU generation is harder to feed:</strong> Math transistors scale faster than interposer wire density, pushing the balance point from <code>295</code> (H100) to <code>562 ops/byte</code> (B200).</li>
+        <li><strong>Fast on-chip memory takes 20&times; more silicon area per bit:</strong> Each stored bit in fast on-chip memory (SRAM) requires 6 tiny switches (transistors), versus 1 switch and 1 tiny charge-holder in stacked side memory. That <strong>20x silicon area per bit</strong> penalty limits a $40,000 chip to just 50–100 megabytes of fast on-chip memory&mdash;less than 0.1% of a 140-gigabyte AI.</li>
+        <li><strong>Copper wire electricity dwarfs math electricity:</strong> Sending a 64-bit number across millimeters of copper wire charges and discharges the wire's capacitance (<code>E = &frac12;CV&sup2;</code>), burning <strong>100&times; to 1,000&times; more electricity</strong> than multiplying two numbers in adjacent switches.</li>
+        <li><strong>Each chip generation is harder to feed:</strong> Math switches scale faster than physical copper micro-bumps around the chip edge, pushing the balance ratio from <code>295:1</code> (H100) to <code>562:1</code> (B200).</li>
       </ul>
 
       <div class="whys-ladder">
-        <div class="whys-header">The Full 5 Whys Ladder &mdash; The Memory Wall</div>
+        <div class="whys-header">The Full 5 Whys Ladder &mdash; Waiting on Copper Wires</div>
         <div class="why-step">
-          <div class="why-badge">WHY 1</div>
+          <div class="why-badge">Why 1</div>
           <div>
-            <div class="why-q">Why does a $40,000 GPU use &lt;1% of its math speed when writing an answer for one user?</div>
-            <div class="why-a">Because writing one word loads every model weight (140 GB for a 70B 16-bit model) from HBM just to perform one multiply-add per weight, taking 42 ms on wires versus 0.14 ms in math circuits.</div>
+            <div class="why-q">Why does a $40,000 standard AI chip use less than 1% of its math speed when writing an answer for one person?</div>
+            <div class="why-a">Because writing one word moves all 140 gigabytes of the AI's saved numbers across copper wires from stacked side memory just to do one multiply-add per number, taking 42 ms on the wires versus 0.14 ms in the math circuits.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 2</div>
+          <div class="why-badge">Why 2</div>
           <div>
-            <div class="why-q">Why can't the chip keep all model weights inside fast on-chip SRAM next to the math circuits?</div>
-            <div class="why-a">Because SRAM requires 6 transistors per bit; a flagship GPU die fits only 50 to 100 MB of SRAM, while a large model requires 40 to 400+ GB.</div>
+            <div class="why-q">Why can't the chip keep all of the AI's saved numbers inside fast memory built right onto the math chip?</div>
+            <div class="why-a">Because each bit of fast on-chip memory requires 6 transistors and uses roughly 20x more silicon area per bit than stacked side memory; one chip only fits 50 to 100 MB, while a large AI needs 40 to 400+ GB.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 3</div>
+          <div class="why-badge">Why 3</div>
           <div>
-            <div class="why-q">Why can't chipmakers simply connect 100&times; more wires between HBM stacks and the compute die?</div>
-            <div class="why-a">Because micro-bump pitch, maximum printable die area (reticle size), signal interference between adjacent traces, and heat density strictly cap wire count around the die perimeter.</div>
+            <div class="why-q">Why can't chipmakers simply connect 100&times; more copper wires between the stacked side memory and the math chip?</div>
+            <div class="why-a">Because every wire needs a physical micro-bump connection and electrical driver around the chip edge; wire count is capped by maximum printable chip size, electrical interference between traces, and heat density.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 4</div>
+          <div class="why-badge">Why 4</div>
           <div>
-            <div class="why-q">Why does moving a bit across copper cost 100&times; to 1,000&times; more energy than multiplying?</div>
-            <div class="why-a">Because multiplying switches nanometer transistor gates sitting side by side, whereas sending a voltage pulse across millimeters of metal wire must charge and discharge the entire wire capacitance (E = &frac12;CV&sup2;).</div>
+            <div class="why-q">Why does moving one bit across millimeters of copper wire burn 100&times; to 1,000&times; more energy than multiplying?</div>
+            <div class="why-a">Because multiplying flips nanometer switches sitting side by side, whereas sending a voltage pulse across millimeters of metal wire must charge and discharge the entire wire's capacitance (E = &frac12;CV&sup2;).</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 5</div>
+          <div class="why-badge">Why 5</div>
           <div>
-            <div class="why-q">Why do GPU makers keep increasing peak math speed if inference is starved for memory bandwidth?</div>
-            <div class="why-a">Because GPUs were designed for graphics and neural network <em>training</em>, where large batches of thousands of words easily exceed 500 ops/byte. Training rewards dense math; single-user inference leaves it idle.</div>
+            <div class="why-q">Why do chipmakers keep increasing math speed if writing replies for one user leaves 99% of those circuits idle?</div>
+            <div class="why-a">Because standard AI chips were originally built for video graphics and AI training, where thousands of words are processed at once&mdash;exceeding 500 math steps per byte. Training rewards maximum math circuits; one-word-at-a-time answering leaves them idle.</div>
           </div>
         </div>
       </div>
@@ -873,29 +894,29 @@
     <!-- CHAPTER 2 -->
     <!-- ========================================================= -->
     <section class="chapter" id="ch2">
-      <div class="chapter-kicker">Chapter 02 &middot; Workload Splitting</div>
-      <h2 class="chapter-title">Reading vs. Writing &amp; Splitting Chips by Job (Prefill, Decode &amp; AFD)</h2>
-      <p class="chapter-thesis">Why reading a prompt and writing a reply are opposite physical workloads &mdash; and why pairing 2&times; H100 GPUs with 24&times; Corsair SRAM cards runs 2.0&times; faster than 8&times; H100 GPUs.</p>
+      <div class="chapter-kicker">Chapter 02 &middot; Splitting Opposite Jobs</div>
+      <h2 class="chapter-title">Reading Your Message vs. Writing the Reply (Splitting Chips by Job)</h2>
+      <p class="chapter-thesis">Why reading a long document and writing a reply are opposite physical jobs &mdash; and why pairing 2 large-memory chips with 24 fast-memory chips runs 2x faster at 42% lower cost than 8 standard AI chips.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
       <p>
-        When you paste a 20-page contract into an AI assistant and request a three-sentence summary, the silicon executes two opposite physical workloads:
+        When you paste a 20-page contract (10,000 words) into an AI and ask for a three-sentence summary, the computer runs two physically opposite jobs:
       </p>
       <ul class="clean-list">
-        <li><strong>Reading the prompt (Prefill):</strong> All 10,000 input words arrive together. Each model weight is loaded from HBM once and multiplied against all 10,000 words in parallel, running math circuits near 100%.</li>
-        <li><strong>Writing the reply (Decode):</strong> Word #50 cannot be computed until word #49 is selected. The chip writes one word at a time, loading all weights from HBM for every single word&mdash;saturating memory wires while math circuits sit nearly idle.</li>
+        <li><strong>Reading your whole message at once</strong> (called <em>prefill</em>): All 10,000 words are already present. Each saved number is loaded from stacked side memory once and multiplied across all 10,000 words simultaneously, running the math circuits near 100%.</li>
+        <li><strong>Writing the reply one word at a time</strong> (called <em>decode</em>): Word #50 cannot be calculated until word #49 is chosen. The chip loads all 140 GB of saved numbers for every single output word&mdash;maxing out copper wires while 99% of math circuits sit idle.</li>
       </ul>
       <p>
-        Inside every Transformer layer, <strong>Attention</strong> (comparing against saved past-word numbers) and <strong>Feed-Forward Networks (FFN)</strong> (multiplying through fixed weight matrices) also have opposite hardware needs. <strong>Attention-FFN Disaggregation (AFD)</strong> splits these jobs onto specialized silicon: high-math, high-capacity GPUs run Prefill and Attention, while on-chip SRAM accelerators run weight-heavy Decode and FFN.
+        Inside every calculation layer, <strong>checking earlier words in the chat</strong> (called <em>Attention</em>, which needs huge memory space for past-word notes) and <strong>multiplying the AI's fixed saved numbers</strong> (called <em>FFN</em>, which needs the fastest possible reading speed) also pull in opposite directions. <strong>Splitting chips by job</strong> puts reading and checking earlier words onto <strong>large-memory chips</strong>, and puts fixed-number multiplication for word-by-word writing onto <strong>fast-memory chips</strong> where saved numbers sit inside fast memory built right onto the math chip.
       </p>
 
-      <!-- ILLUSTRATION 2: 2.5D CUTAWAY MONOLITHIC VS SPLIT RACK -->
+      <!-- ILLUSTRATION 2: 2.5D SERVER COMPARISON -->
       <figure class="figure-block">
         <div class="figure-header">
-          <span class="figure-tag">Figure 2.1 &middot; 2.5D Server Comparison</span>
-          <span class="figure-title">Uniform 8&times; H100 SXM Server vs. Mixed-Chip Rack (2&times; H100 + 24&times; Corsair SRAM)</span>
+          <span class="figure-tag">Figure 2.1 &middot; 2.5D Rack Comparison</span>
+          <span class="figure-title">8 Identical Large-Memory Chips vs. Mixed Rack (2 Large-Memory + 24 Fast-Memory Chips)</span>
         </div>
-        <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D cutaway comparing a uniform 8x H100 server with a mixed-chip rack combining 2x H100 GPUs and 24x Corsair on-chip SRAM cards">
+        <svg viewBox="0 0 820 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D cutaway comparing an 8-chip NVIDIA H100 server against a mixed-chip rack combining 2 large-memory H100 chips and 24 fast-memory Corsair cards delivering 2x speed and 42 percent lower cost">
           <defs>
             <marker id="arr-coffee" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M0,1 L9,5 L0,9 Z" fill="#3a2e26" />
@@ -904,14 +925,14 @@
               <path d="M0,1 L9,5 L0,9 Z" fill="#9a4a22" />
             </marker>
           </defs>
-          <rect x="0" y="0" width="820" height="340" fill="#fbf7f0" />
+          <rect x="0" y="0" width="820" height="345" fill="#fbf7f0" />
 
           <!-- Divider Line -->
-          <line x1="395" y1="22" x2="395" y2="322" stroke="#d6c8b4" stroke-width="1.5" stroke-dasharray="5,4" />
+          <line x1="395" y1="22" x2="395" y2="328" stroke="#d6c8b4" stroke-width="1.5" stroke-dasharray="5,4" />
 
-          <!-- LEFT SIDE: UNIFORM 8x H100 SXM -->
-          <text x="26" y="34" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="700" fill="#5a5047" letter-spacing="1">UNIFORM: 8&times; H100 SXM GPU SERVER</text>
-          <text x="26" y="50" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">~5.6 kW &middot; 26.8 TB/s HBM3 &middot; Prefill Stalls Decode</text>
+          <!-- LEFT SIDE: UNIFORM 8x H100 -->
+          <text x="26" y="34" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="#5a5047" letter-spacing="0.8">UNIFORM: 8 STANDARD AI CHIPS (8&times; H100)</text>
+          <text x="26" y="50" font-family="IBM Plex Mono, monospace" font-size="10.6" fill="#5a5047">$320k+ &middot; 5.6 kW &middot; Reading Stalls Writing</text>
 
           <polygon points="34,118 192,70 364,114 206,162" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
           <polygon points="34,118 206,162 206,256 34,212" fill="#d8ccb8" stroke="#3a2e26" stroke-width="1.3" />
@@ -927,29 +948,29 @@
             <polygon points="212,106 242,97 266,103 236,112" />
             <polygon points="252,94 282,85 306,91 276,100" />
           </g>
-          <rect x="44" y="272" width="322" height="50" fill="#ece4d5" stroke="#5a5047" stroke-width="1.1" />
-          <text x="56" y="291" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">SHARED CHIP CONTENTION</text>
-          <text x="56" y="309" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">1 long prompt stalls all active decode streams</text>
+          <rect x="38" y="274" width="332" height="52" fill="#ece4d5" stroke="#5a5047" stroke-width="1.1" />
+          <text x="50" y="293" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">ONE LONG DOCUMENT FREEZES EVERY CHAT</text>
+          <text x="50" y="311" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#5a5047">All 8 chips wait on side-memory wires during replies</text>
 
-          <!-- RIGHT SIDE: MIXED-CHIP RACK (2x H100 + 24x CORSAIR SRAM) -->
-          <text x="418" y="34" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12.5" font-weight="700" fill="#9a4a22" letter-spacing="1">MIXED-CHIP: 2&times; H100 + 24&times; CORSAIR SRAM</text>
-          <text x="418" y="50" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2b2622">2.0&times; Faster End-to-End &middot; 150 TB/s Internal / Card</text>
+          <!-- RIGHT SIDE: MIXED-CHIP RACK -->
+          <text x="416" y="34" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="#9a4a22" letter-spacing="0.8">MIXED: 2 LARGE-MEMORY + 24 FAST-MEMORY CHIPS</text>
+          <text x="416" y="50" font-family="IBM Plex Mono, monospace" font-size="10.6" fill="#2b2622">2&times; Faster Replies &middot; 42% Lower Cost per Word</text>
 
-          <!-- Top Blade: 2x H100 Prefill & Attention -->
+          <!-- Top Blade: 2x H100 -->
           <polygon points="430,104 576,66 786,102 640,140" fill="#3a2e26" stroke="#2b2622" stroke-width="1.3" />
           <polygon points="430,104 640,140 640,162 430,126" fill="#2b2622" stroke="#2b2622" stroke-width="1.2" />
           <polygon points="640,140 786,102 786,124 640,162" fill="#5a5047" stroke="#2b2622" stroke-width="1.2" />
           <polygon points="502,99 564,83 614,92 552,108" fill="#d8ccb8" stroke="#2b2622" stroke-width="1" />
           <polygon points="598,108 660,92 710,101 648,117" fill="#d8ccb8" stroke="#2b2622" stroke-width="1" />
-          <text x="442" y="148" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#fbf7f0" transform="rotate(10 442 148)">2&times; H100: PREFILL &amp; ATTENTION</text>
+          <text x="440" y="148" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#fbf7f0" transform="rotate(10 440 148)">2&times; H100: READ &amp; CHECK PAST WORDS</text>
 
-          <!-- Fast Activation Transfer Arrows -->
-          <line x1="560" y1="152" x2="560" y2="188" stroke="#9a4a22" stroke-width="2.4" marker-end="url(#arr-rust2)" />
-          <line x1="628" y1="188" x2="628" y2="152" stroke="#3a2e26" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr-coffee)" />
-          <rect x="640" y="156" width="160" height="24" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1" />
-          <text x="647" y="172" font-family="IBM Plex Mono, monospace" font-size="9.8" font-weight="600" fill="#9a4a22">Alternating Micro-Batches</text>
+          <!-- Fast Cable Transfer Arrows -->
+          <line x1="556" y1="152" x2="556" y2="188" stroke="#9a4a22" stroke-width="2.4" marker-end="url(#arr-rust2)" />
+          <line x1="622" y1="188" x2="622" y2="152" stroke="#3a2e26" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr-coffee)" />
+          <rect x="634" y="156" width="166" height="24" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1" />
+          <text x="642" y="172" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#9a4a22">Swap Group A / Group B</text>
 
-          <!-- Bottom Chassis: 24x Corsair SRAM Decode Array -->
+          <!-- Bottom Chassis: 24x Fast-Memory Corsair Array -->
           <polygon points="430,214 576,176 786,212 640,250" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.5" />
           <polygon points="430,214 640,250 640,280 430,244" fill="#d99b66" stroke="#9a4a22" stroke-width="1.3" />
           <polygon points="640,250 786,212 786,242 640,280" fill="#9a4a22" stroke="#743416" stroke-width="1.3" />
@@ -975,62 +996,62 @@
             <rect x="618" y="206" width="14" height="8" transform="skewY(-14)" />
           </g>
 
-          <rect x="424" y="288" width="368" height="36" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.2" />
-          <text x="436" y="303" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">24&times; CORSAIR ON-CHIP SRAM CARDS (DECODE / FFN)</text>
-          <text x="436" y="317" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2b2622">Zero off-chip HBM bus &middot; 40&times; internal BW per card vs H100</text>
+          <rect x="420" y="288" width="376" height="40" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.2" />
+          <text x="432" y="304" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">24&times; CORSAIR FAST ON-CHIP MEMORY CARDS (WRITE REPLIES)</text>
+          <text x="432" y="320" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2b2622">150 trillion bytes/s internal speed (&gt;40&times; H100 side wires)</text>
         </svg>
         <figcaption class="figure-caption">
-          <strong>Why Splitting Wins:</strong> Instead of leaving 8 flagship GPUs waiting on off-chip HBM wires during Decode, 2&times; H100s execute dense parallel Prefill while 24&times; Corsair SRAM cards read weights directly inside on-chip memory beside their multipliers.
+          <strong>Why Splitting Chips Wins:</strong> Instead of leaving 8 $40,000 chips waiting on off-chip copper wires during replies, 2 large-memory chips read prompts and check earlier words while 24 fast-memory cards read saved numbers directly inside on-chip memory beside their multipliers.
         </figcaption>
       </figure>
 
       <h3 class="section-label">Why It Works (First Principles)</h3>
       <p>
-        In d-Matrix's benchmark comparing <strong>2&times; H100 + 24&times; Corsair SRAM</strong> against a uniform <strong>8&times; H100 SXM server</strong>, each Corsair card wires digital multiply-add circuits directly into on-chip SRAM&mdash;delivering up to <code>150 TB/s</code> of internal weight-reading bandwidth per card without crossing an off-chip HBM interposer. Running parallel Prefill and Attention on the 2&times; H100s while streaming Decode and FFN on the 24&times; Corsair cards eliminates both the off-chip wire limit and Prefill-induced typing stalls, achieving <strong>2.0&times; faster end-to-end token generation</strong> at lower GPU cost and lower power.
+        In d-Matrix's benchmark comparing <strong>2 large-memory chips (2&times; H100) + 24 fast-memory chips (24&times; Corsair)</strong> against a uniform <strong>8&times; H100 server</strong>, each Corsair card wires digital multiplication circuits straight into fast memory built right onto the math chip&mdash;delivering up to <code>150 trillion bytes/s</code> of internal reading speed per card without crossing off-chip wires. Matching each physical job to its specialized silicon delivers <strong>2x faster</strong> word generation at <strong>42% lower cost</strong> per million words.
       </p>
 
       <h3 class="section-label">Why It Is Hard / Where It Breaks</h3>
       <ul class="clean-list">
-        <li><strong>Cross-chip network delay:</strong> Sending token activation vectors between Attention GPUs and FFN SRAM cards twice per layer means 160 network hops per word on an 80-layer model. If link latency exceeds 5–15 &mu;s, wire transit time cancels the speed gain.</li>
-        <li><strong>Alternating micro-batches required:</strong> Serving software splits active users into Batch A and Batch B so one batch computes Attention while the other crosses the network. Light traffic leaves idle gaps in the pipeline.</li>
-        <li><strong>Fixed hardware ratio risk:</strong> If traffic shifts from short-prompt chat (90% Decode) to long-document code review (80% Prefill), a static 2:24 physical ratio can saturate one pool while leaving the other underused.</li>
+        <li><strong>Cable delay between pools:</strong> Sending intermediate numbers between the 2 large-memory chips and 24 fast-memory chips twice per layer equals 160 cable hops per word on an 80-layer AI. If cable delay exceeds 5–15 microseconds per hop, wire travel time cancels the speed gain.</li>
+        <li><strong>Alternating user groups:</strong> Scheduling software splits active users into Group A and Group B so one group computes while the other crosses the cables. Very light demand leaves idle gaps.</li>
+        <li><strong>Fixed physical ratio:</strong> If user demand shifts from short chats (90% writing) to long-document review (80% reading), a fixed 2-to-24 hardware ratio can max out one pool while underusing the other.</li>
       </ul>
 
       <div class="whys-ladder">
-        <div class="whys-header">The Full 5 Whys Ladder &mdash; Splitting Chips by Job (AFD)</div>
+        <div class="whys-header">The Full 5 Whys Ladder &mdash; Splitting Chips by Job</div>
         <div class="why-step">
-          <div class="why-badge">WHY 1</div>
+          <div class="why-badge">Why 1</div>
           <div>
-            <div class="why-q">Why does splitting Prefill/Attention and Decode/FFN across different chips run 2.0&times; faster than 8 identical GPUs?</div>
-            <div class="why-a">Because Prefill/Attention needs dense parallel multiplication and large memory capacity for past words, while Decode/FFN needs maximum weight-reading bytes per second.</div>
+            <div class="why-q">Why does pairing 2 large-memory chips with 24 fast-memory chips run 2x faster at 42% lower cost than 8 identical chips?</div>
+            <div class="why-a">Because reading prompts and checking earlier words needs dense parallel math and huge memory space, whereas writing replies one word at a time needs maximum byte-reading speed for fixed saved numbers.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 2</div>
+          <div class="why-badge">Why 2</div>
           <div>
-            <div class="why-q">Why can't one GPU handle both smoothly without stalling active users?</div>
-            <div class="why-a">Because one 10,000-word Prefill occupies all math circuits for hundreds of milliseconds, forcing every active Decode user on that chip to wait before receiving their next word.</div>
+            <div class="why-q">Why can't one standard AI chip handle both jobs smoothly without pausing active chat users?</div>
+            <div class="why-a">Because reading one 10,000-word document occupies all math circuits for hundreds of milliseconds, forcing every user waiting for their next reply word on that chip to pause until the read completes.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 3</div>
+          <div class="why-badge">Why 3</div>
           <div>
-            <div class="why-q">Why can Corsair SRAM cards read weights over 40&times; faster per card than an H100 reads HBM3?</div>
-            <div class="why-a">Because SRAM cells sit inside the same silicon die directly beside the arithmetic circuits, bypassing off-chip interposer wires and DRAM row-activation delays.</div>
+            <div class="why-q">Why can Corsair fast-memory cards read saved numbers over 40&times; faster than an H100 reads its stacked side memory?</div>
+            <div class="why-a">Because fast memory cells sit inside the exact same silicon die directly beside the math switches, removing off-chip copper wires and external memory access delays.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 4</div>
+          <div class="why-badge">Why 4</div>
           <div>
-            <div class="why-q">If on-chip SRAM is 40&times; faster, why not replace every GPU in the data center with pure SRAM?</div>
-            <div class="why-a">Because SRAM stores ~100&times; fewer gigabytes per dollar and per square millimeter than HBM; holding long multi-user past-word caches on pure SRAM requires too many chips and too much rack space.</div>
+            <div class="why-q">If fast on-chip memory is 40&times; faster, why not replace every large-memory chip in the data center with fast-memory chips?</div>
+            <div class="why-a">Because fast on-chip memory takes 20x more silicon area per bit and stores ~100&times; fewer gigabytes per dollar than stacked side memory; holding long conversations for dozens of users on pure on-chip memory takes too many chips and too much rack space.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 5</div>
+          <div class="why-badge">Why 5</div>
           <div>
-            <div class="why-q">Why did disaggregated mixed-chip racks wait until 2025–2026 to become mainstream?</div>
-            <div class="why-a">Because uniform 8-GPU servers were simpler to program under one CUDA stack; only when inference spending surpassed training spending did the dollar waste of idle GPU math circuits justify mixed-chip compilers and low-latency fabrics.</div>
+            <div class="why-q">Why did mixed-chip racks become mainstream in 2025–2026 when the copper-wire physics was known years earlier?</div>
+            <div class="why-a">Because uniform 8-chip servers from one supplier were simpler to program under one software stack; only when running AI to answer users surpassed AI training spend did the dollar waste of idle math circuits justify mixed-chip software and microsecond interconnects.</div>
           </div>
         </div>
       </div>
@@ -1040,140 +1061,140 @@
     <!-- CHAPTER 3 -->
     <!-- ========================================================= -->
     <section class="chapter" id="ch3">
-      <div class="chapter-kicker">Chapter 03 &middot; Context &amp; Memory Hierarchy</div>
-      <h2 class="chapter-title">Storing Past Words (KV-Cache, DeepSeek MLA, Kimi-K3 &amp; Tiered Memory)</h2>
-      <p class="chapter-thesis">Why long conversations fill GPU memory, how DeepSeek MLA shrinks past-word memory by 93–96%, and when reading saved bytes from RAM or SSD beats recomputing them.</p>
+      <div class="chapter-kicker">Chapter 03 &middot; Remembering Long Chats</div>
+      <h2 class="chapter-title">Remembering Earlier Words in Long Chats (93–96% Smaller Saved Notes)</h2>
+      <p class="chapter-thesis">Why long conversations fill up chip memory, how DeepSeek's compression shrinks saved chat notes by 93–96%, and when reading saved bytes from server RAM or solid-state drives beats recalculating them.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
       <p>
-        To write word #501 of a reply, a Transformer compares word #501 against every earlier word from #1 through #500. Instead of re-running all 500 earlier words through every layer on every step, the GPU saves two numeric lists per word in HBM: a <strong>Key vector</strong> (for matching) and a <strong>Value vector</strong> (information contributed when matched). Together, these saved bytes are the <strong>KV-Cache</strong>.
+        To write word #501 of a reply, the AI checks word #501 against every earlier word from #1 through #500. Instead of redoing all the math for those 500 words from scratch on every new word, the chip saves two lists of numbers per word in stacked side memory: a <strong>matching list</strong> (called a <em>Key</em>) and a <strong>content list</strong> (called a <em>Value</em>). Together, these are the <strong>saved notes from earlier words in the chat</strong> (called the <em>KV cache</em>).
       </p>
       <p>
-        The physical limit is linear byte growth. At 128,000 tokens of context on a standard large model, <strong>a single user's saved KV-cache occupies 40 to 160 GB of HBM</strong>&mdash;often larger than the model weights themselves. Ten concurrent users completely fill an 8&times; H100 server's HBM, crashing batch size down to 1.
+        The physical limit is linear byte growth. In a 128,000-word chat on a standard large AI, <strong>one single person's saved chat notes take 40 to 160 gigabytes of stacked side memory</strong>&mdash;often bigger than the AI's own saved numbers. Ten simultaneous users completely fill an 8-chip server's memory, collapsing concurrency down to 1 user at a time.
       </p>
 
       <h3 class="section-label">Why It Works (First Principles)</h3>
       <ul class="clean-list">
-        <li><strong>DeepSeek Multi-Head Latent Attention (MLA &mdash; 93–96% Smaller):</strong> Standard models save separate Key and Value vectors for every head (64–128 heads per layer), storing heavily overlapping numeric features. MLA projects each token into one small compressed <em>latent vector</em> before saving to HBM, and folds the decompression weights directly into the query weights via matrix associativity. Result: <strong>93% to 96% smaller KV-cache</strong>, fitting 10&times;–20&times; more concurrent users in the same GPU memory.</li>
-        <li><strong>Kimi-K3 Hybrid Linear/Full Attention:</strong> Keeps exact full attention on ~1 in 4–6 layers (preserving verbatim recall of exact details) and uses fixed-size state-space / linear attention layers on the rest&mdash;whose byte footprint never grows with conversation length, cutting total KV growth by 75–85%.</li>
-        <li><strong>Four-Tier Memory Offloading (SRAM &rarr; HBM &rarr; Host DRAM &rarr; NVMe SSD):</strong> Inactive sessions and shared 50,000-token system prompts are moved out of $40/GB HBM into cheaper, larger memory tiers.</li>
+        <li><strong>Compressing Saved Chat Notes (DeepSeek MLA &mdash; 93–96% Smaller):</strong> Older designs stored separate matching and content lists for 64–128 checking channels per layer, duplicating overlapping patterns. DeepSeek's Multi-Head Latent Attention projects each word's notes into one tiny compressed list before saving, and folds the unpacking step directly into the newest word's math. Result: <strong>93% to 96% smaller saved chat notes</strong>, fitting 10&times;–20&times; more users in the exact same chip memory.</li>
+        <li><strong>Hybrid Exact + Fixed Summary (Kimi-K3):</strong> Keeps exact word-by-word notes on ~1 in 4–6 layers (preserving exact recall of names and contract clauses) and uses a fixed-size running summary on the other layers whose byte size never grows even at 1,000,000 words, cutting total saved-note growth by 75–85%.</li>
+        <li><strong>Four-Tier Hardware Storage:</strong> Moves paused chats and shared 50,000-word instructions out of $40/GB stacked side memory down into $4/GB main server RAM or $0.10/GB local solid-state drives.</li>
       </ul>
 
       <div class="equation-box">
-        <span class="eq-label">When Reading Saved KV Bytes from RAM/SSD Beats Recomputing Prefill</span>
-        Fetch Wins When: &nbsp; (KV Bytes per Token / Link Bandwidth) &lt; (Prefill FLOPs per Token / GPU FLOP/s)<br />
-        MLA Example (100k tokens = 3.5 GB): &nbsp; DDR5 PCIe5 Read = 70 ms &nbsp;|&nbsp; NVMe Read = 117 ms &nbsp;|&nbsp; H100 Recompute = 2,000–6,000 ms (20&times;–50&times; Slower)
+        <span class="eq-label">When Reading Saved Notes from Server RAM or SSD Beats Recalculating</span>
+        Reading Wins When: &nbsp; (Saved Note Bytes per Word &divide; Wire Speed) &lt; (Prompt Math Steps per Word &divide; Chip Math Speed)<br />
+        With 93–96% Compression (100k words = 3.5 GB): &nbsp; Server RAM Read = 70 ms &nbsp;|&nbsp; SSD Read = 117 ms &nbsp;|&nbsp; H100 Recalculate = 2,000–6,000 ms (20&times;–50&times; Slower)
       </div>
 
-      <!-- ILLUSTRATION 3: 2.5D ISOMETRIC 4-TIER MEMORY HIERARCHY -->
+      <!-- ILLUSTRATION 3: 2.5D 4-TIER STORAGE STACK -->
       <figure class="figure-block">
         <div class="figure-header">
           <span class="figure-tag">Figure 3.1 &middot; 2.5D Hardware Storage Stack</span>
-          <span class="figure-title">Four-Tier KV-Cache Memory Hierarchy (SRAM &rarr; HBM3e &rarr; Host DRAM &rarr; NVMe SSD)</span>
+          <span class="figure-title">Four-Tier Storage for Saved Chat Notes (On-Chip &rarr; Side Memory &rarr; Server RAM &rarr; SSD)</span>
         </div>
-        <svg viewBox="0 0 820 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric four-tier memory hierarchy showing On-Chip SRAM, GPU HBM3e, Host DDR5 DRAM, and Local NVMe SSD Array with capacity, bandwidth, and cost">
-          <rect x="0" y="0" width="820" height="350" fill="#fbf7f0" />
+        <svg viewBox="0 0 820 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D four-tier hardware storage stack showing Fast On-Chip Memory, Stacked Side Memory, Main Server RAM, and Local Solid-State Drives with capacity, wire speed, and cost per gigabyte">
+          <rect x="0" y="0" width="820" height="355" fill="#fbf7f0" />
 
-          <!-- TIER 4 (BASE): NVMe SSD Array -->
+          <!-- TIER 4: Local Solid-State Drives -->
           <g>
-            <polygon points="75,260 250,212 425,260 250,308" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
-            <polygon points="75,260 250,308 250,334 75,286" fill="#d6c8b4" stroke="#3a2e26" stroke-width="1.3" />
-            <polygon points="250,308 425,260 425,286 250,334" fill="#bfa98e" stroke="#3a2e26" stroke-width="1.3" />
-            <text x="148" y="303" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26" transform="rotate(15 148 303)">TIER 4: NVMe SSD ARRAY</text>
+            <polygon points="75,262 250,214 425,262 250,310" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
+            <polygon points="75,262 250,310 250,336 75,288" fill="#d6c8b4" stroke="#3a2e26" stroke-width="1.3" />
+            <polygon points="250,310 425,262 425,288 250,336" fill="#bfa98e" stroke="#3a2e26" stroke-width="1.3" />
+            <text x="142" y="305" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26" transform="rotate(15 142 305)">TIER 4: SOLID-STATE DRIVES</text>
           </g>
 
-          <!-- TIER 3: Host CPU DDR5 DRAM -->
+          <!-- TIER 3: Main Server RAM -->
           <g>
-            <polygon points="118,200 250,164 382,200 250,236" fill="#e2d5c1" stroke="#3a2e26" stroke-width="1.3" />
-            <polygon points="118,200 250,236 250,260 118,224" fill="#c7b69e" stroke="#3a2e26" stroke-width="1.3" />
-            <polygon points="250,236 382,200 382,224 250,260" fill="#a8947d" stroke="#3a2e26" stroke-width="1.3" />
-            <text x="164" y="232" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622" transform="rotate(15 164 232)">TIER 3: HOST DDR5</text>
+            <polygon points="118,202 250,166 382,202 250,238" fill="#e2d5c1" stroke="#3a2e26" stroke-width="1.3" />
+            <polygon points="118,202 250,238 250,262 118,226" fill="#c7b69e" stroke="#3a2e26" stroke-width="1.3" />
+            <polygon points="250,238 382,202 382,226 250,262" fill="#a8947d" stroke="#3a2e26" stroke-width="1.3" />
+            <text x="160" y="234" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622" transform="rotate(15 160 234)">TIER 3: SERVER RAM</text>
           </g>
 
-          <!-- TIER 2: GPU HBM3e -->
+          <!-- TIER 2: Stacked Side Memory -->
           <g>
-            <polygon points="162,140 250,116 338,140 250,164" fill="#6f5e50" stroke="#2b2622" stroke-width="1.3" />
-            <polygon points="162,140 250,164 250,188 162,164" fill="#4f4137" stroke="#2b2622" stroke-width="1.3" />
-            <polygon points="250,164 338,140 338,164 250,188" fill="#3a2e26" stroke="#2b2622" stroke-width="1.3" />
-            <text x="180" y="162" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#fbf7f0" transform="rotate(15 180 162)">TIER 2: HBM3e</text>
+            <polygon points="162,142 250,118 338,142 250,166" fill="#6f5e50" stroke="#2b2622" stroke-width="1.3" />
+            <polygon points="162,142 250,166 250,190 162,166" fill="#4f4137" stroke="#2b2622" stroke-width="1.3" />
+            <polygon points="250,166 338,142 338,166 250,190" fill="#3a2e26" stroke="#2b2622" stroke-width="1.3" />
+            <text x="174" y="164" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.8" font-weight="700" fill="#fbf7f0" transform="rotate(15 174 164)">TIER 2: SIDE MEMORY</text>
           </g>
 
-          <!-- TIER 1 (APEX): On-Chip SRAM -->
+          <!-- TIER 1: Fast On-Chip Memory -->
           <g>
-            <polygon points="204,76 250,62 296,76 250,90" fill="#c76a38" stroke="#743416" stroke-width="1.3" />
-            <polygon points="204,76 250,90 250,112 204,98" fill="#9a4a22" stroke="#743416" stroke-width="1.3" />
-            <polygon points="250,90 296,76 296,98 250,112" fill="#743416" stroke="#743416" stroke-width="1.3" />
-            <text x="250" y="48" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#9a4a22">TIER 1: ON-CHIP SRAM</text>
+            <polygon points="204,78 250,64 296,78 250,92" fill="#c76a38" stroke="#743416" stroke-width="1.3" />
+            <polygon points="204,78 250,92 250,114 204,100" fill="#9a4a22" stroke="#743416" stroke-width="1.3" />
+            <polygon points="250,92 296,78 296,100 250,114" fill="#743416" stroke="#743416" stroke-width="1.3" />
+            <text x="250" y="50" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#9a4a22">TIER 1: FAST ON-CHIP MEMORY</text>
           </g>
 
-          <!-- Leader Lines & Right-Side Spec Cards -->
-          <line x1="296" y1="84" x2="460" y2="56" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="3,2" />
-          <rect x="460" y="30" width="335" height="50" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.2" />
-          <text x="472" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#9a4a22">ON-CHIP SRAM &middot; ACTIVE COMPUTE BUFFER</text>
-          <text x="472" y="67" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2b2622">50–100 MB &middot; 30–150 TB/s &middot; ~1 ns &middot; Highest $/GB</text>
+          <!-- Right-Side Spec Cards -->
+          <line x1="296" y1="86" x2="454" y2="56" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="3,2" />
+          <rect x="454" y="28" width="344" height="52" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.2" />
+          <text x="466" y="46" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#9a4a22">FAST ON-CHIP MEMORY (SRAM) &middot; 20&times; AREA/BIT</text>
+          <text x="466" y="65" font-family="IBM Plex Mono, monospace" font-size="10.3" fill="#2b2622">50–100 MB &middot; 30–150T bytes/s &middot; ~1 ns &middot; Highest $/GB</text>
 
-          <line x1="338" y1="148" x2="460" y2="128" stroke="#3a2e26" stroke-width="1.2" stroke-dasharray="3,2" />
-          <rect x="460" y="102" width="335" height="50" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
-          <text x="472" y="120" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">GPU HBM3e &middot; LIVE DECODING KV-CACHE</text>
-          <text x="472" y="139" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2b2622">141–192 GB/GPU &middot; 4.8–8.0 TB/s &middot; ~100 ns &middot; ~$40/GB</text>
+          <line x1="338" y1="150" x2="454" y2="128" stroke="#3a2e26" stroke-width="1.2" stroke-dasharray="3,2" />
+          <rect x="454" y="100" width="344" height="52" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.2" />
+          <text x="466" y="118" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26">STACKED SIDE MEMORY (HBM3e) &middot; ACTIVE CHATS</text>
+          <text x="466" y="137" font-family="IBM Plex Mono, monospace" font-size="10.3" fill="#2b2622">141–192 GB/chip &middot; 4.8–8.0T bytes/s &middot; ~$40/GB</text>
 
-          <line x1="382" y1="208" x2="460" y2="200" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3,2" />
-          <rect x="460" y="174" width="335" height="50" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.2" />
-          <text x="472" y="192" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#5a5047">HOST DDR5 DRAM &middot; WARM MULTI-TURN SESSIONS</text>
-          <text x="472" y="211" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2b2622">1–4 TB/Node &middot; 0.4–1.0 TB/s &middot; 70 ms/100k MLA &middot; ~$4/GB</text>
+          <line x1="382" y1="210" x2="454" y2="200" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3,2" />
+          <rect x="454" y="172" width="344" height="52" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.2" />
+          <text x="466" y="190" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#5a5047">MAIN SERVER RAM (DDR5) &middot; PAUSED CHATS</text>
+          <text x="466" y="209" font-family="IBM Plex Mono, monospace" font-size="10.3" fill="#2b2622">1–4 TB/server &middot; 70 ms per 100k words &middot; ~$4/GB</text>
 
-          <line x1="425" y1="268" x2="460" y2="272" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3,2" />
-          <rect x="460" y="246" width="335" height="56" fill="#ece4d5" stroke="#5a5047" stroke-width="1.2" />
-          <text x="472" y="264" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">LOCAL NVMe SSD &middot; SHARED REPOS &amp; SYSTEM PROMPTS</text>
-          <text x="472" y="282" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2b2622">30–120 TB/Node &middot; 30–100 GB/s &middot; ~$0.10/GB</text>
-          <text x="472" y="295" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">MLA 93–96% cut makes NVMe 20&times;–50&times; faster than recompute</text>
+          <line x1="425" y1="270" x2="454" y2="274" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3,2" />
+          <rect x="454" y="244" width="344" height="60" fill="#ece4d5" stroke="#5a5047" stroke-width="1.2" />
+          <text x="466" y="262" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26">SOLID-STATE DRIVES (NVMe) &middot; SHARED DOCS</text>
+          <text x="466" y="280" font-family="IBM Plex Mono, monospace" font-size="10.3" fill="#2b2622">30–120 TB/server &middot; 117 ms per 100k &middot; ~$0.10/GB</text>
+          <text x="466" y="295" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.4" font-weight="700" fill="#9a4a22">93–96% MLA compression beats recalculating by 20&times;–50&times;</text>
         </svg>
         <figcaption class="figure-caption">
-          <strong>Four-Tier Economics:</strong> Moving compressed MLA past-word bytes down to $4/GB Host DRAM or $0.10/GB NVMe SSD frees expensive HBM3e for active word generation while beating Prefill recomputation by 20&times;–50&times;.
+          <strong>Four-Tier Economics:</strong> Moving compressed saved chat notes down into $4/GB Server RAM or $0.10/GB solid-state drives frees scarce $40/GB stacked side memory while beating recalculation by 20&times;–50&times;.
         </figcaption>
       </figure>
 
       <h3 class="section-label">Why It Is Hard / Where It Breaks</h3>
       <ul class="clean-list">
-        <li><strong>Uncompressed KV saturates PCIe:</strong> Without MLA or GQA, a 100k-token KV-cache can weigh 80 GB&mdash;taking 1.6 seconds over PCIe Gen5, slower than recomputing on a B200. Compression is what makes SSD offloading win.</li>
-        <li><strong>Fragmentation &amp; cluster cache misses:</strong> PagedAttention stores KV-cache in fixed 16-token blocks to prevent fragmentation inside one GPU, but routing a user's next turn to a server that lacks their cached prefix forces full recomputation.</li>
+        <li><strong>Uncompressed notes clog server links:</strong> Without 93–96% compression, 100,000 words of notes weigh 50–100 GB&mdash;taking 1.6 seconds over server wires, slower than recalculating on a fast chip.</li>
+        <li><strong>Memory gaps &amp; wrong-server misses:</strong> Slicing notes into fixed 16-word blocks (<em>PagedAttention</em>) prevents gaps inside one chip, but routing a user's next turn to a server that lacks their saved notes forces full recalculation.</li>
       </ul>
 
       <div class="whys-ladder">
-        <div class="whys-header">The Full 5 Whys Ladder &mdash; Storing Past Words</div>
+        <div class="whys-header">The Full 5 Whys Ladder &mdash; Shrinking Saved Chat Notes</div>
         <div class="why-step">
-          <div class="why-badge">WHY 1</div>
+          <div class="why-badge">Why 1</div>
           <div>
-            <div class="why-q">Why do long conversations collapse server throughput even when model weights fit easily in HBM?</div>
-            <div class="why-a">Because each active user's saved Key and Value bytes grow linearly with prompt length and rapidly exceed the byte size of the model weights, forcing batch size down.</div>
+            <div class="why-q">Why do long conversations collapse server capacity even when the AI's saved numbers fit easily in memory?</div>
+            <div class="why-a">Because each active user's saved matching and content notes grow linearly with chat length and rapidly outgrow the AI's own saved numbers, forcing concurrency down.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 2</div>
+          <div class="why-badge">Why 2</div>
           <div>
-            <div class="why-q">Why must a Transformer store every past word's Key and Value instead of one running summary?</div>
-            <div class="why-a">Because exact self-attention compares the current word directly against every earlier word, enabling verbatim retrieval of a single variable name or fact 80,000 words earlier.</div>
+            <div class="why-q">Why must an AI save notes for every earlier word instead of keeping one short summary?</div>
+            <div class="why-a">Because exact checking compares the newest word directly against every earlier word, enabling exact recall of a single number or clause 80,000 words earlier.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 3</div>
+          <div class="why-badge">Why 3</div>
           <div>
-            <div class="why-q">Why can DeepSeek MLA shrink past-word memory by 93–96% without losing accuracy?</div>
-            <div class="why-a">Because separate attention heads store heavily correlated features; projecting them into a shared low-rank latent vector strips redundant dimensions while preserving the attention information subspace.</div>
+            <div class="why-q">Why can DeepSeek MLA shrink saved chat notes by 93% to 96% without losing accuracy?</div>
+            <div class="why-a">Because separate checking channels store heavily overlapping numeric patterns; projecting them into one shared compressed list removes duplicate dimensions while preserving matching information.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 4</div>
+          <div class="why-badge">Why 4</div>
           <div>
-            <div class="why-q">Why does reading compressed KV bytes from DRAM or NVMe beat recomputing Prefill?</div>
-            <div class="why-a">Because recomputing Prefill requires quadratic O(N&sup2;) attention math across all layers, while reading a compressed linear O(N) cache over PCIe Gen5 or NVMe takes tens of milliseconds.</div>
+            <div class="why-q">Why does reading compressed saved notes from server RAM or solid-state drives beat recalculating on a $40,000 chip?</div>
+            <div class="why-a">Because recalculating executes quadratic O(N&sup2;) math across every layer, whereas streaming a compressed linear O(N) file over server wires takes tens of milliseconds instead of seconds.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 5</div>
+          <div class="why-badge">Why 5</div>
           <div>
-            <div class="why-q">Why is prefix-aware KV routing a primary margin lever for AI cloud operators in 2026?</div>
-            <div class="why-a">Because coding and research agents repeat 80–95% of their input tokens across turns; reusing those cached bytes across HBM, DRAM, and NVMe cuts compute cost 5&times;–10&times; without adding GPUs.</div>
+            <div class="why-q">Why is reusing saved chat notes across storage tiers a major profit lever for AI operators in 2026?</div>
+            <div class="why-a">Because coding and document workflows repeat 80%–95% of their input words across turns; reusing those saved bytes from $4/GB RAM or $0.10/GB drives cuts compute cost 5&times;–10&times; without buying more $40,000 chips.</div>
           </div>
         </div>
       </div>
@@ -1183,69 +1204,121 @@
     <!-- CHAPTER 4 -->
     <!-- ========================================================= -->
     <section class="chapter" id="ch4">
-      <div class="chapter-kicker">Chapter 04 &middot; Numerical Precision</div>
-      <h2 class="chapter-title">Smaller Numbers, Same Accuracy (FP8, NVFP4, MXFP4 &amp; BitNet b1.58)</h2>
-      <p class="chapter-thesis">Why shrinking each weight from 16 bits to 4 bits cuts memory traffic 4&times; with &lt;1% accuracy loss &mdash; and why micro-block scaling makes it work.</p>
+      <div class="chapter-kicker">Chapter 04 &middot; Smaller Numbers, Faster Wires</div>
+      <h2 class="chapter-title">Storing Each Saved Number with Fewer Digits (4&times; Less Wire Data, &lt;1% Accuracy Loss)</h2>
+      <p class="chapter-thesis">Why shrinking each saved number from 2 bytes to half a byte quadruples wire speed with under 1% accuracy loss &mdash; and why small-group scaling solves extreme outlier numbers.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
       <p>
-        Every weight in a neural network is stored in binary as a fixed number of bits. Traditionally, models used <strong>16-bit floats (FP16/BF16)</strong>&mdash;2 bytes per weight. Shrinking weights to <strong>8-bit (FP8)</strong> cuts byte size and wire traffic in half; shrinking them to <strong>4-bit (NVFP4 / MXFP4)</strong> cuts byte size and wire traffic by <strong>4&times;</strong>; and <strong>BitNet b1.58</strong> restricts every weight to three values (<code>-1, 0, +1</code>), replacing floating-point multipliers with simple integer adders.
+        Computers store every decimal number as binary switches (bits). Traditionally, AI programs stored each saved number in <strong>16 bits (2 bytes)</strong>. <strong>Storing each saved number with fewer digits</strong> (called <em>quantization</em>) shrinks how many bytes cross the copper wires: <strong>8 bits (FP8)</strong> uses 1 byte per number (2&times; less data), <strong>4 bits (NVFP4 / MXFP4)</strong> uses half a byte per number (4&times; less data), and <strong>BitNet b1.58</strong> restricts every number to <code>-1, 0, or +1</code>, replacing decimal multipliers with simple adders.
       </p>
 
       <h3 class="section-label">Why It Works (First Principles)</h3>
       <p>
-        A 4-bit number represents only 16 distinct values. Earlier 4-bit formats failed because of the <strong>outlier problem</strong>: if 4,095 weights in a row sit between <code>-0.5</code> and <code>+0.5</code> while one extreme weight sits at <code>+24.0</code>, stretching 16 steps across <code>[-24, +24]</code> spaces them <code>3.0</code> units apart&mdash;crushing normal weights to zero.
+        A 4-bit number can represent only 16 distinct values. Earlier 4-bit formats failed because of <strong>extreme numbers (outliers)</strong>: if 4,095 saved numbers sit between <code>-0.5</code> and <code>+0.5</code> while one extreme number sits at <code>+24.0</code>, stretching 16 steps across <code>[-24, +24]</code> spaces them <code>3.0</code> units apart&mdash;rounding nearly every normal number to zero.
       </p>
-      <div class="callout-rust">
-        <strong>Micro-Block Scaling:</strong> Instead of sharing one scale factor across 4,096 weights, <strong>MXFP4</strong> assigns a dedicated 8-bit shared exponent to every block of <strong>32 consecutive weights</strong>, and NVIDIA's <strong>NVFP4</strong> tightens that to every <strong>16 consecutive weights</strong> (with an FP8 E4M3 block scale plus an FP32 tensor scale). An outlier widens the scale only for its 15 immediate neighbors; the remaining 4,080 weights retain fine-grained precision. Storage overhead is just <code>8 &divide; 16 = 0.5 bits/weight</code> (3.55&times; smaller than FP16) while preserving <strong>&gt;99% of FP16 accuracy (&lt;1% drop)</strong>.
-      </div>
+
+      <!-- ILLUSTRATION 4 (7TH SVG): OUTLIER VS SMALL-GROUP SCALING -->
+      <figure class="figure-block">
+        <div class="figure-header">
+          <span class="figure-tag">Figure 4.1 &middot; Small-Group 4-Bit Scaling</span>
+          <span class="figure-title">Why One Shared Scale Fails vs. 16-Number Small-Group Scaling (NVFP4 / MXFP4)</span>
+        </div>
+        <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram comparing one shared scale across 4,096 numbers where a single +24.0 extreme number crushes normal values to zero versus 16-number small-group scaling that isolates the extreme number and preserves over 99 percent accuracy">
+          <rect x="0" y="0" width="820" height="265" fill="#fbf7f0" />
+
+          <!-- TOP PANEL: OLD ONE SHARED SCALE -->
+          <text x="26" y="30" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="#5a5047" letter-spacing="0.6">OLD METHOD: ONE SHARED SCALE FOR ALL 4,096 SAVED NUMBERS (FAILS)</text>
+          <rect x="26" y="42" width="768" height="58" fill="#ece4d5" stroke="#5a5047" stroke-width="1.2" />
+          <!-- Normal numbers crushed -->
+          <rect x="38" y="54" width="560" height="34" fill="#d6c8b4" stroke="#5a5047" stroke-width="1" />
+          <text x="318" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">4,095 normal numbers (-0.5 to +0.5) &rarr; ALL ROUNDED TO 0</text>
+          <!-- Outlier -->
+          <rect x="610" y="54" width="172" height="34" fill="#9a4a22" stroke="#743416" stroke-width="1.2" />
+          <text x="696" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf7f0">1 extreme: +24.0</text>
+
+          <!-- Divider -->
+          <line x1="26" y1="122" x2="794" y2="122" stroke="#d6c8b4" stroke-width="1.2" stroke-dasharray="4,4" />
+
+          <!-- BOTTOM PANEL: SMALL-GROUP SCALING -->
+          <text x="26" y="148" font-family="IBM Plex Sans Condensed, sans-serif" font-size="12" font-weight="700" fill="#9a4a22" letter-spacing="0.6">2026 METHOD: SEPARATE SCALE EVERY 16 NUMBERS (NVFP4) OR 32 NUMBERS (MXFP4)</text>
+
+          <!-- Group 1..4 clean -->
+          <rect x="26" y="162" width="142" height="54" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+          <text x="97" y="182" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">GROUP 1 (16 nums)</text>
+          <text x="97" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2b2622">Scale: &plusmn;0.5 (Sharp)</text>
+
+          <rect x="180" y="162" width="142" height="54" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+          <text x="251" y="182" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">GROUP 2 (16 nums)</text>
+          <text x="251" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2b2622">Scale: &plusmn;0.5 (Sharp)</text>
+
+          <rect x="334" y="162" width="142" height="54" fill="#fbf7f0" stroke="#3a2e26" stroke-width="1.3" />
+          <text x="405" y="182" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">GROUP 3 (16 nums)</text>
+          <text x="405" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2b2622">Scale: &plusmn;0.5 (Sharp)</text>
+
+          <rect x="488" y="162" width="102" height="54" fill="#ece4d5" stroke="#5a5047" stroke-width="1" stroke-dasharray="3,2" />
+          <text x="539" y="193" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a5047">... 252 more ...</text>
+
+          <!-- Group 256 containing outlier -->
+          <rect x="602" y="162" width="192" height="54" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.6" />
+          <text x="698" y="182" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">GROUP 256 (+24.0 ISOLATED)</text>
+          <text x="698" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#743416">Only 15 neighbors affected</text>
+
+          <!-- Footer Summary Bar -->
+          <rect x="26" y="228" width="768" height="26" fill="#3a2e26" />
+          <text x="410" y="245" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.6" font-weight="600" fill="#fbf7f0">Cost of 16-number scales: +0.5 bits/number (4.5 bits vs 16 bits = 3.55&times; smaller, &lt;1% accuracy loss)</text>
+        </svg>
+        <figcaption class="figure-caption">
+          <strong>Why Small-Group Scaling Works:</strong> Giving every 16 saved numbers (NVFP4) or 32 saved numbers (MXFP4) its own scale isolates extreme values locally while keeping over 99% of full 16-bit accuracy.
+        </figcaption>
+      </figure>
 
       <div class="data-table-wrap">
         <table class="editorial-table">
           <thead>
             <tr>
-              <th>Format</th>
-              <th>Bits / Weight</th>
-              <th>Scale Block Size</th>
-              <th>Memory vs FP16</th>
-              <th>Physical Hardware Advantage</th>
+              <th>Number Format</th>
+              <th>Size per Number</th>
+              <th>Group Scale Size</th>
+              <th>Wire Data vs 2-Byte</th>
+              <th>Physical Hardware Effect</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>BF16 / FP16</strong></td>
-              <td class="td-mono">16.0 bits</td>
-              <td class="td-mono">Per-element</td>
+              <td><strong>16-Bit (BF16 / FP16)</strong></td>
+              <td class="td-mono">2.0 bytes (16 bits)</td>
+              <td class="td-mono">Each number</td>
               <td class="td-mono">1.0&times; (Baseline)</td>
-              <td>Reference training &amp; baseline precision</td>
+              <td>Standard training &amp; reference accuracy</td>
             </tr>
             <tr>
-              <td><strong>FP8 (E4M3)</strong></td>
-              <td class="td-mono">8.0 bits</td>
-              <td class="td-mono">Per-tensor / 128</td>
+              <td><strong>8-Bit (FP8)</strong></td>
+              <td class="td-mono">1.0 byte (8 bits)</td>
+              <td class="td-mono">128 numbers</td>
               <td class="td-mono">2.0&times; smaller</td>
-              <td>Native H100/MI300X matrix cores; lossless inference</td>
+              <td>Built into H100/MI300X; virtually zero accuracy loss</td>
             </tr>
             <tr>
-              <td><strong>MXFP4 (OCP)</strong></td>
-              <td class="td-mono">4.25 bits</td>
-              <td class="td-mono">32 elements</td>
+              <td><strong>MXFP4 (Open Standard)</strong></td>
+              <td class="td-mono">0.53 bytes (4.25 bits)</td>
+              <td class="td-mono">32 numbers</td>
               <td class="td-mono">3.76&times; smaller</td>
-              <td>Open industry standard (AMD MI350X, Blackwell, ASICs)</td>
+              <td>Open industry format (AMD MI350X, Blackwell, custom chips)</td>
             </tr>
             <tr>
-              <td><strong>NVFP4</strong></td>
-              <td class="td-mono">4.50 bits</td>
-              <td class="td-mono">16 elements</td>
+              <td><strong>NVFP4 (NVIDIA)</strong></td>
+              <td class="td-mono">0.56 bytes (4.50 bits)</td>
+              <td class="td-mono">16 numbers</td>
               <td class="td-mono">3.55&times; smaller</td>
-              <td>Tightest outlier isolation; &lt;1% accuracy drop on B200</td>
+              <td>Tightest extreme-number isolation; &lt;1% accuracy drop</td>
             </tr>
             <tr>
               <td><strong>BitNet b1.58</strong></td>
-              <td class="td-mono">1.58 bits</td>
-              <td class="td-mono">Ternary {-1,0,+1}</td>
+              <td class="td-mono">0.20 bytes (1.58 bits)</td>
+              <td class="td-mono">{-1, 0, +1}</td>
               <td class="td-mono">~10&times; smaller</td>
-              <td>Replaces multipliers with adders; &gt;70% compute energy cut</td>
+              <td>Replaces multipliers with adders; &gt;70% lower math energy</td>
             </tr>
           </tbody>
         </table>
@@ -1253,46 +1326,46 @@
 
       <h3 class="section-label">Why It Is Hard / Where It Breaks</h3>
       <ul class="clean-list">
-        <li><strong>Older silicon unpacking penalty:</strong> On GPUs without native FP4 matrix units (such as H100), 4-bit weights must be unpacked back into FP8 or FP16 inside registers&mdash;speeding up wire-bound Decode but giving no math speedup on Prefill.</li>
-        <li><strong>Live activations spike sharply:</strong> Weights are fixed after training, but live user activations change on every token. Quantizing both weights and activations to 4-bit (W4A4) requires rotation transforms and keeping sensitive layers (routers, first/last layers) in FP8 or BF16.</li>
-        <li><strong>BitNet requires native training:</strong> Converting an existing FP16 frontier model into BitNet b1.58 after training causes steep accuracy loss; it must be trained natively at 1.58 bits from the start.</li>
+        <li><strong>Older chips lack native 4-bit math circuits:</strong> On an H100, packed 4-bit numbers must be unpacked back into 8-bit or 16-bit numbers before multiplying&mdash;speeding up wire-limited replies but not math-limited document reading.</li>
+        <li><strong>Live user numbers spike unpredictably:</strong> Saved numbers are frozen after training, but live numbers from your message change on every word. Keeping sensitive layers (first layer, last layer, routers) at 8 or 16 bits protects accuracy.</li>
+        <li><strong>Three-value AI must be trained from scratch:</strong> Converting a finished 16-bit AI to <code>{-1, 0, +1}</code> ruins accuracy; it must be trained natively from day one.</li>
       </ul>
 
       <div class="whys-ladder">
-        <div class="whys-header">The Full 5 Whys Ladder &mdash; Smaller Numbers</div>
+        <div class="whys-header">The Full 5 Whys Ladder &mdash; Storing Fewer Digits</div>
         <div class="why-step">
-          <div class="why-badge">WHY 1</div>
+          <div class="why-badge">Why 1</div>
           <div>
-            <div class="why-q">Why does shrinking weights from 16 bits to 4 bits speed up Decode by up to 4&times;?</div>
-            <div class="why-a">Because Decode is capped by HBM bytes per second; quartering the byte size of each weight quadruples how many weights cross the wires every millisecond.</div>
+            <div class="why-q">Why does storing each saved number in half a byte (4 bits) instead of 2 bytes speed up replies by up to 4&times;?</div>
+            <div class="why-a">Because word-by-word replies are capped by copper memory wire speed; quartering each saved number's byte size lets 4&times; as many numbers reach the math circuits every millisecond.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 2</div>
+          <div class="why-badge">Why 2</div>
           <div>
-            <div class="why-q">Why does a neural network tolerate 4-bit rounding when standard numerical software fails?</div>
-            <div class="why-a">Because neural networks sum thousands of multiplied values per output; zero-mean rounding noise cancels statistically across large dot products unless extreme values distort the shared scale.</div>
+            <div class="why-q">Why can an AI keep &gt;99% accuracy with only 16 possible steps per number when accounting software fails with 4-bit rounding?</div>
+            <div class="why-a">Because each AI output sums thousands of multiplied pairs; small positive and negative rounding errors cancel statistically across large sums unless an extreme number distorts the scale.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 3</div>
+          <div class="why-badge">Why 3</div>
           <div>
-            <div class="why-q">Why did 4-bit quantization fail in 2022–2023 yet lose &lt;1% accuracy in 2025–2026?</div>
-            <div class="why-a">Because early quantization shared one scale factor across thousands of weights, letting one outlier crush normal numbers to zero; micro-block scaling (16–32 elements) confines outliers locally.</div>
+            <div class="why-q">Why did 4-bit storage lose heavy accuracy in 2022–2023 yet lose &lt;1% in 2025–2026?</div>
+            <div class="why-a">Because early formats shared one scale across thousands of numbers, letting one extreme value crush normal numbers to zero; small-group scaling (16–32 numbers) isolates extreme values locally.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 4</div>
+          <div class="why-badge">Why 4</div>
           <div>
-            <div class="why-q">Why couldn't software run 16-element micro-block scaling at full speed on older GPUs?</div>
-            <div class="why-a">Because unpacking a separate scale every 16 elements in software burns too many extra instructions; it becomes zero-overhead only when wired directly into silicon matrix-multiply hardware.</div>
+            <div class="why-q">Why couldn't software simply run 16-number small-group scaling at full speed on older chips?</div>
+            <div class="why-a">Because unpacking a separate scale every 16 numbers in software burns too many extra chip instructions; it becomes zero-overhead only when wired directly into silicon math circuits.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 5</div>
+          <div class="why-badge">Why 5</div>
           <div>
-            <div class="why-q">Why can't engineers keep shrinking weights below 1 bit forever?</div>
-            <div class="why-a">Because Shannon information theory sets a hard floor on how many bits of knowledge a fixed parameter count can hold; below 1.58–4 bits you must add parameters, erasing the byte savings.</div>
+            <div class="why-q">Why can't engineers keep shrinking saved numbers below 1 bit forever?</div>
+            <div class="why-a">Because information theory sets a hard floor on how much learned knowledge a fixed count of numbers can hold; below 1.58–4 bits you must add more numbers, erasing the byte savings.</div>
           </div>
         </div>
       </div>
@@ -1302,37 +1375,37 @@
     <!-- CHAPTER 5 -->
     <!-- ========================================================= -->
     <section class="chapter" id="ch5">
-      <div class="chapter-kicker">Chapter 05 &middot; Parallel Verification</div>
-      <h2 class="chapter-title">Guessing Ahead (Speculative Decoding &mdash; EAGLE-3 &amp; MTP)</h2>
-      <p class="chapter-thesis">Why drafting 4–5 words ahead and verifying them in parallel runs 3&times; faster for 1 user &mdash; and why it saturates the compute ceiling at ~32 concurrent users.</p>
+      <div class="chapter-kicker">Chapter 05 &middot; Parallel Checking</div>
+      <h2 class="chapter-title">Guessing Five Words Ahead and Checking Them All at Once</h2>
+      <p class="chapter-thesis">Why having a small fast AI guess 5 words at once and letting the big AI check all 5 in one pass runs 3&times; faster for 1 user &mdash; and why it hits the math ceiling at ~32 simultaneous users.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
       <p>
-        Instead of reading a 400-billion-parameter model out of HBM four separate times to write four predictable words, <strong>Speculative Decoding</strong> uses a tiny predictor to draft 4–5 candidate words in a fraction of a millisecond, and then the large target model evaluates <strong>all 5 drafted words in a single parallel pass</strong>&mdash;reusing one weight read across all 5 positions.
+        Instead of reading 140 gigabytes of saved numbers from stacked side memory four separate times to write four obvious words, <strong>having a small fast AI guess 5 words at once, then letting the big AI check all 5 in one pass</strong> (called <em>speculative decoding</em>) reuses one single wire read across all 5 guessed words.
       </p>
       <p>
-        If the large model agrees with the first 3 drafted words and disagrees on the 4th, the system emits those 3 words plus the large model's own 4th word&mdash;producing <strong>4 verified words for the memory-wire cost of 1</strong>. A calibrated rejection-sampling rule guarantees the output distribution is <strong>100% identical</strong> to running the large model one word at a time, with zero accuracy loss.
+        If the big AI agrees with the first 3 guesses and disagrees on the 4th, the computer emits those 3 words plus the big AI's own 4th word&mdash;delivering <strong>4 verified words for the copper-wire cost of 1</strong>. A calibrated math checking rule guarantees the final output probabilities are <strong>100% identical</strong> to running the big AI one word at a time, with zero accuracy loss.
       </p>
 
       <h3 class="section-label">Why It Works (First Principles)</h3>
       <p>
-        For 1 user on an H100 (balance point <code>295 ops/byte</code>), verifying 5 drafted words lifts the math-to-memory ratio from <code>1</code> to <code>5 ops/byte</code>&mdash;still nearly 60&times; below the compute ceiling. Because the chip remains memory-wire bound, verifying 5 words takes nearly the exact same wall-clock time as generating 1 word.
+        For 1 user on an H100 (295:1 balance ratio), checking 5 guessed words at once lifts the ratio from <code>1</code> to <code>5 math steps per byte</code>&mdash;still nearly 60&times; below the math ceiling. Because the chip remains wire-limited, checking 5 words takes nearly the exact same time as writing 1 word. Two 2025–2026 methods lead production:
       </p>
       <ul class="clean-list">
-        <li><strong>EAGLE-3:</strong> Attaches a compact single-layer prediction head directly to the large model's fused internal hidden-state vectors (low, middle, and high layers), predicting 4–6 tokens ahead with high acceptance rates for <strong>2.5&times;–4.0&times; single-user speedups</strong>.</li>
-        <li><strong>Multi-Token Prediction (MTP):</strong> Trains the frontier model natively with extra output heads that predict tokens <code>t+1, t+2, t+3</code> directly, removing the need for a separate draft model.</li>
+        <li><strong>EAGLE-3:</strong> Attaches a tiny one-layer guessing head directly to the big AI's internal calculation numbers (early, middle, and late layers), raising guess match rates for <strong>2.5&times;–4.0&times; single-user speedups</strong>.</li>
+        <li><strong>Multi-Token Prediction (MTP):</strong> Trains the big AI from the start with extra built-in output heads predicting 2, 3, or 4 words ahead directly, removing any separate guessing model.</li>
       </ul>
 
-      <!-- QUANTITATIVE CHART 2: SPECULATIVE DECODING BATCH-SIZE SATURATION -->
+      <!-- QUANTITATIVE CHART 2: 32-USER SATURATION CURVE -->
       <figure class="figure-block">
         <div class="figure-header">
-          <span class="figure-tag">Chart 5.1 &middot; Quantitative Saturation Curve</span>
-          <span class="figure-title">Speculative Decoding User-Count Limit (Static EAGLE-3 / MTP k=5 vs. Dynamic Autopilot)</span>
+          <span class="figure-tag">Chart 5.1 &middot; The 32-User Ceiling</span>
+          <span class="figure-title">Guessing 5 Words Ahead Speedup vs. Simultaneous Users (Static vs. Auto-Off Controller)</span>
         </div>
-        <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart showing speculative decoding speedup dropping from 3.1x at 1 user to 1.0x at 32 users and 0.82x net slowdown at 64 users">
-          <rect x="0" y="0" width="820" height="320" fill="#fbf7f0" />
+        <svg viewBox="0 0 820 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chart showing speedup from guessing 5 words ahead dropping from 3.1x at 1 user to 1.0x at 32 simultaneous users and slowing down to 0.82x at 64 users">
+          <rect x="0" y="0" width="820" height="325" fill="#fbf7f0" />
           <rect x="80" y="210" width="690" height="45" fill="#f2e2d6" opacity="0.7" />
-          <text x="640" y="242" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">NET SLOWDOWN ZONE (&lt;1.0&times;)</text>
+          <text x="630" y="242" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">SLOWER THAN NORMAL (&lt;1.0&times;)</text>
 
           <line x1="80" y1="255" x2="770" y2="255" stroke="#3a2e26" stroke-width="1.4" />
           <line x1="80" y1="210" x2="770" y2="210" stroke="#9a4a22" stroke-width="1.5" stroke-dasharray="5,4" />
@@ -1344,14 +1417,14 @@
 
           <!-- Vertical Saturation Marker at 32 Users -->
           <line x1="540" y1="35" x2="540" y2="255" stroke="#9a4a22" stroke-width="1.6" stroke-dasharray="4,3" />
-          <rect x="444" y="42" width="192" height="38" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.2" />
-          <text x="540" y="57" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">COMPUTE CEILING (32 USERS)</text>
-          <text x="540" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2b2622">32 &times; 5 = 160 tokens fill math units</text>
+          <rect x="434" y="42" width="212" height="38" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.2" />
+          <text x="540" y="57" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#9a4a22">MATH CEILING (32 USERS)</text>
+          <text x="540" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2b2622">32 &times; 5 = 160 words fill math circuits</text>
 
-          <!-- Dynamic Autopilot Curve -->
+          <!-- Dynamic Auto-Off Curve -->
           <path d="M 100,32 C 180,55 245,86 310,115 C 390,150 465,194 540,206 L 755,209" fill="none" stroke="#3a2e26" stroke-width="2.2" stroke-dasharray="6,4" />
 
-          <!-- Static EAGLE-3 / MTP Curve -->
+          <!-- Static 5-Word Guessing Curve -->
           <path d="M 100,32 C 175,58 245,88 310,117 C 395,158 475,188 540,208 C 615,222 690,231 755,234" fill="none" stroke="#9a4a22" stroke-width="3.2" />
 
           <circle cx="100" cy="32" r="5.5" fill="#9a4a22" stroke="#fbf7f0" stroke-width="1.5" />
@@ -1371,11 +1444,11 @@
           <text x="748" y="226" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#743416">0.82&times; (64 users)</text>
 
           <!-- Legend -->
-          <rect x="570" y="96" width="194" height="54" fill="#fbf7f0" stroke="#d6c8b4" stroke-width="1" />
-          <line x1="582" y1="114" x2="612" y2="114" stroke="#9a4a22" stroke-width="3" />
-          <text x="618" y="118" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">Static EAGLE-3 / MTP (k=5)</text>
-          <line x1="582" y1="136" x2="612" y2="136" stroke="#3a2e26" stroke-width="2.2" stroke-dasharray="5,3" />
-          <text x="618" y="140" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">Dynamic Autopilot (Auto-Off)</text>
+          <rect x="562" y="96" width="204" height="54" fill="#fbf7f0" stroke="#d6c8b4" stroke-width="1" />
+          <line x1="574" y1="114" x2="604" y2="114" stroke="#9a4a22" stroke-width="3" />
+          <text x="610" y="118" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">Always Guess 5 Words Ahead</text>
+          <line x1="574" y1="136" x2="604" y2="136" stroke="#3a2e26" stroke-width="2.2" stroke-dasharray="5,3" />
+          <text x="610" y="140" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#2b2622">Auto-Off Controller (&ge;32 users)</text>
 
           <!-- Y Axis Labels -->
           <text x="72" y="259" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">0.5&times;</text>
@@ -1384,7 +1457,7 @@
           <text x="72" y="124" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">2.0&times;</text>
           <text x="72" y="79" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">2.5&times;</text>
           <text x="72" y="39" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">3.1&times;</text>
-          <text x="24" y="146" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26" transform="rotate(-90 24 146)">DECODE SPEEDUP MULTIPLIER</text>
+          <text x="24" y="146" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26" transform="rotate(-90 24 146)">REPLY SPEED MULTIPLIER</text>
 
           <!-- X Axis Labels -->
           <text x="100" y="274" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">1</text>
@@ -1394,53 +1467,53 @@
           <text x="540" y="274" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">32</text>
           <text x="648" y="274" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">48</text>
           <text x="755" y="274" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5047">64</text>
-          <text x="425" y="302" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">CONCURRENT USERS ON GPU (BATCH SIZE)</text>
+          <text x="425" y="304" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26">SIMULTANEOUS USERS ON ONE AI CHIP</text>
         </svg>
         <figcaption class="figure-caption">
-          <strong>The Compute Ceiling:</strong> Speculative decoding converts idle math cycles into accepted words. Once 32 concurrent users &times; 5 draft tokens push 160 tokens into the matrix circuits simultaneously, math capacity saturates and rejected guesses actively slow every user down.
+          <strong>The Math Ceiling:</strong> Guessing ahead spends idle math circuits. Once 32 simultaneous users &times; 5 guessed words push 160 words into the math circuits at once, math capacity fills completely and rejected guesses slow every user down.
         </figcaption>
       </figure>
 
       <h3 class="section-label">Why It Is Hard / Where It Breaks</h3>
       <p>
-        Speculative decoding relies strictly on <em>spare math capacity</em>. At 32 concurrent users drafting 5 tokens each (<code>160 tokens</code> verified per step), the GPU crosses into the compute-bound regime. Every rejected guess consumes real math cycles and delays all 32 users, collapsing speedup to <code>1.0&times;</code> and dropping to <code>0.82&times;</code> at 64 users. Production engines dynamically shrink draft length as concurrency rises and disable speculation automatically past ~32 users.
+        At 32 simultaneous users guessing 5 words each (<code>160 words</code> checked per pass), the chip fills 100% of its practical math circuits. Every rejected guess now burns real math time and delays all 32 users, dropping speedup to <code>1.0&times;</code> at 32 users and slowing down to <code>0.82&times;</code> at 64 users. Production systems dial guesses down as user count rises and automatically switch guessing off above ~32 simultaneous users.
       </p>
 
       <div class="whys-ladder">
-        <div class="whys-header">The Full 5 Whys Ladder &mdash; Speculative Decoding</div>
+        <div class="whys-header">The Full 5 Whys Ladder &mdash; Guessing 5 Words Ahead</div>
         <div class="why-step">
-          <div class="why-badge">WHY 1</div>
+          <div class="why-badge">Why 1</div>
           <div>
-            <div class="why-q">Why does drafting 4–5 words ahead and checking them in parallel run 3&times; faster for 1 user?</div>
-            <div class="why-a">Because verifying 5 words reuses one HBM weight read, turning idle math cycles into accepted output words without extra memory transfers.</div>
+            <div class="why-q">Why does having a small fast AI guess 5 words at once and letting the big AI check all 5 in one pass run 3&times; faster for 1 user?</div>
+            <div class="why-a">Because checking 5 words reuses one single wire read of the AI's saved numbers, turning idle math cycles into verified output words without extra memory transfers.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 2</div>
+          <div class="why-badge">Why 2</div>
           <div>
-            <div class="why-q">Why doesn't guessing ahead degrade accuracy or increase errors?</div>
-            <div class="why-a">Because the large target model evaluates exact probabilities for every drafted position and uses calibrated rejection sampling to guarantee an identical output distribution.</div>
+            <div class="why-q">Why doesn't guessing ahead lower answer quality or add mistakes?</div>
+            <div class="why-a">Because the big AI calculates exact probabilities for every guessed position and applies calibrated rejection sampling, guaranteeing the exact same output probabilities as writing one word at a time.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 3</div>
+          <div class="why-badge">Why 3</div>
           <div>
-            <div class="why-q">Why do EAGLE-3 and MTP beat older standalone draft models?</div>
-            <div class="why-a">Because they read the target model's own internal hidden-state vectors rather than just raw surface words, sharply raising draft acceptance rates.</div>
+            <div class="why-q">Why do EAGLE-3 and built-in Multi-Token Prediction beat older standalone small guessing models?</div>
+            <div class="why-a">Because they read the big AI's own internal calculation numbers rather than just surface text words, sharply increasing how many guesses match.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 4</div>
+          <div class="why-badge">Why 4</div>
           <div>
-            <div class="why-q">Why does speculative decoding stop working at ~32 concurrent users?</div>
-            <div class="why-a">Because 32 users &times; 5 draft tokens = 160 tokens per forward pass, saturating the GPU's math ceiling so verifying rejected guesses steals compute time from real tokens.</div>
+            <div class="why-q">Why does guessing ahead stop working around 32 simultaneous users on one chip?</div>
+            <div class="why-a">Because 32 users &times; 5 guessed words = 160 words per pass, filling 100% of the chip's math circuits so checking rejected guesses steals real math time from valid words.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 5</div>
+          <div class="why-badge">Why 5</div>
           <div>
-            <div class="why-q">Why can't one static setting optimize both lowest latency and lowest cost per million tokens?</div>
-            <div class="why-a">Because low-latency speculation spends surplus math capacity on one user, whereas low-cost batching fills that exact same surplus math capacity with paying concurrent users.</div>
+            <div class="why-q">Why can't one fixed setting optimize both fastest single-user reply and lowest cost per million words?</div>
+            <div class="why-a">Because fastest single-user speed spends surplus math capacity checking guesses for one person, whereas lowest cost per word fills that exact same surplus capacity by answering dozens of paying users at once.</div>
           </div>
         </div>
       </div>
@@ -1450,70 +1523,70 @@
     <!-- CHAPTER 6 -->
     <!-- ========================================================= -->
     <section class="chapter" id="ch6">
-      <div class="chapter-kicker">Chapter 06 &middot; Automated Compilers</div>
-      <h2 class="chapter-title">AI-Written Chip Code (OpenAI + Etched: 97% of Chip Limit in 28h)</h2>
-      <p class="chapter-thesis">Why NVIDIA's 15-year software lead cracked, and why offline numerical checks and 5% canary rollouts are now mandatory.</p>
+      <div class="chapter-kicker">Chapter 06 &middot; Automated Chip Instructions</div>
+      <h2 class="chapter-title">AI Writing Step-by-Step Chip Instructions (97% of Speed Limit in 28 Hours)</h2>
+      <p class="chapter-thesis">Why NVIDIA's 15-year software advantage weakened, and why offline math checks and 5% live user trials are now mandatory.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
       <p>
-        Reaching peak speed on an AI chip requires low-level, hardware-specific programs called <strong>kernels</strong>&mdash;a few hundred lines of tightly scheduled instructions controlling memory tiling, register layout, and data prefetching. For fifteen years, NVIDIA's primary lead was <strong>CUDA</strong>: a library of hand-tuned kernels written by scarce specialists. Rival chips often ran at 20–40% of their physical limit because teams needed 6–12 months to hand-write kernels for each new model architecture.
+        Reaching a chip's <strong>physical speed limit</strong> requires short, exact <strong>step-by-step chip instructions</strong> (called <em>kernels</em>)&mdash;a few hundred lines of code telling the chip which bytes to load into fast on-chip memory and in what exact order to multiply them. For fifteen years, NVIDIA's strongest business advantage was <strong>CUDA</strong>: a vast collection of hand-tuned step-by-step instructions written by scarce human specialists. Rival chips often ran at 20%–40% of their physical speed limit because teams needed 6–12 months to write instructions for each new AI design.
       </p>
       <p>
-        In 2026, that human bottleneck broke. Given hardware documentation and a cycle-accurate profiler loop for <strong>Etched's Sohu</strong> (a Transformer-specific ASIC), <strong>OpenAI's autonomous coding agents</strong> wrote, profiled, and refined custom kernels from scratch in <strong>28 hours</strong>&mdash;reaching <strong>97% of the chip's physical performance limit</strong>.
+        In 2026, that human bottleneck broke. Given the hardware manual and exact timing measurements for <strong>Etched's Sohu</strong> (a chip built strictly for AI language models), <strong>OpenAI's automated coding agents</strong> wrote, tested, and refined custom step-by-step chip instructions from scratch in <strong>28 hours</strong>&mdash;reaching <strong>97% of the chip's physical speed limit</strong>.
       </p>
 
       <h3 class="section-label">Why It Works (First Principles)</h3>
       <ul class="clean-list">
-        <li><strong>Exact automated verification:</strong> Every kernel runs on hardware or a profiler in milliseconds to produce two objective numbers: <em>Does the output match a 64-bit reference?</em> and <em>How many microseconds did it take?</em></li>
-        <li><strong>Large coupled parameter search:</strong> Reaching 97% of the chip limit requires balancing SRAM tile shapes, asynchronous memory prefetching, bank-conflict-free layouts, and instruction scheduling. Humans test ~10 combinations per day; an automated agent tests 10,000 in 28 hours using hardware stall counters.</li>
-        <li><strong>Rapid porting to new silicon:</strong> New operators (MLA, Kimi-K3 Hybrid, NVFP4) can be ported to AMD, TPU, Trainium, d-Matrix, or Etched in days instead of quarters.</li>
+        <li><strong>Exact automated grading:</strong> Every candidate instruction program runs in milliseconds and returns two indisputable numbers: <em>Does the math output match an exact 64-bit reference calculator?</em> and <em>How many microseconds did it take?</em></li>
+        <li><strong>Large coupled search space:</strong> Reaching 97% of the chip's physical speed limit requires tuning on-chip memory chunk sizes, loading the next chunk while multiplying the current one, and exact instruction order. Humans test ~10 layouts per day; an automated agent tests <strong>10,000 in 28 hours</strong> using hardware stall counters.</li>
+        <li><strong>Days instead of quarters on rival chips:</strong> New techniques (DeepSeek MLA, Kimi-K3 Hybrid, small-group 4-bit math) now reach full speed on AMD, Google TPU, Amazon Trainium, d-Matrix, or Etched in days instead of quarters.</li>
       </ul>
 
       <h3 class="section-label">Why It Is Hard / Where It Breaks</h3>
       <p>
-        Floating-point addition on computers is <em>not</em> associative: <code>(a + b) + c &ne; a + (b + c)</code>. An automated agent reordering sums to gain speed can introduce small rounding drift that passes a test on random Gaussian numbers, yet causes <strong>NaNs</strong>, repetition loops, or subtle reasoning errors on real prompts with extreme outliers. Unchecked agents can also skip bounds checks for odd sequence lengths.
+        On digital computers, decimal addition depends on grouping order: <code>(a + b) + c &ne; a + (b + c)</code> because of finite-digit rounding. An automated agent reordering sums for speed can introduce subtle rounding drift that passes a simple test on random numbers, yet causes <strong>invalid numbers (NaN)</strong>, repetition loops, or reasoning errors on real user messages containing extreme numeric spikes. Unchecked agents can also skip length checks for unusual message sizes.
       </p>
       <div class="callout-rust">
-        <strong>Mandatory Production Defense &mdash; Two-Stage Safety Gate:</strong><br />
-        1. <strong>Offline Numerical Safety Gate:</strong> Every AI-written kernel must pass adversarial inputs (extreme outliers, subnormal floats, odd and prime sequence lengths, memory-bounds sanitizers) within strict output tolerances (<code>&lt; 1e-3</code> max logit delta, <code>0.0%</code> NaN rate) against the FP32/BF16 reference.<br />
-        2. <strong>5% Production Canary Rollout:</strong> Approved kernels first serve <strong>5% of live traffic</strong> under automated monitoring for perplexity drift, JSON tool-call syntax errors, and P99 tail latency before full rollout.
+        <strong>Mandatory Two-Stage Safety Defense:</strong><br />
+        1. <strong>Offline Math Safety Gate:</strong> Every AI-written instruction file must pass adversarial stress tests (extreme numeric spikes, tiny decimals, odd and prime message lengths, memory-boundary checks) within strict limits (<code>&lt; 1e-3</code> max output difference, <code>0.0%</code> invalid-number rate) against an exact reference calculation.<br />
+        2. <strong>5% Live User Trial (Canary Rollout):</strong> Approved instructions first serve <strong>5% of live user requests</strong> while automated monitors watch for repetition loops, broken formatting, and slow response times before expanding to 100%.
       </div>
 
       <div class="whys-ladder">
-        <div class="whys-header">The Full 5 Whys Ladder &mdash; AI-Written Chip Code</div>
+        <div class="whys-header">The Full 5 Whys Ladder &mdash; AI-Written Chip Instructions</div>
         <div class="why-step">
-          <div class="why-badge">WHY 1</div>
+          <div class="why-badge">Why 1</div>
           <div>
-            <div class="why-q">Why did OpenAI + Etched hitting 97% of the chip limit in 28 hours change semiconductor competition?</div>
-            <div class="why-a">Because hand-tuning low-level chip kernels&mdash;the multi-quarter software barrier that kept rival chips from matching NVIDIA in production&mdash;can now be automated in days.</div>
+            <div class="why-q">Why did OpenAI's agents reaching 97% of Etched's physical speed limit in 28 hours alter chip competition?</div>
+            <div class="why-a">Because hand-writing fast step-by-step chip instructions&mdash;the multi-quarter software barrier that kept rival chips from matching NVIDIA in production&mdash;can now be automated in days.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 2</div>
+          <div class="why-badge">Why 2</div>
           <div>
-            <div class="why-q">Why do automated coding agents excel at chip kernels while struggling with large enterprise apps?</div>
-            <div class="why-a">Because a kernel is self-contained (a few hundred lines of math and memory instructions) with an exact mathematical correctness check and instant microsecond profiler feedback.</div>
+            <div class="why-q">Why do automated coding agents beat human experts on chip instructions while still struggling with huge business apps?</div>
+            <div class="why-a">Because a chip instruction routine is self-contained (a few hundred lines of math and memory steps) with an exact mathematical correctness check and instant microsecond timing measurements.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 3</div>
+          <div class="why-badge">Why 3</div>
           <div>
-            <div class="why-q">Why couldn't traditional compilers (LLVM, XLA) already reach 97% of the hardware limit automatically?</div>
-            <div class="why-a">Because traditional compilers rely on static human heuristics that break on irregular modern ops (fused MLA, micro-scaled FP4, paged KV), while automated agents search custom schedules per operator.</div>
+            <div class="why-q">Why couldn't traditional compilers (LLVM, XLA) already reach 97% of the chip's physical speed limit automatically?</div>
+            <div class="why-a">Because traditional compilers rely on fixed human rule templates that break on irregular modern operations (compressed saved notes, 16-number 4-bit scaling, sliced memory blocks), while automated agents search custom layouts per operation.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 4</div>
+          <div class="why-badge">Why 4</div>
           <div>
-            <div class="why-q">Why are offline numerical safety gates and 5% canary rollouts mandatory for AI-written kernels?</div>
-            <div class="why-a">Because optimizing solely for speed incentivizes numerical shortcuts (reordering sums, dropping bounds checks) that cause silent quality drift invisible to speed benchmarks.</div>
+            <div class="why-q">Why are offline math safety gates and 5% live user trials mandatory for AI-written chip instructions?</div>
+            <div class="why-a">Because optimizing purely for speed rewards shortcuts (reordering decimal sums, dropping boundary checks) that cause silent accuracy errors invisible in raw speed tests.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 5</div>
+          <div class="why-badge">Why 5</div>
           <div>
-            <div class="why-q">How does automated kernel generation reshape hardware purchasing?</div>
-            <div class="why-a">It removes software lock-in as the deciding factor: when any specialized chip reaches &gt;90% utilization in days, buying decisions return to raw physics&mdash;verified tokens per dollar and tokens per watt.</div>
+            <div class="why-q">How does automated chip-instruction writing reshape how companies buy AI hardware?</div>
+            <div class="why-a">It removes software lock-in as the deciding factor: when any specialized chip reaches &gt;90% of its physical speed limit within days, purchasing returns to raw physics&mdash;verified words per dollar and words per watt of electricity.</div>
           </div>
         </div>
       </div>
@@ -1523,144 +1596,151 @@
     <!-- CHAPTER 7 -->
     <!-- ========================================================= -->
     <section class="chapter" id="ch7">
-      <div class="chapter-kicker">Chapter 07 &middot; Market Structure &amp; Fleet Architecture</div>
-      <h2 class="chapter-title">Late-2026 Industry Map &amp; The Neutral Mixed-Chip Autopilot</h2>
-      <p class="chapter-thesis">Why Qualcomm acquired Modular ($3.9B) and NVIDIA acquired CentML, Deci, OctoAI, Run:ai, Lepton, Groq ($20B), and Hugging Face &mdash; leaving an open lane for a hardware-neutral control plane.</p>
+      <div class="chapter-kicker">Chapter 07 &middot; Power, Finance &amp; Market Structure</div>
+      <h2 class="chapter-title">120 kW Racks, Chip Loans, Acquisitions &amp; The Neutral Mixed-Chip Controller</h2>
+      <p class="chapter-thesis">Why $40,000 chips in 120 kW cabinets and borrowed-money chip loan companies make cost per word decisive &mdash; and why late-2026 acquisitions left an open opportunity for a hardware-neutral controller.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
       <p>
-        By late 2026, every major chipmaker faced the physical realities of Chapters 1–6: no single chip wins every inference job, AI-written kernels are weakening raw CUDA lock-in, and inference now accounts for more silicon spend than training. Hardware vendors responded by acquiring the software and serving layers directly:
+        Two physical and financial realities sit underneath the late-2026 AI industry:
       </p>
       <ul class="clean-list">
-        <li><strong>NVIDIA's Vertical Acquisitions:</strong> Acquired <strong>Run:ai</strong> (cluster scheduling), <strong>Deci</strong> (model optimization), <strong>OctoAI</strong> (serverless serving), <strong>CentML</strong> (compiler/kernel tuning), <strong>Lepton AI</strong> (cloud runtime), <strong>Groq ($20B)</strong> (deterministic SRAM decode silicon and team), and <strong>Hugging Face</strong> (open-model repository and developer hub).</li>
-        <li><strong>Qualcomm's Counter-Acquisition:</strong> Acquired <strong>Modular for $3.9B</strong> (Mojo + MAX unified engine) to equip non-CUDA edge and data-center silicon with an independent compiler and serving stack.</li>
-        <li><strong>Independent &amp; Hyperscaler Silicon:</strong> Meanwhile, Google (TPU), AWS (Trainium), Microsoft (Maia), AMD (MI350X/MI400), d-Matrix (Corsair SRAM), Cerebras, and Etched (Sohu) all compete directly on tokens per dollar and tokens per watt.</li>
+        <li><strong>$40,000 chips inside 120 kW liquid-cooled racks:</strong> Packing dozens of standard AI chips into one modern liquid-cooled cabinet draws <strong>120 kilowatts (120 kW)</strong> of continuous electricity&mdash;roughly the power of 80 to 100 average homes inside one metal rack. Power and cooling are hard physical caps.</li>
+        <li><strong>Borrowed-money chip financing:</strong> Because filling a data center with tens of thousands of $40,000 chips costs billions of dollars, operators often use <strong>a separate loan company that buys chips with borrowed money and pays back lenders from chip rental fees</strong> (in finance, a <em>Special Purpose Vehicle</em> or <em>SPV</em> funded by <em>private credit</em>). If chips sit idle on memory wires or lose customers to mixed-chip racks running at <strong>42% lower cost</strong>, rental income drops and the loan company struggles to repay lenders.</li>
+      </ul>
+      <p>
+        Because running AI to answer users now exceeds AI training spend and AI-written instructions weakened software lock-in, chipmakers acquired the software and hosting layers directly:
+      </p>
+      <ul class="clean-list">
+        <li><strong>NVIDIA's Vertical Acquisitions:</strong> Acquired <strong>Run:ai</strong> (chip scheduling), <strong>Deci</strong> (AI optimization), <strong>OctoAI</strong> (on-demand hosting), <strong>CentML</strong> (instruction tuning), <strong>Lepton AI</strong> (cloud hosting), <strong>Groq ($20B)</strong> (fast on-chip memory hardware and team), and <strong>Hugging Face</strong> (public AI model repository and developer hub).</li>
+        <li><strong>Qualcomm's Counter-Acquisition:</strong> Acquired <strong>Modular for $3.9B</strong> (Mojo + MAX unified engine) to equip non-NVIDIA edge and data-center chips with an independent compiler and hosting runtime.</li>
+        <li><strong>Independent &amp; Cloud-Provider Chips:</strong> Google (TPU), Amazon (Trainium), Microsoft (Maia), Meta (MTIA), AMD (MI350X/MI400), d-Matrix (Corsair fast-memory cards), Cerebras, and Etched (Sohu) all compete directly on verified words per dollar and per watt.</li>
       </ul>
 
-      <h3 class="section-label">Why It Works (First Principles &mdash; The 5-Layer Neutral Autopilot)</h3>
+      <h3 class="section-label">Why It Works (First Principles &mdash; The 5-Layer Neutral Controller)</h3>
       <p>
-        A serving stack owned by a chip vendor has a direct financial conflict against moving customer Decode traffic onto a competitor's cheaper chip. That conflict creates an open lane for a <strong>Neutral Mixed-Chip Autopilot</strong>&mdash;an independent control plane that dispatches Prefill, Decode, and saved KV memory across mixed silicon strictly by real-time hardware speed, energy per token, and dollar cost per verified output word.
+        A software stack owned by one chipmaker has a direct financial conflict against sending customer reply workloads onto a rival's cheaper chip. That conflict creates an open opportunity for a <strong>Neutral Mixed-Chip Controller</strong>&mdash;an independent software layer that dispatches prompt reading, word-by-word writing, and saved chat notes across mixed chips strictly by measured speed, electrical watts, and dollar cost per million verified words.
       </p>
 
-      <!-- ILLUSTRATION 4: 2.5D 5-LAYER NEUTRAL AUTOPILOT STACK -->
+      <!-- ILLUSTRATION 5: 2.5D 5-LAYER NEUTRAL CONTROLLER STACK -->
       <figure class="figure-block">
         <div class="figure-header">
           <span class="figure-tag">Figure 7.1 &middot; 2.5D System Architecture</span>
-          <span class="figure-title">The 5-Layer Neutral Mixed-Chip Autopilot Stack</span>
+          <span class="figure-title">The 5-Layer Neutral Mixed-Chip Controller (From 120 kW Racks to Cost-Optimal Dispatch)</span>
         </div>
-        <svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric 5-layer stack for the Neutral Mixed-Chip Autopilot from Mixed Silicon Fleet up to SLA-Driven Economic Router">
-          <rect x="0" y="0" width="820" height="390" fill="#fbf7f0" />
+        <svg viewBox="0 0 820 395" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric 5-layer stack for the Neutral Mixed-Chip Controller from Mixed Chip Fleet in 120 kW racks up to the Cost-and-Speed Dispatcher">
+          <rect x="0" y="0" width="820" height="395" fill="#fbf7f0" />
 
           <!-- Vertical Telemetry Spine -->
-          <line x1="230" y1="68" x2="230" y2="335" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4,3" />
+          <line x1="230" y1="68" x2="230" y2="340" stroke="#9a4a22" stroke-width="2" stroke-dasharray="4,3" />
 
-          <!-- LAYER 1 (BOTTOM): Mixed Silicon Fleet -->
-          <g transform="translate(0, 260)">
+          <!-- LAYER 1 (BOTTOM): Mixed Chip Fleet -->
+          <g transform="translate(0, 264)">
             <polygon points="48,54 230,14 412,54 230,94" fill="#3a2e26" stroke="#2b2622" stroke-width="1.3" />
             <polygon points="48,54 230,94 230,110 48,70" fill="#2b2622" stroke="#2b2622" stroke-width="1.2" />
             <polygon points="230,94 412,54 412,70 230,110" fill="#5a5047" stroke="#2b2622" stroke-width="1.2" />
-            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#fbf7f0">L1: MIXED SILICON FLEET</text>
-            <line x1="412" y1="54" x2="458" y2="54" stroke="#3a2e26" stroke-width="1.2" stroke-dasharray="3,2" />
-            <rect x="458" y="30" width="338" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" />
-            <text x="470" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">LAYER 1 &middot; MIXED HARDWARE POOL</text>
-            <text x="470" y="66" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2b2622">H100/B200 &middot; MI350X &middot; Corsair SRAM &middot; Etched &middot; TPU</text>
+            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#fbf7f0">L1: MIXED CHIPS IN 120 kW RACKS</text>
+            <line x1="412" y1="54" x2="454" y2="54" stroke="#3a2e26" stroke-width="1.2" stroke-dasharray="3,2" />
+            <rect x="454" y="30" width="344" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" />
+            <text x="466" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26">LAYER 1 &middot; MIXED HARDWARE POOL</text>
+            <text x="466" y="66" font-family="IBM Plex Mono, monospace" font-size="10.1" fill="#2b2622">Large-memory H100/MI350X + Fast-memory Corsair + Etched</text>
           </g>
 
-          <!-- LAYER 2: AI Kernel & Micro-Scaled Quantization -->
-          <g transform="translate(0, 198)">
+          <!-- LAYER 2: AI Chip-Instruction & Small-Number Compiler -->
+          <g transform="translate(0, 202)">
             <polygon points="48,54 230,14 412,54 230,94" fill="#d8ccb8" stroke="#3a2e26" stroke-width="1.3" />
             <polygon points="48,54 230,94 230,108 48,68" fill="#bfa98e" stroke="#3a2e26" stroke-width="1.2" />
             <polygon points="230,94 412,54 412,68 230,108" fill="#9c8973" stroke="#3a2e26" stroke-width="1.2" />
-            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">L2: AI KERNEL &amp; FP4/FP8 COMPILER</text>
-            <line x1="412" y1="54" x2="458" y2="54" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3,2" />
-            <rect x="458" y="30" width="338" height="48" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.1" />
-            <text x="470" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">LAYER 2 &middot; AUTOMATED KERNEL &amp; PRECISION ENGINE</text>
-            <text x="470" y="66" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#5a5047">&gt;90% Chip Limit in days &middot; OCP MXFP4 / NVFP4 / FP8</text>
+            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.3" font-weight="700" fill="#2b2622">L2: AI CHIP-CODE &amp; 4-BIT COMPILER</text>
+            <line x1="412" y1="54" x2="454" y2="54" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3,2" />
+            <rect x="454" y="30" width="344" height="48" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.1" />
+            <text x="466" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26">LAYER 2 &middot; AUTOMATED INSTRUCTIONS &amp; 4-BIT</text>
+            <text x="466" y="66" font-family="IBM Plex Mono, monospace" font-size="10.1" fill="#5a5047">&gt;90% speed limit in days &middot; 16/32-number 4-bit scaling</text>
           </g>
 
-          <!-- LAYER 3: Disaggregated AFD & Tiered KV Fabric -->
-          <g transform="translate(0, 136)">
+          <!-- LAYER 3: Split Reading/Writing & 4-Tier Saved Notes -->
+          <g transform="translate(0, 140)">
             <polygon points="48,54 230,14 412,54 230,94" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
             <polygon points="48,54 230,94 230,108 48,68" fill="#d6c8b4" stroke="#3a2e26" stroke-width="1.2" />
             <polygon points="230,94 412,54 412,68 230,108" fill="#bfa98e" stroke="#3a2e26" stroke-width="1.2" />
-            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#2b2622">L3: AFD &amp; TIERED KV MEMORY POOL</text>
-            <line x1="412" y1="54" x2="458" y2="54" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3,2" />
-            <rect x="458" y="30" width="338" height="48" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.1" />
-            <text x="470" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">LAYER 3 &middot; SPLIT PREFILL / DECODE + KV TIERS</text>
-            <text x="470" y="66" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#5a5047">Prefix-aware HBM&rarr;DRAM&rarr;NVMe &middot; MLA + RDMA</text>
+            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.3" font-weight="700" fill="#2b2622">L3: SPLIT CHIPS &amp; 4-TIER SAVED NOTES</text>
+            <line x1="412" y1="54" x2="454" y2="54" stroke="#5a5047" stroke-width="1.2" stroke-dasharray="3,2" />
+            <rect x="454" y="30" width="344" height="48" fill="#fbf7f0" stroke="#5a5047" stroke-width="1.1" />
+            <text x="466" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#3a2e26">LAYER 3 &middot; READ/WRITE SPLIT + RAM/SSD NOTES</text>
+            <text x="466" y="66" font-family="IBM Plex Mono, monospace" font-size="10.1" fill="#5a5047">93–96% compressed notes shared across HBM/RAM/SSD</text>
           </g>
 
-          <!-- LAYER 4: Dynamic Speculation & 5% Canary Safety Gate -->
-          <g transform="translate(0, 74)">
+          <!-- LAYER 4: Auto Word-Guessing & 5% Live Safety Trial -->
+          <g transform="translate(0, 78)">
             <polygon points="48,54 230,14 412,54 230,94" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.4" />
             <polygon points="48,54 230,94 230,108 48,68" fill="#d99b66" stroke="#9a4a22" stroke-width="1.2" />
             <polygon points="230,94 412,54 412,68 230,108" fill="#b86b3e" stroke="#9a4a22" stroke-width="1.2" />
-            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#743416">L4: SPECULATION &amp; 5% CANARY GATE</text>
-            <line x1="412" y1="54" x2="458" y2="54" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="3,2" />
-            <rect x="458" y="30" width="338" height="48" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.2" />
-            <text x="470" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#9a4a22">LAYER 4 &middot; DYNAMIC EAGLE-3 &amp; NUMERICAL AUDIT</text>
-            <text x="470" y="66" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2b2622">Auto-off at &ge;32 users &middot; &lt;1e-3 logit gate &middot; 5% canary</text>
+            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.3" font-weight="700" fill="#743416">L4: AUTO GUESSING &amp; 5% LIVE TRIAL</text>
+            <line x1="412" y1="54" x2="454" y2="54" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="3,2" />
+            <rect x="454" y="30" width="344" height="48" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.2" />
+            <text x="466" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#9a4a22">LAYER 4 &middot; DYNAMIC GUESSING &amp; MATH GATE</text>
+            <text x="466" y="66" font-family="IBM Plex Mono, monospace" font-size="10.1" fill="#2b2622">Auto-off at &ge;32 users &middot; offline math check &middot; 5% trial</text>
           </g>
 
-          <!-- LAYER 5 (TOP): SLA-Driven Economic Router -->
-          <g transform="translate(0, 12)">
+          <!-- LAYER 5 (TOP): Cost-and-Speed Dispatcher -->
+          <g transform="translate(0, 16)">
             <polygon points="48,54 230,14 412,54 230,94" fill="#9a4a22" stroke="#743416" stroke-width="1.4" />
             <polygon points="48,54 230,94 230,108 48,68" fill="#743416" stroke="#743416" stroke-width="1.2" />
             <polygon points="230,94 412,54 412,68 230,108" fill="#5e2810" stroke="#743416" stroke-width="1.2" />
-            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#fbf7f0">L5: SLA-DRIVEN ECONOMIC ROUTER</text>
-            <line x1="412" y1="54" x2="458" y2="54" stroke="#9a4a22" stroke-width="1.3" stroke-dasharray="3,2" />
-            <rect x="458" y="30" width="338" height="48" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.4" />
-            <text x="470" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#9a4a22">LAYER 5 &middot; HARDWARE-NEUTRAL DISPATCH API</text>
-            <text x="470" y="66" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#2b2622">Meets TTFT/TPOT targets at lowest $/M verified tokens</text>
+            <text x="230" y="58" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.5" font-weight="700" fill="#fbf7f0">L5: COST &amp; SPEED DISPATCHER</text>
+            <line x1="412" y1="54" x2="454" y2="54" stroke="#9a4a22" stroke-width="1.3" stroke-dasharray="3,2" />
+            <rect x="454" y="30" width="344" height="48" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.4" />
+            <text x="466" y="48" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11.2" font-weight="700" fill="#9a4a22">LAYER 5 &middot; HARDWARE-NEUTRAL ROUTER</text>
+            <text x="466" y="66" font-family="IBM Plex Mono, monospace" font-size="10.1" fill="#2b2622">42%–75% lower cost per verified word across brands</text>
           </g>
         </svg>
         <figcaption class="figure-caption">
-          <strong>Hardware-Neutral Dispatch:</strong> Each inference request decomposes into Prefill math, Decode weight reads, and cached past-word bytes. The 5-layer control plane routes each stage to whichever silicon delivers the latency target at the lowest joules and dollars per verified token.
+          <strong>Hardware-Neutral Dispatch:</strong> Every user request separates into prompt-reading math, fixed-number wire reads, and saved chat notes. The 5-layer controller dispatches each stage to whichever silicon delivers the lowest watts and dollars per verified word.
         </figcaption>
       </figure>
 
       <h3 class="section-label">Why It Is Hard / Where It Breaks</h3>
       <ul class="clean-list">
-        <li><strong>Cross-vendor network transfers:</strong> Moving a 200 MB KV-cache between an NVIDIA GPU and an AMD or d-Matrix card cannot use proprietary NVLink; it requires zero-copy RDMA over RoCEv2 / Ultra Ethernet or UALink.</li>
-        <li><strong>Proprietary vendor interfaces:</strong> Vertically integrated chipmakers keep their newest profilers and quantization hooks proprietary; a neutral autopilot must build on clean open standards (OCP MXFP4, Ultra Ethernet, OpenTelemetry).</li>
-        <li><strong>Continuous output-parity verification:</strong> Enterprises will only route production traffic across mixed silicon if continuous numerical telemetry proves tokens from mixed hardware match the reference GPU within strict tolerances.</li>
+        <li><strong>Cross-brand memory transfers:</strong> Moving 200 MB of saved chat notes from an NVIDIA chip to an AMD or d-Matrix chip cannot use NVIDIA's private NVLink cable; it requires direct memory-to-memory Ethernet (RoCEv2 / Ultra Ethernet) or PCIe/UALink.</li>
+        <li><strong>Closed vendor hooks:</strong> Chipmakers keep their newest timing counters and 4-bit hooks proprietary; a neutral controller must build on open standards (OCP MXFP4, Ultra Ethernet, OpenTelemetry).</li>
+        <li><strong>Continuous accuracy proof:</strong> Businesses will only send live requests across mixed chip brands if continuous checks prove outputs match the reference chip within strict numerical tolerances.</li>
       </ul>
 
       <div class="whys-ladder">
-        <div class="whys-header">The Full 5 Whys Ladder &mdash; Late-2026 Industry Map</div>
+        <div class="whys-header">The Full 5 Whys Ladder &mdash; Power, Chip Loans &amp; Neutral Control</div>
         <div class="why-step">
-          <div class="why-badge">WHY 1</div>
+          <div class="why-badge">Why 1</div>
           <div>
             <div class="why-q">Why did NVIDIA acquire CentML, Deci, OctoAI, Run:ai, Lepton, Groq ($20B), and Hugging Face while Qualcomm paid $3.9B for Modular?</div>
-            <div class="why-a">Because as AI-written kernels weaken raw CUDA lock-in, owning the end-to-end developer and serving pipeline became the main way to defend hardware margins.</div>
+            <div class="why-a">Because as AI-written chip instructions weaken raw CUDA software lock-in, owning the full developer-to-hosting software chain became the primary way to defend hardware profit margins.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 2</div>
+          <div class="why-badge">Why 2</div>
           <div>
-            <div class="why-q">Why does chipmaker vertical consolidation increase demand for a neutral autopilot?</div>
-            <div class="why-a">Because a runtime owned by a chip vendor has a direct financial conflict against routing a customer's workload to a competitor's cheaper chip.</div>
+            <div class="why-q">Why does chipmaker vertical consolidation increase demand for an independent, hardware-neutral controller?</div>
+            <div class="why-a">Because a software stack owned by one chipmaker has a direct financial conflict against moving a customer's word-writing workload onto a rival's cheaper chip.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 3</div>
+          <div class="why-badge">Why 3</div>
           <div>
-            <div class="why-q">Why do enterprises increasingly run mixed-chip fleets instead of one uniform GPU?</div>
-            <div class="why-a">Because of silicon physics: no single chip maximizes Prefill math density, large KV byte capacity, and Decode bandwidth per watt simultaneously; mixed fleets cut total cost 2&times;–4&times;.</div>
+            <div class="why-q">Why do data center operators and borrowed-money chip loan companies care about mixed-chip fleets instead of one uniform $40,000 chip?</div>
+            <div class="why-a">Because of silicon physics and 120 kW rack power limits: no single chip maximizes parallel reading math, huge saved-note memory, and fast-memory word writing per watt simultaneously. Matching each job cuts cost by 42% or more, protecting the rental income needed to repay chip loans.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 4</div>
+          <div class="why-badge">Why 4</div>
           <div>
-            <div class="why-q">Why couldn't a neutral mixed-chip autopilot operate profitably in 2023?</div>
-            <div class="why-a">Because porting models across chips required large teams of human kernel engineers, tiered KV offloading was unstandardized, and smaller inference volumes made overpaying for uniform GPUs easier.</div>
+            <div class="why-q">Why couldn't a neutral mixed-chip controller operate profitably in 2023?</div>
+            <div class="why-a">Because porting AI models across chips required large teams of human instruction engineers, four-tier saved-note storage was unstandardized, and smaller AI usage made overpaying for uniform chips easier.</div>
           </div>
         </div>
         <div class="why-step">
-          <div class="why-badge">WHY 5</div>
+          <div class="why-badge">Why 5</div>
           <div>
-            <div class="why-q">What is the physical endgame of AI inference economics?</div>
-            <div class="why-a">Because every request separates into Prefill math, Decode weight reads, and cached past-word bytes, inference converges on a hardware-neutral control plane dispatching specialized silicon to minimize joules and dollars per verified output token.</div>
+            <div class="why-q">What is the physical and economic endgame of running AI to answer users?</div>
+            <div class="why-a">Because every request separates into prompt-reading math, fixed-number wire reads, and saved chat notes, the market converges on a hardware-neutral controller dispatching specialized silicon to minimize electrical watts and dollars per verified output word.</div>
           </div>
         </div>
       </div>
@@ -1671,8 +1751,8 @@
     <!-- ========================================================= -->
     <section class="chapter" id="summary">
       <div class="chapter-kicker">Reference Synthesis &middot; All Seven Levers</div>
-      <h2 class="chapter-title">Master First-Principles Reference Matrix</h2>
-      <p class="chapter-thesis">Every physical bottleneck, engineering mechanism, measured gain, and real-world breakpoint in one table.</p>
+      <h2 class="chapter-title">Master First-Principles Reference Table</h2>
+      <p class="chapter-thesis">Every physical bottleneck, plain-English mechanism, measured gain, and real-world breakpoint in one place.</p>
 
       <div class="data-table-wrap">
         <table class="editorial-table">
@@ -1680,60 +1760,60 @@
             <tr>
               <th>Chapter</th>
               <th>Physical Bottleneck</th>
-              <th>Primary Mechanism</th>
-              <th>Impact</th>
+              <th>Plain-English Mechanism</th>
+              <th>Measured Impact</th>
               <th>Where It Breaks</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Memory Wall</strong></td>
-              <td>HBM wire speed vs math speed (295–562 ops/byte)</td>
-              <td>Continuous batching &amp; weight reuse</td>
-              <td class="td-mono">10&times;–64&times; cost cut</td>
-              <td>Queue delay &amp; KV HBM exhaustion</td>
+              <td><strong>1. Copper Wires</strong></td>
+              <td>Side-memory wire speed vs math speed (295:1 ratio)</td>
+              <td>Answering many users at once (reusing saved numbers)</td>
+              <td class="td-mono">10&times;–64&times; lower cost</td>
+              <td>Queue delay &amp; running out of side memory</td>
             </tr>
             <tr>
-              <td><strong>2. Split Chips (AFD)</strong></td>
-              <td>Prefill (math-bound) vs Decode (wire-bound) conflict</td>
-              <td>2&times; H100 + 24&times; Corsair SRAM</td>
-              <td class="td-mono">2.0&times; vs 8&times; H100</td>
-              <td>Cross-chip network hop latency</td>
+              <td><strong>2. Split Chips</strong></td>
+              <td>Reading prompts vs writing replies conflict</td>
+              <td>2 large-memory H100s + 24 fast-memory Corsair cards</td>
+              <td class="td-mono">2&times; speed, 42% less</td>
+              <td>Cable hop delay (160 hops/word) &amp; fixed ratio</td>
             </tr>
             <tr>
-              <td><strong>3. Past-Word Memory</strong></td>
-              <td>Linear O(N) KV-cache byte growth per user</td>
-              <td>DeepSeek MLA, Kimi-K3, HBM&rarr;DRAM&rarr;NVMe</td>
-              <td class="td-mono">93–96% KV cut</td>
-              <td>Uncompressed PCIe saturation; cache misses</td>
+              <td><strong>3. Saved Notes</strong></td>
+              <td>Linear growth of saved chat notes per user</td>
+              <td>DeepSeek MLA, Kimi-K3 Hybrid, RAM/SSD tiers</td>
+              <td class="td-mono">93–96% smaller</td>
+              <td>Uncompressed wire clogging; wrong-server misses</td>
             </tr>
             <tr>
-              <td><strong>4. Smaller Numbers</strong></td>
-              <td>2-byte FP16 weight wire traffic</td>
-              <td>Micro-block NVFP4 / MXFP4, FP8, BitNet</td>
-              <td class="td-mono">~4&times; BW, &lt;1% drop</td>
-              <td>Activation spikes; older GPU unpack</td>
+              <td><strong>4. Fewer Digits</strong></td>
+              <td>2-byte saved numbers saturating copper wires</td>
+              <td>Small-group 4-bit (NVFP4/MXFP4), 8-bit, BitNet</td>
+              <td class="td-mono">~4&times; wire, &lt;1% loss</td>
+              <td>Spikes in live user numbers; older chips</td>
             </tr>
             <tr>
-              <td><strong>5. Guessing Ahead</strong></td>
-              <td>Idle math circuits at low batch size</td>
-              <td>EAGLE-3 &amp; Multi-Token Prediction (MTP)</td>
+              <td><strong>5. Guess Ahead</strong></td>
+              <td>Idle math circuits when few users are online</td>
+              <td>Small fast AI guesses 5 words; big AI checks in 1 pass</td>
               <td class="td-mono">2.5&times;–4.0&times; (1 user)</td>
-              <td>Compute ceiling at ~32 concurrent users</td>
+              <td>Math ceiling at ~32 simultaneous users</td>
             </tr>
             <tr>
               <td><strong>6. AI Chip Code</strong></td>
-              <td>15-year human kernel engineering bottleneck</td>
-              <td>Automated profiler agents (97% limit in 28h)</td>
+              <td>15-year human specialist bottleneck</td>
+              <td>Automated coding agents (97% speed limit in 28h)</td>
               <td class="td-mono">Months &rarr; Days</td>
-              <td>Silent FP drift; needs safety gate + 5% canary</td>
+              <td>Silent rounding drift; needs math gate + 5% trial</td>
             </tr>
             <tr>
-              <td><strong>7. Mixed-Chip Fleet</strong></td>
-              <td>Vendor lock-in vs mixed-chip silicon physics</td>
-              <td>5-Layer Neutral Mixed-Chip Autopilot</td>
-              <td class="td-mono">2&times;–4&times; fleet cost cut</td>
-              <td>Cross-vendor RDMA &amp; parity auditing</td>
+              <td><strong>7. Neutral Fleet</strong></td>
+              <td>120 kW racks, chip loans &amp; vendor lock-in</td>
+              <td>5-Layer Neutral Mixed-Chip Controller</td>
+              <td class="td-mono">42%–75% lower cost</td>
+              <td>Cross-brand Ethernet transfers &amp; parity audits</td>
             </tr>
           </tbody>
         </table>
@@ -1741,8 +1821,8 @@
     </section>
 
     <footer class="doc-footer">
-      <span>First-Principles AI Inference Whitepaper &middot; Late 2026</span>
-      <span>Archival Coffee &amp; Cream Edition &middot; Print-Ready PDF Layout</span>
+      <span>First-Principles Guide to Running AI &middot; Late 2026</span>
+      <span>Coffee &amp; Cream Editorial Edition &middot; Print-Ready PDF Layout</span>
     </footer>
   </div>
 </body>
