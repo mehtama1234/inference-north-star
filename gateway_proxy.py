@@ -12,6 +12,7 @@ Milestone 5:
 
 from __future__ import annotations
 
+import os
 import time
 import uuid
 from typing import Any
@@ -19,6 +20,11 @@ from typing import Any
 from afd_compiler import TARGET_PRESETS, compile_and_verify
 from bridge_engine import run_unified_simulation
 from telemetry_bandit import GLOBAL_TELEMETRY
+from upstream_connector import (
+    SovereignRouteViolationError,
+    UpstreamTarget,
+    forward_chat_completion,
+)
 
 MODEL_TO_PRESET: dict[str, str] = {
     "gpt-oss-120b": "gpt-oss-120b",
@@ -55,6 +61,23 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
     batch_size = max(1, int(payload.get("simulated_batch_size", 4)))
     inject_drift = bool(payload.get("inject_drift", False))
     max_tokens = max(16, min(4096, int(payload.get("max_tokens", 256))))
+
+    raw_upstream_url = payload.get("upstream_url") or os.environ.get("NORTH_STAR_LIVE_UPSTREAM_URL")
+    upstream_url = str(raw_upstream_url).strip() if raw_upstream_url else ""
+
+    upstream_resp: dict[str, Any] | None = None
+    if upstream_url:
+        target = UpstreamTarget(
+            name="live-upstream",
+            base_url=str(upstream_url),
+            silicon_class="h100_gpu",
+            is_on_prem=True,
+        )
+        upstream_resp = forward_chat_completion(
+            target,
+            {"model": model_req, "messages": messages, "max_tokens": max_tokens},
+            sovereign_tier=sovereign_tier,
+        )
 
     # Estimate prompt tokens from message content
     raw_text = " ".join(str(m.get("content", "")) for m in messages if isinstance(m, dict))
@@ -95,6 +118,51 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
 
     completion_tokens = min(max_tokens, 64)
     total_tokens = prompt_tokens + completion_tokens
+    finish_reason = "stop"
+    response_id = f"chatcmpl-ns-{uuid.uuid4().hex[:12]}"
+    created_ts = int(time.time())
+
+    if upstream_resp is not None:
+        upstream_mode = "LIVE_FORWARD"
+        if upstream_resp.get("id"):
+            response_id = str(upstream_resp["id"])
+        if isinstance(upstream_resp.get("created"), int):
+            created_ts = upstream_resp["created"]
+
+        upstream_usage = upstream_resp.get("usage")
+        if isinstance(upstream_usage, dict):
+            prompt_tokens = int(upstream_usage.get("prompt_tokens", prompt_tokens))
+            completion_tokens = int(upstream_usage.get("completion_tokens", completion_tokens))
+            total_tokens = int(upstream_usage.get("total_tokens", prompt_tokens + completion_tokens))
+
+        upstream_choices = upstream_resp.get("choices")
+        if (
+            isinstance(upstream_choices, list)
+            and len(upstream_choices) > 0
+            and isinstance(upstream_choices[0], dict)
+            and isinstance(upstream_choices[0].get("message"), dict)
+            and upstream_choices[0]["message"].get("content") is not None
+        ):
+            assistant_text = str(upstream_choices[0]["message"]["content"])
+            finish_reason = str(upstream_choices[0].get("finish_reason") or "stop")
+        else:
+            assistant_text = (
+                f"[Autonomous AFD Gateway · {preset.model.name}] "
+                f"Executed on {placement} | Decode: {metrics['afd_decode_tok_s']} tok/s "
+                f"({metrics['speedup_vs_8xh100']}x vs 8x H100 SXM) | "
+                f"Kernel Gate: {nv['action']} (cos={nv['cosine_similarity']}) | "
+                f"Epistemic Mode: Live Upstream Forward."
+            )
+    else:
+        upstream_mode = "LOCAL_SIMULATED"
+        assistant_text = (
+            f"[Autonomous AFD Gateway · {preset.model.name}] "
+            f"Executed on {placement} | Decode: {metrics['afd_decode_tok_s']} tok/s "
+            f"({metrics['speedup_vs_8xh100']}x vs 8x H100 SXM) | "
+            f"Kernel Gate: {nv['action']} (cos={nv['cosine_similarity']}) | "
+            f"Epistemic Mode: Pre-Silicon Simulation (R3_SPICE_GATE)."
+        )
+
     est_cost_usd = round((total_tokens / 1_000_000.0) * metrics["cost_per_1m_tokens_usd"], 8)
 
     tenant_rec = GLOBAL_TELEMETRY.record_completion(
@@ -109,24 +177,16 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
         budget_cap_usd=budget_cap,
     )
 
-    assistant_text = (
-        f"[Autonomous AFD Gateway · {preset.model.name}] "
-        f"Executed on {placement} | Decode: {metrics['afd_decode_tok_s']} tok/s "
-        f"({metrics['speedup_vs_8xh100']}x vs 8x H100 SXM) | "
-        f"Kernel Gate: {nv['action']} (cos={nv['cosine_similarity']}) | "
-        f"Epistemic Mode: Pre-Silicon Simulation (R3_SPICE_GATE)."
-    )
-
     response_body: dict[str, Any] = {
-        "id": f"chatcmpl-ns-{uuid.uuid4().hex[:12]}",
+        "id": response_id,
         "object": "chat.completion",
-        "created": int(time.time()),
+        "created": created_ts,
         "model": model_req,
         "choices": [
             {
                 "index": 0,
                 "message": {"role": "assistant", "content": assistant_text},
-                "finish_reason": "stop",
+                "finish_reason": finish_reason,
             }
         ],
         "usage": {
@@ -139,6 +199,7 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
             "placement": placement,
             "sovereign_tier": sovereign_tier,
             "sovereign_lock": sovereign_lock,
+            "upstream_mode": upstream_mode,
             "afd_decode_tok_s": metrics["afd_decode_tok_s"],
             "speedup_vs_8xh100": metrics["speedup_vs_8xh100"],
             "kv_utilization_pct": metrics["kv_utilization_pct"],
@@ -158,6 +219,7 @@ def handle_chat_completion(payload: dict[str, Any]) -> tuple[dict[str, Any], dic
         "X-NorthStar-Kernel-Gate": nv["action"],
         "X-NorthStar-Bandit-Arm": f"{preset_key}{':auto' if bandit_selected else ':explicit'}",
         "X-NorthStar-Tenant-Spend-USD": f"{tenant_rec['total_cost_usd']:.8f}",
+        "X-NorthStar-Upstream-Mode": upstream_mode,
     }
 
     return response_body, headers

@@ -788,6 +788,23 @@
             <div class="sim-sub" id="rackThermal">Junction temp margin vs. 85°C TJmax</div>
           </div>
         </div>
+
+        <hr class="thin-rule" />
+
+        <div class="compiler-controls">
+          <div>
+            <div class="mono-meta">CUSTOMER SHADOW AUDIT &amp; AUDIT-CHAIN VERIFICATION</div>
+            <p class="muted-text" style="margin:4px 0 0;">
+              Shadow Audit: <span id="shadowAuditOut" class="mono-meta">Ready to replay customer prompt logs</span>
+              &nbsp;·&nbsp;
+              Audit Chain: <span id="auditChainOut" class="mono-meta">Unverified</span>
+            </p>
+          </div>
+          <div class="comp-actions">
+            <button id="btnRunShadowAudit" class="btn-secondary" type="button">Run Customer Shadow Audit</button>
+            <button id="btnVerifyAuditChain" class="btn-secondary" type="button">Verify SHA-256 Audit Chain</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>

@@ -790,6 +790,46 @@
   const btnRunSpvRack = document.getElementById('btnRunSpvRack');
   if (btnRunSpvRack) btnRunSpvRack.addEventListener('click', runSpvAndRackAudit);
 
+  /* ==================== 13. Step 4 Customer Shadow Audit & Audit-Chain Verification ==================== */
+  async function runShadowAudit() {
+    const outEl = document.getElementById('shadowAuditOut');
+    if (!outEl) return;
+    outEl.textContent = 'RUNNING SHADOW AUDIT...';
+    try {
+      const res = await fetch('/api/shadow-audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customer_name: 'DesignPartner-Alpha', preset_key: 'gpt-oss-120b' })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      const savings = Math.round(Number(d.projected_annual_savings_usd || 0)).toLocaleString();
+      outEl.textContent = `${d.verified_cogs_savings_pct}% COGS cut · $${savings}/yr · ${d.loi_verdict}`;
+    } catch (_) {
+      outEl.textContent = 'OFFLINE — Run `python server.py` for live shadow audit';
+    }
+  }
+
+  async function verifyAuditChain() {
+    const outEl = document.getElementById('auditChainOut');
+    if (!outEl) return;
+    outEl.textContent = 'VERIFYING CHAIN...';
+    try {
+      const res = await fetch('/api/audit-verify', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      const status = d.valid ? 'VALID' : 'INVALID';
+      outEl.textContent = `${status} · ${d.entries} entries`;
+    } catch (_) {
+      outEl.textContent = 'OFFLINE — Run `python server.py` to verify audit chain';
+    }
+  }
+
+  const btnRunShadowAudit = document.getElementById('btnRunShadowAudit');
+  if (btnRunShadowAudit) btnRunShadowAudit.addEventListener('click', runShadowAudit);
+  const btnVerifyAuditChain = document.getElementById('btnVerifyAuditChain');
+  if (btnVerifyAuditChain) btnVerifyAuditChain.addEventListener('click', verifyAuditChain);
+
   /* ==================== Init ==================== */
   updateWorkload('interactive');
   updateInspector('control');

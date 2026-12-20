@@ -13,7 +13,10 @@ from __future__ import annotations
 import random
 import threading
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Any
+
+from state_store import NorthStarStateStore
 
 
 class TenantBudgetExceededError(RuntimeError):
@@ -43,7 +46,12 @@ class BanditArm:
 class TelemetryAndBanditRuntime:
     """Thread-safe live telemetry store, FinOps budget guard, and Thompson-Sampling bandit."""
 
-    def __init__(self, presets: list[str] | None = None, seed: int = 2026) -> None:
+    def __init__(
+        self,
+        presets: list[str] | None = None,
+        seed: int = 2026,
+        db_path: str | Path | None = None,
+    ) -> None:
         self._lock = threading.Lock()
         self._rng = random.Random(seed)
         keys = presets or ["gpt-oss-120b", "kimi-k3-mla", "gpt-oss-20b", "s2s-32b-chiplet"]
@@ -54,6 +62,34 @@ class TelemetryAndBanditRuntime:
         self.total_cost_usd = 0.0
         self.total_air_gapped_pinned = 0
         self.total_kernel_rollbacks = 0
+        self._store: NorthStarStateStore | None = None
+
+        if db_path is not None:
+            self._store = NorthStarStateStore(db_path)
+            for row in self._store.list_tenants():
+                rec = TenantRecord(
+                    tenant_id=row["tenant_id"],
+                    requests=int(row["requests"]),
+                    total_tokens=int(row["total_tokens"]),
+                    total_cost_usd=round(float(row["total_cost_usd"]), 8),
+                    air_gapped_requests=int(row["air_gapped_requests"]),
+                    budget_cap_usd=(
+                        float(row["budget_cap_usd"])
+                        if row["budget_cap_usd"] is not None
+                        else None
+                    ),
+                )
+                self._tenants[rec.tenant_id] = rec
+                self.total_requests += rec.requests
+                self.total_tokens += rec.total_tokens
+                self.total_cost_usd = round(self.total_cost_usd + rec.total_cost_usd, 8)
+                self.total_air_gapped_pinned += rec.air_gapped_requests
+
+    def close(self) -> None:
+        """Close the underlying SQLite state store if configured."""
+        with self._lock:
+            if self._store is not None:
+                self._store.close()
 
     def reset(self) -> None:
         with self._lock:
@@ -133,6 +169,16 @@ class TelemetryAndBanditRuntime:
                 arm.alpha += 1.0
             else:
                 arm.beta += 1.0
+
+            if self._store is not None:
+                self._store.upsert_tenant_usage(
+                    tenant_id=tenant_id,
+                    requests=1,
+                    tokens=int(tokens),
+                    cost_usd=float(cost_usd),
+                    air_gapped=bool(air_gapped),
+                    budget_cap_usd=budget_cap_usd,
+                )
 
             return asdict(rec)
 
