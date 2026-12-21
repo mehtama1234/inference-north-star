@@ -13,9 +13,11 @@
       --muted: #5a5047;
       --espresso: #3a2e26;
       --accent: #9a4a22;
-      --border: rgba(43, 38, 34, 0.22);
-      --border-strong: rgba(43, 38, 34, 0.52);
-      --shadow: 0 2px 10px rgba(43, 38, 34, 0.06);
+      --border: rgba(43, 38, 34, 0.12);
+      --border-strong: rgba(43, 38, 34, 0.24);
+      --shadow: 0 16px 36px -24px rgba(43, 38, 34, 0.16);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-motion: 220ms;
       --font-display: Georgia, "Times New Roman", serif;
       --font-body: Georgia, "Source Serif 4", serif;
       --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -36,6 +38,17 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
     }
 
     /* Slim Single-Line Topbar */
@@ -81,11 +94,13 @@
       font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.02em;
+      transition: background var(--dur-motion) var(--ease-editorial), color var(--dur-motion) var(--ease-editorial), box-shadow var(--dur-motion) var(--ease-editorial);
     }
 
     .back-link:hover {
       background: var(--ink);
       color: var(--paper);
+      box-shadow: inset 0 1px 0 0 var(--accent);
     }
 
     .brand {
@@ -128,6 +143,7 @@
       border-radius: 2px;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-variant-numeric: tabular-nums;
       color: var(--espresso);
     }
 
@@ -155,10 +171,16 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: background var(--dur-motion) var(--ease-editorial), color var(--dur-motion) var(--ease-editorial), border-color var(--dur-motion) var(--ease-editorial), box-shadow var(--dur-motion) var(--ease-editorial), transform var(--dur-motion) var(--ease-editorial);
     }
 
     .btn:hover {
       background: var(--sand);
+      box-shadow: inset 0 1px 0 0 var(--accent);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
     }
 
     .btn-accent {
@@ -170,6 +192,7 @@
     .btn-accent:hover {
       background: var(--espresso);
       border-color: var(--espresso);
+      box-shadow: inset 0 1px 0 0 var(--accent);
     }
 
     .btn-sm {
@@ -186,6 +209,8 @@
 
     /* Main Layout */
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 1320px;
       margin: 0 auto;
       padding: 22px 20px 44px;
@@ -207,7 +232,7 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--accent);
       margin-bottom: 4px;
     }
@@ -217,7 +242,7 @@
       font-family: var(--font-display);
       font-size: 27px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
 
@@ -243,16 +268,23 @@
       background: var(--sand);
       border: 1px solid var(--border);
       border-radius: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Production Architecture Card */
     .arch-card {
       background: var(--card);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: 2px;
       box-shadow: var(--shadow);
       margin-bottom: 20px;
       overflow: hidden;
+      transition: border-color var(--dur-motion) var(--ease-editorial), box-shadow var(--dur-motion) var(--ease-editorial);
+    }
+
+    .arch-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 0 var(--accent), var(--shadow);
     }
 
     .arch-head {
@@ -277,6 +309,7 @@
       font-family: var(--font-display);
       font-size: 17px;
       font-weight: 700;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
 
@@ -315,12 +348,18 @@
 
     .panel {
       background: var(--card);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: 2px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       min-width: 0;
+      transition: border-color var(--dur-motion) var(--ease-editorial), box-shadow var(--dur-motion) var(--ease-editorial);
+    }
+
+    .panel:hover {
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 0 var(--accent), var(--shadow);
     }
 
     .panel-head {
@@ -346,7 +385,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.1em;
       color: var(--accent);
       font-weight: 700;
     }
@@ -369,6 +408,7 @@
       font-family: var(--font-display);
       font-size: 18px;
       font-weight: 700;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
 
@@ -521,6 +561,7 @@
       color: var(--ink);
       font-weight: 600;
       text-align: right;
+      font-variant-numeric: tabular-nums;
     }
 
     /* KPI Row */
@@ -549,6 +590,7 @@
       font-family: var(--font-mono);
       font-size: 17px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--ink);
       margin-top: 2px;
     }
@@ -571,6 +613,7 @@
       border-collapse: collapse;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-variant-numeric: tabular-nums;
     }
 
     th, td {
@@ -578,6 +621,7 @@
       text-align: left;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
+      font-variant-numeric: tabular-nums;
     }
 
     th {
@@ -628,12 +672,13 @@
 
     .audit-box {
       background: var(--paper);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 2px;
       padding: 10px 12px;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-variant-numeric: tabular-nums;
     }
 
     .audit-head {

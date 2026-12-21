@@ -18,9 +18,11 @@
     --rust-border: rgba(154, 74, 34, 0.42);
     --ochre: #8c6239;
     --ochre-soft: rgba(140, 98, 57, 0.14);
-    --rule: rgba(43, 38, 34, 0.16);
-    --rule-strong: rgba(43, 38, 34, 0.34);
-    --shadow: 0 1px 2px rgba(43, 38, 34, 0.06), 0 8px 24px rgba(43, 38, 34, 0.04);
+    --rule: rgba(43, 38, 34, 0.11);
+    --rule-strong: rgba(43, 38, 34, 0.2);
+    --shadow: 0 16px 38px -24px rgba(43, 38, 34, 0.16);
+    --ambient-shadow: 0 16px 38px -24px rgba(43, 38, 34, 0.16);
+    --motion: 220ms cubic-bezier(0.22, 1, 0.36, 1);
     --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -39,9 +41,10 @@
     --rust-border: rgba(212, 116, 66, 0.48);
     --ochre: #c29566;
     --ochre-soft: rgba(194, 149, 102, 0.16);
-    --rule: rgba(239, 231, 219, 0.14);
-    --rule-strong: rgba(239, 231, 219, 0.32);
-    --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.25);
+    --rule: rgba(239, 231, 219, 0.12);
+    --rule-strong: rgba(239, 231, 219, 0.24);
+    --shadow: 0 16px 38px -20px rgba(0, 0, 0, 0.48);
+    --ambient-shadow: 0 16px 38px -20px rgba(0, 0, 0, 0.48);
   }
 
   * {
@@ -59,6 +62,28 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Tactile Cotton-Rag Paper Grain Overlay (2% opacity on light cream surfaces) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='rag'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23rag)'/%3E%3C/svg%3E");
+  }
+  [data-theme="dark"] body::before {
+    display: none;
+  }
+
+  h1, h2 {
+    letter-spacing: -0.025em;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
   /* Slim 48px Topbar */
   .topbar {
     position: sticky;
@@ -66,7 +91,7 @@
     z-index: 40;
     height: 48px;
     background: var(--card);
-    border-bottom: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -95,10 +120,10 @@
     font-size: 12px;
     letter-spacing: 0.02em;
     padding: 4px 9px;
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     background: var(--sand);
     border-radius: 3px;
-    transition: border-color 0.15s, background 0.15s;
+    transition: border-color var(--motion), background var(--motion), color var(--motion);
   }
   .back-link:hover {
     border-color: var(--rust);
@@ -121,14 +146,14 @@
     font-family: var(--font-mono);
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--muted);
   }
 
   .seg-toggle {
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     border-radius: 3px;
     background: var(--sand);
     padding: 2px;
@@ -143,7 +168,7 @@
     padding: 4px 8px;
     border-radius: 2px;
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background var(--motion), color var(--motion);
   }
   .seg-btn.active {
     background: var(--coffee);
@@ -151,7 +176,7 @@
   }
 
   .icon-btn {
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     background: var(--sand);
     color: var(--ink);
     font-family: var(--font-mono);
@@ -159,6 +184,7 @@
     padding: 5px 9px;
     border-radius: 3px;
     cursor: pointer;
+    transition: border-color var(--motion), color var(--motion), background var(--motion);
   }
   .icon-btn:hover {
     border-color: var(--rust);
@@ -170,10 +196,11 @@
     align-items: center;
     gap: 8px;
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 11px;
     color: var(--coffee);
     padding: 4px 10px;
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     background: var(--paper);
     border-radius: 3px;
   }
@@ -219,7 +246,7 @@
   .mod-tab {
     text-align: left;
     background: var(--card);
-    border: 1px dashed var(--rule-strong);
+    border: 1px solid var(--rule);
     border-radius: 4px;
     padding: 10px 11px;
     cursor: pointer;
@@ -227,20 +254,38 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    transition: border-color var(--motion), background var(--motion), transform var(--motion), box-shadow var(--motion);
     position: relative;
+    overflow: hidden;
+  }
+  .mod-tab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--rust);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--motion);
   }
   .mod-tab:hover {
     background: var(--sand);
-    border-color: var(--coffee);
+    border-color: var(--rule-strong);
+    transform: translateY(-1px);
+  }
+  .mod-tab:hover::before,
+  .mod-tab.active::before {
+    transform: scaleX(1);
   }
   .mod-tab.mastered {
     border: 3px double var(--coffee);
   }
   .mod-tab.active {
-    border: 2px solid var(--rust);
+    border: 1px solid var(--rust);
     background: var(--card);
-    box-shadow: var(--shadow);
+    box-shadow: var(--ambient-shadow);
   }
   .mod-tab.active.mastered {
     border: 3px double var(--rust);
@@ -251,8 +296,9 @@
     align-items: center;
     justify-content: space-between;
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 10px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     color: var(--muted);
     text-transform: uppercase;
   }
@@ -271,10 +317,11 @@
     color: var(--rust);
   }
   .mod-key {
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     padding: 0 4px;
     border-radius: 2px;
     font-size: 10px;
+    font-variant-numeric: tabular-nums;
   }
   .mod-tab-title {
     font-family: var(--font-serif);
@@ -286,7 +333,7 @@
   .mod-status-stamp {
     font-family: var(--font-mono);
     font-size: 9px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-top: 2px;
     color: var(--muted);
@@ -299,10 +346,11 @@
   /* Main Board Panel */
   .board-card {
     background: var(--card);
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     border-radius: 4px;
-    box-shadow: var(--shadow);
+    box-shadow: var(--ambient-shadow);
     overflow: hidden;
+    transition: box-shadow var(--motion), border-color var(--motion);
   }
 
   .board-header {
@@ -328,6 +376,7 @@
     font-family: var(--font-serif);
     font-size: 26px;
     line-height: 1.2;
+    letter-spacing: -0.025em;
     color: var(--coffee);
   }
   .module-lead {
@@ -340,7 +389,7 @@
   .status-seal {
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     padding: 6px 11px;
     border-radius: 2px;
@@ -363,7 +412,7 @@
 
   /* Interactive Stage */
   .stage-box {
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     background: var(--paper);
     border-radius: 4px;
     padding: 16px;
@@ -382,7 +431,7 @@
     font-family: var(--font-mono);
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--coffee);
     font-weight: 700;
   }
@@ -403,7 +452,7 @@
     font-family: var(--font-mono);
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
     margin-right: 4px;
   }
 
@@ -416,6 +465,7 @@
 
   .btn-ctrl {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 11.5px;
     padding: 6px 11px;
     border-radius: 3px;
@@ -423,7 +473,7 @@
     background: var(--card);
     color: var(--ink);
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    transition: background var(--motion), border-color var(--motion), color var(--motion), transform var(--motion);
   }
   .btn-ctrl:hover {
     border-color: var(--coffee);
@@ -450,6 +500,7 @@
     align-items: center;
     gap: 8px;
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 11.5px;
     color: var(--coffee);
     background: var(--card);
@@ -470,12 +521,53 @@
     border: 1px solid var(--rule);
     border-radius: 3px;
     padding: 10px;
+    box-shadow: var(--ambient-shadow);
   }
   .svg-frame svg {
     display: block;
     width: 100%;
     height: auto;
     min-width: 620px;
+  }
+
+  /* Architectural 3D Plate Blending (Light Cream Multiply + Dark Mode Reset) */
+  .plate-card {
+    border: 1px solid var(--rule);
+    background: var(--card);
+    padding: 14px;
+    margin-top: 14px;
+    border-radius: 3px;
+    box-shadow: var(--ambient-shadow);
+  }
+  .plate-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 8px;
+  }
+  .plate-img,
+  img[src*="bespoke_"] {
+    max-height: 240px;
+    width: 100%;
+    object-fit: contain;
+    background: transparent !important;
+    display: block;
+    border-radius: 2px;
+    mix-blend-mode: multiply;
+    filter: contrast(1.03);
+    -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
+  }
+  [data-theme="dark"] .plate-img,
+  [data-theme="dark"] img[src*="bespoke_"] {
+    mix-blend-mode: normal;
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: #221c18 !important;
   }
 
   .metrics-strip {
@@ -498,11 +590,12 @@
     font-family: var(--font-mono);
     font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.1em;
     color: var(--muted);
   }
   .metric-v {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 17px;
     font-weight: 700;
     color: var(--coffee);
@@ -513,6 +606,7 @@
   }
   .metric-note {
     font-size: 12px;
+    font-variant-numeric: tabular-nums;
     color: var(--muted);
     margin-top: 2px;
   }
@@ -528,7 +622,7 @@
   }
   .map-col {
     background: var(--card);
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     border-radius: 4px;
     padding: 12px;
     display: flex;
@@ -543,7 +637,7 @@
     font-family: var(--font-mono);
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--coffee);
     font-weight: 700;
     padding-bottom: 6px;
@@ -561,7 +655,7 @@
     padding: 8px 10px;
     cursor: pointer;
     color: var(--ink);
-    transition: border-color 0.15s, background 0.15s;
+    transition: border-color var(--motion), background var(--motion);
   }
   .player-chip:hover {
     border-color: var(--coffee);
@@ -582,9 +676,10 @@
   }
   .player-tag {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 10px;
     padding: 1px 5px;
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     border-radius: 2px;
     color: var(--muted);
   }
@@ -596,7 +691,7 @@
   .inspector-drawer {
     margin-top: 12px;
     background: var(--card);
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     border-left: 4px solid var(--rust);
     padding: 12px 14px;
     border-radius: 3px;
@@ -620,6 +715,7 @@
   .section-title {
     font-family: var(--font-serif);
     font-size: 19px;
+    letter-spacing: -0.025em;
     margin: 0;
     color: var(--coffee);
   }
@@ -629,14 +725,15 @@
     gap: 8px;
   }
   .why-item {
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     border-radius: 4px;
     background: var(--paper);
     overflow: hidden;
+    transition: border-color var(--motion), background var(--motion);
   }
   .why-item.open {
     background: var(--card);
-    border-color: var(--coffee);
+    border-color: var(--rule-strong);
   }
   .why-trigger {
     width: 100%;
@@ -650,6 +747,7 @@
     justify-content: space-between;
     gap: 12px;
     color: var(--ink);
+    transition: background var(--motion);
   }
   .why-left {
     display: flex;
@@ -658,10 +756,11 @@
   }
   .why-num {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 11px;
     font-weight: 700;
     color: var(--rust);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
     flex-shrink: 0;
   }
   .why-q {
@@ -703,7 +802,7 @@
     font-family: var(--font-mono);
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--rust);
     margin-bottom: 6px;
   }
@@ -723,7 +822,7 @@
     text-align: left;
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     background: var(--card);
     color: var(--ink);
     border-radius: 3px;
@@ -732,7 +831,7 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    transition: border-color 0.15s, background 0.15s;
+    transition: border-color var(--motion), background var(--motion);
   }
   .quiz-opt:hover {
     border-color: var(--coffee);
@@ -789,11 +888,11 @@
   /* Start Here Collapsible Primer */
   .start-here-details {
     background: var(--card);
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     border-left: 4px solid var(--rust);
     border-radius: 4px;
     margin-bottom: 16px;
-    box-shadow: var(--shadow);
+    box-shadow: var(--ambient-shadow);
   }
   .start-here-summary {
     list-style: none;
@@ -823,7 +922,7 @@
     font-size: 10.5px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--rust);
     background: var(--rust-soft);
     border: 1px solid var(--rust-border);
@@ -867,6 +966,7 @@
   }
   .start-here-idx {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 11px;
     font-weight: 700;
     color: var(--rust);
@@ -897,6 +997,22 @@
   }
   @keyframes dashMove {
     to { stroke-dashoffset: -22; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+    .pulse-dash {
+      animation: none;
+    }
+  }
+
+  @media print {
+    body::before {
+      display: none !important;
+    }
   }
 </style>
 </head>
@@ -1897,9 +2013,9 @@
           <div class="metric-note">${intensity < 295 ? "Wires carry bytes slower than circuits multiply" : "All math circuits running at physical speed limit"}</div>
         </div>
       </div>
-      <div style="border:1px solid var(--border, var(--rule-strong)); background:var(--card); padding:14px; margin-top:14px; border-radius:3px;">
-        <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust); margin-bottom:8px;">Physical Scale Model · Stacked Side Memory vs. Math Tiles</div>
-        <img src="../assets/bespoke_chip_memory_wall.jpg" alt="Physical scale model of a standard AI chip showing stacked side memory, copper wires, and 1 of 100 math tiles active" style="max-height:240px; width:100%; object-fit:contain; background:#f3ede2; display:block; border-radius:2px;" />
+      <div class="plate-card">
+        <div class="plate-kicker">Physical Scale Model · Stacked Side Memory vs. Math Tiles</div>
+        <img class="plate-img" src="../assets/bespoke_chip_memory_wall.jpg" alt="Physical scale model of a standard AI chip showing stacked side memory, copper wires, and 1 of 100 math tiles active" />
         <div style="font-size:12.5px; color:var(--muted); margin-top:8px;">When answering 1 user at a time, copper memory wires feed only 1 of 100 math tiles while the other 99 wait for saved numbers to arrive.</div>
       </div>
     `;
@@ -2037,9 +2153,9 @@
           <div class="metric-note">Wait per word: ${p.tpot} · ${t(p.costDelta)}</div>
         </div>
       </div>
-      <div style="border:1px solid var(--border, var(--rule-strong)); background:var(--card); padding:14px; margin-top:14px; border-radius:3px;">
-        <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust); margin-bottom:8px;">Physical Scale Model · 2 Large-Memory Chips + 24 Fast-Memory Cards</div>
-        <img src="../assets/bespoke_mixed_chip_rack.jpg" alt="Physical scale model of a mixed-chip rack pairing 2 large-memory chips with 24 fast-memory cards" style="max-height:240px; width:100%; object-fit:contain; background:#f3ede2; display:block; border-radius:2px;" />
+      <div class="plate-card">
+        <div class="plate-kicker">Physical Scale Model · 2 Large-Memory Chips + 24 Fast-Memory Cards</div>
+        <img class="plate-img" src="../assets/bespoke_mixed_chip_rack.jpg" alt="Physical scale model of a mixed-chip rack pairing 2 large-memory chips with 24 fast-memory cards" />
         <div style="font-size:12.5px; color:var(--muted); margin-top:8px;">2 large-memory chips hold earlier chat notes while 24 fast on-chip memory cards multiply the AI's saved numbers, doubling speed and cutting cost by 42%.</div>
       </div>
     `;

@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.master_verification_report.v1",
-  "generated_unix_ts": 1797827525,
+  "generated_unix_ts": 1797835695,
   "all_invariants_passed": true,
   "invariants": {
     "release_bundle_verified_7_checks": true,
@@ -12,20 +12,20 @@
     "meta_hub_federation_shadow_only": true
   },
   "sub_receipts_sha256": {
-    "master_bundle": "e7f4e5e5616a5c54f26639ffa160133cfb2739422a164f744ad8b9755af71399",
-    "canary_clean": "3864abcea05600cabb8daa8b6fea6581f6ca499e5290b49bf68b1c007b1f642f",
-    "deploy_pack": "0b380a81996a096df0aec8e2541d243570c0ee025371ff7619e2e46a9693f30b",
-    "load_benchmark": "dc6d3cf399488a713bdc7d43d499efdc00e1a04589e68fe2bd17a24f83254de3",
-    "federation_contract": "5bcc1f5ed54ca2faebb642d9130c96138ecf32a9329d5e0a4106b55051563dbb"
+    "master_bundle": "37425890071a9c5a90fa1066c7cc80cb21913e09a29ec3b705a74a67202af049",
+    "canary_clean": "cf1f6c87a9efc31dfae028a6d7c93a658347eefc63e1127254a0f94f581bc7dc",
+    "deploy_pack": "9865e811700ae4e2f078c90c3401f9322784393c27c4c56071e78ec21ffc037a",
+    "load_benchmark": "b789e270e336ffbc1913b5ed43c053a7d6b67da835895ff3c34467619a2d5e35",
+    "federation_contract": "d01926718358a3d8d21d74ea7bb7f8d8e10852cef9b603b3ebc4099fa6dfae17"
   },
   "measured_http_gateway": {
     "success_200_count": 16,
     "success_rate_pct": 100.0,
-    "total_elapsed_s": 0.196,
-    "throughput_req_s": 81.66,
-    "p50_latency_ms": 57.52,
-    "p95_latency_ms": 90.79,
-    "p99_latency_ms": 91.23,
+    "total_elapsed_s": 0.161,
+    "throughput_req_s": 99.14,
+    "p50_latency_ms": 29.12,
+    "p95_latency_ms": 72.03,
+    "p99_latency_ms": 85.5,
     "auto_bandit_routed": 8,
     "sse_streams_verified": 4,
     "air_gapped_sent": 6,
@@ -36,5 +36,5 @@
     "gateway_http_measured_locally": true,
     "measured_on_silicon": false
   },
-  "master_report_sha256": "1907bd71250bb3fe39801923a76d95d2049c0c3f913787f700ccef88dad05bd7"
+  "master_report_sha256": "419afe7339ab5152f09a6be3008fc5c1cbc0459896dbb351e14661a8ff5c8dd5"
 }

@@ -95,7 +95,7 @@ ICON_COMPASS = (
 def _svg_mixed_chip_cutaway() -> str:
     """SVG #1: 2.5D mixed-chip architecture cutaway (Slide 2)."""
     return """<svg class="diagram-svg" viewBox="0 0 880 186" role="img" aria-label="2.5D diagram showing 2 big-memory chips connected to 24 fast on-chip memory cards">
-  <rect x="1" y="1" width="878" height="184" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.22"/>
+  <rect x="1" y="1" width="878" height="184" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.11"/>
   <text x="20" y="24" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#9a4a22" letter-spacing="1">PHYSICAL SPLIT · TWO SPECIALIZED CHIP GROUPS WORKING TOGETHER</text>
 
   <!-- Left 2.5D Platform: 2 Big-Memory Chips -->
@@ -171,7 +171,7 @@ def _svg_mixed_chip_cutaway() -> str:
 def _svg_growth_curve() -> str:
     """SVG #2: $1B yearly sales growth curve (Slide 3)."""
     return """<svg class="diagram-svg" viewBox="0 0 440 245" role="img" aria-label="Line chart comparing years to reach 1 billion dollars in yearly sales: AI software companies in 3.5 years versus Databricks in 7.5 years">
-  <rect x="1" y="1" width="438" height="243" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.22"/>
+  <rect x="1" y="1" width="438" height="243" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.11"/>
   <text x="18" y="24" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">TIME TO $1B YEARLY SALES (PUBLIC ESTIMATES)</text>
 
   <!-- Gridlines -->
@@ -244,7 +244,7 @@ def _svg_economics_bar_chart(
     w_dscr_mixed = int(round(220 * (afd_dscr / max_dscr)))
 
     return f"""<svg class="diagram-svg" viewBox="0 0 880 172" role="img" aria-label="Horizontal bar chart comparing 8 big-memory chips versus 2 big-memory plus 24 fast-memory chips on running cost, rack power, and loan safety cushion">
-  <rect x="1" y="1" width="878" height="170" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.22"/>
+  <rect x="1" y="1" width="878" height="170" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.11"/>
 
   <!-- Legend -->
   <text x="20" y="23" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">SIDE-BY-SIDE COMPARISON (SIMULATION-GROUNDED ESTIMATES)</text>
@@ -291,7 +291,7 @@ def _svg_economics_bar_chart(
 def _svg_chip_acquisition_map() -> str:
     """SVG #4: 2026 chip acquisition & neutral control map (Slide 8)."""
     return """<svg class="diagram-svg" viewBox="0 0 880 184" role="img" aria-label="2026 chip landscape map showing our neutral control software sitting above four independent chip groups">
-  <rect x="1" y="1" width="878" height="182" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.22"/>
+  <rect x="1" y="1" width="878" height="182" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.11"/>
   <text x="20" y="23" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">2026 CHIP LANDSCAPE · WHY A NEUTRAL CONTROL LAYER WINS</text>
 
   <!-- Top Neutral Control Plane Bar -->
@@ -333,7 +333,7 @@ def _svg_chip_acquisition_map() -> str:
 def _svg_milestone_timeline() -> str:
     """SVG #5: 12-month execution milestone timeline (Slide 9)."""
     return """<svg class="diagram-svg" viewBox="0 0 880 156" role="img" aria-label="12-month execution timeline from live software pilots to multi-site enterprise scale">
-  <rect x="1" y="1" width="878" height="154" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.22"/>
+  <rect x="1" y="1" width="878" height="154" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.11"/>
   <text x="20" y="23" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">12-MONTH EXECUTION ROADMAP · FROM SIMULATION TO LIVE SILICON &amp; PAID FLEETS</text>
 
   <!-- Main Timeline Track -->
@@ -437,74 +437,79 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     --ink: #2b2622;
     --muted: #5a5047;
     --espresso: #3a2e26;
+    --stage-bg: #1c1714;
+    --dock-btn: #2b241f;
     --accent: #9a4a22;
-    --border: rgba(43, 38, 34, 0.24);
+    --border: rgba(43, 38, 34, 0.11);
   }}
   * {{ box-sizing: border-box; }}
-  body {{
+  html, body {{
     margin: 0;
-    background: var(--paper);
+    min-height: 100%;
+    background: var(--stage-bg);
     color: var(--ink);
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 15.5px;
     line-height: 1.52;
+    -webkit-font-smoothing: antialiased;
   }}
-  .deck-bar {{
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 48px;
-    z-index: 20;
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
+  body {{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }}
+  .stage {{
+    flex: 1;
+    padding: 24px 28px 80px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 12px;
-  }}
-  .deck-bar button {{
-    min-height: 32px;
-    padding: 0 12px;
-    background: var(--paper);
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 12px;
-    cursor: pointer;
-  }}
-  .deck-bar button:hover {{ background: var(--sand); }}
-  .stage {{
-    padding: 70px 24px 36px;
-    display: flex;
     justify-content: center;
+    background: var(--stage-bg);
   }}
   .slide {{
     display: none;
-    width: 100%;
-    max-width: 1040px;
-    min-height: 620px;
+    width: min(100%, 1080px);
+    min-height: 608px;
+    aspect-ratio: 16 / 9;
     background: var(--card);
-    border: 1px solid rgba(43, 38, 34, 0.42);
-    padding: 38px 46px 30px;
+    border: 1px solid rgba(243, 237, 226, 0.12);
+    border-radius: 4px;
+    padding: 36px 44px 26px;
     position: relative;
+    isolation: isolate;
+    box-shadow: 0 22px 54px -26px rgba(28, 22, 18, 0.35), 0 0 0 1px rgba(43, 38, 34, 0.11);
+  }}
+  .slide::before {{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.022;
+    pointer-events: none;
+    z-index: 5;
   }}
   .slide.active {{
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    animation: slideReveal 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }}
+  @keyframes slideReveal {{
+    from {{ opacity: 0; transform: translateY(6px); }}
+    to {{ opacity: 1; transform: translateY(0); }}
   }}
   .kicker {{
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
+    font-size: 11px;
+    letter-spacing: 0.1em;
     color: var(--accent);
     text-transform: uppercase;
     font-weight: 700;
     margin-bottom: 8px;
   }}
-  h1 {{ font-size: 38px; line-height: 1.14; margin: 0 0 16px; color: var(--ink); }}
-  h2 {{ font-size: 28px; line-height: 1.18; margin: 0 0 14px; color: var(--ink); }}
+  h1 {{ font-size: 38px; line-height: 1.14; letter-spacing: -0.025em; margin: 0 0 16px; color: var(--ink); }}
+  h2 {{ font-size: 28px; line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 14px; color: var(--ink); }}
   h3 {{ font-size: 16.5px; line-height: 1.25; margin: 0 0 8px; color: var(--espresso); }}
   h1 em, h2 em {{ font-style: italic; font-weight: 400; color: var(--accent); }}
   .lead {{ font-size: 17.5px; max-width: 64ch; margin: 0 0 22px; color: var(--espresso); }}
@@ -512,12 +517,13 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
   .grid-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }}
   .grid-4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }}
   .hero-split {{ display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center; margin-bottom: 14px; }}
-  .hero-split h1 {{ font-size: 34px; line-height: 1.14; margin: 0 0 12px; }}
+  .hero-split h1 {{ font-size: 34px; line-height: 1.14; letter-spacing: -0.025em; margin: 0 0 12px; }}
   .hero-split .lead {{ font-size: 15.5px; line-height: 1.48; margin: 0; max-width: 54ch; }}
   .ground-zero-key {{
     margin-top: 12px;
     padding: 7px 12px;
     background: var(--sand);
+    border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     font-family: Consolas, 'Courier New', monospace;
     font-size: 10.5px;
@@ -525,9 +531,9 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     color: var(--espresso);
   }}
   .plate-frame {{
-    background: var(--paper);
-    border: 1px solid var(--border);
-    padding: 8px;
+    background: transparent;
+    border: none;
+    padding: 2px;
     text-align: center;
   }}
   .plate-frame img {{
@@ -535,20 +541,33 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     width: 100%;
     height: auto;
     object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: contrast(1.03);
+    -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
   }}
   .plate-cap {{
     margin-top: 6px;
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 10.5px;
+    font-size: 10px;
     color: var(--muted);
-    letter-spacing: 0.03em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }}
   .box {{
     background: var(--paper);
     border: 1px solid var(--border);
+    border-radius: 2px;
     padding: 16px 18px;
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }}
-  .box.focal {{ border-top: 3px solid var(--accent); }}
+  .box:hover {{
+    border-color: rgba(154, 74, 34, 0.52);
+  }}
+  .box.focal {{
+    border-top: 3px solid var(--accent);
+    box-shadow: 0 16px 36px -24px rgba(43, 38, 34, 0.18);
+  }}
   .box-head {{
     display: flex;
     align-items: center;
@@ -556,19 +575,45 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     margin-bottom: 8px;
   }}
   .ico {{ flex: 0 0 20px; display: block; }}
-  .big-num {{ font-size: 27px; font-weight: 700; color: var(--ink); margin-bottom: 4px; line-height: 1.15; }}
-  .mono {{ font-family: Consolas, 'Courier New', monospace; font-size: 12px; }}
+  .big-num {{
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }}
+  .mono {{
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }}
+  .box-head .mono {{
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }}
   .muted {{ color: var(--muted); font-size: 13.5px; margin: 0; }}
-  .diagram-wrap {{ margin-top: 16px; }}
+  .diagram-wrap {{
+    margin-top: 16px;
+    box-shadow: 0 16px 36px -24px rgba(43, 38, 34, 0.18);
+    border-radius: 4px;
+  }}
   .diagram-svg {{ width: 100%; height: auto; display: block; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }}
-  th, td {{ padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }}
+  th, td {{
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }}
   th {{
     background: var(--sand);
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
     color: var(--espresso);
   }}
   .pill {{
@@ -579,40 +624,46 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     color: var(--ink);
     font-weight: 700;
     font-size: 11px;
+    font-variant-numeric: tabular-nums;
   }}
   .boundary-note {{
     margin-top: 12px;
     padding: 10px 14px;
     background: var(--paper);
+    border: 1px solid var(--border);
     border-left: 3px solid var(--muted);
     font-size: 12.5px;
     color: var(--muted);
   }}
   .plain-line {{
     margin-top: 10px;
-    padding: 5px 10px;
-    background: #f6f0e4;
+    padding: 6px 11px;
+    background: var(--sand);
+    border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     font-size: 11px;
-    line-height: 1.32;
+    line-height: 1.34;
     color: var(--espresso);
   }}
   .plain-line strong {{
     font-family: Consolas, 'Courier New', monospace;
     font-size: 10px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
   }}
   .slide-foot {{
     margin-top: 12px;
     padding-top: 8px;
-    border-top: 3px double var(--border);
+    border-top: 3px double rgba(43, 38, 34, 0.18);
     display: flex;
     justify-content: space-between;
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }}
   ul {{ margin: 6px 0 0; padding-left: 18px; }}
   li {{ margin-bottom: 7px; font-size: 14px; }}
@@ -622,31 +673,122 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     background: var(--sand);
     padding: 1px 4px;
   }}
+
+  /* Bottom Dark-Espresso Presenter Dock */
+  .presenter-dock {{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: #1c1714;
+    border-top: 1px solid #342b25;
+    padding: 9px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    color: var(--paper);
+  }}
+  .dock-nav {{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }}
+  .dock-btn {{
+    background: #2b241f;
+    color: var(--paper);
+    border: 1px solid #493d35;
+    padding: 5px 12px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }}
+  .dock-btn:hover {{
+    background: #3a2e26;
+    border-color: var(--accent);
+  }}
+  .dock-btn:disabled {{
+    opacity: 0.45;
+    cursor: default;
+  }}
+  .dock-pills {{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+  }}
+  .dock-pill {{
+    width: 28px;
+    height: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    background: #2b241f;
+    color: #c7b8a1;
+    border: 1px solid #3c322b;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }}
+  .dock-pill:hover {{
+    border-color: var(--accent);
+    color: var(--paper);
+  }}
+  .dock-pill.active {{
+    background: #9a4a22;
+    border-color: #9a4a22;
+    color: var(--card);
+    font-weight: 700;
+  }}
+  .dock-meta {{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #c7b8a1;
+    font-variant-numeric: tabular-nums;
+  }}
+  .dock-brand {{
+    color: #e6dac8;
+    font-weight: 700;
+  }}
+  @media (prefers-reduced-motion: reduce) {{
+    *, *::before, *::after {{
+      animation: none !important;
+      transition: none !important;
+    }}
+  }}
   @media print {{
-    .deck-bar {{ display: none !important; }}
-    body {{ background: #ffffff; }}
-    .stage {{ padding: 0; display: block; }}
+    .presenter-dock {{ display: none !important; }}
+    html, body {{ background: #ffffff; }}
+    .stage {{ padding: 0; display: block; background: #ffffff; }}
     .slide {{
       display: flex !important;
       page-break-after: always;
       border: none;
+      box-shadow: none;
       min-height: 92vh;
       max-width: 100%;
+      width: 100%;
+      aspect-ratio: auto;
+      animation: none !important;
     }}
+    .slide::before {{ display: none !important; }}
   }}
 </style>
 </head>
 <body>
-  <header class="deck-bar">
-    <div><strong>NORTH STAR CONTROL</strong> · EASTLINK CAPITAL PITCH DECK</div>
-    <div id="slideCounter">SLIDE 1 OF 10</div>
-    <div style="display:flex; gap:8px;">
-      <button id="prevBtn" type="button">← Prev</button>
-      <button id="nextBtn" type="button">Next →</button>
-      <button onclick="window.print()" type="button">Print / PDF</button>
-    </div>
-  </header>
-
   <main class="stage">
     <!-- SLIDE 1 -->
     <section class="slide active">
@@ -967,22 +1109,76 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     </section>
   </main>
 
+  <nav class="presenter-dock" aria-label="Pitch Deck Slide Navigation">
+    <div class="dock-nav">
+      <button class="dock-btn" id="prevBtn" type="button" title="Previous Slide (Left Arrow)">← PREV</button>
+      <button class="dock-btn" id="nextBtn" type="button" title="Next Slide (Right Arrow / Space)">NEXT →</button>
+      <button class="dock-btn" id="pdfBtn" type="button" title="Print or Export 10-Page PDF">PDF</button>
+    </div>
+    <div class="dock-pills" id="dockPills" aria-label="Jump to slide"></div>
+    <div class="dock-meta">
+      <span class="dock-brand">EASTLINK CAPITAL</span>
+      <span id="slideCounter">01 / 10</span>
+    </div>
+  </nav>
+
   <script>
     (function () {{
       const slides = Array.from(document.querySelectorAll('.slide'));
       const counter = document.getElementById('slideCounter');
+      const pillsHost = document.getElementById('dockPills');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pdfBtn = document.getElementById('pdfBtn');
       let idx = 0;
+
+      function pad(n) {{
+        return String(n).padStart(2, '0');
+      }}
+
+      slides.forEach((_, i) => {{
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dock-pill' + (i === 0 ? ' active' : '');
+        btn.textContent = pad(i + 1);
+        btn.title = `Slide ${{pad(i + 1)}}`;
+        btn.addEventListener('click', () => show(i));
+        pillsHost.appendChild(btn);
+      }});
+
+      const pills = Array.from(pillsHost.querySelectorAll('.dock-pill'));
+
       function show(n) {{
         idx = Math.max(0, Math.min(slides.length - 1, n));
         slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-        counter.textContent = `SLIDE ${{idx + 1}} OF ${{slides.length}}`;
+        pills.forEach((p, i) => p.classList.toggle('active', i === idx));
+        counter.textContent = `${{pad(idx + 1)}} / ${{pad(slides.length)}}`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === slides.length - 1;
       }}
-      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
-      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+
+      prevBtn.addEventListener('click', () => show(idx - 1));
+      nextBtn.addEventListener('click', () => show(idx + 1));
+      pdfBtn.addEventListener('click', () => window.print());
+
       document.addEventListener('keydown', (e) => {{
-        if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
-        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {{
+          e.preventDefault();
+          show(idx + 1);
+        }} else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {{
+          e.preventDefault();
+          show(idx - 1);
+        }} else if (e.key === 'Home') {{
+          e.preventDefault();
+          show(0);
+        }} else if (e.key === 'End') {{
+          e.preventDefault();
+          show(slides.length - 1);
+        }}
       }});
+
+      show(0);
     }})();
   </script>
 </body>

@@ -78,7 +78,7 @@ def _svg_executive_summary(
     w_dscr_mixed = int(round(160 * (afd_dscr / 4.5)))
 
     return f"""<svg class="summary-svg" viewBox="0 0 880 154" role="img" aria-label="Visual summary showing how splitting AI work across 2 big-memory chips and 24 fast-memory cards lowers cost, power, and loan risk">
-  <rect x="1" y="1" width="878" height="152" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.22"/>
+  <rect x="1" y="1" width="878" height="152" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.11"/>
 
   <!-- Left panel: How the split works -->
   <text x="18" y="22" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#9a4a22">HOW THE MIXED-CHIP SPLIT WORKS</text>
@@ -179,7 +179,7 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
     --muted: #5a5047;
     --espresso: #3a2e26;
     --accent: #9a4a22;
-    --border: rgba(43, 38, 34, 0.28);
+    --border: rgba(43, 38, 34, 0.11);
   }}
   * {{ box-sizing: border-box; }}
   body {{
@@ -190,31 +190,51 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 14px;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }}
   .page {{
     max-width: 980px;
     margin: 0 auto;
     background: var(--card);
-    border: 1px solid rgba(43, 38, 34, 0.44);
+    border: 1px solid var(--border);
+    border-radius: 3px;
     padding: 30px 36px;
+    position: relative;
+    isolation: isolate;
+    box-shadow: 0 22px 54px -26px rgba(28, 22, 18, 0.35);
+    animation: pageReveal 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }}
+  .page::before {{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.022;
+    pointer-events: none;
+    z-index: 5;
+  }}
+  @keyframes pageReveal {{
+    from {{ opacity: 0; transform: translateY(6px); }}
+    to {{ opacity: 1; transform: translateY(0); }}
   }}
   .kicker {{
     font-family: Consolas, 'Courier New', monospace;
     font-size: 11px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     color: var(--accent);
     text-transform: uppercase;
     font-weight: 700;
   }}
-  h1 {{ margin: 6px 0 10px; font-size: 28px; line-height: 1.16; color: var(--ink); }}
+  h1 {{ margin: 6px 0 10px; font-size: 28px; line-height: 1.16; letter-spacing: -0.025em; color: var(--ink); }}
   h1 em {{ font-style: italic; font-weight: 400; color: var(--accent); }}
-  h2 {{ font-size: 16px; margin: 14px 0 8px; color: var(--espresso); }}
+  h2 {{ font-size: 16px; letter-spacing: -0.015em; margin: 14px 0 8px; color: var(--espresso); }}
   .lead {{ margin: 0 0 14px; color: var(--espresso); }}
   .plain-summary {{
     margin: 0 0 12px;
     padding: 9px 13px;
-    background: #f6f0e4;
-    border: 1px solid rgba(43, 38, 34, 0.22);
+    background: var(--sand);
+    border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     font-size: 12.5px;
     line-height: 1.42;
@@ -222,30 +242,76 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
   }}
   .plain-summary-title {{
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 4px;
   }}
   .plain-summary div {{ margin-bottom: 2px; }}
   .plain-summary div:last-child {{ margin-bottom: 0; }}
-  .double-rule {{ border: none; border-top: 3px double rgba(43, 38, 34, 0.42); margin: 16px 0; }}
+  .double-rule {{ border: none; border-top: 3px double rgba(43, 38, 34, 0.18); margin: 16px 0; }}
   .kpi-grid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }}
-  .kpi {{ background: var(--paper); border: 1px solid var(--border); padding: 11px 13px; }}
-  .kpi.focal {{ border-top: 3px solid var(--accent); }}
+  .kpi {{
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 11px 13px;
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }}
+  .kpi:hover {{
+    border-color: rgba(154, 74, 34, 0.52);
+  }}
+  .kpi.focal {{
+    border-top: 3px solid var(--accent);
+    box-shadow: 0 16px 36px -24px rgba(43, 38, 34, 0.18);
+  }}
   .kpi-head {{ display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }}
   .ico {{ flex: 0 0 18px; width: 18px; height: 18px; display: block; }}
-  .kpi-tag {{ font-family: Consolas, 'Courier New', monospace; font-size: 10px; color: var(--accent); text-transform: uppercase; font-weight: 700; }}
-  .kpi-val {{ font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }}
+  .kpi-tag {{
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 700;
+  }}
+  .kpi-val {{
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+    font-variant-numeric: tabular-nums;
+  }}
   .kpi-lbl {{ font-size: 12px; color: var(--muted); line-height: 1.38; }}
-  .summary-wrap {{ margin: 14px 0; }}
+  .summary-wrap {{
+    margin: 14px 0;
+    box-shadow: 0 16px 36px -24px rgba(43, 38, 34, 0.18);
+    border-radius: 4px;
+  }}
   .summary-svg {{ width: 100%; height: auto; display: block; }}
   table {{ width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 12.5px; }}
-  th, td {{ padding: 7px 9px; border-bottom: 1px solid rgba(43, 38, 34, 0.22); text-align: left; vertical-align: middle; }}
-  th {{ background: var(--sand); font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; text-transform: uppercase; color: var(--espresso); }}
-  .mono {{ font-family: Consolas, 'Courier New', monospace; font-size: 11.5px; }}
+  th, td {{
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }}
+  th {{
+    background: var(--sand);
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--espresso);
+  }}
+  .mono {{
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }}
   .pill {{
     display: inline-block;
     padding: 1px 7px;
@@ -254,6 +320,7 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
     color: var(--ink);
     font-weight: 700;
     font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
   }}
   .receipt {{
     background: var(--sand);
@@ -266,6 +333,7 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
     margin-top: 12px;
     padding: 10px 14px;
     background: var(--paper);
+    border: 1px solid var(--border);
     border-left: 3px solid var(--muted);
     font-size: 12.5px;
     color: var(--muted);
@@ -276,9 +344,16 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
     background: var(--sand);
     padding: 1px 4px;
   }}
+  @media (prefers-reduced-motion: reduce) {{
+    *, *::before, *::after {{
+      animation: none !important;
+      transition: none !important;
+    }}
+  }}
   @media print {{
     body {{ background: #ffffff; padding: 0; }}
-    .page {{ border: none; padding: 0; max-width: 100%; }}
+    .page {{ border: none; box-shadow: none; padding: 0; max-width: 100%; animation: none !important; }}
+    .page::before {{ display: none !important; }}
   }}
 </style>
 </head>

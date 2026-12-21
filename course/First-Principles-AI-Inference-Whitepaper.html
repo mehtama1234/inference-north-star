@@ -12,7 +12,10 @@
       --cream-paper: #f3ede2;
       --card-paper: #fbf7f0;
       --warm-sand: #ece4d5;
-      --sand-border: #d6c8b4;
+      --sand-border: rgba(43, 38, 34, 0.11);
+      --editorial-hairline: rgba(43, 38, 34, 0.11);
+      --ambient-shadow: 0 16px 38px -24px rgba(43, 38, 34, 0.16);
+      --motion: 220ms cubic-bezier(0.22, 1, 0.36, 1);
       --espresso-ink: #2b2622;
       --muted-roast: #5a5047;
       --dark-coffee: #3a2e26;
@@ -20,7 +23,7 @@
       --rust-soft: #f2e2d6;
       --rust-dark: #743416;
       --ochre-tint: #c5884a;
-      --hairline: #cfc0aa;
+      --hairline: rgba(43, 38, 34, 0.11);
     }
 
     * {
@@ -42,6 +45,18 @@
       font-size: 16.5px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Tactile Cotton-Rag Paper Grain Overlay (2% opacity, light cream only) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='rag'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23rag)'/%3E%3C/svg%3E");
     }
 
     .page-shell {
@@ -67,7 +82,7 @@
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted-roast);
       margin-bottom: 18px;
@@ -75,7 +90,7 @@
 
     .masthead-badge {
       color: var(--rust-accent);
-      border: 1px solid var(--rust-accent);
+      border: 1px solid rgba(154, 74, 34, 0.38);
       padding: 2px 9px;
       border-radius: 2px;
       background: var(--card-paper);
@@ -86,7 +101,7 @@
       font-size: clamp(2.15rem, 4.6vw, 3.15rem);
       font-weight: 700;
       line-height: 1.12;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--dark-coffee);
       margin: 0 0 16px;
     }
@@ -116,15 +131,16 @@
 
     .stat-box {
       background: var(--card-paper);
-      border: 1px solid var(--sand-border);
+      border: 1px solid var(--editorial-hairline);
       padding: 12px 14px;
+      transition: border-color var(--motion), box-shadow var(--motion);
     }
 
     .stat-label {
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted-roast);
       margin-bottom: 4px;
@@ -132,6 +148,7 @@
 
     .stat-value {
       font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 0.94rem;
       font-weight: 600;
       color: var(--dark-coffee);
@@ -163,7 +180,7 @@
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--rust-accent);
       margin: 0 0 12px;
@@ -187,7 +204,7 @@
       color: var(--dark-coffee);
       text-decoration: none;
       border-bottom: 1px dotted var(--sand-border);
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: color var(--motion), border-color var(--motion);
     }
 
     .toc-grid a:hover {
@@ -197,6 +214,7 @@
 
     .toc-num {
       font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--rust-accent);
@@ -216,7 +234,7 @@
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #9a4a22;
       margin: 0 0 4px;
@@ -226,6 +244,7 @@
       font-family: 'Fraunces', Georgia, serif;
       font-size: 1.42rem;
       font-weight: 700;
+      letter-spacing: -0.025em;
       color: var(--dark-coffee);
       margin: 0 0 18px;
       padding-bottom: 12px;
@@ -258,11 +277,12 @@
 
     .start-here-num {
       font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 0.85rem;
       font-weight: 600;
       color: #9a4a22;
       background: var(--rust-soft);
-      border: 1px solid var(--sand-border);
+      border: 1px solid var(--editorial-hairline);
       text-align: center;
       padding: 2px 0;
       margin-top: 2px;
@@ -296,7 +316,7 @@
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--rust-accent);
       margin-bottom: 6px;
@@ -307,6 +327,7 @@
       font-size: clamp(1.6rem, 3.1vw, 2.15rem);
       font-weight: 700;
       line-height: 1.18;
+      letter-spacing: -0.025em;
       color: var(--dark-coffee);
       margin: 0 0 10px;
       display: flex;
@@ -358,7 +379,7 @@
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 0.92rem;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--dark-coffee);
       margin: 28px 0 10px;
@@ -390,6 +411,7 @@
 
     code, .mono {
       font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 0.88em;
       background: var(--warm-sand);
       padding: 1px 5px;
@@ -400,11 +422,12 @@
     /* Formula / Equation Box */
     .equation-box {
       background: var(--card-paper);
-      border: 1px solid var(--sand-border);
+      border: 1px solid var(--editorial-hairline);
       border-left: 3px solid var(--dark-coffee);
       padding: 14px 20px;
       margin: 18px 0 22px;
       font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 0.9rem;
       color: var(--dark-coffee);
       overflow-x: auto;
@@ -422,13 +445,61 @@
       margin-bottom: 6px;
     }
 
-    /* Figures & SVG Containers */
+    /* Figures, Architectural Plates & SVG Containers */
     .figure-block {
       background: var(--card-paper);
-      border: 1px solid var(--sand-border);
+      border: 1px solid var(--editorial-hairline);
       padding: 20px 22px 16px;
       margin: 26px 0 30px;
-      box-shadow: 0 2px 10px rgba(43, 38, 34, 0.04);
+      box-shadow: var(--ambient-shadow);
+    }
+
+    .plates-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rust-accent);
+      margin: 0 0 12px;
+    }
+
+    .plate-figure {
+      margin: 0;
+      background: var(--card-paper);
+      border: 1px solid var(--editorial-hairline);
+      padding: 14px 14px 12px;
+      box-shadow: var(--ambient-shadow);
+    }
+
+    .plate-figure-wide {
+      margin: 24px 0 28px;
+    }
+
+    .plate-img,
+    img[src*="bespoke_"] {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      background: transparent !important;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+      -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
+    }
+
+    .plate-caption {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--editorial-hairline);
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dark-coffee);
     }
 
     .figure-header {
@@ -446,7 +517,7 @@
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--rust-accent);
     }
@@ -485,7 +556,7 @@
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--rust-accent);
       margin: 0 0 14px;
@@ -508,6 +579,7 @@
 
     .why-badge {
       font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--card-paper);
@@ -545,8 +617,9 @@
       width: 100%;
       border-collapse: collapse;
       background: var(--card-paper);
-      border: 1px solid var(--sand-border);
+      border: 1px solid var(--editorial-hairline);
       font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
     }
 
     table.editorial-table thead th {
@@ -555,7 +628,7 @@
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       text-align: left;
       padding: 11px 13px;
@@ -574,6 +647,7 @@
 
     .td-mono {
       font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
       font-size: 0.85rem;
       color: var(--dark-coffee);
       white-space: nowrap;
@@ -602,9 +676,19 @@
       gap: 12px;
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 12px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted-roast);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
 
     @media (max-width: 720px) {
@@ -639,6 +723,9 @@
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
+      body::before {
+        display: none !important;
+      }
       .page-shell {
         max-width: 100%;
         padding: 0;
@@ -660,7 +747,7 @@
         page-break-after: avoid;
         break-after: avoid;
       }
-      .figure-block, .whys-ladder, .equation-box, .callout-rust, .toc-card, .start-here-card, .chapter-plain-intro, .stat-box, table.editorial-table {
+      .figure-block, .plate-figure, .whys-ladder, .equation-box, .callout-rust, .toc-card, .start-here-card, .chapter-plain-intro, .stat-box, table.editorial-table {
         page-break-inside: avoid;
         break-inside: avoid;
         box-shadow: none;
@@ -725,19 +812,19 @@
 
     <!-- BESPOKE ARCHITECTURAL PLATES (PLATES I & II) -->
     <section aria-label="Bespoke Architectural Plates" style="margin: 0 0 36px;">
-      <div style="font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--rust-accent); margin: 0 0 12px;">
+      <div class="plates-kicker">
         Bespoke Architectural Plates &mdash; Physical Scale Models
       </div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;">
-        <figure style="margin: 0; background: #fbf7f0; border: 1px solid #dfd5c4; padding: 12px;">
-          <img src="../assets/bespoke_chip_memory_wall.jpg" alt="Architectural scale model showing stacked side memory, copper wires, and 1 of 100 math tiles active on a standard AI chip" style="width: 100%; height: auto; max-height: 280px; object-fit: contain; display: block; background: #f3ede2;" />
-          <figcaption style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cfc0aa; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: #3a2e26;">
+        <figure class="plate-figure">
+          <img class="plate-img" src="../assets/bespoke_chip_memory_wall.jpg" alt="Architectural scale model showing stacked side memory, copper wires, and 1 of 100 math tiles active on a standard AI chip" style="max-height: 280px;" />
+          <figcaption class="plate-caption">
             PLATE I &middot; THE MEMORY WALL: 1 OF 100 MATH TILES ACTIVE
           </figcaption>
         </figure>
-        <figure style="margin: 0; background: #fbf7f0; border: 1px solid #dfd5c4; padding: 12px;">
-          <img src="../assets/bespoke_mixed_chip_rack.jpg" alt="Architectural scale model of a mixed-chip split combining 2 big-memory chips with 24 fast-memory cards" style="width: 100%; height: auto; max-height: 280px; object-fit: contain; display: block; background: #f3ede2;" />
-          <figcaption style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cfc0aa; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: #3a2e26;">
+        <figure class="plate-figure">
+          <img class="plate-img" src="../assets/bespoke_mixed_chip_rack.jpg" alt="Architectural scale model of a mixed-chip split combining 2 big-memory chips with 24 fast-memory cards" style="max-height: 280px;" />
+          <figcaption class="plate-caption">
             PLATE II &middot; MIXED-CHIP SPLIT: 2 BIG-MEMORY + 24 FAST-MEMORY CARDS
           </figcaption>
         </figure>
@@ -1818,9 +1905,9 @@
       </p>
 
       <!-- BESPOKE ARCHITECTURAL PLATE III -->
-      <figure style="margin: 24px 0 28px; background: #fbf7f0; border: 1px solid #dfd5c4; padding: 12px;">
-        <img src="../assets/bespoke_air_cooled_datacenter.jpg" alt="Architectural scale model of a 16.72-kilowatt air-cooled 4-server mixed-chip cabinet requiring no liquid plumbing" style="width: 100%; height: auto; max-height: 360px; object-fit: contain; display: block; background: #f3ede2;" />
-        <figcaption style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cfc0aa; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; color: #3a2e26;">
+      <figure class="plate-figure plate-figure-wide">
+        <img class="plate-img" src="../assets/bespoke_air_cooled_datacenter.jpg" alt="Architectural scale model of a 16.72-kilowatt air-cooled 4-server mixed-chip cabinet requiring no liquid plumbing" style="max-height: 360px;" />
+        <figcaption class="plate-caption">
           PLATE III &middot; 16.72-KILOWATT AIR-COOLED 4-SERVER MIXED-CHIP CABINET &mdash; NO LIQUID PLUMBING
         </figcaption>
       </figure>
