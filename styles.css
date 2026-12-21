@@ -601,6 +601,74 @@ html, body {
   gap: 16px;
 }
 
+.primer-panel {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  padding: 16px 18px 18px;
+  margin-bottom: 24px;
+  border-radius: 2px;
+}
+
+.primer-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.primer-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.primer-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+
+.four-col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.primer-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 12px 13px;
+  border-radius: 2px;
+}
+
+.primer-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.primer-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
 .card-meta {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1148,6 +1216,15 @@ html, body {
   }
   .kpi-strip,
   .sim-outputs {
+    grid-template-columns: 1fr;
+  }
+  .four-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .four-col {
     grid-template-columns: 1fr;
   }
 }

@@ -511,9 +511,19 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
   .grid-2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }}
   .grid-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }}
   .grid-4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }}
-  .hero-split {{ display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: center; margin-bottom: 18px; }}
+  .hero-split {{ display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center; margin-bottom: 14px; }}
   .hero-split h1 {{ font-size: 34px; line-height: 1.14; margin: 0 0 12px; }}
   .hero-split .lead {{ font-size: 15.5px; line-height: 1.48; margin: 0; max-width: 54ch; }}
+  .ground-zero-key {{
+    margin-top: 12px;
+    padding: 7px 12px;
+    background: var(--sand);
+    border-left: 3px solid var(--accent);
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10.5px;
+    line-height: 1.38;
+    color: var(--espresso);
+  }}
   .plate-frame {{
     background: var(--paper);
     border: 1px solid var(--border);
@@ -634,7 +644,7 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
             </p>
           </div>
           <div class="plate-frame">
-            <img src="../assets/bespoke_five_layer_stack.jpg" alt="2.5D architectural scale model of the five-layer mixed-chip AI control stack" style="max-height:260px; object-fit:contain;" />
+            <img src="../assets/bespoke_five_layer_stack.jpg" alt="2.5D architectural scale model of the five-layer mixed-chip AI control stack" style="max-height:225px; object-fit:contain;" />
             <div class="plate-cap">Five-Layer Mixed-Chip AI Control Stack · Architectural Plate</div>
           </div>
         </div>
@@ -642,7 +652,7 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           <div class="box focal">
             <div class="box-head">{ICON_CHART}<span class="mono" style="color:var(--accent);">RUNNING COST</span></div>
             <div class="big-num">{rep['cogs_reduction_pct']}% lower</div>
-            <p class="muted">Estimated running cost per user compared with an all-NVIDIA 8-chip server (24-step simulation).</p>
+            <p class="muted">Estimated running cost per user compared with an all-NVIDIA 8-chip server (24-hour computer test).</p>
           </div>
           <div class="box">
             <div class="box-head">{ICON_CLOCK}<span class="mono" style="color:var(--accent);">CHIP SETUP SPEED</span></div>
@@ -655,8 +665,9 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
             <p class="muted">Strict on-site lock that blocks private regulated questions from ever leaving company servers.</p>
           </div>
         </div>
+        <div class="ground-zero-key"><strong>Ground-Zero Key:</strong> AI writes replies by multiplying billions of saved numbers per word · NVIDIA makes standard AI chips · Challengers build faster specialized chips · 1 kW = 1,000 watts of electricity/heat</div>
       </div>
-      <div class="slide-foot"><span>NEUTRAL MIXED-CHIP AI CONTROL</span><span>PREPARED FOR EASTLINK CAPITAL · DEC 2026</span></div>
+      <div class="slide-foot" style="margin-top:14px;"><span>NEUTRAL MIXED-CHIP AI CONTROL</span><span>PREPARED FOR EASTLINK CAPITAL · DEC 2026</span></div>
     </section>
 
     <!-- SLIDE 2 -->
@@ -902,7 +913,7 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
             <div class="box-head">{ICON_SHIELD}<h3>Verify Everything Yourself Today</h3></div>
             <ul>
               <li>Run <code>python north_star_cli.py verify-all</code> to re-run all automated checks and 7 master safety rules locally.</li>
-              <li>Digital Fingerprint (SHA-256): <span class="mono">{bundle['master_bundle_sha256'][:18]}…</span></li>
+              <li>Tamper-Proof Digital Seal (SHA-256): <span class="mono">{bundle['master_bundle_sha256'][:18]}…</span></li>
               <li>4 independent specialist sign-offs are tracked transparently before any physical rack rollout.</li>
             </ul>
           </div>

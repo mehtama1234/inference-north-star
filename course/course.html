@@ -766,6 +766,93 @@
     color: var(--muted);
   }
 
+  /* Start Here Collapsible Primer */
+  .start-here-details {
+    background: var(--card);
+    border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--rust);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .start-here-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--coffee);
+    user-select: none;
+  }
+  .start-here-summary::-webkit-details-marker {
+    display: none;
+  }
+  .start-here-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .start-here-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rust);
+    background: var(--rust-soft);
+    border: 1px solid var(--rust-border);
+    padding: 2px 7px;
+    border-radius: 2px;
+  }
+  .start-here-toggle {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .start-here-details[open] .start-here-toggle::before {
+    content: "Hide −";
+  }
+  .start-here-details:not([open]) .start-here-toggle::before {
+    content: "Show +";
+  }
+  .start-here-body {
+    border-top: 1px dashed var(--rule-strong);
+    padding: 14px 16px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 10px 16px;
+  }
+  .start-here-point {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 9px;
+    align-items: start;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 9px 11px;
+  }
+  .start-here-point strong {
+    color: var(--coffee);
+  }
+  .start-here-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--rust);
+    padding-top: 1px;
+  }
+
   /* SVG Helpers */
   .svg-label {
     font-family: var(--font-mono);
@@ -817,6 +904,38 @@
 
 <main class="board-shell">
   <nav class="module-strip" id="moduleStrip" aria-label="Course modules"></nav>
+
+  <details class="start-here-details" open>
+    <summary class="start-here-summary">
+      <span class="start-here-summary-left">
+        <span class="start-here-badge">5-Point Primer</span>
+        <span>Start Here — Zero Tech Background Needed (60-Second Primer)</span>
+      </span>
+      <span class="start-here-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="start-here-body">
+      <div class="start-here-point">
+        <span class="start-here-idx">01</span>
+        <div><strong>Why an AI multiplies numbers to write English:</strong> A computer cannot read letters directly; it converts every word into numbers. An AI program is a saved table of 70 billion to 400 billion fixed numbers. To pick the very next word in its reply, the computer multiplies your message's numbers by all 70+ billion saved numbers and adds them up to score which word fits next.</div>
+      </div>
+      <div class="start-here-point">
+        <span class="start-here-idx">02</span>
+        <div><strong>Bytes, memory, wires, and math circuits:</strong> <strong>1 byte</strong> stores one small number or one letter (<strong>1 gigabyte</strong> = 1 billion bytes). <strong>Memory</strong> is the set of electronic cells that hold saved numbers. <strong>Math circuits</strong> are the electronic circuits that multiply and add numbers. <strong>Copper wires</strong> are tiny metal paths carrying numbers from memory to the math circuits.</div>
+      </div>
+      <div class="start-here-point">
+        <span class="start-here-idx">03</span>
+        <div><strong>Server racks and watts (electricity &amp; heat):</strong> A <strong>server rack</strong> is a tall 7-foot metal cabinet holding stacked computers. <strong>Watts</strong> (and <strong>kilowatts</strong>, 1,000 watts) measure electricity pulled from the wall and turned into heat. A standard air-cooled cabinet handles about <strong>20 kilowatts</strong> (about 10 hair dryers). Heavy single-brand AI cabinets draw <strong>120 kilowatts</strong> (about 60 electric ovens in one cabinet) and require liquid water-cooling tubes.</div>
+      </div>
+      <div class="start-here-point">
+        <span class="start-here-idx">04</span>
+        <div><strong>Who the companies are:</strong> <strong>NVIDIA</strong> makes the most widely used general-purpose AI chips (such as the $40,000 H100). <strong>d-Matrix</strong> and <strong>Etched</strong> are newer chipmakers building specialized chips that keep memory right beside the math circuits or wire AI math directly into silicon. <strong>DeepSeek</strong> is an AI lab that published ways to shrink saved chat notes by 93–96%. <strong>Databricks</strong> is a software company that reached $1 billion in yearly sales in ~7.5 years by letting companies run data tools across competing clouds without lock-in.</div>
+      </div>
+      <div class="start-here-point">
+        <span class="start-here-idx">05</span>
+        <div><strong>How data-center chip loans work:</strong> Buying thousands of $40,000 chips costs tens of millions of dollars upfront, so operators often borrow money through a separate loan company and repay lenders from monthly AI usage fees. Spending less upfront keeps the loan safe even if AI prices fall by half.</div>
+      </div>
+    </div>
+  </details>
 
   <section class="board-card" id="boardCard">
     <div class="board-header">

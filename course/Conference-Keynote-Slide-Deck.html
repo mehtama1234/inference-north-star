@@ -447,26 +447,27 @@
     /* ── Title Slide Special ────────────────────────────────── */
     .title-slide .slide-surface {
       justify-content: space-between;
-      padding: 34px 44px 24px;
+      padding: 26px 40px 18px;
       background: linear-gradient(135deg, var(--surface) 0%, var(--paper) 100%);
     }
 
     .title-hero {
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
       flex: 1;
+      min-height: 0;
     }
 
     .title-hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(32px, 3.6vw, 52px);
+      font-size: clamp(28px, 3.15vw, 45px);
       font-weight: 600;
-      line-height: 1.06;
+      line-height: 1.07;
       letter-spacing: -0.025em;
       color: var(--ink);
-      margin: 12px 0 16px;
+      margin: 8px 0 12px;
     }
 
     .title-hero h1 em {
@@ -476,23 +477,47 @@
     }
 
     .title-deck-sub {
-      font-size: clamp(14px, 1.3vw, 18px);
-      line-height: 1.5;
+      font-size: clamp(13px, 1.15vw, 16px);
+      line-height: 1.44;
       color: var(--roast);
-      max-width: 52ch;
-      margin-bottom: 22px;
+      max-width: 56ch;
+      margin-bottom: 14px;
     }
 
-    .title-meta-row {
+    .ground-zero-bar {
+      background: var(--sand);
+      border: 1px solid var(--stone);
+      border-left: 3px solid var(--rust);
+      padding: 9px 13px;
+      border-radius: 2px;
       display: flex;
-      gap: 22px;
-      padding-top: 14px;
-      border-top: 1px solid var(--stone);
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ground-zero-title {
       font-family: var(--font-label);
-      font-size: 11.5px;
-      letter-spacing: 0.08em;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .ground-zero-items {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ground-zero-item {
+      font-size: clamp(10.5px, 0.92vw, 12.2px);
+      line-height: 1.34;
       color: var(--coffee);
+    }
+
+    .ground-zero-item strong {
+      color: var(--ink);
     }
 
     /* ── 5 Whys Ladder ──────────────────────────────────────── */
@@ -729,19 +754,18 @@
                 <p class="title-deck-sub">
                   A plain-English look at the copper wires inside a $40,000 chip and the 2026 hardware shift—explaining why one standard AI chip cannot stay busy on every step, and how neutral control software cuts the cost to answer each user by 42%.
                 </p>
-                <div class="title-meta-row">
-                  <span>Wire Physics</span>
-                  <span>·</span>
-                  <span>Mixed Chips &amp; Instructions</span>
-                  <span>·</span>
-                  <span>Rack &amp; Loan Math</span>
-                  <span>·</span>
-                  <span>2026 Keynote</span>
+                <div class="ground-zero-bar" aria-label="Ground-Zero Glossary">
+                  <div class="ground-zero-title">Ground-Zero Glossary (30 Seconds)</div>
+                  <div class="ground-zero-items">
+                    <div class="ground-zero-item"><strong>How AI writes:</strong> Converts words to numbers, multiplies them by 70B+ saved numbers per word.</div>
+                    <div class="ground-zero-item"><strong>1 byte / 1 gigabyte:</strong> 1 small number / 1 billion numbers carried over copper wires to math circuits.</div>
+                    <div class="ground-zero-item"><strong>Key names:</strong> NVIDIA (main AI chipmaker), d-Matrix &amp; Etched (specialized chip challengers), Databricks ($1B neutral software precedent).</div>
+                  </div>
                 </div>
               </div>
 
-              <div class="svg-frame" style="background: var(--paper); border: 1px solid var(--stone); padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
-                <img src="../assets/bespoke_five_layer_stack.jpg" alt="Exploded 5-layer architectural model of neutral mixed-chip control software" style="width:100%;height:100%;max-height:360px;object-fit:contain;display:block;border-radius:2px;" />
+              <div class="svg-frame" style="background: var(--paper); border: 1px solid var(--stone); padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;">
+                <img src="../assets/bespoke_five_layer_stack.jpg" alt="Exploded 5-layer architectural model of neutral mixed-chip control software" style="width:100%;height:100%;max-height:335px;object-fit:contain;display:block;border-radius:2px;" />
                 <div style="font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--roast); text-align: center; text-transform: uppercase;">5-LAYER NEUTRAL CONTROL · WIRE PHYSICS → MIXED CHIPS → LOWER COST</div>
               </div>
             </div>
@@ -765,7 +789,7 @@
             </div>
             <h1 class="slide-title">AI revenue is scaling 2× faster than Databricks — <em>and the cost to answer each user is now the real limit</em></h1>
             <p class="subtitle">
-              Building an AI is a one-time upfront expense. <strong>Running an AI to answer users</strong>—billions of live questions every single day—is the ongoing bill that decides whether an AI company makes money.
+              Building an AI is a one-time upfront expense. Compared with <strong>Databricks—a neutral data-software company</strong>—business AI sales grow twice as fast, yet <strong>running the AI to answer users</strong> every day is the ongoing bill that decides how much profit a company actually keeps.
             </p>
 
             <div class="slide-body" style="gap: 11px;">
@@ -863,7 +887,7 @@
                   </div>
                   <div class="metric-dark">80–90%</div>
                   <div class="metric-caption">Lifetime Chip Spend on Answering Users</div>
-                  <p class="card-text">Every single output word re-reads all of the AI's fixed saved numbers from memory. Answering users dominates total spend.</p>
+                  <p class="card-text">Every single output word re-reads all of the AI's fixed saved numbers from memory. Answering users takes up almost the whole bill, capping how much money a company keeps per dollar of sales.</p>
                 </div>
                 <div class="card sand">
                   <div class="card-head-row">
@@ -877,12 +901,12 @@
               </div>
 
               <div class="callout-bar">
-                <strong>The Core Point:</strong> AI profit margins are decided by <strong>hardware physics</strong>—how many bytes move across copper wires per word, how many watts of electricity a server rack draws, and whether your software locks you into one chip vendor.
+                <strong>The Core Point:</strong> How much profit an AI company keeps per dollar of sales is decided by <strong>hardware physics</strong>—how many bytes move across copper wires per word, how many watts of electricity a server rack draws, and whether your software locks you into one chip vendor.
               </div>
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">ACT I</span> · WHY ANSWERING USERS SETS PROFIT MARGINS</span>
+              <span><span class="footer-accent">ACT I</span> · WHY ANSWERING USERS SETS COMPANY PROFIT</span>
               <span>WHY AI IS SLOW · 2026</span>
               <span class="footer-num">02 / 16</span>
             </footer>

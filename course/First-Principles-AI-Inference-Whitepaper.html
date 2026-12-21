@@ -203,6 +203,75 @@
       margin-right: 6px;
     }
 
+    /* Start Here Foundation Card */
+    .start-here-card {
+      background: #fbf7f0;
+      border: 1px solid var(--sand-border);
+      border-left: 4px solid #9a4a22;
+      padding: 24px 28px;
+      margin: 0 0 36px;
+    }
+
+    .start-here-kicker {
+      font-family: 'IBM Plex Sans Condensed', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #9a4a22;
+      margin: 0 0 4px;
+    }
+
+    .start-here-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--dark-coffee);
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .start-here-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .start-here-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--hairline);
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+
+    .start-here-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .start-here-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #9a4a22;
+      background: var(--rust-soft);
+      border: 1px solid var(--sand-border);
+      text-align: center;
+      padding: 2px 0;
+      margin-top: 2px;
+    }
+
+    .start-here-item strong {
+      color: var(--dark-coffee);
+    }
+
     /* Intro Note */
     .lead-note {
       background: var(--warm-sand);
@@ -568,7 +637,7 @@
         page-break-after: avoid;
         break-after: avoid;
       }
-      .figure-block, .whys-ladder, .equation-box, .callout-rust, .toc-card, .stat-box, table.editorial-table {
+      .figure-block, .whys-ladder, .equation-box, .callout-rust, .toc-card, .start-here-card, .stat-box, table.editorial-table {
         page-break-inside: avoid;
         break-inside: avoid;
         box-shadow: none;
@@ -650,6 +719,34 @@
           </figcaption>
         </figure>
       </div>
+    </section>
+
+    <!-- START HERE: 5 THINGS TO KNOW BEFORE READING -->
+    <section class="start-here-card" id="start-here" aria-label="Start Here: 5 Things to Know Before Reading">
+      <div class="start-here-kicker">Ground-Zero Foundation &middot; Zero Tech Background Needed</div>
+      <h2 class="start-here-title">Start Here: 5 Things to Know Before Reading</h2>
+      <ol class="start-here-list">
+        <li class="start-here-item">
+          <span class="start-here-num">01</span>
+          <div><strong>Why an AI multiplies numbers to write English:</strong> A computer cannot read letters directly; it converts every word into numbers. An AI program is a saved table of 70 billion to 400 billion fixed numbers. To pick the very next word in its reply, the computer multiplies your message's numbers by all 70+ billion saved numbers and adds them up to score which word fits next.</div>
+        </li>
+        <li class="start-here-item">
+          <span class="start-here-num">02</span>
+          <div><strong>Bytes, memory, wires, and math circuits:</strong> <strong>1 byte</strong> stores one small number or one letter (<strong>1 gigabyte</strong> = 1 billion bytes). <strong>Memory</strong> is the set of electronic cells that hold saved numbers. <strong>Math circuits</strong> are the electronic circuits that multiply and add numbers. <strong>Copper wires</strong> are tiny metal paths carrying numbers from memory to the math circuits.</div>
+        </li>
+        <li class="start-here-item">
+          <span class="start-here-num">03</span>
+          <div><strong>Server racks and watts (electricity &amp; heat):</strong> A <strong>server rack</strong> is a tall 7-foot metal cabinet holding stacked computers. <strong>Watts</strong> (and <strong>kilowatts</strong>, 1,000 watts) measure electricity pulled from the wall and turned into heat. A standard air-cooled cabinet handles about <strong>20 kilowatts</strong> (about 10 hair dryers). Heavy single-brand AI cabinets draw <strong>120 kilowatts</strong> (about 60 electric ovens in one cabinet) and require liquid water-cooling tubes.</div>
+        </li>
+        <li class="start-here-item">
+          <span class="start-here-num">04</span>
+          <div><strong>Who the companies are:</strong> <strong>NVIDIA</strong> makes the most widely used general-purpose AI chips (such as the $40,000 H100). <strong>d-Matrix</strong> and <strong>Etched</strong> are newer chipmakers building specialized chips that keep memory right beside the math circuits or wire AI math directly into silicon. <strong>DeepSeek</strong> is an AI lab that published ways to shrink saved chat notes by 93&ndash;96%. <strong>Databricks</strong> is a software company that reached $1 billion in yearly sales in ~7.5 years by letting companies run data tools across competing clouds without lock-in.</div>
+        </li>
+        <li class="start-here-item">
+          <span class="start-here-num">05</span>
+          <div><strong>How data-center chip loans work:</strong> Buying thousands of $40,000 chips costs tens of millions of dollars upfront, so operators often borrow money through a separate loan company and repay lenders from monthly AI usage fees. Spending less upfront keeps the loan safe even if AI prices fall by half.</div>
+        </li>
+      </ol>
     </section>
 
     <div class="lead-note">

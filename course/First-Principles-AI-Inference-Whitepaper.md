@@ -25,6 +25,16 @@ Every chapter follows the exact same four-part structure:
 
 ---
 
+## Start Here: 5 Things to Know Before Reading (Zero Tech Background Needed)
+
+1. **Why an AI multiplies numbers to write English:** A computer cannot read letters directly; it converts every word into numbers. An AI program is a saved table of 70 billion to 400 billion fixed numbers. To pick the very next word in its reply, the computer multiplies your message's numbers by all 70+ billion saved numbers and adds them up to score which word fits next.
+2. **Bytes, memory, wires, and math circuits:** **1 byte** stores one small number or one letter (**1 gigabyte** = 1 billion bytes). **Memory** is the set of electronic cells that hold saved numbers. **Math circuits** are the electronic circuits that multiply and add numbers. **Copper wires** are tiny metal paths carrying numbers from memory to the math circuits.
+3. **Server racks and watts (electricity & heat):** A **server rack** is a tall 7-foot metal cabinet holding stacked computers. **Watts** (and **kilowatts**, 1,000 watts) measure electricity pulled from the wall and turned into heat. A standard air-cooled cabinet handles about **20 kilowatts** (about 10 hair dryers). Heavy single-brand AI cabinets draw **120 kilowatts** (about 60 electric ovens in one cabinet) and require liquid water-cooling tubes.
+4. **Who the companies are:** **NVIDIA** makes the most widely used general-purpose AI chips (such as the \$40,000 H100). **d-Matrix** and **Etched** are newer chipmakers building specialized chips that keep memory right beside the math circuits or wire AI math directly into silicon. **DeepSeek** is an AI lab that published ways to shrink saved chat notes by 93–96%. **Databricks** is a software company that reached \$1 billion in yearly sales in ~7.5 years by letting companies run data tools across competing clouds without lock-in.
+5. **How data-center chip loans work:** Buying thousands of \$40,000 chips costs tens of millions of dollars upfront, so operators often borrow money through a separate loan company and repay lenders from monthly AI usage fees. Spending less upfront keeps the loan safe even if AI prices fall by half.
+
+---
+
 ## Chapter 1: Why a \$40,000 AI Chip Spends Over 99% of Its Time Waiting
 *What an AI program physically is, why moving saved numbers across copper wires takes 42 milliseconds while the math takes 0.14 milliseconds, and why a 295:1 physical ratio rules modern AI hardware.*
 
