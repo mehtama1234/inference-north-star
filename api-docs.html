@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inference North Star — Interactive OpenAPI 3.1.0 API Playground</title>
+  <title>Inference North Star — Live Platform Commands (OpenAPI 3.1.0)</title>
   <style>
     :root {
       --paper: #f3ede2;
@@ -147,16 +147,26 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border-strong);
     }
 
-    .page-header h1 {
+    .page-kicker {
       margin: 0 0 4px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px;
       font-family: var(--font-display);
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--ink);
@@ -164,9 +174,10 @@
 
     .page-subtitle {
       margin: 0;
-      max-width: 760px;
+      max-width: 820px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
     }
 
     .meta-strip {
@@ -183,6 +194,60 @@
       background: var(--sand);
       border: 1px solid var(--border);
       border-radius: 2px;
+      color: var(--espresso);
+    }
+
+    /* Drop-In Flow Diagram Card */
+    .flow-panel {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .flow-body {
+      padding: 12px 14px 14px;
+      background: var(--paper);
+    }
+
+    .flow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .flow-caption {
+      margin: 8px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .flow-caption strong {
+      color: var(--espresso);
+    }
+
+    .method-legend {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     /* Workspace Split */
@@ -215,9 +280,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       background: var(--sand);
       border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .section-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: block;
     }
 
     .panel-title {
@@ -234,6 +313,7 @@
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     /* Search & Filter Controls */
@@ -254,7 +334,7 @@
       border-radius: 2px;
       background: var(--paper);
       color: var(--ink);
-      font-family: var(--font-mono);
+      font-family: var(--font-ui);
       font-size: 13px;
     }
 
@@ -393,10 +473,10 @@
     }
 
     .endpoint-summary {
-      font-family: var(--font-body);
-      font-size: 13px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
       color: var(--muted);
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     .empty-state {
@@ -440,6 +520,14 @@
     .selected-summary {
       margin: 0;
       font-size: 14px;
+      color: var(--espresso);
+      line-height: 1.45;
+    }
+
+    .selected-spec-note {
+      margin: 4px 0 0;
+      font-family: var(--font-ui);
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -453,6 +541,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -466,8 +555,8 @@
     }
 
     .field-hint {
-      font-family: var(--font-mono);
-      font-size: 11px;
+      font-family: var(--font-ui);
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -620,8 +709,8 @@
       border: 1px solid var(--accent);
       background: var(--sand);
       color: var(--espresso);
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
       border-radius: 2px;
       display: none;
     }
@@ -640,13 +729,13 @@
         <div class="brand">
           <span class="brand-mark">◆</span>
           <span>Inference North Star</span>
-          <span class="brand-subtitle">· OpenAPI 3.1.0 Playground</span>
+          <span class="brand-subtitle">· Live Command Tester</span>
         </div>
       </div>
       <div class="topbar-right">
         <div class="spec-pill" id="specStatusPill">
           <span class="spec-dot"></span>
-          <span id="specStatusText">Loading /openapi.json…</span>
+          <span id="specStatusText">Loading live command list…</span>
         </div>
       </div>
     </div>
@@ -655,22 +744,109 @@
   <main class="container">
     <section class="page-header">
       <div>
-        <h1 id="apiTitle">Interactive OpenAPI 3.1.0 API Playground</h1>
+        <p class="page-kicker">Drop-In Platform Commands · OpenAPI 3.1.0</p>
+        <h1 id="apiTitle">Live Platform Command Reference &amp; Tester</h1>
         <p class="page-subtitle" id="apiDescription">
-          Live zero-dependency explorer bound directly to <code>/openapi.json</code>. Select any endpoint to inspect defaults and execute live requests against this control-plane instance.
+          Every live web command our neutral mixed-chip control platform supports—test any command right here against the running server. Pick a command on the left, review or edit its sample input, and send a real request to see the exact response and speed.
         </p>
       </div>
       <div class="meta-strip">
         <span class="meta-tag" id="specVersionTag">OpenAPI 3.1.0</span>
-        <span class="meta-tag" id="endpointTotalTag">0 Endpoints</span>
+        <span class="meta-tag" id="endpointTotalTag">0 Commands</span>
+      </div>
+    </section>
+
+    <!-- Custom Drop-In Request Flow Diagram -->
+    <section class="flow-panel" aria-label="How a customer app connects with one URL change">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <svg class="section-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="1.75" y="4.25" width="4.5" height="9.5" rx="1" stroke="#9a4a22" stroke-width="1.5"/>
+            <rect x="11.75" y="4.25" width="4.5" height="9.5" rx="1" stroke="#9a4a22" stroke-width="1.5"/>
+            <path d="M6.25 9H11.75M9.75 6.75L11.75 9L9.75 11.25" stroke="#9a4a22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h2 class="panel-title">How Any Existing App Connects — One URL Change</h2>
+        </div>
+        <span class="panel-count">Drop-In Compatible · /v1/chat/completions</span>
+      </div>
+      <div class="flow-body">
+        <svg class="flow-svg" viewBox="0 0 1120 176" role="img" aria-label="Four-step drop-in request flow: App Sends Standard Chat Request, Privacy and Spend Check, Neutral Mixed-Chip Router, Math-Checked Answer plus Signed Receipt">
+          <!-- Step 1 -->
+          <rect x="16" y="14" width="244" height="148" rx="3" fill="#fbf7f0" stroke="#3a2e26" stroke-opacity="0.42" stroke-width="1.25"/>
+          <rect x="30" y="28" width="56" height="20" rx="2" fill="#9a4a22"/>
+          <text x="58" y="42" text-anchor="middle" fill="#fbf7f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">STEP 1</text>
+          <rect x="226" y="30" width="16" height="14" rx="1.5" fill="none" stroke="#9a4a22" stroke-width="1.4"/>
+          <path d="M230 35H238M230 39H235" stroke="#9a4a22" stroke-width="1.4" stroke-linecap="round"/>
+          <text x="30" y="74" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">App Sends Standard</text>
+          <text x="30" y="93" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Chat Request</text>
+          <text x="30" y="118" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Change 1 web address in your app.</text>
+          <text x="30" y="135" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Keep your existing code unchanged.</text>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="264" y1="88" x2="290" y2="88" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round"/>
+          <polyline points="284,82 291,88 284,94" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Step 2 -->
+          <rect x="296" y="14" width="244" height="148" rx="3" fill="#fbf7f0" stroke="#3a2e26" stroke-opacity="0.42" stroke-width="1.25"/>
+          <rect x="310" y="28" width="56" height="20" rx="2" fill="#9a4a22"/>
+          <text x="338" y="42" text-anchor="middle" fill="#fbf7f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">STEP 2</text>
+          <path d="M514 29L522 32V38C522 42 518.5 44.8 514 46C509.5 44.8 506 42 506 38V32L514 29Z" fill="none" stroke="#9a4a22" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M511 37.5L513.2 39.7L517.2 35.5" fill="none" stroke="#9a4a22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="310" y="74" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Privacy &amp;</text>
+          <text x="310" y="93" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Spend Check</text>
+          <text x="310" y="118" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Enforces data-region rules and</text>
+          <text x="310" y="135" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">per-customer budget limits.</text>
+
+          <!-- Arrow 2 -> 3 -->
+          <line x1="544" y1="88" x2="570" y2="88" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round"/>
+          <polyline points="564,82 571,88 564,94" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Step 3 -->
+          <rect x="576" y="14" width="244" height="148" rx="3" fill="#fbf7f0" stroke="#3a2e26" stroke-opacity="0.42" stroke-width="1.25"/>
+          <rect x="590" y="28" width="56" height="20" rx="2" fill="#9a4a22"/>
+          <text x="618" y="42" text-anchor="middle" fill="#fbf7f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">STEP 3</text>
+          <rect x="789" y="31" width="10" height="10" rx="1" fill="none" stroke="#9a4a22" stroke-width="1.4"/>
+          <path d="M792 28.5V31M796 28.5V31M792 41V43.5M796 41V43.5M786.5 34H789M786.5 38H789M799 34H801.5M799 38H801.5" stroke="#9a4a22" stroke-width="1.3" stroke-linecap="round"/>
+          <text x="590" y="74" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Neutral Mixed-Chip</text>
+          <text x="590" y="93" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Router</text>
+          <text x="590" y="118" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Picks the fastest, lowest-cost chip</text>
+          <text x="590" y="135" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">across any vendor with no lock-in.</text>
+
+          <!-- Arrow 3 -> 4 -->
+          <line x1="824" y1="88" x2="850" y2="88" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round"/>
+          <polyline points="844,82 851,88 844,94" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Step 4 -->
+          <rect x="856" y="14" width="244" height="148" rx="3" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.5"/>
+          <rect x="870" y="28" width="56" height="20" rx="2" fill="#9a4a22"/>
+          <text x="898" y="42" text-anchor="middle" fill="#fbf7f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">STEP 4</text>
+          <circle cx="1074" cy="37" r="7.5" fill="none" stroke="#9a4a22" stroke-width="1.4"/>
+          <path d="M1070.8 37.2L1073 39.4L1077.5 34.8" fill="none" stroke="#9a4a22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="870" y="74" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Math-Checked Answer</text>
+          <text x="870" y="93" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">+ Signed Receipt</text>
+          <text x="870" y="118" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Verifies numerical accuracy and</text>
+          <text x="870" y="135" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">returns a tamper-evident audit record.</text>
+        </svg>
+        <div class="flow-caption">
+          <span><strong>How to read the commands below:</strong> Every entry is a web address that software can call over HTTP.</span>
+          <span class="method-legend">
+            <span class="legend-item"><span class="method-badge method-get">GET</span> Reads live status or reports</span>
+            <span class="legend-item"><span class="method-badge method-post">POST</span> Sends settings and runs an action</span>
+          </span>
+        </div>
       </div>
     </section>
 
     <section class="workspace">
-      <!-- Left Column: Endpoint Catalog -->
-      <aside class="panel" aria-label="API Endpoints Catalog">
+      <!-- Left Column: Command Catalog -->
+      <aside class="panel" aria-label="Platform Commands Catalog">
         <div class="panel-head">
-          <h2 class="panel-title">Endpoints</h2>
+          <div class="panel-title-wrap">
+            <svg class="section-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3 4.5H15M3 9H15M3 13.5H11" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <h2 class="panel-title">All Live Commands</h2>
+          </div>
           <span class="panel-count" id="filteredCount">0 / 0</span>
         </div>
         <div class="filter-bar">
@@ -678,26 +854,31 @@
             type="search"
             id="endpointSearch"
             class="search-input"
-            placeholder="Filter by path, method, or summary… (press /)"
-            aria-label="Filter endpoints"
+            placeholder="Search by command, action, or topic… (press /)"
+            aria-label="Filter commands"
             autocomplete="off"
           />
-          <div class="filter-pills" role="group" aria-label="Filter by HTTP method">
+          <div class="filter-pills" role="group" aria-label="Filter by command type">
             <button type="button" class="btn btn-sm active" data-method-filter="ALL">All</button>
-            <button type="button" class="btn btn-sm" data-method-filter="GET">GET</button>
-            <button type="button" class="btn btn-sm" data-method-filter="POST">POST</button>
+            <button type="button" class="btn btn-sm" data-method-filter="GET">GET (Read)</button>
+            <button type="button" class="btn btn-sm" data-method-filter="POST">POST (Run)</button>
           </div>
         </div>
         <ul class="endpoint-list" id="endpointList" role="listbox" aria-label="OpenAPI Endpoints">
-          <li class="empty-state">Fetching OpenAPI 3.1.0 specification…</li>
+          <li class="empty-state">Loading live OpenAPI 3.1.0 command catalog…</li>
         </ul>
       </aside>
 
-      <!-- Right Column: Try It Now Runner -->
-      <section class="panel" id="tryItRunner" aria-label="Try It Now Runner">
+      <!-- Right Column: Interactive Command Runner -->
+      <section class="panel" id="tryItRunner" aria-label="Live Command Tester">
         <div class="panel-head">
-          <h2 class="panel-title">Try It Now Runner</h2>
-          <span class="panel-count" id="runnerOriginTag">Live Target</span>
+          <div class="panel-title-wrap">
+            <svg class="section-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <polygon points="5,3.5 14.5,9 5,14.5" stroke="#9a4a22" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <h2 class="panel-title">Test Selected Command</h2>
+          </div>
+          <span class="panel-count" id="runnerOriginTag">Live Server</span>
         </div>
 
         <div class="runner-body">
@@ -707,16 +888,17 @@
               <span class="selected-path" id="selectedPath">/api/health</span>
             </div>
             <p class="selected-summary" id="selectedSummary">
-              Select an endpoint from the catalog to configure and execute a live request.
+              Pick any command from the list on the left to see what it does and run it against this live server.
             </p>
+            <p class="selected-spec-note" id="selectedSpecNote"></p>
           </div>
 
           <div class="error-banner" id="runnerErrorBanner" role="alert"></div>
 
           <div class="field-group">
             <div class="field-label-row">
-              <label class="field-label" for="requestBodyEditor">Request JSON Body</label>
-              <span class="field-hint" id="bodyHint">Editable JSON payload for POST requests</span>
+              <label class="field-label" for="requestBodyEditor">Command Input (JSON)</label>
+              <span class="field-hint" id="bodyHint">Pre-filled sample input for POST commands</span>
             </div>
             <textarea
               id="requestBodyEditor"
@@ -729,22 +911,22 @@
 
           <div class="headers-row">
             <div class="field-group">
-              <label class="field-label" for="tenantIdInput">X-Tenant-Id (Optional)</label>
+              <label class="field-label" for="tenantIdInput">Customer Account ID (Optional)</label>
               <input
                 type="text"
                 id="tenantIdInput"
                 class="text-input"
-                placeholder="e.g. demo-tenant"
+                placeholder="e.g. demo-tenant (sets X-Tenant-Id)"
                 autocomplete="off"
               />
             </div>
             <div class="field-group">
-              <label class="field-label" for="authTokenInput">Bearer Token (Optional)</label>
+              <label class="field-label" for="authTokenInput">Access Key (Optional)</label>
               <input
                 type="password"
                 id="authTokenInput"
                 class="text-input"
-                placeholder="Only needed if server auth enabled"
+                placeholder="Only needed if server login is enabled"
                 autocomplete="off"
               />
             </div>
@@ -756,10 +938,10 @@
                 Send Live Request
               </button>
               <button type="button" id="resetDefaultBtn" class="btn">
-                Reset Default Body
+                Restore Sample Input
               </button>
               <button type="button" id="formatJsonBtn" class="btn">
-                Format JSON
+                Tidy Formatting
               </button>
             </div>
             <span class="shortcut-hint">Ctrl+Enter to send</span>
@@ -768,22 +950,22 @@
           <div class="response-meta" aria-live="polite">
             <div class="readout-group">
               <span class="readout-chip">
-                <span class="readout-label">Status</span>
+                <span class="readout-label">Result</span>
                 <span class="status-badge" id="statusReadout">—</span>
               </span>
               <span class="readout-chip">
-                <span class="readout-label">Latency</span>
+                <span class="readout-label">Response Time</span>
                 <strong id="latencyReadout">—</strong>
               </span>
               <span class="readout-chip">
-                <span class="readout-label">Type</span>
+                <span class="readout-label">Format</span>
                 <span id="contentTypeReadout">—</span>
               </span>
             </div>
-            <button type="button" id="copyResponseBtn" class="btn btn-sm">Copy Response</button>
+            <button type="button" id="copyResponseBtn" class="btn btn-sm">Copy Answer</button>
           </div>
 
-          <pre class="response-viewer" id="responseViewer" tabindex="0"><code>// Live response output will appear here after clicking "Send Live Request".</code></pre>
+          <pre class="response-viewer" id="responseViewer" tabindex="0"><code>// Click "Send Live Request" above to run this command and inspect the server's live answer here.</code></pre>
         </div>
       </section>
     </section>
@@ -793,6 +975,31 @@
     (() => {
       "use strict";
 
+      const PLAIN_ENDPOINT_GUIDE = {
+        "POST /v1/chat/completions": "Drop-in chat command. Existing apps change one web address to send questions here and get back an answer plus a signed proof receipt.",
+        "POST /api/compile": "Prepares an AI model to run on the chosen chip types and verifies that the output math matches the reference model.",
+        "POST /api/fleet-route": "Chooses which region and chip vendor should handle a request based on speed, cost, and data-privacy rules.",
+        "POST /api/precision-plan": "Selects the fastest number precision that stays within your allowed accuracy tolerance.",
+        "POST /api/slo-heal": "Tests automatic recovery when response times spike, shifting work to healthy hardware to stay on target.",
+        "POST /api/kv-tier": "Plans where to hold active conversation memory (fast chip memory vs. lower-cost host memory) to prevent bottlenecks.",
+        "POST /api/simulate": "Estimates hardware count, speed, and operating cost for running a chosen AI model size.",
+        "POST /api/replay": "Replays a 24-hour workload to show how utilization, cost, and revenue behave across a full day.",
+        "POST /api/spv": "Models hardware financing terms—loan ratio, interest rate, and price drops—to test cluster financial resilience.",
+        "POST /api/rack": "Checks server-rack power draw, electrical breaker limits, energy cost, and temperature headroom.",
+        "POST /api/canary": "Compares a candidate software update against the current live version on a small share of requests before full rollout.",
+        "POST /api/chaos": "Simulates a hardware card failure mid-run and verifies the platform recovers without dropping work.",
+        "POST /api/deploy-pack": "Generates ready-to-use deployment files for running this platform inside a customer's own environment.",
+        "POST /api/load-bench": "Sends multiple concurrent test requests at once to measure real response speed under load.",
+        "POST /api/shadow-audit": "Runs a side-by-side accuracy and cost check for a customer without affecting their live users.",
+        "POST /api/bringup-gate": "Runs a readiness checklist before a newly installed chip type is cleared to serve live requests.",
+        "POST /api/eval-harness": "Runs automated numerical checks to confirm answers stay consistent across different chip brands.",
+        "POST /api/pilot-kit": "Builds a tailored pilot package estimating monthly savings and privacy setup for a customer.",
+        "POST /api/signoffs": "Records a named reviewer's approval signature on a verification check for audit logs.",
+        "POST /mcp": "Standard tool interface allowing automated software agents to list and invoke platform commands.",
+        "GET /api/health": "Checks whether the platform server is online and ready to accept requests.",
+        "GET /openapi.json": "Returns the complete machine-readable list of every web command supported by this server."
+      };
+
       const DEFAULT_POST_PAYLOADS = {
         "/v1/chat/completions": {
           model: "auto",
@@ -800,7 +1007,7 @@
           messages: [
             {
               role: "user",
-              content: "Summarize how AFD attention/FFN disaggregation reduces H100 CapEx."
+              content: "Explain in two plain sentences how splitting AI work across different chip types lowers hardware costs."
             }
           ]
         },
@@ -908,7 +1115,7 @@
         "/api/signoffs": {
           role: "Silicon Architect",
           signer_name: "A. Engineer",
-          notes: "Verified AFD kernel numerical parity."
+          notes: "Verified numerical parity across target chips."
         },
         "/mcp": {
           jsonrpc: "2.0",
@@ -940,6 +1147,7 @@
         selectedMethodBadge: document.getElementById("selectedMethodBadge"),
         selectedPath: document.getElementById("selectedPath"),
         selectedSummary: document.getElementById("selectedSummary"),
+        selectedSpecNote: document.getElementById("selectedSpecNote"),
         runnerErrorBanner: document.getElementById("runnerErrorBanner"),
         requestBodyEditor: document.getElementById("requestBodyEditor"),
         bodyHint: document.getElementById("bodyHint"),
@@ -973,6 +1181,11 @@
         return JSON.stringify(preset, null, 2);
       }
 
+      function getPlainSummary(endpoint) {
+        if (!endpoint) return "";
+        return PLAIN_ENDPOINT_GUIDE[endpoint.key] || endpoint.summary || "Live platform command.";
+      }
+
       function renderEndpointList() {
         const q = state.searchQuery.trim().toLowerCase();
         state.filtered = state.endpoints.filter((ep) => {
@@ -980,10 +1193,12 @@
             return false;
           }
           if (!q) return true;
+          const plain = getPlainSummary(ep).toLowerCase();
           return (
             ep.path.toLowerCase().includes(q) ||
             ep.method.toLowerCase().includes(q) ||
-            ep.summary.toLowerCase().includes(q)
+            ep.summary.toLowerCase().includes(q) ||
+            plain.includes(q)
           );
         });
 
@@ -993,7 +1208,7 @@
         if (state.filtered.length === 0) {
           const li = document.createElement("li");
           li.className = "empty-state";
-          li.textContent = "No matching endpoints found.";
+          li.textContent = "No matching commands found. Try clearing the search box.";
           el.endpointList.appendChild(li);
           return;
         }
@@ -1028,7 +1243,7 @@
 
           const summaryDiv = document.createElement("div");
           summaryDiv.className = "endpoint-summary";
-          summaryDiv.textContent = ep.summary;
+          summaryDiv.textContent = getPlainSummary(ep);
 
           btn.appendChild(row);
           btn.appendChild(summaryDiv);
@@ -1046,19 +1261,28 @@
         el.selectedMethodBadge.textContent = ep.method;
         el.selectedMethodBadge.className = `method-badge method-${ep.method.toLowerCase()}`;
         el.selectedPath.textContent = ep.path;
-        el.selectedSummary.textContent = ep.summary || "No summary provided.";
+
+        const plain = getPlainSummary(ep);
+        el.selectedSummary.textContent = plain;
+        if (ep.summary && ep.summary !== plain) {
+          el.selectedSpecNote.textContent = `OpenAPI spec label: ${ep.summary}`;
+          el.selectedSpecNote.style.display = "block";
+        } else {
+          el.selectedSpecNote.textContent = "";
+          el.selectedSpecNote.style.display = "none";
+        }
 
         if (ep.method === "POST") {
           el.requestBodyEditor.disabled = false;
           el.requestBodyEditor.value = getDefaultBodyText(ep);
-          el.bodyHint.textContent = "Editable JSON payload (pre-populated with live defaults)";
+          el.bodyHint.textContent = "Pre-filled working sample — edit any value and click Send Live Request";
           el.resetDefaultBtn.disabled = false;
           el.formatJsonBtn.disabled = false;
         } else {
           el.requestBodyEditor.disabled = true;
           el.requestBodyEditor.value = "";
-          el.requestBodyEditor.placeholder = "GET requests do not include a JSON request body.";
-          el.bodyHint.textContent = "No request body for GET endpoints";
+          el.requestBodyEditor.placeholder = "GET commands only read information and do not need an input body.";
+          el.bodyHint.textContent = "No input needed for GET commands — click Send Live Request directly";
           el.resetDefaultBtn.disabled = true;
           el.formatJsonBtn.disabled = true;
         }
@@ -1092,7 +1316,7 @@
           try {
             JSON.parse(rawBody);
           } catch (parseErr) {
-            showError(`Invalid JSON request body: ${parseErr.message}`);
+            showError(`Input must be valid JSON before sending: ${parseErr.message}`);
             return;
           }
           headers["Content-Type"] = "application/json";
@@ -1134,7 +1358,7 @@
           el.statusReadout.classList.add("status-err");
           el.latencyReadout.textContent = `${elapsedMs.toFixed(1)} ms`;
           el.contentTypeReadout.textContent = "—";
-          showError(`Request failed: ${err.message}`);
+          showError(`Could not reach the server: ${err.message}`);
           el.responseViewer.textContent = String(err.stack || err.message || err);
         } finally {
           el.sendRequestBtn.disabled = false;
@@ -1143,7 +1367,7 @@
       }
 
       async function loadOpenApiSpec() {
-        el.runnerOriginTag.textContent = window.location.origin || "Live Target";
+        el.runnerOriginTag.textContent = window.location.origin || "Live Server";
         try {
           const resp = await fetch("/openapi.json", { cache: "no-store" });
           if (!resp.ok) {
@@ -1151,12 +1375,6 @@
           }
           const spec = await resp.json();
 
-          if (spec.info && spec.info.title) {
-            el.apiTitle.textContent = spec.info.title;
-          }
-          if (spec.info && spec.info.description) {
-            el.apiDescription.textContent = spec.info.description;
-          }
           const oaVersion = spec.openapi || "3.1.0";
           const apiVersion = (spec.info && spec.info.version) || "1.0.0";
           el.specVersionTag.textContent = `OpenAPI ${oaVersion} · v${apiVersion}`;
@@ -1178,8 +1396,8 @@
           }
 
           state.endpoints = flattened;
-          el.endpointTotalTag.textContent = `${flattened.length} Endpoints`;
-          el.specStatusText.textContent = `OpenAPI ${oaVersion} · ${flattened.length} live endpoints`;
+          el.endpointTotalTag.textContent = `${flattened.length} Live Commands`;
+          el.specStatusText.textContent = `OpenAPI ${oaVersion} · ${flattened.length} live commands`;
 
           renderEndpointList();
           const initial =
@@ -1191,7 +1409,7 @@
         } catch (err) {
           el.specStatusText.textContent = "Failed to load /openapi.json";
           el.endpointList.innerHTML = `<li class="empty-state">Error loading /openapi.json: ${err.message}</li>`;
-          showError(`Could not fetch /openapi.json: ${err.message}`);
+          showError(`Could not load the live command list (/openapi.json): ${err.message}`);
         }
       }
 
@@ -1227,7 +1445,7 @@
           el.requestBodyEditor.value = JSON.stringify(parsed, null, 2);
           showError("");
         } catch (err) {
-          showError(`Cannot format invalid JSON: ${err.message}`);
+          showError(`Cannot tidy formatting because the JSON has a syntax error: ${err.message}`);
         }
       });
 
@@ -1238,7 +1456,7 @@
           await navigator.clipboard.writeText(text);
           el.copyResponseBtn.textContent = "Copied";
           setTimeout(() => {
-            el.copyResponseBtn.textContent = "Copy Response";
+            el.copyResponseBtn.textContent = "Copy Answer";
           }, 1400);
         } catch (_) {
           el.copyResponseBtn.textContent = "Select & Copy";

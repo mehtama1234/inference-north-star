@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inference North Star — Live Operations &amp; Multi-Region Fleet Glass Cockpit</title>
+  <title>Inference North Star — Live Operations &amp; Production Control Room</title>
   <style>
     :root {
       --paper: #f3ede2;
@@ -14,7 +14,7 @@
       --espresso: #3a2e26;
       --accent: #9a4a22;
       --border: rgba(43, 38, 34, 0.22);
-      --border-strong: rgba(43, 38, 34, 0.55);
+      --border-strong: rgba(43, 38, 34, 0.52);
       --shadow: 0 2px 10px rgba(43, 38, 34, 0.06);
       --font-display: Georgia, "Times New Roman", serif;
       --font-body: Georgia, "Source Serif 4", serif;
@@ -106,6 +106,11 @@
       color: var(--accent);
     }
 
+    .brand-subtitle {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
     .topbar-right {
       display: flex;
       align-items: center;
@@ -183,33 +188,45 @@
     .container {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 20px 40px;
+      padding: 22px 20px 44px;
     }
 
-    .cockpit-header {
+    .ops-header {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
+      gap: 14px;
+      padding-bottom: 16px;
       margin-bottom: 20px;
       border-bottom: 1px solid var(--border-strong);
     }
 
-    .cockpit-header h1 {
-      margin: 0 0 4px;
+    .ops-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .ops-header h1 {
+      margin: 0 0 6px;
       font-family: var(--font-display);
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--ink);
     }
 
-    .cockpit-subtitle {
+    .ops-subtitle {
       margin: 0;
+      max-width: 820px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 14.5px;
+      line-height: 1.55;
     }
 
     .meta-strip {
@@ -226,6 +243,58 @@
       background: var(--sand);
       border: 1px solid var(--border);
       border-radius: 2px;
+    }
+
+    /* Production Architecture Card */
+    .arch-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .arch-head {
+      padding: 12px 16px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .arch-title-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .arch-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .arch-caption {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .arch-body {
+      padding: 14px 16px 16px;
+      background: var(--card);
+    }
+
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* 2x2 Panel Grid */
@@ -260,7 +329,7 @@
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
@@ -268,16 +337,31 @@
     .panel-title-group {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
+      min-width: 0;
+      flex: 1 1 260px;
     }
 
     .panel-kicker {
       font-family: var(--font-mono);
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--accent);
       font-weight: 700;
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-icon {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      display: inline-block;
     }
 
     .panel-title {
@@ -286,6 +370,14 @@
       font-size: 18px;
       font-weight: 700;
       color: var(--ink);
+    }
+
+    .panel-desc {
+      margin: 2px 0 0;
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
     }
 
     .panel-controls {
@@ -329,15 +421,24 @@
       justify-content: space-between;
       gap: 6px;
       margin-bottom: 6px;
+      flex-wrap: wrap;
     }
 
     .tier-label {
-      font-family: var(--font-mono);
+      font-family: var(--font-ui);
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--accent);
+    }
+
+    .tier-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
     }
 
     .badge {
@@ -369,7 +470,7 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       word-break: break-word;
     }
 
@@ -403,7 +504,7 @@
     /* KPI Row */
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
       gap: 8px;
     }
 
@@ -477,7 +578,7 @@
     }
 
     .bar-track {
-      width: 72px;
+      width: 70px;
       height: 8px;
       background: var(--sand);
       border: 1px solid var(--border);
@@ -524,7 +625,7 @@
 
     .hash-code {
       display: block;
-      margin-top: 4px;
+      margin-top: 5px;
       padding: 4px 6px;
       background: var(--sand);
       border: 1px solid var(--border);
@@ -534,12 +635,17 @@
     }
 
     .boundary-note {
-      font-size: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--muted);
       background: var(--sand);
       border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 9px 11px;
       border-radius: 2px;
+    }
+
+    .boundary-note strong {
+      color: var(--ink);
     }
 
     .section-label {
@@ -548,7 +654,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
+      color: var(--espresso);
       margin: 0 0 6px;
     }
 
@@ -577,13 +683,13 @@
         <div class="brand">
           <span class="brand-mark">&#9670;</span>
           <span>Inference North Star</span>
-          <span class="brand-subtitle">/ Live Operations Glass Cockpit</span>
+          <span class="brand-subtitle">/ Live Production Control Room</span>
         </div>
       </div>
       <div class="topbar-right">
         <span id="healthPill" class="health-pill" title="Live /api/health status">
           <span class="health-dot"></span>
-          <span id="healthText">Checking /api/health...</span>
+          <span id="healthText">Checking live server...</span>
         </span>
         <button id="refreshAllBtn" class="btn btn-accent" type="button">Refresh All Live Panels</button>
       </div>
@@ -591,51 +697,187 @@
   </header>
 
   <main class="container">
-    <section class="cockpit-header">
+    <section class="ops-header">
       <div>
-        <h1>Live Operations &amp; Multi-Region Fleet Glass Cockpit</h1>
-        <p class="cockpit-subtitle">
-          Direct operational telemetry against <code>server.py</code> &mdash; geo-sovereign fleet routing, upstream circuit breakers, multi-tenant FinOps &amp; bandit posteriors, partner evaluation gates, and SHA-256 hash-chained audit verification.
+        <div class="ops-kicker">Live Operations &middot; Real-Time Platform Console</div>
+        <h1>Live Production Control Room</h1>
+        <p class="ops-subtitle">
+          Every panel below reads directly from our running <code>server.py</code> backend. It shows how each user request is kept inside its legal region, protected by a Private Data Lock and hard spend cap, routed across mixed computer chips with automatic backup switches, and verified through a 5% live safety trial and tamper-evident activity log.
         </p>
       </div>
       <div class="meta-strip">
-        <span class="meta-tag" id="lastRefreshTag">Last sync: pending</span>
-        <span class="meta-tag" id="reposConnectedTag">Repos: --</span>
+        <span class="meta-tag" id="lastRefreshTag">Last update: pending</span>
+        <span class="meta-tag" id="reposConnectedTag">Connected modules: --</span>
+      </div>
+    </section>
+
+    <!-- PRODUCTION PLATFORM ARCHITECTURE DIAGRAM -->
+    <section class="arch-card" aria-label="Production platform four-step architecture">
+      <div class="arch-head">
+        <div class="arch-title-row">
+          <svg class="panel-icon" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="4" height="12" rx="1" />
+            <rect x="7" y="5" width="4" height="8" rx="1" />
+            <rect x="12" y="3" width="4" height="12" rx="1" />
+          </svg>
+          <h2 class="arch-title">How Every Live Production Request Moves Through the Platform</h2>
+        </div>
+        <span class="arch-caption">Four automatic safeguards on every request &mdash; zero manual intervention required</span>
+      </div>
+      <div class="arch-body">
+        <svg class="arch-svg" viewBox="0 0 1200 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step production platform diagram: 1 Incoming User Request, 2 Private Data Lock and Spend Cap, 3 Neutral Mixed-Chip Router, 4 Five Percent Safety Gate and Tamper-Evident Log">
+          <defs>
+            <marker id="arrowRust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a4a22" />
+            </marker>
+          </defs>
+
+          <!-- Background Frame -->
+          <rect x="1" y="1" width="1198" height="216" rx="4" fill="#f3ede2" stroke="#2b2622" stroke-opacity="0.22" stroke-width="1" />
+
+          <!-- STEP 1 -->
+          <g transform="translate(20, 22)">
+            <rect x="0" y="0" width="256" height="174" rx="3" fill="#fbf7f0" stroke="#2b2622" stroke-opacity="0.48" stroke-width="1.2" />
+            <rect x="0" y="0" width="256" height="32" rx="3" fill="#ece4d5" />
+            <line x1="0" y1="32" x2="256" y2="32" stroke="#2b2622" stroke-opacity="0.22" stroke-width="1" />
+            <rect x="12" y="8" width="54" height="16" rx="2" fill="#9a4a22" />
+            <text x="39" y="19.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#fbf7f0">STEP 01</text>
+            <text x="76" y="20" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">ENTRY POINT</text>
+
+            <text x="14" y="56" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Incoming User Request</text>
+            <text x="14" y="78" font-family="Georgia, serif" font-size="12" fill="#5a5047">Customer sends a question or</text>
+            <text x="14" y="95" font-family="Georgia, serif" font-size="12" fill="#5a5047">task with location and speed rules.</text>
+
+            <rect x="14" y="114" width="228" height="46" rx="2" fill="#ece4d5" stroke="#2b2622" stroke-opacity="0.2" />
+            <text x="24" y="133" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#3a2e26">Location rule:</text>
+            <text x="24" y="149" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#5a5047">global | eu_sovereign | air_gapped</text>
+          </g>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="278" y1="109" x2="314" y2="109" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+
+          <!-- STEP 2 -->
+          <g transform="translate(320, 22)">
+            <rect x="0" y="0" width="256" height="174" rx="3" fill="#fbf7f0" stroke="#2b2622" stroke-opacity="0.48" stroke-width="1.2" />
+            <rect x="0" y="0" width="256" height="32" rx="3" fill="#ece4d5" />
+            <line x1="0" y1="32" x2="256" y2="32" stroke="#2b2622" stroke-opacity="0.22" stroke-width="1" />
+            <rect x="12" y="8" width="54" height="16" rx="2" fill="#9a4a22" />
+            <text x="39" y="19.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#fbf7f0">STEP 02</text>
+            <text x="76" y="20" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">PRIVACY &amp; BUDGET</text>
+
+            <text x="14" y="56" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Private Data Lock &amp; Cap</text>
+            <text x="14" y="78" font-family="Georgia, serif" font-size="12" fill="#5a5047">Hides personal names and IDs</text>
+            <text x="14" y="95" font-family="Georgia, serif" font-size="12" fill="#5a5047">and enforces hard dollar limits.</text>
+
+            <rect x="14" y="114" width="110" height="46" rx="2" fill="#ece4d5" stroke="#2b2622" stroke-opacity="0.2" />
+            <text x="24" y="133" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">DATA LOCK</text>
+            <text x="24" y="149" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#3a2e26">Zero leakage</text>
+
+            <rect x="132" y="114" width="110" height="46" rx="2" fill="#ece4d5" stroke="#2b2622" stroke-opacity="0.2" />
+            <text x="142" y="133" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">SPEND CAP</text>
+            <text x="142" y="149" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#3a2e26">Per customer</text>
+          </g>
+
+          <!-- Arrow 2 -> 3 -->
+          <line x1="578" y1="109" x2="614" y2="109" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+
+          <!-- STEP 3 -->
+          <g transform="translate(620, 22)">
+            <rect x="0" y="0" width="268" height="174" rx="3" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.6" />
+            <rect x="0" y="0" width="268" height="32" rx="3" fill="#ece4d5" />
+            <line x1="0" y1="32" x2="268" y2="32" stroke="#2b2622" stroke-opacity="0.22" stroke-width="1" />
+            <rect x="12" y="8" width="54" height="16" rx="2" fill="#9a4a22" />
+            <text x="39" y="19.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#fbf7f0">STEP 03</text>
+            <text x="76" y="20" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">MIXED-CHIP ROUTING</text>
+
+            <text x="14" y="56" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#2b2622">Neutral Mixed-Chip Router</text>
+            <text x="14" y="78" font-family="Georgia, serif" font-size="12" fill="#5a5047">Picks the fastest, lowest-cost chip</text>
+            <text x="14" y="95" font-family="Georgia, serif" font-size="12" fill="#5a5047">pool and switches around outages.</text>
+
+            <rect x="14" y="114" width="76" height="46" rx="2" fill="#ece4d5" stroke="#2b2622" stroke-opacity="0.25" />
+            <text x="52" y="133" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#2b2622">Big-Memory</text>
+            <text x="52" y="149" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#5a5047">Long docs</text>
+
+            <rect x="96" y="114" width="80" height="46" rx="2" fill="#ece4d5" stroke="#2b2622" stroke-opacity="0.25" />
+            <text x="136" y="133" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#2b2622">Fast-Memory</text>
+            <text x="136" y="149" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#5a5047">Quick reply</text>
+
+            <rect x="182" y="114" width="72" height="46" rx="2" fill="#9a4a22" fill-opacity="0.12" stroke="#9a4a22" stroke-opacity="0.6" />
+            <text x="218" y="133" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#9a4a22">Backup</text>
+            <text x="218" y="149" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#3a2e26">Auto-switch</text>
+          </g>
+
+          <!-- Arrow 3 -> 4 -->
+          <line x1="890" y1="109" x2="926" y2="109" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrowRust)" />
+
+          <!-- STEP 4 -->
+          <g transform="translate(932, 22)">
+            <rect x="0" y="0" width="248" height="174" rx="3" fill="#fbf7f0" stroke="#2b2622" stroke-opacity="0.48" stroke-width="1.2" />
+            <rect x="0" y="0" width="248" height="32" rx="3" fill="#ece4d5" />
+            <line x1="0" y1="32" x2="248" y2="32" stroke="#2b2622" stroke-opacity="0.22" stroke-width="1" />
+            <rect x="12" y="8" width="54" height="16" rx="2" fill="#9a4a22" />
+            <text x="39" y="19.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#fbf7f0">STEP 04</text>
+            <text x="76" y="20" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#3a2e26">PROOF &amp; SAFETY</text>
+
+            <text x="14" y="56" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#2b2622">5% Gate &amp; Sealed Log</text>
+            <text x="14" y="78" font-family="Georgia, serif" font-size="12" fill="#5a5047">Tests updates on 5% of work,</text>
+            <text x="14" y="95" font-family="Georgia, serif" font-size="12" fill="#5a5047">reverts slow setups, seals records.</text>
+
+            <rect x="14" y="114" width="220" height="46" rx="2" fill="#ece4d5" stroke="#2b2622" stroke-opacity="0.2" />
+            <text x="24" y="133" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9a4a22">TAMPER-EVIDENT LOG</text>
+            <text x="24" y="149" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#3a2e26">SHA-256 chain verified live</text>
+          </g>
+        </svg>
       </div>
     </section>
 
     <div class="panel-grid">
-      <!-- PANEL 1: Multi-Region Geo-Sovereign Fleet -->
+      <!-- PANEL 1: Server Regions & Data Location Rules -->
       <article class="panel" id="panel-fleet">
         <div class="panel-head">
           <div class="panel-title-group">
             <span class="panel-kicker">Panel 01 &middot; POST /api/fleet-route</span>
-            <h2 class="panel-title">Multi-Region Geo-Sovereign Fleet</h2>
+            <div class="panel-title-row">
+              <svg class="panel-icon" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="7" />
+                <ellipse cx="9" cy="9" rx="3.2" ry="7" />
+                <line x1="2.2" y1="9" x2="15.8" y2="9" />
+              </svg>
+              <h2 class="panel-title">Server Regions &amp; Data Location Rules</h2>
+            </div>
+            <p class="panel-desc">Chooses the fastest or lowest-cost server while strictly obeying where each customer's data is allowed to stay.</p>
           </div>
-          <div class="panel-controls" role="group" aria-label="Fleet routing preference">
-            <button id="preferLatencyBtn" class="btn btn-sm active" type="button">Prefer Latency</button>
-            <button id="preferCostBtn" class="btn btn-sm" type="button">Prefer Cost</button>
+          <div class="panel-controls" role="group" aria-label="Server selection priority">
+            <button id="preferLatencyBtn" class="btn btn-sm active" type="button">Fastest Reply</button>
+            <button id="preferCostBtn" class="btn btn-sm" type="button">Lowest Cost</button>
           </div>
         </div>
         <div class="panel-body">
           <div id="fleetCards" class="fleet-cards">
-            <div class="subcard">Loading fleet routes...</div>
+            <div class="subcard">Loading live server regions...</div>
           </div>
           <div class="boundary-note">
-            <strong>Fail-closed sovereignty invariant:</strong> <code>eu_sovereign</code> restricts candidates strictly to EU jurisdiction; <code>air_gapped</code> restricts candidates strictly to on-prem air-gapped clusters with zero public spillover.
+            <strong>Strict Private Data Lock rule:</strong> Requests tagged <code>eu_sovereign</code> can only run on servers inside the European Union. Requests tagged <code>air_gapped</code> stay strictly inside the customer's own private network with zero public cloud spillover.
           </div>
         </div>
       </article>
 
-      <!-- PANEL 2: Live Upstreams & Circuit Breakers -->
+      <!-- PANEL 2: Server Connections & Backup Switches -->
       <article class="panel" id="panel-upstreams">
         <div class="panel-head">
           <div class="panel-title-group">
             <span class="panel-kicker">Panel 02 &middot; GET /api/upstreams</span>
-            <h2 class="panel-title">Live Upstreams &amp; Circuit Breakers</h2>
+            <div class="panel-title-row">
+              <svg class="panel-icon" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="14" height="8" rx="4" />
+                <circle cx="12" cy="9" r="2.2" />
+              </svg>
+              <h2 class="panel-title">Server Regions &amp; Backup Switches</h2>
+            </div>
+            <p class="panel-desc">Watches every connected server in real time and flips an automatic backup switch if a server starts failing.</p>
           </div>
           <div class="panel-controls">
-            <span id="upstreamCountBadge" class="badge">0 targets</span>
+            <span id="upstreamCountBadge" class="badge">0 servers</span>
           </div>
         </div>
         <div class="panel-body">
@@ -643,133 +885,153 @@
             <table>
               <thead>
                 <tr>
-                  <th>Target</th>
-                  <th>Silicon</th>
-                  <th>Scope</th>
-                  <th>Circuit</th>
-                  <th class="num">EWMA ms</th>
-                  <th class="num">Req / Fail</th>
+                  <th>Server</th>
+                  <th>Chip Type</th>
+                  <th>Hosting</th>
+                  <th>Backup Switch</th>
+                  <th class="num">Avg Wait (ms)</th>
+                  <th class="num">Req / Errors</th>
                 </tr>
               </thead>
               <tbody id="upstreamsTableBody">
-                <tr><td colspan="6">Loading upstream pool...</td></tr>
+                <tr><td colspan="6">Loading connected servers...</td></tr>
               </tbody>
             </table>
           </div>
           <div class="boundary-note">
-            Per-target circuit breaker opens automatically after consecutive transport failures and enters <code>half_open</code> probe recovery after cooldown.
+            <strong>Automatic failover:</strong> If a server fails repeatedly, its backup switch pauses it so users never wait on a broken machine. After a short cooldown, the platform sends one test check (<code>half_open</code>) before bringing it back into service.
           </div>
         </div>
       </article>
 
-      <!-- PANEL 3: Multi-Tenant FinOps & Bandit Telemetry -->
+      <!-- PANEL 3: Automatic Cost Router & Customer Spend Caps -->
       <article class="panel" id="panel-telemetry">
         <div class="panel-head">
           <div class="panel-title-group">
             <span class="panel-kicker">Panel 03 &middot; GET /api/telemetry</span>
-            <h2 class="panel-title">Multi-Tenant FinOps &amp; Bandit Telemetry</h2>
+            <div class="panel-title-row">
+              <svg class="panel-icon" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="15" x2="15" y2="15" />
+                <rect x="4" y="9" width="2.5" height="6" />
+                <rect x="8" y="6" width="2.5" height="9" />
+                <rect x="12" y="3" width="2.5" height="12" />
+              </svg>
+              <h2 class="panel-title">Automatic Cost Router &amp; Spend Caps</h2>
+            </div>
+            <p class="panel-desc">Learns which chip setup delivers the best speed per dollar, enforces customer spend caps, and triggers Automatic Speed Recovery if a setup slows down.</p>
           </div>
           <div class="panel-controls">
-            <span id="tenantCountBadge" class="badge">0 tenants</span>
+            <span id="tenantCountBadge" class="badge">0 customers</span>
           </div>
         </div>
         <div class="panel-body">
           <div id="telemetryKpis" class="kpi-row">
             <div class="kpi-box"><div class="kpi-label">Requests</div><div class="kpi-value">--</div></div>
-            <div class="kpi-box"><div class="kpi-label">Tokens</div><div class="kpi-value">--</div></div>
-            <div class="kpi-box"><div class="kpi-label">COGS (USD)</div><div class="kpi-value">--</div></div>
-            <div class="kpi-box"><div class="kpi-label">Air-Gapped</div><div class="kpi-value">--</div></div>
-            <div class="kpi-box"><div class="kpi-label">Rollbacks</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Word Units</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Total Cost</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Private Net</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Speed Resets</div><div class="kpi-value">--</div></div>
           </div>
 
           <div>
-            <p class="section-label">Thompson-Sampling Silicon Bandit Arms</p>
+            <p class="section-label">Automatic Cost Router &mdash; Live Chip Setup Scores</p>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Preset</th>
-                    <th class="num">Beta (&alpha;/&beta;)</th>
-                    <th class="num">Pulls</th>
-                    <th class="num">EWMA tok/s</th>
+                    <th>Chip Setup</th>
+                    <th class="num">Win / Loss</th>
+                    <th class="num">Uses</th>
+                    <th class="num">Speed (units/s)</th>
                     <th class="num">$/1M</th>
                   </tr>
                 </thead>
                 <tbody id="banditTableBody">
-                  <tr><td colspan="5">Loading bandit posteriors...</td></tr>
+                  <tr><td colspan="5">Loading automatic cost router scores...</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
           <div>
-            <p class="section-label">Multi-Tenant FinOps Ledger</p>
+            <p class="section-label">Customer Spend Caps &amp; Usage Ledger</p>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Tenant</th>
-                    <th class="num">Req</th>
-                    <th class="num">Tokens</th>
-                    <th class="num">Spend USD</th>
-                    <th class="num">Budget Cap</th>
+                    <th>Customer</th>
+                    <th class="num">Requests</th>
+                    <th class="num">Word Units</th>
+                    <th class="num">Spent (USD)</th>
+                    <th class="num">Spend Cap</th>
                   </tr>
                 </thead>
                 <tbody id="tenantsTableBody">
-                  <tr><td colspan="5">Loading tenant ledger...</td></tr>
+                  <tr><td colspan="5">Loading customer usage records...</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
+
+          <div class="boundary-note">
+            <strong>Automatic Speed Recovery:</strong> Whenever response speed drops below our target, the platform automatically reverts to the last proven chip configuration and logs a speed reset above.
+          </div>
         </div>
       </article>
 
-      <!-- PANEL 4: Partner Eval & Tamper-Evident Audit Chain -->
+      <!-- PANEL 4: 5% Live Safety Trial & Tamper-Evident Activity Log -->
       <article class="panel" id="panel-eval-audit">
         <div class="panel-head">
           <div class="panel-title-group">
             <span class="panel-kicker">Panel 04 &middot; POST /api/eval-harness + GET /api/audit-verify</span>
-            <h2 class="panel-title">Partner Eval &amp; Tamper-Evident Audit Chain</h2>
+            <div class="panel-title-row">
+              <svg class="panel-icon" viewBox="0 0 18 18" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 2 L15 4.5 V9.2 C15 12.7 12.4 15.2 9 16.2 C5.6 15.2 3 12.7 3 9.2 V4.5 L9 2 Z" />
+                <polyline points="6.5,9.2 8.3,11 11.8,7.3" />
+              </svg>
+              <h2 class="panel-title">5% Live Safety Trial &amp; Activity Log</h2>
+            </div>
+            <p class="panel-desc">Checks every new chip setup against our trusted baseline on 5% of live work and verifies that no entry in the activity log has been altered.</p>
           </div>
           <div class="panel-controls">
-            <select id="evalPresetSelect" aria-label="Evaluation preset">
+            <select id="evalPresetSelect" aria-label="Model setup to test">
               <option value="kimi-k3-mla">kimi-k3-mla</option>
               <option value="gpt-oss-120b">gpt-oss-120b</option>
               <option value="gpt-oss-20b">gpt-oss-20b</option>
               <option value="s2s-32b-chiplet">s2s-32b-chiplet</option>
             </select>
-            <button id="evalCleanBtn" class="btn btn-sm active" type="button">Clean Candidate</button>
-            <button id="evalDriftBtn" class="btn btn-sm" type="button">Inject Drift</button>
+            <button id="evalCleanBtn" class="btn btn-sm active" type="button">Normal Trial</button>
+            <button id="evalDriftBtn" class="btn btn-sm" type="button">Test Quality Drop</button>
           </div>
         </div>
         <div class="panel-body">
           <div id="evalSummaryKpis" class="kpi-row">
-            <div class="kpi-box"><div class="kpi-label">Champion (BF16)</div><div class="kpi-value">--</div></div>
-            <div class="kpi-box"><div class="kpi-label">Candidate (AFD)</div><div class="kpi-value">--</div></div>
-            <div class="kpi-box"><div class="kpi-label">Delta</div><div class="kpi-value">--</div></div>
-            <div class="kpi-box"><div class="kpi-label">JSON Schema</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Trusted Baseline</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">5% Trial Setup</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Score Gap</div><div class="kpi-value">--</div></div>
+            <div class="kpi-box"><div class="kpi-label">Format Check</div><div class="kpi-value">--</div></div>
           </div>
 
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Domain</th>
-                  <th class="num">Tasks</th>
-                  <th class="num">Champion %</th>
-                  <th class="num">Candidate %</th>
-                  <th class="num">Delta %</th>
+                  <th>Test Category</th>
+                  <th class="num">Checks</th>
+                  <th class="num">Baseline %</th>
+                  <th class="num">Trial %</th>
+                  <th class="num">Gap %</th>
                 </tr>
               </thead>
               <tbody id="evalDomainsBody">
-                <tr><td colspan="5">Running partner evaluation harness...</td></tr>
+                <tr><td colspan="5">Running 5% live safety trial checks...</td></tr>
               </tbody>
             </table>
           </div>
 
           <div id="evalReceiptBox" class="audit-box">
             <div class="audit-head">
-              <span>Partner Eval Gate</span>
+              <span>5% Live Safety Trial Decision</span>
               <span class="badge">PENDING</span>
             </div>
             <div>Waiting for <code>POST /api/eval-harness</code>...</div>
@@ -777,7 +1039,7 @@
 
           <div id="auditChainBox" class="audit-box">
             <div class="audit-head">
-              <span>Tamper-Evident SHA-256 Audit Chain</span>
+              <span>Tamper-Evident Activity Log</span>
               <span class="badge">CHECKING</span>
             </div>
             <div>Waiting for <code>GET /api/audit-verify</code>...</div>
@@ -795,6 +1057,12 @@
         fleetPrefer: "latency",
         evalPreset: "kimi-k3-mla",
         evalInjectDrift: false,
+      };
+
+      const TIER_NAMES = {
+        global: "Global Pool",
+        eu_sovereign: "EU Data Only",
+        air_gapped: "Private Network",
       };
 
       function esc(val) {
@@ -828,11 +1096,11 @@
           const repos = data.repos || {};
           const keys = Object.keys(repos);
           const connected = keys.filter((k) => repos[k] && repos[k].connected).length;
-          pillText.textContent = `HEALTH: ${String(data.status || "ok").toUpperCase()} (${connected}/${keys.length} repos)`;
-          reposTag.textContent = `Repos connected: ${connected}/${keys.length}`;
+          pillText.textContent = `LIVE STATUS: ${String(data.status || "ok").toUpperCase()} (${connected}/${keys.length} modules)`;
+          reposTag.textContent = `Connected modules: ${connected}/${keys.length}`;
         } catch (err) {
-          pillText.textContent = `HEALTH ERROR: ${err.message}`;
-          reposTag.textContent = "Repos: unavailable";
+          pillText.textContent = `SERVER ERROR: ${err.message}`;
+          reposTag.textContent = "Connected modules: unavailable";
         }
       }
 
@@ -855,30 +1123,32 @@
 
           container.innerHTML = results
             .map((r) => {
+              const tierLabel = TIER_NAMES[r.sovereign_tier] || r.sovereign_tier;
               const airBadge = r.is_air_gapped
-                ? '<span class="badge badge-accent">AIR-GAPPED</span>'
+                ? '<span class="badge badge-accent">PRIVATE ONLY</span>'
                 : `<span class="badge">${esc(r.jurisdiction)}</span>`;
               return `
                 <div class="subcard">
                   <div class="subcard-head">
-                    <span class="tier-label">${esc(r.sovereign_tier)}</span>
+                    <span class="tier-label">${esc(tierLabel)}</span>
                     ${airBadge}
                   </div>
                   <div class="cluster-id">${esc(r.cluster_id)}</div>
+                  <span class="tier-code">rule: ${esc(r.sovereign_tier)}</span>
                   <ul class="kv-list">
-                    <li><span>Region</span><span class="kv-val">${esc(r.region)}</span></li>
-                    <li><span>Silicon</span><span class="kv-val">${esc(r.silicon_mix)}</span></li>
-                    <li><span>Latency</span><span class="kv-val">${Number(r.latency_ms).toFixed(1)} ms</span></li>
+                    <li><span>Location</span><span class="kv-val">${esc(r.region)}</span></li>
+                    <li><span>Chip Mix</span><span class="kv-val">${esc(r.silicon_mix)}</span></li>
+                    <li><span>Wait Time</span><span class="kv-val">${Number(r.latency_ms).toFixed(1)} ms</span></li>
                     <li><span>Cost / 1M</span><span class="kv-val">$${Number(r.cost_per_1m_usd).toFixed(2)}</span></li>
-                    <li><span>Utilization</span><span class="kv-val">${Number(r.utilization_pct).toFixed(0)}%</span></li>
-                    <li><span>Eligible</span><span class="kv-val">${esc(r.eligible_cluster_count)} cluster(s)</span></li>
+                    <li><span>Busy Load</span><span class="kv-val">${Number(r.utilization_pct).toFixed(0)}%</span></li>
+                    <li><span>Ready</span><span class="kv-val">${esc(r.eligible_cluster_count)} site(s)</span></li>
                   </ul>
                 </div>
               `;
             })
             .join("");
         } catch (err) {
-          container.innerHTML = `<div class="error-banner">Fleet route error: ${esc(err.message)}</div>`;
+          container.innerHTML = `<div class="error-banner">Region routing error: ${esc(err.message)}</div>`;
         }
       }
 
@@ -888,16 +1158,22 @@
         try {
           const data = await fetchJson("/api/upstreams", { cache: "no-store" });
           const rows = Array.isArray(data.upstreams) ? data.upstreams : [];
-          badge.textContent = `${rows.length} target${rows.length === 1 ? "" : "s"}`;
+          badge.textContent = `${rows.length} server${rows.length === 1 ? "" : "s"}`;
           if (rows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6">No upstream targets registered.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6">No connected servers registered.</td></tr>';
             return;
           }
           tbody.innerHTML = rows
             .map((u) => {
               const circuit = String(u.circuit || "closed").toLowerCase();
               const circuitCls = circuit === "closed" ? "badge" : "badge badge-accent";
-              const scope = u.is_on_prem ? "ON-PREM" : "CLOUD";
+              const circuitText =
+                circuit === "closed"
+                  ? "ACTIVE"
+                  : circuit === "half_open"
+                  ? "TESTING"
+                  : "PAUSED";
+              const scope = u.is_on_prem ? "PRIVATE" : "CLOUD";
               const ewma =
                 u.ewma_latency_ms === null || u.ewma_latency_ms === undefined
                   ? "--"
@@ -910,7 +1186,7 @@
                   </td>
                   <td>${esc(u.silicon_class)}</td>
                   <td><span class="badge">${scope}</span></td>
-                  <td><span class="${circuitCls}">${esc(circuit.toUpperCase())}</span></td>
+                  <td><span class="${circuitCls}">${esc(circuitText)}</span></td>
                   <td class="num">${ewma}</td>
                   <td class="num">${esc(u.total_requests)} / ${esc(u.total_failures)}</td>
                 </tr>
@@ -918,7 +1194,7 @@
             })
             .join("");
         } catch (err) {
-          tbody.innerHTML = `<tr><td colspan="6"><div class="error-banner">Upstreams error: ${esc(err.message)}</div></td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6"><div class="error-banner">Server status error: ${esc(err.message)}</div></td></tr>`;
         }
       }
 
@@ -933,10 +1209,10 @@
           const totals = data.totals || {};
           kpiEl.innerHTML = `
             <div class="kpi-box"><div class="kpi-label">Requests</div><div class="kpi-value">${esc(totals.requests ?? 0)}</div></div>
-            <div class="kpi-box"><div class="kpi-label">Tokens</div><div class="kpi-value">${esc(totals.tokens ?? 0)}</div></div>
-            <div class="kpi-box"><div class="kpi-label">COGS (USD)</div><div class="kpi-value">$${Number(totals.cost_usd ?? 0).toFixed(4)}</div></div>
-            <div class="kpi-box"><div class="kpi-label">Air-Gapped</div><div class="kpi-value">${esc(totals.air_gapped_pinned ?? 0)}</div></div>
-            <div class="kpi-box"><div class="kpi-label">Rollbacks</div><div class="kpi-value ${Number(totals.kernel_rollbacks ?? 0) > 0 ? "accent" : ""}">${esc(totals.kernel_rollbacks ?? 0)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Word Units</div><div class="kpi-value">${esc(totals.tokens ?? 0)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Total Cost</div><div class="kpi-value">$${Number(totals.cost_usd ?? 0).toFixed(4)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Private Net</div><div class="kpi-value">${esc(totals.air_gapped_pinned ?? 0)}</div></div>
+            <div class="kpi-box"><div class="kpi-label">Speed Resets</div><div class="kpi-value ${Number(totals.kernel_rollbacks ?? 0) > 0 ? "accent" : ""}">${esc(totals.kernel_rollbacks ?? 0)}</div></div>
           `;
 
           const arms = Object.values(data.bandit_arms || {});
@@ -959,16 +1235,16 @@
                   `;
                 })
                 .join("")
-            : '<tr><td colspan="5">No bandit arms initialized.</td></tr>';
+            : '<tr><td colspan="5">No chip setups scored yet.</td></tr>';
 
           const tenants = Object.values(data.tenants || {});
-          tenantBadge.textContent = `${tenants.length} tenant${tenants.length === 1 ? "" : "s"}`;
+          tenantBadge.textContent = `${tenants.length} customer${tenants.length === 1 ? "" : "s"}`;
           tenantsBody.innerHTML = tenants.length
             ? tenants
                 .map((t) => {
                   const cap =
                     t.budget_cap_usd === null || t.budget_cap_usd === undefined
-                      ? "Unbounded"
+                      ? "No limit"
                       : `$${Number(t.budget_cap_usd).toFixed(4)}`;
                   return `
                     <tr>
@@ -981,9 +1257,9 @@
                   `;
                 })
                 .join("")
-            : '<tr><td colspan="5">No tenant completions recorded yet in this process.</td></tr>';
+            : '<tr><td colspan="5">No customer requests recorded yet in this session.</td></tr>';
         } catch (err) {
-          banditBody.innerHTML = `<tr><td colspan="5"><div class="error-banner">Telemetry error: ${esc(err.message)}</div></td></tr>`;
+          banditBody.innerHTML = `<tr><td colspan="5"><div class="error-banner">Usage data error: ${esc(err.message)}</div></td></tr>`;
           tenantsBody.innerHTML = "";
         }
       }
@@ -1007,10 +1283,10 @@
 
           const passed = Boolean(ev.eval_passed);
           evalKpis.innerHTML = `
-            <div class="kpi-box"><div class="kpi-label">Champion (${esc(ev.champion_precision)})</div><div class="kpi-value">${Number(ev.champion_accuracy_pct).toFixed(1)}%</div></div>
-            <div class="kpi-box"><div class="kpi-label">Candidate (${esc(ev.candidate_precision)})</div><div class="kpi-value ${passed ? "" : "accent"}">${Number(ev.candidate_accuracy_pct).toFixed(1)}%</div></div>
-            <div class="kpi-box"><div class="kpi-label">Delta</div><div class="kpi-value ${Number(ev.accuracy_delta_pct) > 1.0 ? "accent" : ""}">${Number(ev.accuracy_delta_pct).toFixed(2)}%</div></div>
-            <div class="kpi-box"><div class="kpi-label">JSON Schema</div><div class="kpi-value ${Number(ev.json_schema_pass_rate) < 100.0 ? "accent" : ""}">${Number(ev.json_schema_pass_rate).toFixed(1)}%</div></div>
+            <div class="kpi-box"><div class="kpi-label">Baseline (${esc(ev.champion_precision)})</div><div class="kpi-value">${Number(ev.champion_accuracy_pct).toFixed(1)}%</div></div>
+            <div class="kpi-box"><div class="kpi-label">5% Trial (${esc(ev.candidate_precision)})</div><div class="kpi-value ${passed ? "" : "accent"}">${Number(ev.candidate_accuracy_pct).toFixed(1)}%</div></div>
+            <div class="kpi-box"><div class="kpi-label">Score Gap</div><div class="kpi-value ${Number(ev.accuracy_delta_pct) > 1.0 ? "accent" : ""}">${Number(ev.accuracy_delta_pct).toFixed(2)}%</div></div>
+            <div class="kpi-box"><div class="kpi-label">Format Check</div><div class="kpi-value ${Number(ev.json_schema_pass_rate) < 100.0 ? "accent" : ""}">${Number(ev.json_schema_pass_rate).toFixed(1)}%</div></div>
           `;
 
           const breakdown = ev.domain_breakdown || {};
@@ -1030,35 +1306,37 @@
             ? `<span class="badge badge-ink">${esc(ev.action)}</span>`
             : `<span class="badge badge-accent">${esc(ev.action)}</span>`;
           const ep = ev.epistemic_boundary || {};
+          const simStatus = ep.checked_in_simulation ? "yes" : "no";
+          const hwStatus = ep.measured_on_silicon ? "yes" : "no";
           receiptBox.innerHTML = `
             <div class="audit-head">
-              <span>Partner Eval Gate (${esc(ev.preset_key)} &middot; ${esc(ev.total_tasks)} tasks)</span>
+              <span>5% Live Safety Trial (${esc(ev.preset_key)} &middot; ${esc(ev.total_tasks)} checks)</span>
               ${actionBadge}
             </div>
-            <div>Boundary: simulation=${esc(ep.checked_in_simulation)}, measured_on_silicon=${esc(ep.measured_on_silicon)}</div>
-            <code class="hash-code">eval_sha256: ${esc(ev.eval_sha256)}</code>
+            <div>Source honesty: checked in simulation = <strong>${simStatus}</strong>, measured on physical chips = <strong>${hwStatus}</strong></div>
+            <code class="hash-code">seal_sha256: ${esc(ev.eval_sha256)}</code>
           `;
         } catch (err) {
-          receiptBox.innerHTML = `<div class="error-banner">Eval harness error: ${esc(err.message)}</div>`;
+          receiptBox.innerHTML = `<div class="error-banner">Safety trial error: ${esc(err.message)}</div>`;
         }
 
         try {
           const audit = await fetchJson("/api/audit-verify", { cache: "no-store" });
           const valid = Boolean(audit.valid);
           const badge = valid
-            ? '<span class="badge badge-ink">CHAIN VERIFIED</span>'
-            : '<span class="badge badge-accent">TAMPER DETECTED</span>';
+            ? '<span class="badge badge-ink">LOG VERIFIED</span>'
+            : '<span class="badge badge-accent">EDIT DETECTED</span>';
           auditBox.innerHTML = `
             <div class="audit-head">
-              <span>Tamper-Evident SHA-256 Audit Chain</span>
+              <span>Tamper-Evident Activity Log</span>
               ${badge}
             </div>
-            <div>Verified entries: <strong>${esc(audit.entries)}</strong> &middot; Tampered line: <strong>${audit.tampered_line === null ? "none" : esc(audit.tampered_line)}</strong></div>
+            <div>Verified records: <strong>${esc(audit.entries)}</strong> &middot; Altered line: <strong>${audit.tampered_line === null ? "none" : esc(audit.tampered_line)}</strong></div>
             ${audit.error ? `<div style="color: var(--accent); margin-top: 4px;">${esc(audit.error)}</div>` : ""}
             <code class="hash-code">head_sha256: ${esc(audit.head_sha256)}</code>
           `;
         } catch (err) {
-          auditBox.innerHTML = `<div class="error-banner">Audit verify error: ${esc(err.message)}</div>`;
+          auditBox.innerHTML = `<div class="error-banner">Activity log check error: ${esc(err.message)}</div>`;
         }
       }
 
@@ -1075,7 +1353,7 @@
             loadEvalAndAudit(),
           ]);
           document.getElementById("lastRefreshTag").textContent =
-            "Last sync: " + new Date().toLocaleTimeString();
+            "Last update: " + new Date().toLocaleTimeString();
         } finally {
           btn.disabled = false;
           btn.textContent = "Refresh All Live Panels";

@@ -4,8 +4,8 @@
   /* ==================== 1. Step Navigation & Keyboard 1-4 ==================== */
   const STEP_META = {
     1: 'STEP 1 OF 4 — WHAT IS CHANGING, AND WHY NOW?',
-    2: 'STEP 2 OF 4 — HOW DO THE THREE BREAKTHROUGHS WORK TOGETHER?',
-    3: 'STEP 3 OF 4 — PROVE THE MATH, ARR MOMENTUM, AND FAILURE LIMITS',
+    2: 'STEP 2 OF 4 — HOW DO THE THREE LAYERS WORK TOGETHER?',
+    3: 'STEP 3 OF 4 — CHECK THE NUMBERS, SALES GROWTH, AND FAILURE LIMITS',
     4: 'STEP 4 OF 4 — EASTLINK CAPITAL PITCH & SPECIALIST SIGN-OFF'
   };
 
@@ -199,13 +199,13 @@
   const NODES = {
     control: {
       code: 'LAYER 3 · CONTROL PLANE',
-      titlePlain: 'Autonomous Control Plane',
+      titlePlain: 'Self-Tuning Work Controller',
       titleTech: 'Autonomous Inference System (vLLM / AIS)',
       bodyPlain: 'Watches live incoming requests and automatically chooses how to split work, route experts, and pick the fastest verified chip code—without human engineers editing config files.',
       bodyTech: 'Closed-loop telemetry runtime built around vLLM. Continuously profiles TTFT, TPOT, and batch shapes to adjust AFD routing, KV-cache policies, and kernel dispatch.',
       shift: {
-        interactive: 'At Batch=1 Interactive Chat, the controller prioritizes minimum time-per-token by streaming FFN experts from SRAM while keeping H100 attention lightly loaded.',
-        longcontext: 'Under 128K Long-Context Agents, the controller activates prefix caching and KV-cache compression to prevent H100 memory exhaustion.',
+        interactive: 'For 1-Person Live Chat, the controller focuses on fastest word-by-word speed by reading saved numbers from fast on-chip memory while keeping big-memory chips lightly loaded.',
+        longcontext: 'For 128,000-word Long Documents, the controller reuses repeated prompt starts and shrinks saved chat notes so big-memory chips do not run out of space.',
         highthroughput: 'At Batch=64 Bulk Reasoning, the controller packs expert activations into dense micro-batches to maximize tokens per dollar.'
       },
       why: 'Hardware vendors (NVIDIA, d-Matrix, Etched) each optimize for their own silicon. The neutral control plane is where durable software margin and customer lock-in live.',
@@ -364,11 +364,11 @@
     document.getElementById('outCost').textContent = `$${m.cost_per_1m_tokens_usd.toFixed(2)}`;
     document.getElementById('outCostVs').textContent = !ev.kernel_verification_gate.numerical_gate_passed
       ? 'INVALID — KERNEL ROLLBACK ENFORCED'
-      : `~${m.savings_vs_monolithic_pct}% lower vs. monolithic GPU`;
+      : `~${m.savings_vs_monolithic_pct}% lower vs. 8 identical chips`;
     document.getElementById('outKv').textContent = `${m.kv_utilization_pct}%`;
     document.getElementById('outKvStatus').textContent = m.fits_in_hbm
-      ? `${m.kv_batch_gb} GB / ${m.kv_budget_gb} GB usable HBM`
-      : `EXCEEDS ${m.kv_budget_gb} GB HBM — SPILLOVER`;
+      ? `${m.kv_batch_gb} GB / ${m.kv_budget_gb} GB usable side memory`
+      : `EXCEEDS ${m.kv_budget_gb} GB SIDE MEMORY — OVERFLOW`;
 
     const telKv = document.getElementById('telKvBudget');
     const telSpill = document.getElementById('telSpillover');
@@ -453,7 +453,7 @@
     document.getElementById('outCost').textContent = `$${cost}`;
     document.getElementById('outCostVs').textContent = activeFailure === 'drift'
       ? 'INVALID — ACCURACY UNVERIFIED'
-      : `~${Math.min(58, Math.round(28 + (roof - 70) * 0.6))}% lower vs. monolithic GPU`;
+      : `~${Math.min(58, Math.round(28 + (roof - 70) * 0.6))}% lower vs. 8 identical chips`;
     document.getElementById('outKv').textContent = `${Math.min(185, kvPct)}%`;
     document.getElementById('outKvStatus').textContent = kvPct > 100
       ? 'EXCEEDS 160GB HBM — SPILLOVER'
