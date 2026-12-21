@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.fabric_policy.v1",
-  "generated_unix_ts": 1797881563,
+  "generated_unix_ts": 1797892601,
   "namespace": "inference-north-star",
   "replicas": 3,
   "sovereignty": {
@@ -16,13 +16,13 @@
       100
     ],
     "auto_abort_on_drift": true,
-    "verified_canary_sha256": "75f1fb7c7afe2db2651968e88d24100d6d9d9ec2cc0abc80d20c473496fa7552"
+    "verified_canary_sha256": "f804453254c6704e72070e99d0825152cd7d018162cb3b099b3d9382462612ba"
   },
   "rack_envelope": {
     "max_rack_breaker_kw": 20.0,
     "expected_afd_rack_kw": 16.72,
     "cooling_regime": "STANDARD_AIR_COOLED_20KW",
-    "verified_rack_sha256": "f1a1c1c04bd950e97ba1c415109a7ee241eaba9604cdd8b23624cab41dc668de"
+    "verified_rack_sha256": "441b1d0c716ed2952f313384d77a5eb8f1a9cbe778a3115212a551b7ce26bc38"
   },
   "epistemic_boundary": {
     "checked_in_simulation": true,

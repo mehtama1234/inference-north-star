@@ -429,6 +429,12 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Eastlink Capital — 10-Slide Pitch Deck · Neutral Mixed-Chip AI Control</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Eastlink Capital — 10-Slide Pitch Deck · Neutral Mixed-Chip AI Control" />
+<meta property="og:description" content="Ten-slide investor pitch deck detailing neutral control software for mixed NVIDIA and challenger AI chips, verified pre-silicon economics, and on-site data privacy." />
+<meta property="og:image" content="../assets/bespoke_five_layer_stack.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <style>
   :root {{
     --paper: #f3ede2;

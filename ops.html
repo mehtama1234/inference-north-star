@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inference North Star — Live Operations &amp; Production Control Room</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Inference North Star — Live Operations &amp; Production Control Room" />
+  <meta property="og:description" content="Live operations console for mixed-chip AI routing, telemetry monitoring, failover drills, canary verification, and on-site privacy enforcement." />
+  <meta property="og:image" content="/assets/bespoke_five_layer_stack.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --paper: #f3ede2;
@@ -747,6 +753,151 @@
       font-size: 12px;
     }
 
+    /* Enterprise SSO & Customer Switcher Modal */
+    .sso-session-badge {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .sso-session-badge[hidden] {
+      display: none;
+    }
+
+    .sso-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(43, 38, 34, 0.48);
+      backdrop-filter: blur(2px);
+    }
+
+    .sso-modal[hidden] {
+      display: none;
+    }
+
+    .sso-modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      box-shadow: 0 24px 48px -20px rgba(43, 38, 34, 0.36);
+      overflow: hidden;
+    }
+
+    .sso-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sso-modal-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .sso-modal-title {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sso-modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sso-section {
+      padding: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sso-field-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 10px;
+    }
+
+    .sso-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sso-field label {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--espresso);
+    }
+
+    .sso-field select,
+    .sso-field textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .sso-field select {
+      height: 32px;
+      padding: 0 8px;
+    }
+
+    .sso-field textarea {
+      min-height: 68px;
+      padding: 8px;
+      resize: vertical;
+    }
+
+    .sso-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sso-hint {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      .sso-field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * {
         transition: none !important;
@@ -771,6 +922,7 @@
           <span class="health-dot"></span>
           <span id="healthText">Checking live server...</span>
         </span>
+        <button id="btnEnterpriseSso" class="btn btn-sm" type="button">Enterprise Sign-In</button>
         <button id="refreshAllBtn" class="btn btn-accent" type="button">Refresh All Live Panels</button>
       </div>
     </div>
@@ -789,6 +941,7 @@
         </p>
       </div>
       <div class="meta-strip">
+        <span class="meta-tag sso-session-badge" id="ssoSessionBadge" hidden></span>
         <span class="meta-tag" id="lastRefreshTag">Last update: pending</span>
         <span class="meta-tag" id="reposConnectedTag">Connected modules: --</span>
       </div>
@@ -1136,6 +1289,65 @@
     </div>
   </main>
 
+  <!-- Enterprise SSO & Customer Switcher Modal -->
+  <div id="ssoModal" class="sso-modal" role="dialog" aria-modal="true" aria-labelledby="ssoModalTitle" hidden>
+    <div class="sso-modal-card">
+      <div class="sso-modal-head">
+        <div>
+          <div class="sso-modal-kicker">Enterprise OIDC / HS256 Auth</div>
+          <h2 id="ssoModalTitle" class="sso-modal-title">Enterprise SSO &amp; Customer Switcher</h2>
+        </div>
+        <button id="ssoCloseBtn" class="btn btn-sm" type="button" aria-label="Close Enterprise Sign-In Modal">&times;</button>
+      </div>
+      <div class="sso-modal-body">
+        <div class="sso-section">
+          <div class="section-label">Switch Enterprise Customer Account</div>
+          <div class="sso-field-grid">
+            <div class="sso-field">
+              <label for="ssoTenantSelect">Customer Account</label>
+              <select id="ssoTenantSelect">
+                <option value="acme-health">acme-health (Private On-Site)</option>
+                <option value="eu-bank-prod">eu-bank-prod (Europe Only)</option>
+                <option value="global-ai-studio">global-ai-studio (Global Pool)</option>
+              </select>
+            </div>
+            <div class="sso-field">
+              <label for="ssoRoleSelect">RBAC Role</label>
+              <select id="ssoRoleSelect">
+                <option value="admin">admin</option>
+                <option value="operator">operator</option>
+                <option value="auditor">auditor</option>
+              </select>
+            </div>
+          </div>
+          <div class="sso-actions-row">
+            <span class="sso-hint">Signs a real HS256 session JWT via <code>POST /api/auth/session</code>.</span>
+            <button id="ssoIssueBtn" class="btn btn-accent btn-sm" type="button">Issue Signed Session</button>
+          </div>
+        </div>
+
+        <div class="sso-section">
+          <div class="section-label">Or Verify an OIDC Bearer JWT</div>
+          <div class="sso-field">
+            <label for="ssoTokenInput">HS256 Bearer JWT</label>
+            <textarea id="ssoTokenInput" placeholder="Paste HS256 JWT (eyJhbGciOiJIUzI1NiIs...)"></textarea>
+          </div>
+          <div class="sso-actions-row">
+            <span class="sso-hint">Constant-time signature &amp; claim check via <code>oidc_auth.py</code>.</span>
+            <button id="ssoVerifyBtn" class="btn btn-sm" type="button">Verify Bearer JWT</button>
+          </div>
+        </div>
+
+        <div id="ssoModalResult" class="audit-box" hidden></div>
+
+        <div class="sso-actions-row">
+          <span class="sso-hint" id="ssoModeNote">No active enterprise session</span>
+          <button id="ssoSignOutBtn" class="btn btn-sm" type="button" hidden>Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -1144,6 +1356,7 @@
         fleetPrefer: "latency",
         evalPreset: "kimi-k3-mla",
         evalInjectDrift: false,
+        ssoSession: null,
       };
 
       const TIER_NAMES = {
@@ -1482,6 +1695,137 @@
         loadEvalAndAudit();
       });
 
+      /* Enterprise SSO & Customer Switcher Modal */
+      const ssoModal = document.getElementById("ssoModal");
+      const btnEnterpriseSso = document.getElementById("btnEnterpriseSso");
+      const ssoCloseBtn = document.getElementById("ssoCloseBtn");
+      const ssoIssueBtn = document.getElementById("ssoIssueBtn");
+      const ssoVerifyBtn = document.getElementById("ssoVerifyBtn");
+      const ssoSignOutBtn = document.getElementById("ssoSignOutBtn");
+      const ssoTenantSelect = document.getElementById("ssoTenantSelect");
+      const ssoRoleSelect = document.getElementById("ssoRoleSelect");
+      const ssoTokenInput = document.getElementById("ssoTokenInput");
+      const ssoModalResult = document.getElementById("ssoModalResult");
+      const ssoSessionBadge = document.getElementById("ssoSessionBadge");
+      const ssoModeNote = document.getElementById("ssoModeNote");
+
+      function renderSsoSession() {
+        const sess = state.ssoSession;
+        if (!sess || !sess.authenticated) {
+          ssoSessionBadge.hidden = true;
+          ssoSessionBadge.textContent = "";
+          ssoSignOutBtn.hidden = true;
+          btnEnterpriseSso.textContent = "Enterprise Sign-In";
+          btnEnterpriseSso.classList.remove("active");
+          ssoModeNote.textContent = "No active enterprise session";
+          return;
+        }
+        ssoSessionBadge.hidden = false;
+        ssoSessionBadge.textContent = `${sess.tenant_id} · ${sess.role} · Signed JWT`;
+        ssoSessionBadge.title = `Subject: ${sess.subject} | Issuer: ${sess.issuer} | Token: ${sess.token_preview}`;
+        ssoSignOutBtn.hidden = false;
+        btnEnterpriseSso.textContent = `${sess.tenant_id} (${sess.role})`;
+        btnEnterpriseSso.classList.add("active");
+        ssoModeNote.textContent = `Verified via ${sess.mode}`;
+      }
+
+      function showSsoResult(sess) {
+        ssoModalResult.hidden = false;
+        ssoModalResult.innerHTML = `
+          <div class="audit-head">
+            <span>Verified Enterprise Session</span>
+            <span class="badge badge-ink">SIGNED JWT</span>
+          </div>
+          <div>
+            Customer: <strong>${esc(sess.tenant_id)}</strong> &middot;
+            Role: <strong>${esc(sess.role)}</strong> &middot;
+            Subject: <strong>${esc(sess.subject)}</strong>
+          </div>
+          <div style="margin-top: 4px;">
+            Issuer: <code>${esc(sess.issuer)}</code> &middot; Mode: <code>${esc(sess.mode)}</code>
+          </div>
+          <code class="hash-code">jwt: ${esc(sess.token_preview)}</code>
+        `;
+      }
+
+      function showSsoError(message) {
+        ssoModalResult.hidden = false;
+        ssoModalResult.innerHTML = `<div class="error-banner">SSO verification rejected: ${esc(message)}</div>`;
+      }
+
+      function openSsoModal() {
+        ssoModal.hidden = false;
+      }
+
+      function closeSsoModal() {
+        ssoModal.hidden = true;
+      }
+
+      async function submitSsoPayload(payload) {
+        ssoIssueBtn.disabled = true;
+        ssoVerifyBtn.disabled = true;
+        try {
+          const res = await fetch("/api/auth/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.authenticated) {
+            throw new Error(data.detail || data.error || `HTTP ${res.status}`);
+          }
+          state.ssoSession = data;
+          if (data.token) {
+            ssoTokenInput.value = data.token;
+          }
+          renderSsoSession();
+          showSsoResult(data);
+        } catch (err) {
+          showSsoError(err.message);
+        } finally {
+          ssoIssueBtn.disabled = false;
+          ssoVerifyBtn.disabled = false;
+        }
+      }
+
+      btnEnterpriseSso.addEventListener("click", openSsoModal);
+      ssoCloseBtn.addEventListener("click", closeSsoModal);
+      ssoModal.addEventListener("click", function (ev) {
+        if (ev.target === ssoModal) {
+          closeSsoModal();
+        }
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && !ssoModal.hidden) {
+          closeSsoModal();
+        }
+      });
+
+      ssoIssueBtn.addEventListener("click", function () {
+        submitSsoPayload({
+          demo_tenant: ssoTenantSelect.value,
+          demo_role: ssoRoleSelect.value,
+        });
+      });
+
+      ssoVerifyBtn.addEventListener("click", function () {
+        const raw = ssoTokenInput.value.trim();
+        if (!raw) {
+          showSsoError("Paste an HS256 Bearer JWT first.");
+          return;
+        }
+        submitSsoPayload({ token: raw });
+      });
+
+      ssoSignOutBtn.addEventListener("click", function () {
+        state.ssoSession = null;
+        ssoTokenInput.value = "";
+        ssoModalResult.hidden = true;
+        ssoModalResult.innerHTML = "";
+        renderSsoSession();
+      });
+
+      renderSsoSession();
       refreshAll();
     })();
   </script>

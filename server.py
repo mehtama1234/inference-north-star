@@ -33,6 +33,7 @@ from incident_notifier import SovereignWebhookViolationError, dispatch_incident_
 from kv_tier_planner import plan_kv_tiering
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
+from oidc_auth import AuthError, OIDCConfig, issue_hs256_jwt, verify_hs256_jwt
 from openai_compat_extra import handle_embeddings, list_openai_models
 from pii_guard import scan_and_redact_text
 from pilot_kit_generator import generate_customer_pilot_kit
@@ -69,6 +70,7 @@ RATE_LIMITER: TokenBucketRateLimiter | None = (
 _GUARD_EXEMPT_PATHS: frozenset[str] = frozenset(
     {
         "/api/health",
+        "/api/auth/session",
         "/metrics",
         "/",
         "/index.html",
@@ -79,6 +81,146 @@ _GUARD_EXEMPT_PATHS: frozenset[str] = frozenset(
         "app.js",
     }
 )
+_LOCAL_DEMO_JWT_SECRET = "north-star-local-demo-hs256-secret"
+_ALLOWED_DEMO_ROLES: frozenset[str] = frozenset(
+    {"admin", "operator", "auditor", "viewer", "tenant"}
+)
+
+
+def _mask_jwt(token: str) -> str:
+    if len(token) <= 28:
+        return token
+    return f"{token[:14]}...{token[-10:]}"
+
+
+def _handle_auth_session(req: dict) -> tuple[dict, HTTPStatus]:
+    oidc_cfg = OIDCConfig.from_env()
+    require_auth = os.environ.get("NORTH_STAR_REQUIRE_AUTH", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+    raw_token = req.get("token")
+    if raw_token is not None and str(raw_token).strip():
+        token_str = str(raw_token).strip()
+        if token_str.lower().startswith("bearer "):
+            token_str = token_str[7:].strip()
+
+        if oidc_cfg.jwt_secret:
+            verify_secret = oidc_cfg.jwt_secret
+            mode = oidc_cfg.mode
+        elif not require_auth:
+            verify_secret = _LOCAL_DEMO_JWT_SECRET
+            mode = "local_demo_hs256"
+        else:
+            return (
+                {
+                    "authenticated": False,
+                    "error": "AUTH_NOT_CONFIGURED",
+                    "detail": "NORTH_STAR_JWT_SECRET is not configured for HS256 token verification.",
+                },
+                HTTPStatus.UNAUTHORIZED,
+            )
+
+        try:
+            ctx = verify_hs256_jwt(
+                token_str,
+                verify_secret,
+                expected_issuer=oidc_cfg.issuer or None,
+                expected_audience=oidc_cfg.audience or None,
+                clock_skew_sec=oidc_cfg.clock_skew_sec,
+            )
+        except AuthError as exc:
+            return (
+                {
+                    "authenticated": False,
+                    "error": "INVALID_TOKEN",
+                    "detail": str(exc),
+                },
+                HTTPStatus.UNAUTHORIZED,
+            )
+
+        return (
+            {
+                "authenticated": True,
+                "subject": ctx.subject,
+                "tenant_id": ctx.tenant_id,
+                "role": ctx.role,
+                "issuer": ctx.issuer or oidc_cfg.issuer or "urn:inference-north-star:local-oidc",
+                "token_preview": _mask_jwt(token_str),
+                "mode": mode,
+            },
+            HTTPStatus.OK,
+        )
+
+    demo_tenant_raw = req.get("demo_tenant")
+    if demo_tenant_raw is not None and str(demo_tenant_raw).strip():
+        if require_auth:
+            return (
+                {
+                    "authenticated": False,
+                    "error": "DEMO_AUTH_DISABLED",
+                    "detail": "Demo SSO session issuance is disabled when NORTH_STAR_REQUIRE_AUTH is enabled.",
+                },
+                HTTPStatus.FORBIDDEN,
+            )
+
+        demo_tenant = str(demo_tenant_raw).strip()
+        demo_role = str(req.get("demo_role") or "admin").strip() or "admin"
+        if demo_role not in _ALLOWED_DEMO_ROLES:
+            return (
+                {
+                    "authenticated": False,
+                    "error": "INVALID_ROLE",
+                    "detail": f"Unsupported demo_role {demo_role!r}; expected one of {sorted(_ALLOWED_DEMO_ROLES)}.",
+                },
+                HTTPStatus.BAD_REQUEST,
+            )
+
+        signing_secret = oidc_cfg.jwt_secret or _LOCAL_DEMO_JWT_SECRET
+        mode = oidc_cfg.mode if oidc_cfg.jwt_secret else "local_demo_hs256"
+        issuer = oidc_cfg.issuer or "urn:inference-north-star:local-oidc"
+        claims: dict[str, object] = {
+            "sub": f"{demo_role}@{demo_tenant}",
+            "tenant_id": demo_tenant,
+            "role": demo_role,
+            "iss": issuer,
+        }
+        if oidc_cfg.audience:
+            claims["aud"] = oidc_cfg.audience
+
+        issued_jwt = issue_hs256_jwt(claims, signing_secret, ttl_sec=3600)
+        ctx = verify_hs256_jwt(
+            issued_jwt,
+            signing_secret,
+            expected_issuer=oidc_cfg.issuer or None,
+            expected_audience=oidc_cfg.audience or None,
+            clock_skew_sec=oidc_cfg.clock_skew_sec,
+        )
+        return (
+            {
+                "authenticated": True,
+                "subject": ctx.subject,
+                "tenant_id": ctx.tenant_id,
+                "role": ctx.role,
+                "issuer": ctx.issuer,
+                "token": issued_jwt,
+                "token_preview": _mask_jwt(issued_jwt),
+                "mode": mode,
+            },
+            HTTPStatus.OK,
+        )
+
+    return (
+        {
+            "authenticated": False,
+            "error": "MISSING_AUTH_INPUT",
+            "detail": "Provide either 'token' (HS256 JWT) or 'demo_tenant'.",
+        },
+        HTTPStatus.BAD_REQUEST,
+    )
 STATE_STORE = NorthStarStateStore()
 FLEET_ROUTER = build_default_fleet()
 PREFIX_ROUTER = build_default_prefix_router()
@@ -247,6 +389,7 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             "/api/prefix-route",
             "/api/notify-incident",
             "/api/pii-scan",
+            "/api/auth/session",
             "/v1/batches",
             "/v1/embeddings",
             "/v1/chat/completions",
@@ -261,6 +404,10 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
                     return
                 if path == "/v1/embeddings":
                     self._send_json(handle_embeddings(req))
+                    return
+                if path == "/api/auth/session":
+                    auth_payload, auth_status = _handle_auth_session(req)
+                    self._send_json(auth_payload, status=auth_status)
                     return
                 if path == "/api/pii-scan":
                     self._send_json(

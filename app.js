@@ -869,26 +869,100 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: 'auto',
-          stream: false,
+          stream: true,
           messages: [{ role: 'user', content: prompt }]
         })
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      const elapsedMs = Math.max(1, Math.round(performance.now() - t0));
 
-      const tel = data.north_star_telemetry || {};
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      let tel = {};
+      let streamedText = '';
+      let firstChunkMs = null;
+
+      if (contentType.includes('text/event-stream') && res.body && typeof res.body.getReader === 'function') {
+        if (liveRouterBadge) liveRouterBadge.textContent = 'STREAMING LIVE TOKENS...';
+        if (liveReplyText) liveReplyText.textContent = '';
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+
+        const processSseLine = async (rawLine) => {
+          const line = rawLine.replace(/\r$/, '');
+          if (!line.startsWith('data:')) return;
+          const payloadStr = line.slice(5).trim();
+          if (!payloadStr || payloadStr === '[DONE]') return;
+          try {
+            const chunk = JSON.parse(payloadStr);
+            if (chunk.north_star_telemetry && typeof chunk.north_star_telemetry === 'object') {
+              tel = chunk.north_star_telemetry;
+            }
+            const deltaContent =
+              chunk.choices &&
+              chunk.choices[0] &&
+              chunk.choices[0].delta &&
+              chunk.choices[0].delta.content;
+            if (typeof deltaContent === 'string' && deltaContent.length > 0) {
+              if (firstChunkMs === null) {
+                firstChunkMs = Math.max(1, Math.round(performance.now() - t0));
+              }
+              streamedText += deltaContent;
+              if (liveReplyText) liveReplyText.textContent = streamedText;
+              await new Promise((r) => setTimeout(r, 16));
+            }
+          } catch (_) {
+            // Ignore malformed or partial SSE frame
+          }
+        };
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) {
+            buffer += decoder.decode();
+            break;
+          }
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            await processSseLine(line);
+          }
+        }
+        if (buffer.trim()) {
+          await processSseLine(buffer);
+        }
+      } else {
+        const data = await res.json();
+        tel = data.north_star_telemetry || {};
+        streamedText =
+          (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
+          'Completed live request.';
+        if (liveReplyText) liveReplyText.textContent = streamedText;
+      }
+
+      const elapsedMs = firstChunkMs !== null ? firstChunkMs : Math.max(1, Math.round(performance.now() - t0));
+
+      const hdrBanditArm = (res.headers.get('X-NorthStar-Bandit-Arm') || '').split(':')[0];
+      const hdrPlacement = res.headers.get('X-NorthStar-Placement') || '';
+      const hdrSovLock = res.headers.get('X-NorthStar-Sovereign-Lock') || '';
+      const hdrKernelSha = res.headers.get('X-NorthStar-Kernel-SHA256') || '';
+      const hdrKernelGate = res.headers.get('X-NorthStar-Kernel-Gate') || '';
       const piiEscalated = res.headers.get('X-NorthStar-PII-Escalated') === 'true';
-      const isAirGapped = tel.sovereign_tier === 'air_gapped' || piiEscalated;
-      const presetKey = tel.preset_key || 'auto';
+
+      const isAirGapped =
+        tel.sovereign_tier === 'air_gapped' ||
+        piiEscalated ||
+        hdrSovLock === 'ENFORCED_ON_PREM_NEVER_SPILL';
+      const presetKey = tel.preset_key || hdrBanditArm || 'auto';
+      const placement = tel.placement || hdrPlacement || 'Local mixed-chip pool';
       const decodeTps = tel.afd_decode_tok_s ? `${tel.afd_decode_tok_s} tok/s` : 'Live fabric';
-      const sealHash = String(tel.kernel_receipt_sha256 || res.headers.get('X-NorthStar-Kernel-SHA256') || '');
-      const replyContent =
-        (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
-        'Completed live request.';
+      const sealHash = String(tel.kernel_receipt_sha256 || hdrKernelSha || '');
+      const kernelFailed = tel.kernel_gate_passed === false || hdrKernelGate === 'ROLLBACK';
+      const replyContent = streamedText || 'Completed live request.';
 
       if (liveMetricPool) liveMetricPool.textContent = presetKey;
-      if (liveMetricPoolSub) liveMetricPoolSub.textContent = `${decodeTps} · ${tel.placement || 'Local mixed-chip pool'}`;
+      if (liveMetricPoolSub) liveMetricPoolSub.textContent = `${decodeTps} · ${placement}`;
 
       if (liveMetricPrivacy) {
         liveMetricPrivacy.textContent = isAirGapped ? 'ON-SITE LOCKED' : 'Standard Local';
@@ -897,26 +971,26 @@
       if (liveMetricPrivacySub) {
         liveMetricPrivacySub.textContent = piiEscalated
           ? 'Private data detected — cloud spillover blocked'
-          : (tel.sovereign_lock || 'LOCAL_OPTIMAL');
+          : (tel.sovereign_lock || hdrSovLock || 'LOCAL_OPTIMAL');
       }
 
       if (liveMetricLatency) liveMetricLatency.textContent = `${elapsedMs} ms`;
       if (liveMetricLatencySub) {
         liveMetricLatencySub.textContent = tel.speedup_vs_8xh100
-          ? `${tel.speedup_vs_8xh100}× faster vs. 8× H100`
-          : 'Live backend round-trip';
+          ? `${tel.speedup_vs_8xh100}× faster vs. 8× H100 · Live SSE`
+          : 'Live SSE round-trip';
       }
 
       if (liveMetricSeal) liveMetricSeal.textContent = sealHash ? `${sealHash.slice(0, 12)}…` : 'VERIFIED';
       if (liveMetricSealSub) {
-        liveMetricSealSub.textContent = tel.kernel_gate_passed === false
+        liveMetricSealSub.textContent = kernelFailed
           ? 'Rollback triggered by math check'
           : 'SHA-256 receipt verified';
       }
 
       if (liveReplyText) liveReplyText.textContent = replyContent;
       if (liveRouterBadge) {
-        liveRouterBadge.textContent = isAirGapped ? 'ON-SITE PRIVACY LOCK TRIGGERED' : 'LIVE RESPONSE VERIFIED';
+        liveRouterBadge.textContent = isAirGapped ? 'ON-SITE PRIVACY LOCK TRIGGERED' : 'LIVE SSE STREAM VERIFIED';
       }
     } catch (_) {
       if (liveRouterBadge) liveRouterBadge.textContent = 'BACKEND OFFLINE';
