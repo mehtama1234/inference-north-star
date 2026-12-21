@@ -331,6 +331,29 @@
       border-bottom: 1px solid var(--hairline);
     }
 
+    /* Chapter Plain-English 15-Second Intro */
+    .chapter-plain-intro {
+      background: #fbf7f0;
+      border: 1px solid var(--sand-border);
+      border-left: 3px solid #9a4a22;
+      padding: 12px 16px;
+      margin: 12px 0 18px;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: var(--espresso-ink);
+    }
+
+    .chapter-plain-intro-label {
+      display: block;
+      font-family: 'IBM Plex Sans Condensed', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9a4a22;
+      margin-bottom: 4px;
+    }
+
     h3.section-label {
       font-family: 'IBM Plex Sans Condensed', sans-serif;
       font-size: 0.92rem;
@@ -637,7 +660,7 @@
         page-break-after: avoid;
         break-after: avoid;
       }
-      .figure-block, .whys-ladder, .equation-box, .callout-rust, .toc-card, .start-here-card, .stat-box, table.editorial-table {
+      .figure-block, .whys-ladder, .equation-box, .callout-rust, .toc-card, .start-here-card, .chapter-plain-intro, .stat-box, table.editorial-table {
         page-break-inside: avoid;
         break-inside: avoid;
         box-shadow: none;
@@ -759,6 +782,10 @@
     <section class="chapter" id="ch1">
       <div class="chapter-kicker">Chapter 01 &middot; Silicon Physics from Ground Zero</div>
       <h2 class="chapter-title"><svg class="chapter-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1.5" /><path d="M8 2v3M12 2v3M8 15v3M12 15v3M2 8h3M2 12h3M15 8h3M15 12h3" /></svg><span>Why a $40,000 AI Chip Spends Over 99% of Its Time Waiting</span></h2>
+      <div class="chapter-plain-intro">
+        <span class="chapter-plain-intro-label">In 15 Seconds (Zero Tech Background)</span>
+        To choose a single word in its reply, a $40,000 computer chip has to pull all of the AI's billions of saved numbers across tiny copper wires from memory attached to its side. Those wires deliver numbers so slowly compared to how fast the chip can multiply that over 99% of the chip's math circuits sit waiting for data to arrive.
+      </div>
       <p class="chapter-thesis">What an AI program physically is when it answers your message, why moving saved numbers across copper wires takes 42 milliseconds (thousandths of a second) while the math takes 0.14 milliseconds, and why a 295:1 physical ratio rules modern AI hardware.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
@@ -1027,6 +1054,10 @@
     <section class="chapter" id="ch2">
       <div class="chapter-kicker">Chapter 02 &middot; Splitting Opposite Jobs</div>
       <h2 class="chapter-title"><svg class="chapter-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="6" height="14" rx="1" /><rect x="12" y="3" width="6" height="6" rx="1" /><rect x="12" y="11" width="6" height="6" rx="1" /><path d="M8 7h4M8 14h4" /></svg><span>Reading Your Message vs. Writing the Reply (Splitting Chips by Job)</span></h2>
+      <div class="chapter-plain-intro">
+        <span class="chapter-plain-intro-label">In 15 Seconds (Zero Tech Background)</span>
+        Reading a long message processes every word at once, which keeps a standard chip's math circuits busy, whereas writing a reply happens one word at a time and makes those math circuits wait on memory wires. Splitting the two jobs across large-memory chips for reading and fast-memory chips for writing runs twice as fast at 42% lower cost.
+      </div>
       <p class="chapter-thesis">Why reading a long document and writing a reply are opposite physical jobs &mdash; and why pairing 2 large-memory chips with 24 fast-memory chips runs 2x faster at 42% lower cost than 8 standard AI chips.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
@@ -1205,6 +1236,10 @@
     <section class="chapter" id="ch3">
       <div class="chapter-kicker">Chapter 03 &middot; Remembering Long Chats</div>
       <h2 class="chapter-title"><svg class="chapter-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 18 7 10 11 2 7 10 3" /><polyline points="2 11 10 15 18 11" /><polyline points="2 15 10 19 18 15" /></svg><span>Remembering Earlier Words in Long Chats (93–96% Smaller Saved Notes)</span></h2>
+      <div class="chapter-plain-intro">
+        <span class="chapter-plain-intro-label">In 15 Seconds (Zero Tech Background)</span>
+        To stay consistent during a long conversation, the AI saves working notes for every earlier word, and those saved notes quickly fill up expensive chip memory. Shrinking each word's saved notes by 93&ndash;96% and moving paused chats to cheaper server memory or storage drives lets many more people share the same chip.
+      </div>
       <p class="chapter-thesis">Why long conversations fill up chip memory, how DeepSeek's compression shrinks saved chat notes by 93–96%, and when reading saved bytes from server RAM or solid-state drives beats recalculating them.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
@@ -1348,6 +1383,10 @@
     <section class="chapter" id="ch4">
       <div class="chapter-kicker">Chapter 04 &middot; Smaller Numbers, Faster Wires</div>
       <h2 class="chapter-title"><svg class="chapter-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1" /><rect x="11" y="3" width="6" height="6" rx="1" /><rect x="3" y="11" width="6" height="6" rx="1" /><rect x="11" y="11" width="6" height="6" rx="1" /></svg><span>Storing Each Saved Number with Fewer Digits (4&times; Less Wire Data, &lt;1% Accuracy Loss)</span></h2>
+      <div class="chapter-plain-intro">
+        <span class="chapter-plain-intro-label">In 15 Seconds (Zero Tech Background)</span>
+        Because writing replies is limited by how many bytes fit across copper wires, storing each of the AI's saved numbers with fewer digits&mdash;half a byte instead of two full bytes&mdash;moves four times less data for every word written. Giving every 16 or 32 numbers their own local scale keeps rare extreme values from rounding normal numbers to zero, preserving over 99% of answer quality.
+      </div>
       <p class="chapter-thesis">Why shrinking each saved number from 2 bytes to half a byte quadruples wire speed with under 1% accuracy loss &mdash; and why small-group scaling solves extreme outlier numbers.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
@@ -1519,6 +1558,10 @@
     <section class="chapter" id="ch5">
       <div class="chapter-kicker">Chapter 05 &middot; Parallel Checking</div>
       <h2 class="chapter-title"><svg class="chapter-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 7 10 3 14" /><polyline points="9 6 13 10 9 14" /><path d="M15 6v8" /></svg><span>Guessing Five Words Ahead and Checking Them All at Once</span></h2>
+      <div class="chapter-plain-intro">
+        <span class="chapter-plain-intro-label">In 15 Seconds (Zero Tech Background)</span>
+        When only a few people are using a chip, a tiny fast AI can guess five words ahead and let the big AI check all five in one pass using math circuits that would otherwise sit idle. Once 32 or more people use the same chip at once, all of the math circuits are already full, so checking wrong guesses slows everyone down and the system must switch guessing off.
+      </div>
       <p class="chapter-thesis">Why having a small fast AI guess 5 words at once and letting the big AI check all 5 in one pass runs 3&times; faster for 1 user &mdash; and why it hits the math ceiling at ~32 simultaneous users.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
@@ -1669,6 +1712,10 @@
     <section class="chapter" id="ch6">
       <div class="chapter-kicker">Chapter 06 &middot; Automated Chip Instructions</div>
       <h2 class="chapter-title"><svg class="chapter-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 6 2 10 6 14" /><polyline points="14 6 18 10 14 14" /><line x1="11.5" y1="4" x2="8.5" y2="16" /></svg><span>AI Writing Step-by-Step Chip Instructions (97% of Speed Limit in 28 Hours)</span></h2>
+      <div class="chapter-plain-intro">
+        <span class="chapter-plain-intro-label">In 15 Seconds (Zero Tech Background)</span>
+        For fifteen years, buyers stayed tied to one chip brand because hand-writing fast step-by-step chip instructions for rival hardware took human teams months, but automated coding tools can now write those instructions in 28 hours. Because speed-focused code can introduce quiet rounding mistakes, offline math checks and 5% live user trials now decide whether new chip code is safe to run.
+      </div>
       <p class="chapter-thesis">Why NVIDIA's 15-year software advantage weakened, and why offline math checks and 5% live user trials are now mandatory.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>
@@ -1742,6 +1789,10 @@
     <section class="chapter" id="ch7">
       <div class="chapter-kicker">Chapter 07 &middot; Power, Finance &amp; Market Structure</div>
       <h2 class="chapter-title"><svg class="chapter-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.5" /><circle cx="4" cy="4" r="1.8" /><circle cx="16" cy="4" r="1.8" /><circle cx="4" cy="16" r="1.8" /><circle cx="16" cy="16" r="1.8" /><path d="M5.5 5.5L8.2 8.2M14.5 5.5L11.8 8.2M5.5 14.5L8.2 11.8M14.5 14.5L11.8 11.8" /></svg><span>120-Kilowatt Racks, Chip Loans, Acquisitions &amp; The Neutral Mixed-Chip Controller</span></h2>
+      <div class="chapter-plain-intro">
+        <span class="chapter-plain-intro-label">In 15 Seconds (Zero Tech Background)</span>
+        Modern AI server cabinets hit hard electricity and heat limits while companies pay for rows of $40,000 chips using borrowed-money loans repaid from monthly usage fees. Operators that cut their cost per answered word by mixing specialized chips under a hardware-neutral controller keep their loans safe even when AI prices drop.
+      </div>
       <p class="chapter-thesis">Why $40,000 chips in 120-kilowatt (thousands of watts) cabinets and borrowed-money chip loan companies make cost per word decisive &mdash; and why late-2026 acquisitions left an open opportunity for a hardware-neutral controller.</p>
 
       <h3 class="section-label">What It Is (Plain English)</h3>

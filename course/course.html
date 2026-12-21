@@ -387,6 +387,26 @@
     font-weight: 700;
   }
 
+  .stage-plain-guide {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rust);
+    border-radius: 3px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .stage-plain-guide strong {
+    color: var(--rust);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 4px;
+  }
+
   .controls-row {
     display: flex;
     flex-wrap: wrap;
@@ -1038,6 +1058,7 @@
         plain: "An AI program answers your question by multiplying billions of saved numbers (learned during training) against your words. Modern AI chips multiply numbers 295 times faster than their copper memory wires can carry those saved numbers to the math circuits. When answering 1 user, 99% of the math circuits sit idle waiting for bytes to arrive.",
         tech: "Autoregressive decode has arithmetic intensity ~2 FLOP/byte per user, while an H100 roofline ridge point sits at ~295 FLOP/byte (989 TFLOPS / 3.35 TB/s). Until batching raises weight reuse, Tensor Cores stall on HBM3e bandwidth."
       },
+      beforeSliderPlain: "On the left is the stacked side memory holding the AI's saved numbers, in the middle are the copper wires carrying those numbers, and on the right are 100 math circuits—dragging the Users at Once slider sends more people's words through each memory read so more math circuits light up instead of waiting.",
       whys: [
         {
           q: { plain: "Why is writing one word at a time slow on a $30,000 chip?", tech: "Why is single-stream autoregressive decode memory-bandwidth bound?" },
@@ -1113,6 +1134,7 @@
         plain: "Every step of answering a user has two physically different jobs. Checking earlier chat words needs huge memory capacity to hold each user's unique history. Multiplying the AI's saved numbers uses the exact same numbers for everyone and runs 2× faster at 42% lower cost when placed on fast on-chip memory chips.",
         tech: "Disaggregating Prefill/Decode (P/D) and Attention/FFN (AFD) pairs high-capacity HBM GPUs (2x H100 for KV-heavy Attention) with on-die SRAM accelerators (24x d-Matrix Corsair for weight-heavy FFN), delivering ~2x speed at ~42% lower cost."
       },
+      beforeSliderPlain: "On the left are 2 large-memory chips that check earlier chat words, on the right are 24 fast-memory chips that multiply the AI's saved numbers, and the curved lines carry tiny working numbers between them—clicking Chat, Long Reading, or 64 Users shifts which chip group carries the heavier load.",
       whys: [
         {
           q: { plain: "Why do reading a long question and writing a reply slow each other down on one chip?", tech: "Why does co-locating Prefill and Decode cause tail-latency interference?" },
@@ -1188,6 +1210,7 @@
         plain: "To avoid re-reading every earlier word in your chat before writing each new word, the AI saves working notes from earlier in the chat. When those saved notes outgrow stacked side memory, the AI shrinks them by 93–96% or stores paused chats in cheaper server memory and storage drives.",
         tech: "KV-Cache grows linearly with sequence length and concurrency. MLA compresses KV state by 93–96%, while tiering across HBM -> CPU DRAM -> NVMe lets routers choose dynamically between fetching cached KV or recomputing prefill."
       },
+      beforeSliderPlain: "The three stacked layers show where saved chat notes live from fastest to slowest (stacked side memory, server main memory, and storage drive)—moving the Chat Length or Shared Earlier Words sliders or toggling Shrunk Notes changes which tier holds the notes and whether loading them beats re-reading the prompt.",
       whys: [
         {
           q: { plain: "Why save notes from earlier in the chat after reading the user's input text?", tech: "Why do transformer decoders materialize a KV-Cache?" },
@@ -1263,6 +1286,7 @@
         plain: "Storing each of the AI's saved numbers with fewer digits—half a byte (4 bits) instead of 2 bytes (16 bits)—cuts bytes carried over memory wires by 4×. Then a small AI guesses 5 words and the big AI checks all 5 at once—until 24+ active users fill the math circuits and make guessing slower.",
         tech: "NVFP4 quantization cuts weight bytes moved by 4x vs BF16 with micro-block scaling. EAGLE-3 speculative decoding amortizes HBM reads by verifying K draft tokens in parallel—until batch size >= 24 hits the compute roofline and collapses speedup."
       },
+      beforeSliderPlain: "This curve tracks how much faster 5-word guessing runs as more people share one chip at the same time—dragging the Users at Once slider past 24 shows the math circuits filling up so the controller automatically switches guessing off to avoid a slowdown.",
       whys: [
         {
           q: { plain: "Why doesn't storing each number with fewer digits (half a byte instead of 2 bytes) ruin the AI's answers?", tech: "How does NVFP4 preserve model quality at 4 bits per weight?" },
@@ -1338,6 +1362,7 @@
         plain: "Hand-writing chip step-by-step code for a new AI chip used to take engineers 6 months. Automated AI systems now read the chip hardware manual and produce checked code reaching 97% of the chip's physical speed limit in 28 hours—guarded by a 5% live test that stops rollout if word choices shift.",
         tech: "LLM-driven kernel synthesis compresses new-silicon bringup from 6 months to ~28 hours while reaching ~97% of hardware roofline, guarded by numerical equivalence checks and a 5% canary KL-divergence circuit breaker."
       },
+      beforeSliderPlain: "These five blocks trace automated chip code from reading the hardware manual to serving 100% of users—clicking Simulate Half-Byte Rounding Error trips the 5% live safety check so the bad code stops and rolls back before touching the other 95% of users.",
       whys: [
         {
           q: { plain: "Why did moving an AI program to a new chip brand used to take 6 months?", tech: "Why has kernel engineering historically locked buyers into incumbent silicon?" },
@@ -1413,6 +1438,7 @@
         plain: "Seven specialized chip makers now compete directly on memory wire speed and watts per word—yet NVIDIA and Qualcomm bought almost every independent translator and answering-software startup. That leaves one open layer: an independent controller that works across every brand of chip.",
         tech: "Hardware innovation is fragmenting across SRAM, wafer-scale, and transformer ASICs while NVIDIA and Qualcomm absorbed independent compiler layers (CentML, Deci, OctoAI, Run:ai, Groq, HF; Modular -> Qualcomm), leaving the hardware-neutral control plane unoccupied."
       },
+      beforeSliderPlain: "The three columns list the 7 specialized chip challengers, the software stacks acquired by chipmakers, and the open hardware-neutral controller—clicking any box opens its breakdown below to show what it builds and whether it locks buyers into one chip brand.",
       whys: [
         {
           q: { plain: "Why can 7 specialized AI chip makers beat general-purpose chips at answering users in 2026?", tech: "Why are 7+ specialized silicon challengers viable in 2026?" },
@@ -1758,6 +1784,12 @@
 
   /* -------------------- MODULE INTERACTIVE STAGES -------------------- */
 
+  function renderStageGuide(modIdx) {
+    const mod = MODULES[modIdx];
+    if (!mod || !mod.beforeSliderPlain) return "";
+    return '<div class="stage-plain-guide"><strong>What you are looking at:</strong> ' + escapeHtml(mod.beforeSliderPlain) + '</div>';
+  }
+
   function renderStage() {
     const box = document.getElementById("stageBox");
     if (state.activeModule === 0) renderStage1(box);
@@ -1812,6 +1844,7 @@
           <button type="button" class="btn-ctrl ${b === 148 ? 'active' : ''}" data-b="148">148 Users</button>
         </div>
       </div>
+      ${renderStageGuide(0)}
       <div class="svg-frame">
         <svg viewBox="0 0 760 290" role="img" aria-label="Isometric comparison of AI saved numbers in stacked side memory, 3.35 trillion bytes per second memory wires, and math circuits">
           <line x1="24" y1="88" x2="736" y2="88" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.65"/>
@@ -1947,6 +1980,7 @@
           <button type="button" class="btn-ctrl ${state.m2Workload === 'batch' ? 'active' : ''}" data-w="batch">${state.mode === "tech" ? "Batch (64)" : "64 Users at Once"}</button>
         </div>
       </div>
+      ${renderStageGuide(1)}
       <div class="svg-frame">
         <svg viewBox="0 0 860 320" role="img" aria-label="2.5D isometric cutaway showing 2 large-memory chips (NVIDIA H100) connected to 24 fast-memory chips (d-Matrix Corsair)">
           <line x1="24" y1="74" x2="836" y2="74" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.65"/>
@@ -2065,6 +2099,7 @@
           <button type="button" class="btn-ctrl ${useMLA ? 'active' : ''}" id="btnMLA">${state.mode === "tech" ? (useMLA ? "MLA On (−93% KV)" : "Standard GQA") : (useMLA ? "Shrunk Notes On (−93%)" : "Full-Size Notes")}</button>
         </div>
       </div>
+      ${renderStageGuide(2)}
       <div class="svg-frame">
         <svg viewBox="0 0 780 295" role="img" aria-label="2.5D isometric three-tier memory diagram from stacked side memory to server memory to storage drive">
           <line x1="24" y1="128" x2="546" y2="128" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.6"/>
@@ -2175,6 +2210,7 @@
           <button type="button" class="btn-ctrl ${b === 48 ? 'active' : ''}" data-b4="48">${state.mode === "tech" ? "B=48" : "48 Users"}</button>
         </div>
       </div>
+      ${renderStageGuide(3)}
       <div class="svg-frame">
         <svg viewBox="0 0 740 275" role="img" aria-label="Chart of 5-word guessing speedup vs users at once showing auto-disable at 24 users">
           <!-- Slowdown Zone Shading (B >= 24) -->
@@ -2313,6 +2349,7 @@
           <button type="button" class="btn-ctrl ${!drift ? 'active' : ''}" id="btnResetPipe">Run Clean Rollout</button>
         </div>
       </div>
+      ${renderStageGuide(4)}
       <div class="svg-frame">
         <svg viewBox="0 0 740 235" role="img" aria-label="2.5D isometric chip step-by-step code generation process with 5% safety stop">
           <line x1="20" y1="84" x2="720" y2="84" stroke="#dfd5c4" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.6"/>
@@ -2377,6 +2414,7 @@
           <button type="button" class="btn-ctrl ${state.m6Selected === 'neutral' ? 'active' : ''}" data-p="neutral">Inspect Open Layer</button>
         </div>
       </div>
+      ${renderStageGuide(5)}
       <div class="map-grid">
         <div class="map-col">
           <div class="map-col-title">${state.mode === "tech" ? "1. Silicon Challengers (7)" : "1. Chip Challengers (7)"}</div>

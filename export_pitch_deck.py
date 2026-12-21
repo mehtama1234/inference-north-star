@@ -588,9 +588,25 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     font-size: 12.5px;
     color: var(--muted);
   }}
+  .plain-line {{
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: #f6f0e4;
+    border-left: 3px solid var(--accent);
+    font-size: 11px;
+    line-height: 1.32;
+    color: var(--espresso);
+  }}
+  .plain-line strong {{
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }}
   .slide-foot {{
-    margin-top: 20px;
-    padding-top: 10px;
+    margin-top: 12px;
+    padding-top: 8px;
     border-top: 3px double var(--border);
     display: flex;
     justify-content: space-between;
@@ -694,7 +710,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
         </div>
         <div class="diagram-wrap">{svg_cutaway}</div>
       </div>
-      <div class="slide-foot"><span>MARKET TIMING · PHYSICAL ARCHITECTURE</span><span>SLIDE 2 / 10</span></div>
+      <div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> Pairing 2 big-memory chips with 24 fast-memory cards runs 2× faster, and AI tools now write new chip instructions in 28 hours instead of 6 months.</div>
+        <div class="slide-foot"><span>MARKET TIMING · PHYSICAL ARCHITECTURE</span><span>SLIDE 2 / 10</span></div>
+      </div>
     </section>
 
     <!-- SLIDE 3 -->
@@ -715,7 +734,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span>INVESTMENT THESIS · EASTLINK CAPITAL</span><span>SLIDE 3 / 10</span></div>
+      <div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> AI companies reach $1B in yearly sales twice as fast as Databricks, so neutral software that lowers chip bills directly raises company profit.</div>
+        <div class="slide-foot"><span>INVESTMENT THESIS · EASTLINK CAPITAL</span><span>SLIDE 3 / 10</span></div>
+      </div>
     </section>
 
     <!-- SLIDE 4 -->
@@ -744,7 +766,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span>CAPITAL-LIGHT SOFTWARE ENTRY</span><span>SLIDE 4 / 10</span></div>
+      <div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> We sell two pure-software tools—a drop-in router that picks the cheapest chip and a safety gate that checks new chip code—without buying hardware.</div>
+        <div class="slide-foot"><span>CAPITAL-LIGHT SOFTWARE ENTRY</span><span>SLIDE 4 / 10</span></div>
+      </div>
     </section>
 
     <!-- SLIDE 5 -->
@@ -784,7 +809,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           </p>
         </div>
       </div>
-      <div class="slide-foot"><span>ENGINEERING PROOF</span><span>SLIDE 5 / 10</span></div>
+      <div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> Our software already works today with 44 passing checks, {load_data['throughput_req_s']} live requests per second, and {s2s['pack_count']} signed pre-hardware chip study packs.</div>
+        <div class="slide-foot"><span>ENGINEERING PROOF</span><span>SLIDE 5 / 10</span></div>
+      </div>
     </section>
 
     <!-- SLIDE 6 -->
@@ -815,7 +843,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span>SAFETY &amp; RELIABILITY PROOF</span><span>SLIDE 6 / 10</span></div>
+      <div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> Four mixed-chip setups pass math accuracy checks, bad chip code stops automatically at 5% of users, and a failed card reroutes in 280 milliseconds.</div>
+        <div class="slide-foot"><span>SAFETY &amp; RELIABILITY PROOF</span><span>SLIDE 6 / 10</span></div>
+      </div>
     </section>
 
     <!-- SLIDE 7 -->
@@ -842,7 +873,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           <strong>Honest Measurement Boundary:</strong> Local web gateway speed is measured live on this machine. Chip speed limits, rack power, and hardware loan cushions are simulation-grounded planning estimates (<code>measured_on_silicon: false</code>) until live physical rack testing completes.
         </div>
       </div>
-      <div class="slide-foot"><span>FINANCIAL &amp; PHYSICAL PROOF</span><span>SLIDE 7 / 10</span></div>
+      <div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> Simulation math shows {rep['cogs_reduction_pct']}% lower running cost, standard {rack['afd_rack_kw']} kW air cooling instead of liquid plumbing, and a {spv['stress_dscr_afd']}× loan safety cushion under -50% prices.</div>
+        <div class="slide-foot"><span>FINANCIAL &amp; PHYSICAL PROOF</span><span>SLIDE 7 / 10</span></div>
+      </div>
     </section>
 
     <!-- SLIDE 8 -->
@@ -869,7 +903,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span>COMPETITIVE POSITION &amp; EXPANSION</span><span>SLIDE 8 / 10</span></div>
+      <div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> We start by selling neutral annual software licenses across all chip brands, then expand into financed air-cooled racks only after customer demand is proven.</div>
+        <div class="slide-foot"><span>COMPETITIVE POSITION &amp; EXPANSION</span><span>SLIDE 8 / 10</span></div>
+      </div>
     </section>
 
     <!-- SLIDE 9 -->
@@ -893,7 +930,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span>EXECUTION MILESTONES</span><span>SLIDE 9 / 10</span></div>
+      <div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> Over the next 90 days we will cut bills for 2–3 pilot teams, measure real physical AMD, d-Matrix, or Etched racks, and convert pilots into paid contracts.</div>
+        <div class="slide-foot"><span>EXECUTION MILESTONES</span><span>SLIDE 9 / 10</span></div>
+      </div>
     </section>
 
     <!-- SLIDE 10 -->

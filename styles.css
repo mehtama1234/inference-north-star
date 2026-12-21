@@ -302,6 +302,28 @@ html, body {
   margin: 0 0 18px;
 }
 
+.step-guide {
+  margin: -8px 0 16px;
+  padding: 9px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.step-guide strong {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
 .lead-prose {
   font-size: 16px;
   line-height: 1.6;

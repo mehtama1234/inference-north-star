@@ -210,6 +210,27 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
   h1 em {{ font-style: italic; font-weight: 400; color: var(--accent); }}
   h2 {{ font-size: 16px; margin: 14px 0 8px; color: var(--espresso); }}
   .lead {{ margin: 0 0 14px; color: var(--espresso); }}
+  .plain-summary {{
+    margin: 0 0 12px;
+    padding: 9px 13px;
+    background: #f6f0e4;
+    border: 1px solid rgba(43, 38, 34, 0.22);
+    border-left: 3px solid var(--accent);
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: var(--espresso);
+  }}
+  .plain-summary-title {{
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }}
+  .plain-summary div {{ margin-bottom: 2px; }}
+  .plain-summary div:last-child {{ margin-bottom: 0; }}
   .double-rule {{ border: none; border-top: 3px double rgba(43, 38, 34, 0.42); margin: 16px 0; }}
   .kpi-grid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }}
   .kpi {{ background: var(--paper); border: 1px solid var(--border); padding: 11px 13px; }}
@@ -265,6 +286,12 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
   <article class="page">
     <div class="kicker">EASTLINK CAPITAL DILIGENCE HANDOUT · NEUTRAL MIXED-CHIP AI CONTROL</div>
     <h1>Run any AI model across mixed computer chips, <em>at lower cost and strict privacy.</em></h1>
+    <div class="plain-summary" aria-label="Plain-English Summary">
+      <div class="plain-summary-title">Plain-English Summary (Zero Tech or Finance Background Needed)</div>
+      <div><strong>What we build:</strong> Neutral control software that runs AI answers across a mix of standard NVIDIA chips and faster, lower-cost challenger chips (d-Matrix, AMD, Etched) with no app rewrites.</div>
+      <div><strong>Why customers buy it:</strong> Answering daily user questions is now an AI company's largest ongoing bill; our software lowers that bill, verifies new chip instructions for exact math in 28 hours, and keeps private data on-site.</div>
+      <div><strong>What the numbers mean:</strong> In simulation, pairing 2 big-memory chips with 24 fast-memory cards cuts running cost per user by {rep['cogs_reduction_pct']}%, fits inside a standard {rack['afd_rack_kw']} kW air-cooled server room (no liquid plumbing), and keeps {spv['stress_dscr_afd']}× cash coverage on hardware loans even if AI prices fall 50%.</div>
+    </div>
     <p class="lead">
       <strong>The Databricks Parallel:</strong> Modern AI software leaders (Cursor, Anthropic, Perplexity, Cognition) are reaching $1B in yearly sales in 3–4 years—nearly twice as fast as Databricks (~7.5 years). Their biggest profit cap is the direct computing bill for running live AI answers. Our neutral control software lets enterprises combine existing NVIDIA chips with cheaper fast-memory challenger chips automatically—handling the work split, testing AI-written chip instructions for math accuracy in 28 hours, and keeping regulated customer data inside company walls.
     </p>

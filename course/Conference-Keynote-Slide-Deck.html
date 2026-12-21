@@ -75,6 +75,14 @@
       width: min(100%, calc((100vh - 260px) * 16 / 9));
     }
 
+    body.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 196px) * 16 / 9));
+    }
+
+    body.notes-open.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 326px) * 16 / 9));
+    }
+
     /* ── Individual Slide ───────────────────────────────────── */
     .slide {
       position: absolute;
@@ -560,6 +568,58 @@
       color: var(--ink);
     }
 
+    /* ── Plain-English Guide Bar (Outside 16:9 Slide Canvas) ── */
+    .plain-guide-drawer {
+      display: none;
+      background: #211b17;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 8px 24px;
+      min-height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    body.plain-guide-open .plain-guide-drawer {
+      display: flex;
+    }
+
+    .plain-guide-inner {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      max-width: 128ch;
+    }
+
+    .plain-guide-label {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #d9a788;
+      white-space: nowrap;
+    }
+
+    .plain-guide-text {
+      font-family: var(--font-body);
+      font-size: 13.2px;
+      line-height: 1.4;
+      color: var(--paper);
+    }
+
+    .plain-guide-hint {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #b7a99a;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
     /* ── Presenter Notes Drawer ─────────────────────────────── */
     .notes-drawer {
       display: none;
@@ -698,7 +758,8 @@
       }
 
       .control-bar,
-      .notes-drawer {
+      .notes-drawer,
+      .plain-guide-drawer {
         display: none !important;
       }
 
@@ -733,7 +794,7 @@
     }
   </style>
 </head>
-<body>
+<body class="plain-guide-open">
   <div class="deck-shell">
     <div class="stage-wrap">
       <main class="deck-stage" id="deckStage" aria-label="Keynote Slide Presentation">
@@ -2609,6 +2670,15 @@
       </main>
     </div>
 
+    <!-- Plain-English Guide Bar (Toggle with H, outside 16:9 slide frame) -->
+    <aside class="plain-guide-drawer" id="plainGuideDrawer" aria-label="Plain-English Guide">
+      <div class="plain-guide-inner">
+        <span class="plain-guide-label" id="plainGuideLabel">PLAIN-ENGLISH GUIDE · SLIDE 01</span>
+        <span class="plain-guide-text" id="plainGuideBody"></span>
+      </div>
+      <span class="plain-guide-hint">PRESS [H] TO HIDE</span>
+    </aside>
+
     <!-- Presenter Speaker Notes Drawer (Toggle with N) -->
     <aside class="notes-drawer" id="notesDrawer" aria-label="Presenter Speaker Notes">
       <div class="notes-header">
@@ -2624,6 +2694,7 @@
         <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">← Prev</button>
         <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">Next →</button>
         <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
+        <button class="ctrl-btn active" id="btnPlainGuide" title="Toggle Plain-English Guide (H)">Plain Guide (H)</button>
         <button class="ctrl-btn" id="btnPrint" title="Print / Export 16-Page Landscape PDF">PDF</button>
       </div>
 
@@ -2654,15 +2725,37 @@
         "Slide 16 — We close with our exact measurement boundary. Right now, measured_on_silicon is false: those cost, rack power, and hardware spend figures are datasheet calculations, not yet wall-plug measurements. Over the next ninety days, we install two big-memory chips and twenty-four fast-memory chips in an air-cooled rack, run all three safety checks on five percent of live customer requests, and publish measured_on_silicon: true results. Thank you—I am happy to take questions."
       ];
 
+      const plainGuides = [
+        "This talk explains why an AI computer chip costing $40,000 spends most of its time waiting for saved numbers to travel over copper wires, and how neutral software running mixed chips cuts the cost to answer each user by 42%.",
+        "Business AI software reaches $1 billion in yearly sales in about 2.5 years—twice as fast as earlier cloud leader Databricks—but 80% to 90% of lifetime chip spending goes to answering daily user questions, which directly limits company profit.",
+        "An NVIDIA H100 chip can run 989 trillion multiplications per second, yet its math circuits sit 99% idle while writing chat because its memory wires can only deliver 3.35 trillion bytes per second—leaving a 295-to-1 gap when answering one user.",
+        "Moving one bit of data across copper wires from off-chip memory takes 20 to 100 times more electrical energy than multiplying it inside the chip, and fast on-chip memory takes 20 times more silicon area, so moving numbers sets the real speed limit.",
+        "Reading a 50-page question uses all words at once and keeps a big-memory NVIDIA H100 or B200 chip near 100% busy, whereas writing the reply one word at a time reloads all saved numbers per word and leaves the same chip 99% idle.",
+        "Splitting the work across 2 big-memory NVIDIA H100 chips for earlier chat notes and 24 fast on-chip memory d-Matrix Corsair cards for fixed saved numbers runs twice as fast as 8 H100 chips while cutting big-memory chip count by 75%.",
+        "Long 100,000-word chats normally require about 40 gigabytes of saved notes per conversation, but DeepSeek's compression packs them into one small list of about 2 gigabytes—cutting memory by 93% to 96% so 15 to 25 times more users fit on one chip.",
+        "When many business users send the same 20-page instructions, tools like SGLang and Mooncake save those earlier notes across four memory tiers—on-chip memory, chip stacks, main server memory, and flash drives—so chips copy them instead of redoing the math.",
+        "Storing each of an AI's 70 billion saved numbers in 4 binary digits instead of 16 cuts wire transfers from 140 gigabytes to 35 gigabytes per word (4 times faster), while giving every 16 to 32 numbers its own scale keeps accuracy within 1%.",
+        "A small AI guesses 3 to 5 next words and the big AI checks all of them in one memory read for a 2 to 3 times speedup with the exact same answer, but above 64 simultaneous users the math circuits are already full so software switches guessing off.",
+        "Rival chips used to need months of hand-written code to match NVIDIA, but OpenAI and Etched showed AI coding tools writing step-by-step instructions for Etched's Sohu chip in 28 hours at 97% of its physical speed limit.",
+        "Before any AI-written chip instruction reaches all users, it must match an exact 32-digit math reference, keep every customer's saved chat notes strictly isolated, and pass a 5% live user trial that undoes automatically in under 2 seconds on any error.",
+        "NVIDIA Rubin and AMD MI355X use large off-chip memory and 120,000-watt liquid-cooled racks, while challengers like d-Matrix, Etched ($21B), Cerebras, SambaNova ($11B), Tenstorrent ($6.2B), Positron ($5B), and MatX place fast memory beside math circuits or wire AI math directly into silicon.",
+        "Because NVIDIA bought Run:ai, Lepton AI, CentML, Deci, OctoAI, and struck a $20B Groq deal—and Qualcomm bought Modular for $3.9B—buyers who want NVIDIA, AMD, d-Matrix, and Etched together need independent, chip-neutral control software.",
+        "Combining mixed chips, verified 4-digit instructions, isolated memory tiers, automated safety checks, and a neutral cost router cuts cost per user by 42%, fits inside a 16.72-kilowatt air-cooled rack instead of 120-kilowatt liquid cooling, and saves $3.68 million per cluster.",
+        "Right now these 42% cost, 16.72-kilowatt power, and $3.68 million savings numbers are datasheet calculations (measured_on_silicon: false), and our 90-day plan verifies them on physical 2 H100 + 24 d-Matrix servers with a 5% live trial to publish real hardware measurements."
+      ];
+
       const slides = Array.from(document.querySelectorAll('.slide'));
       const total = slides.length;
       const jumpStrip = document.getElementById('jumpStrip');
       const counter = document.getElementById('slideCounter');
       const notesTitle = document.getElementById('notesTitle');
       const notesBody = document.getElementById('notesBody');
+      const plainGuideLabel = document.getElementById('plainGuideLabel');
+      const plainGuideBody = document.getElementById('plainGuideBody');
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const btnNotes = document.getElementById('btnNotes');
+      const btnPlainGuide = document.getElementById('btnPlainGuide');
       const btnPrint = document.getElementById('btnPrint');
 
       let current = 0;
@@ -2689,6 +2782,8 @@
         counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
         notesTitle.textContent = `SPEAKER NOTES · SLIDE ${pad(current + 1)} — ${(slides[current].dataset.title || '').toUpperCase()}`;
         notesBody.textContent = speakerNotes[current] || '';
+        plainGuideLabel.textContent = `PLAIN-ENGLISH GUIDE FOR SLIDE ${current + 1}`;
+        plainGuideBody.textContent = plainGuides[current] || '';
         btnPrev.disabled = current === 0;
         btnNext.disabled = current === total - 1;
       }
@@ -2703,9 +2798,15 @@
         btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
       }
 
+      function togglePlainGuide() {
+        document.body.classList.toggle('plain-guide-open');
+        btnPlainGuide.classList.toggle('active', document.body.classList.contains('plain-guide-open'));
+      }
+
       btnPrev.addEventListener('click', () => goTo(current - 1));
       btnNext.addEventListener('click', () => goTo(current + 1));
       btnNotes.addEventListener('click', toggleNotes);
+      btnPlainGuide.addEventListener('click', togglePlainGuide);
       btnPrint.addEventListener('click', () => window.print());
 
       document.addEventListener('keydown', (e) => {
@@ -2725,6 +2826,9 @@
         } else if (e.key === 'n' || e.key === 'N') {
           e.preventDefault();
           toggleNotes();
+        } else if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          togglePlainGuide();
         }
       });
 

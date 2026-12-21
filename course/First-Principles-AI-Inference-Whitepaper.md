@@ -36,6 +36,9 @@ Every chapter follows the exact same four-part structure:
 ---
 
 ## Chapter 1: Why a \$40,000 AI Chip Spends Over 99% of Its Time Waiting
+
+> **In 15 Seconds (Zero Tech Background):** To choose a single word in its reply, a \$40,000 computer chip has to pull all of the AI's billions of saved numbers across tiny copper wires from memory attached to its side. Those wires deliver numbers so slowly compared to how fast the chip can multiply that over 99% of the chip's math circuits sit waiting for data to arrive.
+
 *What an AI program physically is, why moving saved numbers across copper wires takes 42 milliseconds while the math takes 0.14 milliseconds, and why a 295:1 physical ratio rules modern AI hardware.*
 
 ### What It Is (Plain English)
@@ -102,6 +105,9 @@ That technique—**answering many users at the exact same time** (called *batchi
 ---
 
 ## Chapter 2: Reading Your Message vs. Writing the Reply (Splitting Chips by Job)
+
+> **In 15 Seconds (Zero Tech Background):** Reading a long message processes every word at once, which keeps a standard chip's math circuits busy, whereas writing a reply happens one word at a time and makes those math circuits wait on memory wires. Splitting the two jobs across large-memory chips for reading and fast-memory chips for writing runs twice as fast at 42% lower cost.
+
 *Why reading a long document and writing a reply are opposite physical jobs — and why pairing 2 large-memory chips with 24 fast-memory chips runs 2x faster at 42% lower cost than 8 standard AI chips.*
 
 ### What It Is (Plain English)
@@ -148,6 +154,9 @@ Compare two real-world server setups measured by hardware maker **d-Matrix**:
 ---
 
 ## Chapter 3: Remembering Earlier Words in Long Chats (Shrinking Saved Notes by 93–96%)
+
+> **In 15 Seconds (Zero Tech Background):** To stay consistent during a long conversation, the AI saves working notes for every earlier word, and those saved notes quickly fill up expensive chip memory. Shrinking each word's saved notes by 93–96% and moving paused chats to cheaper server memory or storage drives lets many more people share the same chip.
+
 *Why long conversations fill up chip memory, how DeepSeek's compression shrinks saved chat notes by 93–96%, and when reading saved bytes from server RAM or solid-state drives beats recalculating them.*
 
 ### What It Is (Plain English)
@@ -214,6 +223,9 @@ $$\text{Reading Saved Notes Wins When:} \quad \frac{\text{Saved Note Bytes per W
 ---
 
 ## Chapter 4: Storing Each Saved Number with Fewer Digits (4× Less Wire Data, Under 1% Accuracy Loss)
+
+> **In 15 Seconds (Zero Tech Background):** Because writing replies is limited by how many bytes fit across copper wires, storing each of the AI's saved numbers with fewer digits—half a byte instead of two full bytes—moves four times less data for every word written. Giving every 16 or 32 numbers their own local scale keeps rare extreme values from rounding normal numbers to zero, preserving over 99% of answer quality.
+
 *Why shrinking each saved number from 2 bytes to half a byte quadruples wire speed with under 1% accuracy loss — and why small-group scaling makes it work.*
 
 ### What It Is (Plain English)
@@ -260,6 +272,9 @@ With only 4 bits, a single saved number can take only **16 distinct values**. Ea
 ---
 
 ## Chapter 5: Guessing Five Words Ahead and Checking Them All at Once
+
+> **In 15 Seconds (Zero Tech Background):** When only a few people are using a chip, a tiny fast AI can guess five words ahead and let the big AI check all five in one pass using math circuits that would otherwise sit idle. Once 32 or more people use the same chip at once, all of the math circuits are already full, so checking wrong guesses slows everyone down and the system must switch guessing off.
+
 *Why having a small fast AI guess 5 words at once and letting the big AI check all 5 in one pass runs 3× faster for 1 user — and why it hits the math ceiling at ~32 simultaneous users.*
 
 ### What It Is (Plain English)
@@ -312,6 +327,9 @@ Production AI systems therefore use **automatic dynamic guessing**: guess 5 word
 ---
 
 ## Chapter 6: AI Writing Step-by-Step Chip Instructions (97% of the Physical Speed Limit in 28 Hours)
+
+> **In 15 Seconds (Zero Tech Background):** For fifteen years, buyers stayed tied to one chip brand because hand-writing fast step-by-step chip instructions for rival hardware took human teams months, but automated coding tools can now write those instructions in 28 hours. Because speed-focused code can introduce quiet rounding mistakes, offline math checks and 5% live user trials now decide whether new chip code is safe to run.
+
 *Why NVIDIA's 15-year software advantage weakened, and why offline math checks and 5% live user trials are now mandatory.*
 
 ### What It Is (Plain English)
@@ -356,6 +374,9 @@ Automated instructions reach near-maximum physical speed—and can fail in subtl
 ---
 
 ## Chapter 7: Data Center Power, Chip Loans, Acquisitions & The Neutral Mixed-Chip Controller
+
+> **In 15 Seconds (Zero Tech Background):** Modern AI server cabinets hit hard electricity and heat limits while companies pay for rows of \$40,000 chips using borrowed-money loans repaid from monthly usage fees. Operators that cut their cost per answered word by mixing specialized chips under a hardware-neutral controller keep their loans safe even when AI prices drop.
+
 *Why 120 kW racks and borrowed-money chip loan companies make cost per word decisive, why NVIDIA and Qualcomm spent tens of billions buying software companies, and why a hardware-neutral controller sits in the open middle.*
 
 ### What It Is (Plain English)

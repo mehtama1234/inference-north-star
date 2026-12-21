@@ -395,6 +395,28 @@
       flex: 1;
     }
 
+    .plain-words-strip {
+      margin: 0;
+      padding: 7px 11px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 2px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--espresso);
+    }
+
+    .plain-words-strip strong {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-right: 5px;
+    }
+
     /* Cards & Sub-Grids */
     .fleet-cards {
       display: grid;
@@ -856,6 +878,7 @@
           </div>
         </div>
         <div class="panel-body">
+          <p class="plain-words-strip"><strong>In plain words:</strong> Protects legal data borders by making sure European and private-network requests never leave their approved servers.</p>
           <div id="fleetCards" class="fleet-cards">
             <div class="subcard">Loading live server regions...</div>
           </div>
@@ -884,6 +907,7 @@
           </div>
         </div>
         <div class="panel-body">
+          <p class="plain-words-strip"><strong>In plain words:</strong> Protects uptime with automatic switch-over if a server breaks, pausing faulty machines so users never stall.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -928,6 +952,7 @@
           </div>
         </div>
         <div class="panel-body">
+          <p class="plain-words-strip"><strong>In plain words:</strong> Protects customer budgets by tracking spend in real time, capping bills before they overrun, and picking the lowest-cost fast chip setup.</p>
           <div id="telemetryKpis" class="kpi-row">
             <div class="kpi-box"><div class="kpi-label">Requests</div><div class="kpi-value">--</div></div>
             <div class="kpi-box"><div class="kpi-label">Word Units</div><div class="kpi-value">--</div></div>
@@ -1008,6 +1033,7 @@
           </div>
         </div>
         <div class="panel-body">
+          <p class="plain-words-strip"><strong>In plain words:</strong> Protects answer quality and compliance by testing updates safely on 5% of users first and proving that saved activity logs were not altered.</p>
           <div id="evalSummaryKpis" class="kpi-row">
             <div class="kpi-box"><div class="kpi-label">Trusted Baseline</div><div class="kpi-value">--</div></div>
             <div class="kpi-box"><div class="kpi-label">5% Trial Setup</div><div class="kpi-value">--</div></div>

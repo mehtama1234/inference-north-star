@@ -44,6 +44,27 @@
   h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
   h2 { font-size: 16px; margin: 14px 0 8px; color: var(--espresso); }
   .lead { margin: 0 0 14px; color: var(--espresso); }
+  .plain-summary {
+    margin: 0 0 12px;
+    padding: 9px 13px;
+    background: #f6f0e4;
+    border: 1px solid rgba(43, 38, 34, 0.22);
+    border-left: 3px solid var(--accent);
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: var(--espresso);
+  }
+  .plain-summary-title {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .plain-summary div { margin-bottom: 2px; }
+  .plain-summary div:last-child { margin-bottom: 0; }
   .double-rule { border: none; border-top: 3px double rgba(43, 38, 34, 0.42); margin: 16px 0; }
   .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
   .kpi { background: var(--paper); border: 1px solid var(--border); padding: 11px 13px; }
@@ -99,6 +120,12 @@
   <article class="page">
     <div class="kicker">EASTLINK CAPITAL DILIGENCE HANDOUT · NEUTRAL MIXED-CHIP AI CONTROL</div>
     <h1>Run any AI model across mixed computer chips, <em>at lower cost and strict privacy.</em></h1>
+    <div class="plain-summary" aria-label="Plain-English Summary">
+      <div class="plain-summary-title">Plain-English Summary (Zero Tech or Finance Background Needed)</div>
+      <div><strong>What we build:</strong> Neutral control software that runs AI answers across a mix of standard NVIDIA chips and faster, lower-cost challenger chips (d-Matrix, AMD, Etched) with no app rewrites.</div>
+      <div><strong>Why customers buy it:</strong> Answering daily user questions is now an AI company's largest ongoing bill; our software lowers that bill, verifies new chip instructions for exact math in 28 hours, and keeps private data on-site.</div>
+      <div><strong>What the numbers mean:</strong> In simulation, pairing 2 big-memory chips with 24 fast-memory cards cuts running cost per user by 41.8%, fits inside a standard 16.72 kW air-cooled server room (no liquid plumbing), and keeps 3.92× cash coverage on hardware loans even if AI prices fall 50%.</div>
+    </div>
     <p class="lead">
       <strong>The Databricks Parallel:</strong> Modern AI software leaders (Cursor, Anthropic, Perplexity, Cognition) are reaching $1B in yearly sales in 3–4 years—nearly twice as fast as Databricks (~7.5 years). Their biggest profit cap is the direct computing bill for running live AI answers. Our neutral control software lets enterprises combine existing NVIDIA chips with cheaper fast-memory challenger chips automatically—handling the work split, testing AI-written chip instructions for math accuracy in 28 hours, and keeping regulated customer data inside company walls.
     </p>
@@ -215,17 +242,17 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>120B Open Model (Mixed)</strong></td><td>2 big-memory NVIDIA chips + 24 fast on-chip memory cards (d-Matrix)</td><td class='mono'>95.4% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>82daef0061cf…</td></tr>
-<tr><td><strong>Kimi-K3 Long-Chat Model</strong></td><td>Custom fixed-purpose AI chip (Etched) with shrunk chat-history memory</td><td class='mono'>97.1% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>3eda36325cfb…</td></tr>
-<tr><td><strong>20B Open Model (Compact)</strong></td><td>1 big-memory NVIDIA chip + 8 fast on-chip memory cards (d-Matrix)</td><td class='mono'>94.2% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>b929ca5b154d…</td></tr>
-<tr><td><strong>32B Multi-Tile Model</strong></td><td>Custom multi-tile chip design from pre-hardware study packs 48 and 50</td><td class='mono'>92.8% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>995f433f4429…</td></tr>
+        <tr><td><strong>120B Open Model (Mixed)</strong></td><td>2 big-memory NVIDIA chips + 24 fast on-chip memory cards (d-Matrix)</td><td class='mono'>95.4% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>8c60e4d4be74…</td></tr>
+<tr><td><strong>Kimi-K3 Long-Chat Model</strong></td><td>Custom fixed-purpose AI chip (Etched) with shrunk chat-history memory</td><td class='mono'>97.1% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>af91ff207fab…</td></tr>
+<tr><td><strong>20B Open Model (Compact)</strong></td><td>1 big-memory NVIDIA chip + 8 fast on-chip memory cards (d-Matrix)</td><td class='mono'>94.2% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>fa8b1e03cebd…</td></tr>
+<tr><td><strong>32B Multi-Tile Model</strong></td><td>Custom multi-tile chip design from pre-hardware study packs 48 and 50</td><td class='mono'>92.8% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>9284deaa0f06…</td></tr>
       </tbody>
     </table>
 
     <div class="receipt">
       <strong>Automatic Drift Guard:</strong> Deliberately injecting a rounding error into chip instructions is caught mathematically and triggers an immediate rollback before reaching live customers.
       <br />
-      <strong>Master Release Digital Fingerprint (SHA-256):</strong> <span class="mono">5147cd12f1da907a34fae372eec89c70e09c20f4face1ccb0a1d30c1433f029f</span>
+      <strong>Master Release Digital Fingerprint (SHA-256):</strong> <span class="mono">d72dac061c840b59eff8e799883921702d73be9a772bb983e0e10150f3db887a</span>
     </div>
 
     <div class="boundary">
