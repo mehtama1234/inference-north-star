@@ -1,0 +1,27 @@
+# Render.com 1-click Blueprint manifest for Inference North Star
+# Deploy from the Render Dashboard via New -> Blueprint and select this repository.
+
+services:
+  - type: web
+    name: inference-north-star
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: north-star-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "8765"
+      - key: NORTH_STAR_HOST
+        value: "0.0.0.0"
+      - key: NORTH_STAR_PORT
+        value: "8765"
+      - key: NORTH_STAR_STATE_DB
+        value: "/data/north_star_state.sqlite"
+      # Use "false" for a public demo; set to "true" (with NORTH_STAR_API_KEYS) for private enterprise use.
+      - key: NORTH_STAR_REQUIRE_AUTH
+        value: "false"

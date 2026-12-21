@@ -1,0 +1,38 @@
+# Fly.io 1-command deployment manifest for Inference North Star
+# Deploy with: fly launch --copy-config --no-deploy && fly volumes create north_star_data --size 1 && fly deploy
+
+app = "inference-north-star"
+primary_region = "iad"
+
+[build]
+  dockerfile = "deploy/Dockerfile"
+
+[env]
+  NORTH_STAR_HOST = "0.0.0.0"
+  NORTH_STAR_PORT = "8765"
+  NORTH_STAR_STATE_DB = "/data/north_star_state.sqlite"
+  NORTH_STAR_REQUIRE_AUTH = "false"
+
+[http_service]
+  internal_port = 8765
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/health"
+
+[[mounts]]
+  source = "north_star_data"
+  destination = "/data"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512

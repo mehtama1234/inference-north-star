@@ -68,6 +68,30 @@ All educational materials, slide decks, and executive briefs are written in zero
 
 ---
 
+## 60-Second Community Quickstart & One-Click Cloud Deploy
+
+Install the package locally, run a dry-run check, or launch the control server in containers and hosted clouds on port `8765`:
+
+```bash
+# 1. Install in editable mode
+pip install -e .
+
+# 2. Run the 60-second dry-run walkthrough (no external GPUs required)
+python quickstart.py --dry-run
+
+# 3. Start the full local stack (control server + Prometheus) with Docker Compose
+docker compose -f deploy/docker-compose.yml up
+
+# 4. Run multi-worker production ASGI locally
+uvicorn asgi_app:app --workers 4
+```
+
+- **Fly.io (`fly.toml`):** Run `fly launch` from the repository root to build `deploy/Dockerfile`, attach a persistent `/data` disk for SQLite state (`NORTH_STAR_STATE_DB=/data/north_star_state.sqlite`), and enable `/api/health` checks on port `8765`.
+- **Render Blueprint (`render.yaml`):** Connect this repository in the Render Dashboard (**New -> Blueprint**) to deploy the Docker web service with a persistent `/data` disk, `/api/health` checks, and `PORT=8765` (set `NORTH_STAR_REQUIRE_AUTH=true` with `NORTH_STAR_API_KEYS` for private enterprise deployments).
+- **Production TLS Reverse Proxy (`deploy/nginx-tls.conf`):** Terminates TLS 1.3 + HTTP/2 in front of port `8765` with strict security headers, `/api/health` probing, and unbuffered SSE streaming (`proxy_buffering off`).
+
+---
+
 ## Quick Start & Files
 
 ### 1. Run Locally

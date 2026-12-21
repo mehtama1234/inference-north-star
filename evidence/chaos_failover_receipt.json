@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.chaos_failover_receipt.v1",
-  "generated_unix_ts": 1797840469,
+  "generated_unix_ts": 1797881563,
   "fault_injected": "sram_card_drop",
   "baseline_tok_s": 2840.7,
   "post_fault_tok_s": 2722.3,
@@ -15,5 +15,5 @@
     "measured_on_silicon": false,
     "note": "Fault-injection failover logic executes live llm-router-xray spillover invariants against simulated hardware faults."
   },
-  "chaos_sha256": "ebdb3aebfe162899639b89bf9d91bd285ece84c1f7d034432d12390f3aee97e8"
+  "chaos_sha256": "92fcc3a3c9b9cb9afd3ec4f62c106e92eb6d4cd72157d41114fa72ed304653eb"
 }

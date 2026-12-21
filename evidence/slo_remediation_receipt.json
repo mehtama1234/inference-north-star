@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.slo_remediation_receipt.v1",
-  "generated_unix_ts": 1797840486,
+  "generated_unix_ts": 1797881581,
   "incident_type": "region_outage",
   "sovereign_tier": "eu_sovereign",
   "batch_size": 4,
@@ -33,5 +33,5 @@
     "measured_on_silicon": false,
     "note": "Autonomous SLO self-healing executes live optimization, chaos, canary, and geo-sovereign routing invariants in simulation; validate remediation timings on target silicon."
   },
-  "remediation_sha256": "08deae0bb44bb5e52928c9f17828c7bf327445948975046e031ea0caaa512302"
+  "remediation_sha256": "b9e262f8f48338987bb46fa49a1f0dbde44738945dba5b464e6c9ba625ba337e"
 }
