@@ -353,7 +353,11 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
   @media print {{
     body {{ background: #ffffff; padding: 0; }}
     .page {{ border: none; box-shadow: none; padding: 0; max-width: 100%; animation: none !important; }}
-    .page::before {{ display: none !important; }}
+    body::before, .slide::before, .slide-surface::before, .page::before, .sheet::before, .card::before {{
+      display: none !important;
+      content: none !important;
+      background-image: none !important;
+    }}
   }}
 </style>
 </head>

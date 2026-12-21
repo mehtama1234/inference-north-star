@@ -542,7 +542,7 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     height: auto;
     object-fit: contain;
     mix-blend-mode: multiply;
-    filter: contrast(1.03);
+    filter: brightness(1.06) contrast(1.07);
     -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
     mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
   }}
@@ -784,7 +784,16 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
       aspect-ratio: auto;
       animation: none !important;
     }}
-    .slide::before {{ display: none !important; }}
+    body::before, .slide::before, .slide-surface::before, .page::before, .sheet::before, .card::before {{
+      display: none !important;
+      content: none !important;
+      background-image: none !important;
+    }}
+    .plate-frame img, img[src*="bespoke_"] {{
+      filter: none;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }}
   }}
 </style>
 </head>

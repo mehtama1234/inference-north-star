@@ -1,6 +1,6 @@
 {
   "schema": "deep_tech_meta_hub.federated_service.v1",
-  "generated_unix_ts": 1797835695,
+  "generated_unix_ts": 1797840470,
   "slug": "inference-north-star",
   "display_name": "Autonomous Heterogeneous Inference Fabric",
   "default_port": 8765,
@@ -52,5 +52,5 @@
       "north_star_scan_pii"
     ]
   },
-  "federation_sha256": "d01926718358a3d8d21d74ea7bb7f8d8e10852cef9b603b3ebc4099fa6dfae17"
+  "federation_sha256": "6477a078c28733d9e83f3d484317f1fc039c059323f45cc381689235f8d438d4"
 }

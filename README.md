@@ -1,4 +1,4 @@
-# Inference North Star (`inference-north-star`) — `v11.0.0`
+# Inference North Star (`inference-north-star`) — `v18.0.0`
 
 **Independent Control Software for Mixed-Chip AI** — a single control server that splits AI math across different types of computer chips, checks low-level chip math programs before customers use them, keeps private data inside a company's own servers, models server-rack electricity and loan economics, and provides live operations dashboards.
 
@@ -39,6 +39,21 @@ When an AI model answers a question, it reads text and writes replies one word-p
 | `GET /` | **4-Step Executive Explorer** | Interactive plain-language guide to splitting AI math across mixed chips, cost and stress-test controls (`Plain words ↔ Technical codes`, Dark Mode, Print), and Step 4 Customer Shadow Audit & Physical Chip Lab Gate. |
 | `GET /ops.html` | **Live Operations Console** | Real-time operator screen for tracking customer spending caps, adaptive routing statistics (Thompson-Sampling bandit scores), backup server health, tamper-evident log verification, and engineer sign-offs. |
 | `GET /api-docs.html` | **Interactive API Playground** | Browser form connected to `GET /openapi.json` (33+ documented endpoints) to test requests directly against the control server, OpenAI-compatible gateway, and automated tool server. |
+
+---
+
+## Decks, Course, Whitepaper & Offline PDFs
+
+All educational materials, slide decks, and executive briefs are written in zero-background plain English (every technical term is defined on first use) with custom 2.5D scale diagrams, dark mode, and print-ready offline PDFs (`v12.0.0`–`v18.0.0`):
+
+| Deliverable | File Link | What It Covers |
+| :--- | :--- | :--- |
+| **Interactive 6-Module Course** | [course/course.html](course/course.html) | Self-paced Signal-Desk course explaining tokens, conversation memory, mixed-chip math splitting, and private data locks with a `Plain words ↔ Technical codes` switch. |
+| **16-Slide Conference Keynote** | [course/Conference-Keynote-Slide-Deck.html](course/Conference-Keynote-Slide-Deck.html) | Full 16-slide browser presentation with speaker notes and custom 2.5D hardware and financing diagrams. |
+| **7-Chapter 5-Whys Whitepaper** | [course/First-Principles-AI-Inference-Whitepaper.html](course/First-Principles-AI-Inference-Whitepaper.html) | First-principles technical paper tracing AI serving costs, chip memory limits, and private-rack economics down to root causes across 7 chapters. |
+| **Eastlink Capital 10-Slide Pitch Deck** | [evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html](evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html) | Investor presentation covering market structure, mixed-chip cost math, privacy locks, and deployment roadmap. |
+| **Eastlink Capital Executive One-Pager** | [evidence/Eastlink-Capital-Executive-One-Pager.html](evidence/Eastlink-Capital-Executive-One-Pager.html) | Single-page executive summary of architecture, verified local software tests, modeled hardware economics, and next lab gates. |
+| **Print-Ready Offline PDFs** | [evidence/pdfs/](evidence/pdfs/) | Self-contained offline PDF exports of the 16-Slide Keynote, 7-Chapter Whitepaper, Eastlink Pitch Deck, Eastlink One-Pager, and Enterprise Security & Compliance Brief. |
 
 ---
 
@@ -114,4 +129,4 @@ const { body, headers } = await client.chat([{ role: "user", content: "Hello" }]
 
 ---
 
-See [CHANGELOG.md](CHANGELOG.md) for the complete release history from `v1.0.0` through `v11.0.0`, [NORTH_STAR_CHARTER.md](NORTH_STAR_CHARTER.md) for the 3-phase business and technical charter, and [docs/SOTA-Research-and-Startups-Landscape-2026.md](docs/SOTA-Research-and-Startups-Landscape-2026.md) for the full 2026 research and startup landscape.
+See [CHANGELOG.md](CHANGELOG.md) for the complete release history from `v1.0.0` through `v11.0.0` (core control server, offline batch queue, and signed webhooks) and `v12.0.0` through `v18.0.0` (course, whitepaper, keynote, custom 2.5D scale models, and offline PDFs), [NORTH_STAR_CHARTER.md](NORTH_STAR_CHARTER.md) for the 3-phase business and technical charter, and [docs/SOTA-Research-and-Startups-Landscape-2026.md](docs/SOTA-Research-and-Startups-Landscape-2026.md) for the full 2026 research and startup landscape.

@@ -723,7 +723,7 @@ img[src*="bespoke_"] {
   object-fit: contain;
   display: block;
   mix-blend-mode: multiply;
-  filter: contrast(1.03);
+  filter: brightness(1.06) contrast(1.07);
   -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 72%, transparent 100%);
   transition: transform var(--dur-motion) var(--ease-editorial);
@@ -1467,8 +1467,15 @@ img[src*="bespoke_"] {
     background: #fff;
     color: #000;
   }
-  body::before {
-    display: none;
+  body::before, .slide::before, .page::before, .sheet::before, .card::before {
+    display: none !important;
+    content: none !important;
+    background-image: none !important;
+  }
+  .plate-img, img[src*="bespoke_"] {
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .step-section {
     display: block !important;

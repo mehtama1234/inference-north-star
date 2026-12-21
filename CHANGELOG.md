@@ -1,10 +1,39 @@
 # Changelog
 
-All notable releases of **Inference North Star (`inference-north-star`)** from `v1.0.0` through `v11.0.0`.
+All notable releases of **Inference North Star (`inference-north-star`)** from `v1.0.0` through `v18.0.0`.
 
-> **Epistemic Honesty Boundary:** Across all releases, `gateway_http_measured_locally: true` and `measured_on_silicon: false`. Localhost HTTP, SSE streaming, security middleware, persistence, and Prometheus metrics are measured live; pre-silicon FLOPs, SPV economics, and Sense-to-Silicon `R3_SPICE_GATE` runs remain analytical proofs pending physical silicon sign-off.
+> **Epistemic Honesty Boundary:** Across all releases, `gateway_http_measured_locally: true` and `measured_on_silicon: false`. Localhost HTTP, Server-Sent Events (SSE) word-by-word streaming, security middleware, local database persistence, and Prometheus metric counters are measured live; pre-silicon chip calculation rates, Special Purpose Vehicle (SPV) loan economics, and Sense-to-Silicon `R3_SPICE_GATE` circuit simulations remain analytical models pending physical chip lab sign-off.
 
 ---
+
+## [v18.0.0] — Print-Ready Offline PDFs
+- **Offline PDF Publication Suite (`evidence/pdfs/`)**: Exported print-ready, self-contained PDF editions of all five flagship documents so reviewers can read, share, and archive them without running a local web server:
+  - `evidence/pdfs/16-Slide-Conference-Keynote.pdf`
+  - `evidence/pdfs/First-Principles-AI-Inference-Whitepaper.pdf`
+  - `evidence/pdfs/Eastlink-Capital-10-Slide-Pitch-Deck.pdf`
+  - `evidence/pdfs/Eastlink-Capital-Executive-One-Pager.pdf`
+  - `evidence/pdfs/Enterprise-Security-Compliance-Brief.pdf`
+- **Documentation Parity**: Synchronized `README.md` and `CHANGELOG.md` through `v18.0.0` while preserving all `v1.0.0`–`v11.0.0` runtime, SDK, and deployment references.
+
+## [v17.0.0] — Museum-Grade Visual Craft
+- **Unified Editorial Design System**: Applied a consistent warm-parchment (`#f3ede2`) and terracotta (`#9a4a22`) color palette, calibrated typography, dark-mode toggle (`[data-theme="dark"]`), and print-clean CSS rules across the interactive course, whitepaper, conference keynote, executive decks, and web console.
+- **Zero-Green Visual Standard**: Removed all green accents from stylesheets so status indicators, diagrams, and charts maintain high contrast and clean print legibility.
+
+## [v16.0.0] — Ground-Zero Primers
+- **Zero-Background Plain English**: Rewrote course modules, whitepaper chapters, keynote slides, and executive briefs so readers with no prior AI hardware background can follow every claim.
+- **Strict Terminology Discipline**: Defined every technical term (such as token, inference, Key-Value cache, Attention-FFN Disaggregation, and Debt Service Coverage Ratio) on first use, with zero analogies, zero marketing clichés, and automated checks enforcing those rules.
+
+## [v15.0.0] — Custom 2.5D Scale Models
+- **Isometric 2.5D Hardware & Architecture Diagrams**: Added custom inline SVG 2.5D scale models showing mixed-chip server racks, memory tiers (High Bandwidth Memory, CPU RAM, and solid-state drives), prompt-reading versus answer-writing hardware splits, and private network boundaries across the web screens, course, whitepaper, and slide decks.
+
+## [v14.0.0] — 16-Slide Conference Keynote
+- **Interactive 16-Slide Presentation (`course/Conference-Keynote-Slide-Deck.html`)**: Built a self-contained 16-slide browser keynote deck (`data-slide="1"` through `data-slide="16"`) with keyboard navigation, presenter speaker notes, and 8+ inline vector diagrams served live at `/course/Conference-Keynote-Slide-Deck.html`.
+
+## [v13.0.0] — 7-Chapter 5-Whys Whitepaper
+- **First-Principles Whitepaper (`course/First-Principles-AI-Inference-Whitepaper.html` & `.md`)**: Authored a 7-chapter technical whitepaper that traces every hardware bottleneck, memory limit, privacy lock, and financing ratio down to physical and financial root causes using structured 5-Whys chains and 6+ custom inline vector diagrams.
+
+## [v12.0.0] — Interactive 6-Module Course
+- **Signal-Desk Interactive Course (`course/course.html`)**: Added a 6-module self-paced learning experience served at `/course/course.html`, complete with a live `Plain words` / `Technical codes` terminology switch, dark mode, and 5+ interactive inline diagrams covering how AI models read prompts, store conversation memory, split math across chips, and enforce private data boundaries.
 
 ## [v11.0.0] — Offline Batch Queue, HMAC-Signed Incident Webhooks & Documentation Sync
 - **OpenAI-Compatible Offline Batch Queue (`/v1/batches`, `batch_queue.py`)**: Zero-dependency batch submission and execution engine applying high-throughput compute-bound serving plans (`batch_size >= 32`), 50% off-peak batch discounts, explicit epistemic boundaries, and hard `air_gapped` on-prem sovereignty locks.

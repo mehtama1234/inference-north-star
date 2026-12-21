@@ -187,7 +187,11 @@
   @media print {
     body { background: #ffffff; padding: 0; }
     .page { border: none; box-shadow: none; padding: 0; max-width: 100%; animation: none !important; }
-    .page::before { display: none !important; }
+    body::before, .slide::before, .slide-surface::before, .page::before, .sheet::before, .card::before {
+      display: none !important;
+      content: none !important;
+      background-image: none !important;
+    }
   }
 </style>
 </head>
@@ -317,17 +321,17 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td><strong>120B Open Model (Mixed)</strong></td><td>2 big-memory NVIDIA chips + 24 fast on-chip memory cards (d-Matrix)</td><td class='mono'>95.4% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>689fe661b047…</td></tr>
-<tr><td><strong>Kimi-K3 Long-Chat Model</strong></td><td>Custom fixed-purpose AI chip (Etched) with shrunk chat-history memory</td><td class='mono'>97.1% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>f6348c72a8ac…</td></tr>
-<tr><td><strong>20B Open Model (Compact)</strong></td><td>1 big-memory NVIDIA chip + 8 fast on-chip memory cards (d-Matrix)</td><td class='mono'>94.2% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>46256c80d9cc…</td></tr>
-<tr><td><strong>32B Multi-Tile Model</strong></td><td>Custom multi-tile chip design from pre-hardware study packs 48 and 50</td><td class='mono'>92.8% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>e16b939d0a9e…</td></tr>
+        <tr><td><strong>120B Open Model (Mixed)</strong></td><td>2 big-memory NVIDIA chips + 24 fast on-chip memory cards (d-Matrix)</td><td class='mono'>95.4% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>c0803889d477…</td></tr>
+<tr><td><strong>Kimi-K3 Long-Chat Model</strong></td><td>Custom fixed-purpose AI chip (Etched) with shrunk chat-history memory</td><td class='mono'>97.1% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>8c1b1a8b14c4…</td></tr>
+<tr><td><strong>20B Open Model (Compact)</strong></td><td>1 big-memory NVIDIA chip + 8 fast on-chip memory cards (d-Matrix)</td><td class='mono'>94.2% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>ef5491f62dbb…</td></tr>
+<tr><td><strong>32B Multi-Tile Model</strong></td><td>Custom multi-tile chip design from pre-hardware study packs 48 and 50</td><td class='mono'>92.8% of limit</td><td class='mono'>0.999989</td><td class='mono'><span class='pill'>PASS</span></td><td class='mono'>011436835c9b…</td></tr>
       </tbody>
     </table>
 
     <div class="receipt">
       <strong>Automatic Drift Guard:</strong> Deliberately injecting a rounding error into chip instructions is caught mathematically and triggers an immediate rollback before reaching live customers.
       <br />
-      <strong>Master Release Digital Fingerprint (SHA-256):</strong> <span class="mono">c94a3525562dc7a355d43e78ec80b8bccb3b143d21ca9186bded63d3c339cd8f</span>
+      <strong>Master Release Digital Fingerprint (SHA-256):</strong> <span class="mono">1a86c8ff9dda6424fd48ed8d9c79818a5b3551803d92fb37e514a22c8ba684ac</span>
     </div>
 
     <div class="boundary">
