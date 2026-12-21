@@ -631,6 +631,27 @@
       </ol>
     </nav>
 
+    <!-- BESPOKE ARCHITECTURAL PLATES (PLATES I & II) -->
+    <section aria-label="Bespoke Architectural Plates" style="margin: 0 0 36px;">
+      <div style="font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--rust-accent); margin: 0 0 12px;">
+        Bespoke Architectural Plates &mdash; Physical Scale Models
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;">
+        <figure style="margin: 0; background: #fbf7f0; border: 1px solid #dfd5c4; padding: 12px;">
+          <img src="../assets/bespoke_chip_memory_wall.jpg" alt="Architectural scale model showing stacked side memory, copper wires, and 1 of 100 math tiles active on a standard AI chip" style="width: 100%; height: auto; max-height: 280px; object-fit: contain; display: block; background: #f3ede2;" />
+          <figcaption style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cfc0aa; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: #3a2e26;">
+            PLATE I &middot; THE MEMORY WALL: 1 OF 100 MATH TILES ACTIVE
+          </figcaption>
+        </figure>
+        <figure style="margin: 0; background: #fbf7f0; border: 1px solid #dfd5c4; padding: 12px;">
+          <img src="../assets/bespoke_mixed_chip_rack.jpg" alt="Architectural scale model of a mixed-chip split combining 2 big-memory chips with 24 fast-memory cards" style="width: 100%; height: auto; max-height: 280px; object-fit: contain; display: block; background: #f3ede2;" />
+          <figcaption style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cfc0aa; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: #3a2e26;">
+            PLATE II &middot; MIXED-CHIP SPLIT: 2 BIG-MEMORY + 24 FAST-MEMORY CARDS
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <div class="lead-note">
       <strong>How to Read This Paper:</strong> This guide assumes zero background in artificial intelligence, computer chips, or corporate finance. Running an AI program to answer users (called <em>inference</em>) is governed by four literal physical measurements: bytes stored in memory, bytes moved across copper wires per second, multiplications performed per second, and electricity spent sending signals down wires versus flipping switches. Every chapter starts in plain English, shows the exact arithmetic, explains where simple designs break, and traces five consecutive <strong>Why 1 &rarr; Why 5</strong> questions down to root physical or financial causes.
     </div>
@@ -1647,6 +1668,14 @@
       <p>
         A software stack owned by one chipmaker has a direct financial conflict against sending customer reply workloads onto a rival's cheaper chip. That conflict creates an open opportunity for a <strong>Neutral Mixed-Chip Controller</strong>&mdash;an independent software layer that dispatches prompt reading, word-by-word writing, and saved chat notes across mixed chips strictly by measured speed, electrical watts, and dollar cost per million verified words.
       </p>
+
+      <!-- BESPOKE ARCHITECTURAL PLATE III -->
+      <figure style="margin: 24px 0 28px; background: #fbf7f0; border: 1px solid #dfd5c4; padding: 12px;">
+        <img src="../assets/bespoke_air_cooled_datacenter.jpg" alt="Architectural scale model of a 16.72-kilowatt air-cooled 4-server mixed-chip cabinet requiring no liquid plumbing" style="width: 100%; height: auto; max-height: 360px; object-fit: contain; display: block; background: #f3ede2;" />
+        <figcaption style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cfc0aa; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; color: #3a2e26;">
+          PLATE III &middot; 16.72-KILOWATT AIR-COOLED 4-SERVER MIXED-CHIP CABINET &mdash; NO LIQUID PLUMBING
+        </figcaption>
+      </figure>
 
       <!-- ILLUSTRATION 5: 2.5D 5-LAYER NEUTRAL CONTROLLER STACK -->
       <figure class="figure-block">

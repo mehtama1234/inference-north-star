@@ -1745,6 +1745,11 @@
           <div class="metric-note">${intensity < 295 ? "Wires carry bytes slower than circuits multiply" : "All math circuits running at physical speed limit"}</div>
         </div>
       </div>
+      <div style="border:1px solid var(--border, var(--rule-strong)); background:var(--card); padding:14px; margin-top:14px; border-radius:3px;">
+        <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust); margin-bottom:8px;">Physical Scale Model · Stacked Side Memory vs. Math Tiles</div>
+        <img src="../assets/bespoke_chip_memory_wall.jpg" alt="Physical scale model of a standard AI chip showing stacked side memory, copper wires, and 1 of 100 math tiles active" style="max-height:240px; width:100%; object-fit:contain; background:#f3ede2; display:block; border-radius:2px;" />
+        <div style="font-size:12.5px; color:var(--muted); margin-top:8px;">When answering 1 user at a time, copper memory wires feed only 1 of 100 math tiles while the other 99 wait for saved numbers to arrive.</div>
+      </div>
     `;
 
     box.querySelector("#m1Slider").addEventListener("input", (e) => {
@@ -1878,6 +1883,11 @@
           <div class="metric-v">${p.sramLoad}%</div>
           <div class="metric-note">Wait per word: ${p.tpot} · ${t(p.costDelta)}</div>
         </div>
+      </div>
+      <div style="border:1px solid var(--border, var(--rule-strong)); background:var(--card); padding:14px; margin-top:14px; border-radius:3px;">
+        <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--rust); margin-bottom:8px;">Physical Scale Model · 2 Large-Memory Chips + 24 Fast-Memory Cards</div>
+        <img src="../assets/bespoke_mixed_chip_rack.jpg" alt="Physical scale model of a mixed-chip rack pairing 2 large-memory chips with 24 fast-memory cards" style="max-height:240px; width:100%; object-fit:contain; background:#f3ede2; display:block; border-radius:2px;" />
+        <div style="font-size:12.5px; color:var(--muted); margin-top:8px;">2 large-memory chips hold earlier chat notes while 24 fast on-chip memory cards multiply the AI's saved numbers, doubling speed and cutting cost by 42%.</div>
       </div>
     `;
 

@@ -511,6 +511,28 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
   .grid-2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }}
   .grid-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }}
   .grid-4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }}
+  .hero-split {{ display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: center; margin-bottom: 18px; }}
+  .hero-split h1 {{ font-size: 34px; line-height: 1.14; margin: 0 0 12px; }}
+  .hero-split .lead {{ font-size: 15.5px; line-height: 1.48; margin: 0; max-width: 54ch; }}
+  .plate-frame {{
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 8px;
+    text-align: center;
+  }}
+  .plate-frame img {{
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }}
+  .plate-cap {{
+    margin-top: 6px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }}
   .box {{
     background: var(--paper);
     border: 1px solid var(--border);
@@ -603,11 +625,19 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     <!-- SLIDE 1 -->
     <section class="slide active">
       <div>
-        <div class="kicker">SLIDE 01 · THE CORE IDEA</div>
-        <h1>Neutral control software for <em>mixed AI computer chips.</em></h1>
-        <p class="lead">
-          Companies run live AI answers on expensive, single-brand computer chips today. Our software lets any company mix NVIDIA chips with cheaper, faster challenger chips automatically—cutting direct computing costs, verifying every math change before launch, and keeping private customer data on-site.
-        </p>
+        <div class="hero-split">
+          <div>
+            <div class="kicker">SLIDE 01 · THE CORE IDEA</div>
+            <h1>Neutral control software for <em>mixed AI computer chips.</em></h1>
+            <p class="lead">
+              Companies run live AI answers on expensive, single-brand computer chips today. Our software lets any company mix NVIDIA chips with cheaper, faster challenger chips automatically—cutting direct computing costs, verifying every math change before launch, and keeping private customer data on-site.
+            </p>
+          </div>
+          <div class="plate-frame">
+            <img src="../assets/bespoke_five_layer_stack.jpg" alt="2.5D architectural scale model of the five-layer mixed-chip AI control stack" style="max-height:260px; object-fit:contain;" />
+            <div class="plate-cap">Five-Layer Mixed-Chip AI Control Stack · Architectural Plate</div>
+          </div>
+        </div>
         <div class="grid-3">
           <div class="box focal">
             <div class="box-head">{ICON_CHART}<span class="mono" style="color:var(--accent);">RUNNING COST</span></div>
@@ -876,6 +906,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
               <li>4 independent specialist sign-offs are tracked transparently before any physical rack rollout.</li>
             </ul>
           </div>
+        </div>
+        <div class="plate-frame" style="margin-top:14px;">
+          <img src="../assets/bespoke_air_cooled_datacenter.jpg" alt="2.5D architectural scale model of a 16.72 kW air-cooled 4-server mixed-chip cabinet" style="max-height:190px; width:100%; object-fit:contain;" />
+          <div class="plate-cap">16.72 kW Air-Cooled 4-Server Mixed-Chip Cabinet · Standard Server Room Ready</div>
         </div>
       </div>
       <div class="slide-foot"><span>THANK YOU · EASTLINK CAPITAL</span><span>SLIDE 10 / 10</span></div>
