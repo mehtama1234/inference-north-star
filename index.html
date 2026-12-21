@@ -54,7 +54,9 @@
   <div class="step-strip">
     <div class="container step-strip-inner">
       <span id="stepCounter" class="mono-meta">STEP 1 OF 4 — WHAT IS CHANGING, AND WHY NOW?</span>
-      <div class="strip-actions">
+      <div class="strip-actions sub-strip-right">
+        <button id="suitePaletteBtn" class="quiet-link" type="button" title="Open Quick-Jump Suite Palette (Ctrl+K / ⌘K)">Suite (Ctrl+K)</button>
+        <span class="divider-dot" aria-hidden="true">·</span>
         <button id="tourBtn" class="quiet-link" type="button">60-Second Guided Tour</button>
         <span class="divider-dot" aria-hidden="true">·</span>
         <button id="printBtn" class="quiet-link" type="button">Print Handout</button>
@@ -269,6 +271,75 @@
         </div>
       </section>
 
+      <!-- Feature 1: 1-Click Live Router Demo (3-Second Proof) -->
+      <section id="liveRouterDemo" class="editorial-card live-router-card" aria-labelledby="liveRouterHeading">
+        <div class="card-header">
+          <div>
+            <span class="primer-kicker" data-plain="LIVE BACKEND PROOF · 3-SECOND TEST" data-tech="POST /v1/chat/completions · AUTO BANDIT + PII SOVEREIGNTY LOCK">LIVE BACKEND PROOF · 3-SECOND TEST</span>
+            <h2 id="liveRouterHeading" class="primer-title">Try the Live Router Right Now (3-Second Proof)</h2>
+          </div>
+          <span class="mono-meta" id="liveRouterBadge">READY · AUTO ROUTER</span>
+        </div>
+
+        <p class="live-router-explainer">
+          Send a real question to our running backend. Pick the private medical sample to watch the on-site privacy lock trigger automatically.
+        </p>
+
+        <div class="live-router-presets" role="group" aria-label="Sample prompts">
+          <button type="button" class="preset-btn" id="btnPresetStandard" data-prompt="Explain in two plain sentences why splitting AI work across two chip types lowers cost.">
+            Standard Question
+          </button>
+          <button type="button" class="preset-btn preset-btn-private" id="btnPresetMedical" data-prompt="Summarize lab notes for Patient Jane Doe, SSN 123-45-6789, diagnosis Type 2 Diabetes.">
+            Private Medical Record (Auto On-Site Lock)
+          </button>
+        </div>
+
+        <div class="live-router-form">
+          <label for="livePromptInput" class="sr-only">Prompt to send to live router</label>
+          <input
+            id="livePromptInput"
+            class="live-prompt-input"
+            type="text"
+            value="Explain in two plain sentences why splitting AI work across two chip types lowers cost."
+            placeholder="Type any question or click a preset above..."
+            autocomplete="off"
+          />
+          <button id="btnSendLivePrompt" class="btn-rust" type="button">Send Live Request</button>
+        </div>
+
+        <div id="livePromptResult" class="live-router-result" aria-live="polite">
+          <div class="live-router-metrics">
+            <div class="sim-box">
+              <div class="mono-meta">Chip Pool Chosen</div>
+              <div class="live-metric-val" id="liveMetricPool">—</div>
+              <div class="sim-sub" id="liveMetricPoolSub">Selected automatically by router</div>
+            </div>
+            <div class="sim-box">
+              <div class="mono-meta">Privacy Lock</div>
+              <div class="live-metric-val" id="liveMetricPrivacy">—</div>
+              <div class="sim-sub" id="liveMetricPrivacySub">Scans for private personal data</div>
+            </div>
+            <div class="sim-box">
+              <div class="mono-meta">Response Time</div>
+              <div class="live-metric-val" id="liveMetricLatency">—</div>
+              <div class="sim-sub" id="liveMetricLatencySub">Live server round-trip</div>
+            </div>
+            <div class="sim-box">
+              <div class="mono-meta">Tamper-Proof Seal</div>
+              <div class="live-metric-val mono-val" id="liveMetricSeal">—</div>
+              <div class="sim-sub" id="liveMetricSealSub">SHA-256 verification receipt</div>
+            </div>
+          </div>
+
+          <div class="live-reply-box" id="liveReplyBox">
+            <div class="mono-meta">LIVE BACKEND REPLY</div>
+            <p id="liveReplyText" class="live-reply-text muted-text">
+              Click a sample button or press "Send Live Request" to query the running router.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- 3 Converging Signals -->
       <div class="section-head">
         <h2 class="section-title" data-plain="Three recent results that fit together" data-tech="Triangulating the December 2026 Signals">Three recent results that fit together</h2>
@@ -340,6 +411,73 @@
           </figcaption>
         </figure>
       </div>
+
+      <hr class="double-rule" />
+
+      <!-- Feature 2: Unified Suite Hub & Offline PDFs -->
+      <section id="suiteHub" class="editorial-card suite-hub-card" aria-labelledby="suiteHubHeading">
+        <div class="card-header">
+          <div>
+            <span class="primer-kicker">UNIFIED SUITE · 8 LIVE SURFACES + 5 OFFLINE PDFs</span>
+            <h2 id="suiteHubHeading" class="primer-title">Explore the Full Suite &amp; Offline PDFs</h2>
+          </div>
+          <button type="button" class="btn-secondary btn-sm suite-hub-trigger" id="suiteHubPaletteBtn">Quick-Jump (Ctrl+K)</button>
+        </div>
+
+        <div class="suite-grid">
+          <a class="suite-tile" href="/ops.html">
+            <span class="suite-tile-kicker">01 · LIVE OPS</span>
+            <strong>Live Production Control Room</strong>
+            <span>Live telemetry, failover drills, canary checks, and cluster health.</span>
+          </a>
+          <a class="suite-tile" href="/api-docs.html">
+            <span class="suite-tile-kicker">02 · LIVE API</span>
+            <strong>Live API Command Playground</strong>
+            <span>Test OpenAI-compatible endpoints, PII locks, and live JSON receipts.</span>
+          </a>
+          <a class="suite-tile" href="/course/course.html">
+            <span class="suite-tile-kicker">03 · ACADEMY</span>
+            <strong>6-Module Interactive Course</strong>
+            <span>Step-by-step plain-English walkthrough of mixed-chip AI systems.</span>
+          </a>
+          <a class="suite-tile" href="/course/First-Principles-AI-Inference-Whitepaper.html">
+            <span class="suite-tile-kicker">04 · WHITEPAPER</span>
+            <strong>7-Chapter 5-Whys Whitepaper</strong>
+            <span>First-principles breakdown of memory walls, kernels, and economics.</span>
+          </a>
+          <a class="suite-tile" href="/course/Conference-Keynote-Slide-Deck.html">
+            <span class="suite-tile-kicker">05 · KEYNOTE</span>
+            <strong>16-Slide Conference Keynote</strong>
+            <span>Visual architecture talk track for technical and executive rooms.</span>
+          </a>
+          <a class="suite-tile" href="/evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html">
+            <span class="suite-tile-kicker">06 · INVESTOR DECK</span>
+            <strong>Eastlink 10-Slide Pitch Deck</strong>
+            <span>Market timing, unit economics, and neutral control-plane thesis.</span>
+          </a>
+          <a class="suite-tile" href="/evidence/Eastlink-Capital-Executive-One-Pager.html">
+            <span class="suite-tile-kicker">07 · ONE-PAGER</span>
+            <strong>Eastlink Executive One-Pager</strong>
+            <span>Single-sheet diligence summary with payback and margin lift.</span>
+          </a>
+          <a class="suite-tile" href="/evidence/Enterprise-Security-Compliance-Brief.html">
+            <span class="suite-tile-kicker">08 · SECURITY</span>
+            <strong>Enterprise Security &amp; Privacy Brief</strong>
+            <span>On-site privacy locks, PII auto-escalation, and SHA-256 audit chains.</span>
+          </a>
+        </div>
+
+        <div class="suite-pdfs-row">
+          <span class="mono-meta">OFFLINE PDFs:</span>
+          <div class="suite-pdf-pills">
+            <a class="suite-pdf-pill" href="/evidence/pdfs/First-Principles-AI-Inference-Whitepaper.pdf" download>Whitepaper PDF</a>
+            <a class="suite-pdf-pill" href="/evidence/pdfs/16-Slide-Conference-Keynote.pdf" download>16-Slide Keynote PDF</a>
+            <a class="suite-pdf-pill" href="/evidence/pdfs/Eastlink-Capital-10-Slide-Pitch-Deck.pdf" download>Eastlink Pitch Deck PDF</a>
+            <a class="suite-pdf-pill" href="/evidence/pdfs/Eastlink-Capital-Executive-One-Pager.pdf" download>Executive One-Pager PDF</a>
+            <a class="suite-pdf-pill" href="/evidence/pdfs/Enterprise-Security-Compliance-Brief.pdf" download>Security &amp; Privacy Brief PDF</a>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- ==================== STEP 2: ARCHITECTURE EXPLORER ==================== -->
@@ -895,6 +1033,31 @@
     <button class="mobile-tab" data-step="3" type="button">3. Numbers</button>
     <button class="mobile-tab" data-step="4" type="button">4. Sign-Off</button>
   </nav>
+
+  <!-- Feature 2: Quick-Jump Command Palette Modal (Ctrl+K / ⌘K) -->
+  <div id="suitePalette" class="palette-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="suitePaletteTitle">
+    <div class="palette-dialog">
+      <div class="palette-header">
+        <div class="palette-search-wrap">
+          <span class="mono-meta accent-text" id="suitePaletteTitle">QUICK-JUMP</span>
+          <input
+            id="suitePaletteSearch"
+            class="palette-search-input"
+            type="text"
+            placeholder="Filter steps, live surfaces, or offline PDFs..."
+            autocomplete="off"
+            aria-label="Filter steps, live surfaces, and offline PDFs"
+          />
+        </div>
+        <button id="suitePaletteClose" class="palette-close" type="button" aria-label="Close quick-jump palette">Esc ✕</button>
+      </div>
+      <div id="suitePaletteList" class="palette-list" role="listbox" aria-label="Quick-jump destinations"></div>
+      <div class="palette-footer">
+        <span class="mono-meta">↑↓ MOVE · ENTER OPEN · ESC CLOSE</span>
+        <span class="mono-meta" id="suitePaletteCount">17 DESTINATIONS</span>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

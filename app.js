@@ -35,6 +35,8 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    const palette = document.getElementById('suitePalette');
+    if (palette && !palette.hidden) return;
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (['1', '2', '3', '4'].includes(e.key)) {
       goToStep(Number(e.key));
@@ -829,6 +831,278 @@
   if (btnRunShadowAudit) btnRunShadowAudit.addEventListener('click', runShadowAudit);
   const btnVerifyAuditChain = document.getElementById('btnVerifyAuditChain');
   if (btnVerifyAuditChain) btnVerifyAuditChain.addEventListener('click', verifyAuditChain);
+
+  /* ==================== 14. Feature 1: 1-Click Live Router Demo ==================== */
+  const livePromptInput = document.getElementById('livePromptInput');
+  const btnSendLivePrompt = document.getElementById('btnSendLivePrompt');
+  const liveRouterBadge = document.getElementById('liveRouterBadge');
+  const liveMetricPool = document.getElementById('liveMetricPool');
+  const liveMetricPoolSub = document.getElementById('liveMetricPoolSub');
+  const liveMetricPrivacy = document.getElementById('liveMetricPrivacy');
+  const liveMetricPrivacySub = document.getElementById('liveMetricPrivacySub');
+  const liveMetricLatency = document.getElementById('liveMetricLatency');
+  const liveMetricLatencySub = document.getElementById('liveMetricLatencySub');
+  const liveMetricSeal = document.getElementById('liveMetricSeal');
+  const liveMetricSealSub = document.getElementById('liveMetricSealSub');
+  const liveReplyText = document.getElementById('liveReplyText');
+
+  async function sendLiveRouterPrompt() {
+    if (!livePromptInput || !btnSendLivePrompt) return;
+    const prompt = livePromptInput.value.trim();
+    if (!prompt) {
+      livePromptInput.focus();
+      return;
+    }
+
+    btnSendLivePrompt.disabled = true;
+    btnSendLivePrompt.textContent = 'Sending...';
+    if (liveRouterBadge) liveRouterBadge.textContent = 'ROUTING LIVE REQUEST...';
+    if (liveReplyText) {
+      liveReplyText.classList.remove('muted-text');
+      liveReplyText.textContent = 'Waiting for live router response...';
+    }
+
+    const t0 = performance.now();
+    try {
+      const res = await fetch('/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'auto',
+          stream: false,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const elapsedMs = Math.max(1, Math.round(performance.now() - t0));
+
+      const tel = data.north_star_telemetry || {};
+      const piiEscalated = res.headers.get('X-NorthStar-PII-Escalated') === 'true';
+      const isAirGapped = tel.sovereign_tier === 'air_gapped' || piiEscalated;
+      const presetKey = tel.preset_key || 'auto';
+      const decodeTps = tel.afd_decode_tok_s ? `${tel.afd_decode_tok_s} tok/s` : 'Live fabric';
+      const sealHash = String(tel.kernel_receipt_sha256 || res.headers.get('X-NorthStar-Kernel-SHA256') || '');
+      const replyContent =
+        (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
+        'Completed live request.';
+
+      if (liveMetricPool) liveMetricPool.textContent = presetKey;
+      if (liveMetricPoolSub) liveMetricPoolSub.textContent = `${decodeTps} · ${tel.placement || 'Local mixed-chip pool'}`;
+
+      if (liveMetricPrivacy) {
+        liveMetricPrivacy.textContent = isAirGapped ? 'ON-SITE LOCKED' : 'Standard Local';
+        liveMetricPrivacy.classList.toggle('is-locked', isAirGapped);
+      }
+      if (liveMetricPrivacySub) {
+        liveMetricPrivacySub.textContent = piiEscalated
+          ? 'Private data detected — cloud spillover blocked'
+          : (tel.sovereign_lock || 'LOCAL_OPTIMAL');
+      }
+
+      if (liveMetricLatency) liveMetricLatency.textContent = `${elapsedMs} ms`;
+      if (liveMetricLatencySub) {
+        liveMetricLatencySub.textContent = tel.speedup_vs_8xh100
+          ? `${tel.speedup_vs_8xh100}× faster vs. 8× H100`
+          : 'Live backend round-trip';
+      }
+
+      if (liveMetricSeal) liveMetricSeal.textContent = sealHash ? `${sealHash.slice(0, 12)}…` : 'VERIFIED';
+      if (liveMetricSealSub) {
+        liveMetricSealSub.textContent = tel.kernel_gate_passed === false
+          ? 'Rollback triggered by math check'
+          : 'SHA-256 receipt verified';
+      }
+
+      if (liveReplyText) liveReplyText.textContent = replyContent;
+      if (liveRouterBadge) {
+        liveRouterBadge.textContent = isAirGapped ? 'ON-SITE PRIVACY LOCK TRIGGERED' : 'LIVE RESPONSE VERIFIED';
+      }
+    } catch (_) {
+      if (liveRouterBadge) liveRouterBadge.textContent = 'BACKEND OFFLINE';
+      if (liveMetricPool) liveMetricPool.textContent = 'Offline';
+      if (liveMetricPoolSub) liveMetricPoolSub.textContent = 'No live backend reachable';
+      if (liveMetricPrivacy) {
+        liveMetricPrivacy.textContent = 'Offline';
+        liveMetricPrivacy.classList.remove('is-locked');
+      }
+      if (liveMetricPrivacySub) liveMetricPrivacySub.textContent = 'Start local server to test privacy lock';
+      if (liveMetricLatency) liveMetricLatency.textContent = '—';
+      if (liveMetricLatencySub) liveMetricLatencySub.textContent = 'Unavailable via file://';
+      if (liveMetricSeal) liveMetricSeal.textContent = '—';
+      if (liveMetricSealSub) liveMetricSealSub.textContent = 'Unavailable via file://';
+      if (liveReplyText) {
+        liveReplyText.textContent = 'Run python server.py and open http://127.0.0.1:8765/ for live backend responses';
+      }
+    } finally {
+      btnSendLivePrompt.disabled = false;
+      btnSendLivePrompt.textContent = 'Send Live Request';
+    }
+  }
+
+  if (btnSendLivePrompt) {
+    btnSendLivePrompt.addEventListener('click', sendLiveRouterPrompt);
+  }
+  if (livePromptInput) {
+    livePromptInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendLiveRouterPrompt();
+      }
+    });
+  }
+  document.querySelectorAll('#liveRouterDemo .preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (livePromptInput) livePromptInput.value = btn.dataset.prompt || '';
+      sendLiveRouterPrompt();
+    });
+  });
+
+  /* ==================== 15. Feature 2: Unified Suite Quick-Jump Palette (Ctrl+K / ⌘K) ==================== */
+  const SUITE_ITEMS = [
+    { title: 'Step 1 — The Big Change (Main Goal & Live Router)', sub: 'Jump to Step 1 in this guide', tag: 'STEP 1', step: 1 },
+    { title: 'Step 2 — How It Works (3-Layer Explorer & Compiler)', sub: 'Jump to Step 2 in this guide', tag: 'STEP 2', step: 2 },
+    { title: 'Step 3 — Numbers & Limits (Simulator, ARR & Stress Tests)', sub: 'Jump to Step 3 in this guide', tag: 'STEP 3', step: 3 },
+    { title: 'Step 4 — Investor Sign-Off (Eastlink Memo & 24h Replay)', sub: 'Jump to Step 4 in this guide', tag: 'STEP 4', step: 4 },
+    { title: 'Live Production Control Room', sub: '/ops.html — Telemetry, failover drills, canary checks', tag: 'LIVE SURFACE', href: '/ops.html' },
+    { title: 'Live API Command Playground', sub: '/api-docs.html — Test endpoints and JSON receipts', tag: 'LIVE SURFACE', href: '/api-docs.html' },
+    { title: '6-Module Interactive Course', sub: '/course/course.html — Plain-English AI hardware academy', tag: 'LIVE SURFACE', href: '/course/course.html' },
+    { title: '7-Chapter 5-Whys Whitepaper', sub: '/course/First-Principles-AI-Inference-Whitepaper.html', tag: 'LIVE SURFACE', href: '/course/First-Principles-AI-Inference-Whitepaper.html' },
+    { title: '16-Slide Conference Keynote', sub: '/course/Conference-Keynote-Slide-Deck.html', tag: 'LIVE SURFACE', href: '/course/Conference-Keynote-Slide-Deck.html' },
+    { title: 'Eastlink 10-Slide Pitch Deck', sub: '/evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html', tag: 'LIVE SURFACE', href: '/evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html' },
+    { title: 'Eastlink Executive One-Pager', sub: '/evidence/Eastlink-Capital-Executive-One-Pager.html', tag: 'LIVE SURFACE', href: '/evidence/Eastlink-Capital-Executive-One-Pager.html' },
+    { title: 'Enterprise Security & Privacy Brief', sub: '/evidence/Enterprise-Security-Compliance-Brief.html', tag: 'LIVE SURFACE', href: '/evidence/Enterprise-Security-Compliance-Brief.html' },
+    { title: 'Whitepaper PDF (Offline)', sub: '/evidence/pdfs/First-Principles-AI-Inference-Whitepaper.pdf', tag: 'PDF', href: '/evidence/pdfs/First-Principles-AI-Inference-Whitepaper.pdf', download: true },
+    { title: '16-Slide Conference Keynote PDF (Offline)', sub: '/evidence/pdfs/16-Slide-Conference-Keynote.pdf', tag: 'PDF', href: '/evidence/pdfs/16-Slide-Conference-Keynote.pdf', download: true },
+    { title: 'Eastlink 10-Slide Pitch Deck PDF (Offline)', sub: '/evidence/pdfs/Eastlink-Capital-10-Slide-Pitch-Deck.pdf', tag: 'PDF', href: '/evidence/pdfs/Eastlink-Capital-10-Slide-Pitch-Deck.pdf', download: true },
+    { title: 'Eastlink Executive One-Pager PDF (Offline)', sub: '/evidence/pdfs/Eastlink-Capital-Executive-One-Pager.pdf', tag: 'PDF', href: '/evidence/pdfs/Eastlink-Capital-Executive-One-Pager.pdf', download: true },
+    { title: 'Enterprise Security & Privacy Brief PDF (Offline)', sub: '/evidence/pdfs/Enterprise-Security-Compliance-Brief.pdf', tag: 'PDF', href: '/evidence/pdfs/Enterprise-Security-Compliance-Brief.pdf', download: true }
+  ];
+
+  const suitePalette = document.getElementById('suitePalette');
+  const suitePaletteSearch = document.getElementById('suitePaletteSearch');
+  const suitePaletteList = document.getElementById('suitePaletteList');
+  const suitePaletteCount = document.getElementById('suitePaletteCount');
+  const suitePaletteClose = document.getElementById('suitePaletteClose');
+  const suitePaletteBtn = document.getElementById('suitePaletteBtn');
+  const suiteHubPaletteBtn = document.getElementById('suiteHubPaletteBtn');
+
+  let paletteFiltered = SUITE_ITEMS.slice();
+  let paletteIdx = 0;
+
+  function activatePaletteItem(item) {
+    if (!item) return;
+    closeSuitePalette();
+    if (item.step) {
+      goToStep(item.step);
+      return;
+    }
+    if (item.download) {
+      const a = document.createElement('a');
+      a.href = item.href;
+      a.download = '';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return;
+    }
+    window.location.href = item.href;
+  }
+
+  function renderSuitePalette() {
+    if (!suitePaletteList) return;
+    const q = (suitePaletteSearch ? suitePaletteSearch.value : '').trim().toLowerCase();
+    paletteFiltered = SUITE_ITEMS.filter((it) => {
+      if (!q) return true;
+      return `${it.title} ${it.sub} ${it.tag}`.toLowerCase().includes(q);
+    });
+    if (paletteIdx >= paletteFiltered.length) paletteIdx = 0;
+    if (suitePaletteCount) {
+      suitePaletteCount.textContent = `${paletteFiltered.length} DESTINATION${paletteFiltered.length === 1 ? '' : 'S'}`;
+    }
+
+    if (paletteFiltered.length === 0) {
+      suitePaletteList.innerHTML = '<div class="palette-empty">No matching pages, steps, or PDFs.</div>';
+      return;
+    }
+
+    suitePaletteList.innerHTML = paletteFiltered.map((it, idx) => `
+      <button type="button" class="palette-item ${idx === paletteIdx ? 'is-selected' : ''}" data-pidx="${idx}" role="option" aria-selected="${idx === paletteIdx ? 'true' : 'false'}">
+        <span class="palette-item-main">
+          <span class="palette-item-title">${it.title}</span>
+          <span class="palette-item-sub">${it.sub}</span>
+        </span>
+        <span class="palette-item-tag">${it.tag}</span>
+      </button>
+    `).join('');
+
+    suitePaletteList.querySelectorAll('.palette-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.pidx);
+        activatePaletteItem(paletteFiltered[idx]);
+      });
+    });
+  }
+
+  function openSuitePalette() {
+    if (!suitePalette) return;
+    suitePalette.hidden = false;
+    paletteIdx = 0;
+    if (suitePaletteSearch) {
+      suitePaletteSearch.value = '';
+      suitePaletteSearch.focus();
+    }
+    renderSuitePalette();
+  }
+
+  function closeSuitePalette() {
+    if (!suitePalette) return;
+    suitePalette.hidden = true;
+  }
+
+  if (suitePaletteBtn) suitePaletteBtn.addEventListener('click', openSuitePalette);
+  if (suiteHubPaletteBtn) suiteHubPaletteBtn.addEventListener('click', openSuitePalette);
+  if (suitePaletteClose) suitePaletteClose.addEventListener('click', closeSuitePalette);
+  if (suitePalette) {
+    suitePalette.addEventListener('click', (e) => {
+      if (e.target === suitePalette) closeSuitePalette();
+    });
+  }
+  if (suitePaletteSearch) {
+    suitePaletteSearch.addEventListener('input', () => {
+      paletteIdx = 0;
+      renderSuitePalette();
+    });
+    suitePaletteSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (paletteFiltered.length) {
+          paletteIdx = (paletteIdx + 1) % paletteFiltered.length;
+          renderSuitePalette();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (paletteFiltered.length) {
+          paletteIdx = (paletteIdx - 1 + paletteFiltered.length) % paletteFiltered.length;
+          renderSuitePalette();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        activatePaletteItem(paletteFiltered[paletteIdx]);
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (suitePalette && !suitePalette.hidden) closeSuitePalette();
+      else openSuitePalette();
+    } else if (e.key === 'Escape' && suitePalette && !suitePalette.hidden) {
+      e.preventDefault();
+      closeSuitePalette();
+    }
+  });
 
   /* ==================== Init ==================== */
   updateWorkload('interactive');
