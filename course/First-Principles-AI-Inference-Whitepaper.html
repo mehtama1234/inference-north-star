@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="First-Principles Guide to Running AI — From Copper Wires to Mixed-Chip Data Centers" />
-  <meta property="og:description" content="Seven-chapter technical whitepaper tracing AI inference limits from physical copper wires and memory bandwidth to mixed-chip fabrics and automated kernel verification." />
+  <meta property="og:description" content="Eight-chapter technical whitepaper tracing AI inference limits from physical copper wires and memory bandwidth to mixed-chip fleets, automated kernel verification, and 2027-2031 commercial opportunities." />
   <meta property="og:image" content="../assets/bespoke_five_layer_stack.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -816,7 +816,7 @@
 
     <!-- TABLE OF CONTENTS -->
     <nav class="toc-card" aria-label="Contents">
-      <div class="toc-title">Whitepaper Structure &mdash; Seven Chapters</div>
+      <div class="toc-title">Whitepaper Structure &mdash; Eight Chapters</div>
       <ol class="toc-grid">
         <li><span class="toc-num">01</span><a href="#ch1">Why a $40,000 Chip Waits Over 99% of the Time</a></li>
         <li><span class="toc-num">02</span><a href="#ch2">Reading vs. Writing &amp; Splitting Chips by Job</a></li>
@@ -825,6 +825,7 @@
         <li><span class="toc-num">05</span><a href="#ch5">Guessing 5 Words Ahead &amp; Checking All at Once</a></li>
         <li><span class="toc-num">06</span><a href="#ch6">AI Writing Step-by-Step Chip Instructions (28h)</a></li>
         <li><span class="toc-num">07</span><a href="#ch7">120-Kilowatt Racks, Chip Loans &amp; Neutral Controller</a></li>
+        <li><span class="toc-num">08</span><a href="#ch8">The Next 3&ndash;5 Years (2027&ndash;2031) &amp; Commercial Opportunities</a></li>
         <li><span class="toc-num">REF</span><a href="#summary">Master First-Principles Reference Table</a></li>
       </ol>
     </nav>
@@ -2056,10 +2057,191 @@
     </section>
 
     <!-- ========================================================= -->
+    <!-- CHAPTER 8 -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="ch8">
+      <div class="chapter-kicker">Chapter 08 &middot; 2027&ndash;2031 Physical Horizon &amp; Commercial Map</div>
+      <h2 class="chapter-title"><svg class="chapter-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h14M4 13l4-4 3 2.5 5-6" /><path d="M13 5.5h3v3" /></svg><span>The Next 3 to 5 Years (2027&ndash;2031) &amp; Commercial Opportunities Map</span></h2>
+      <div class="chapter-plain-intro">
+        <span class="chapter-plain-intro-label">In 15 Seconds (Zero Tech Background)</span>
+        Between 2027 and 2031, four physical hardware shifts&mdash;light pulses over glass fibers, memory stacked directly on math circuits, 1-to-2-bit native AI models, and multi-year power-grid delays&mdash;will steadily cut the raw cost of running AI chips. As competing silicon brands converge on similar price per answered word, durable software profits move to neutral multi-chip control, independent code verification, air-cooled financed racks, private on-site appliances, and cross-chip routing.
+      </div>
+      <p class="chapter-thesis">How four physical shifts reshape AI hardware from 2027 to 2031, five durable commercial models that incumbents will not build, and the 5 Whys of where software margins settle as silicon commoditizes.</p>
+
+      <h3 class="section-label">8.1 Four Physical Shifts Coming in 2027&ndash;2031</h3>
+      <p>
+        Every major hardware change arriving over the next three to five years directly attacks one of the physical bottlenecks measured in Chapters 1 through 7:
+      </p>
+      <ul class="clean-list">
+        <li><strong>Light-based glass links replacing copper wires between cabinets:</strong> Copper wires lose electrical signal and turn energy into heat over just a few feet. Light pulses sent through glass fibers (co-packaged optics) move far more bytes per watt across a room, allowing prompt-reading chips and word-writing chips to sit in separate cabinets without wire delay or cable heat.</li>
+        <li><strong>Memory stacked directly on top of math circuits (3D silicon stacking):</strong> Bonding memory silicon directly onto the math circuits shrinks the physical wire distance from millimeters to millionths of a meter (microns), cutting data-movement electricity directly at the silicon level.</li>
+        <li><strong>1-to-2-bit native AI models:</strong> Models trained from day one using only 3 values (<code>{-1, 0, +1}</code>) or 2 binary digits replace complex decimal multiplications with simple additions and cut the bytes moved across memory wires by <strong>8&times; to 10&times;</strong>.</li>
+        <li><strong>Power-grid bottlenecks &amp; distributed air-cooled clusters:</strong> New electrical substations take <strong>3 to 7 years</strong> to permit and build, so hardware that fits standard <strong>20-kilowatt air-cooled rooms</strong> deploys years faster than <strong>120-kilowatt liquid-cooled buildings</strong> waiting in utility queues.</li>
+      </ul>
+
+      <!-- ILLUSTRATION 6: 2027-2031 HARDWARE & SOFTWARE TIMELINE -->
+      <figure class="figure-block">
+        <div class="figure-header">
+          <span class="figure-tag">Figure 8.1 &middot; 2027&ndash;2031 Physical &amp; Software Timeline</span>
+          <span class="figure-title">Four Hardware Transitions &amp; Where Commercial Value Settles (2026&ndash;2031+)</span>
+        </div>
+        <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2027 to 2031 hardware and software timeline across four tracks: glass light cabinet links, 3D stacked memory on math circuits, 1-to-2-bit native models, and 20 kilowatt air-cooled mixed-chip racks with neutral software">
+          <rect x="0" y="0" width="820" height="260" fill="#fbf7f0" />
+
+          <!-- Dashed Vertical Year Guides -->
+          <line x1="220" y1="38" x2="220" y2="246" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4,4" />
+          <line x1="390" y1="38" x2="390" y2="246" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4,4" />
+          <line x1="560" y1="38" x2="560" y2="246" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4,4" />
+          <line x1="730" y1="38" x2="730" y2="246" stroke="#dfd5c4" stroke-width="1" stroke-dasharray="4,4" />
+
+          <!-- Year Header Row -->
+          <line x1="16" y1="38" x2="804" y2="38" stroke="#dfd5c4" stroke-width="1.2" />
+          <text x="16" y="26" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#5a5047" letter-spacing="0.8">PHYSICAL TRACK</text>
+          <text x="220" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">2026</text>
+          <text x="390" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22">2027&ndash;2028</text>
+          <text x="560" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22">2029&ndash;2030</text>
+          <text x="730" y="26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">2031+</text>
+
+          <!-- TRACK 1: Cabinet Links -->
+          <text x="16" y="68" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">CABINET LINKS</text>
+          <text x="16" y="82" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Copper &rarr; Glass Light</text>
+          <rect x="186" y="56" width="172" height="28" rx="2" fill="#ece4d5" stroke="#5a5047" stroke-width="1.1" />
+          <text x="272" y="74" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="600" fill="#3a2e26">Copper cables (short reach)</text>
+          <rect x="366" y="56" width="434" height="28" rx="2" fill="#9a4a22" stroke="#743416" stroke-width="1.2" />
+          <text x="583" y="74" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#fbf7f0">Glass light fibers (more bytes/watt across rooms)</text>
+
+          <!-- TRACK 2: Chip Memory Placement -->
+          <text x="16" y="118" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">CHIP MEMORY</text>
+          <text x="16" y="132" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Side &rarr; Stacked on Math</text>
+          <rect x="186" y="106" width="230" height="28" rx="2" fill="#ece4d5" stroke="#5a5047" stroke-width="1.1" />
+          <text x="301" y="124" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="600" fill="#3a2e26">Side-mounted memory (mm wires)</text>
+          <rect x="424" y="106" width="376" height="28" rx="2" fill="#3a2e26" stroke="#2b2622" stroke-width="1.2" />
+          <text x="612" y="124" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#fbf7f0">3D memory stacked on math circuits (micron wires)</text>
+
+          <!-- TRACK 3: Saved Number Size -->
+          <text x="16" y="168" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">NUMBER SIZE</text>
+          <text x="16" y="182" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">4-Bit &rarr; 1-to-2-Bit</text>
+          <rect x="186" y="156" width="250" height="28" rx="2" fill="#f2e2d6" stroke="#9a4a22" stroke-width="1.1" />
+          <text x="311" y="174" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="600" fill="#743416">Small-group 4-bit &amp; 8-bit formats</text>
+          <rect x="444" y="156" width="356" height="28" rx="2" fill="#c5884a" stroke="#743416" stroke-width="1.2" />
+          <text x="622" y="174" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#2b2622">Native 1-to-2-bit models (8&ndash;10&times; less wire data)</text>
+
+          <!-- TRACK 4: Power & Cooling -->
+          <text x="16" y="218" font-family="IBM Plex Sans Condensed, sans-serif" font-size="11" font-weight="700" fill="#3a2e26">POWER &amp; ROOMS</text>
+          <text x="16" y="232" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#5a5047">Grid Wait &rarr; Air-Cooled</text>
+          <rect x="186" y="206" width="185" height="28" rx="2" fill="#d8ccb8" stroke="#5a5047" stroke-width="1.1" />
+          <text x="278.5" y="224" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.2" font-weight="600" fill="#2b2622">120 kW liquid-cooled queues</text>
+          <rect x="379" y="206" width="421" height="28" rx="2" fill="#5a5047" stroke="#2b2622" stroke-width="1.2" />
+          <text x="589.5" y="224" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10.5" font-weight="700" fill="#fbf7f0">20 kW air-cooled mixed racks + neutral software</text>
+        </svg>
+        <figcaption class="figure-caption">
+          <strong>2027&ndash;2031 Trajectory:</strong> Glass light links, 3D stacked memory, and native 1-to-2-bit models lower wire energy across every competing chip brand, while 3&ndash;7-year power-grid queues reward 20 kW air-cooled mixed racks managed by neutral software.
+        </figcaption>
+      </figure>
+
+      <h3 class="section-label">8.2 Five Commercial Opportunities &amp; Business Models (2027&ndash;2031)</h3>
+      <p>
+        As automated chip-code tools and open number formats weaken single-vendor hardware lock-in, five clear commercial models open where large chipmakers and public clouds have direct financial conflicts:
+      </p>
+
+      <div class="data-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>Commercial Opportunity</th>
+              <th>Who Buys</th>
+              <th>Pricing Model</th>
+              <th>Why Incumbents Won't Build It</th>
+              <th>Typical Gross Margin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Neutral Multi-Chip Control Software</strong></td>
+              <td>AI software companies &amp; enterprises</td>
+              <td>Annual license + share of verified cost savings</td>
+              <td>Chipmakers want lock-in to their own brand</td>
+              <td class="td-mono">75&ndash;85%</td>
+            </tr>
+            <tr>
+              <td><strong>2. Automated Chip-Code Verification &amp; Safety Auditing</strong></td>
+              <td>Challenger chipmakers &amp; regulated banks/hospitals</td>
+              <td>Per-chip certification + annual subscription</td>
+              <td>Requires independent third-party proof</td>
+              <td class="td-mono">70&ndash;80%</td>
+            </tr>
+            <tr>
+              <td><strong>3. Air-Cooled Financed Mixed-Chip Racks</strong></td>
+              <td>Regional data centers &amp; mid-market clouds</td>
+              <td>Hardware lease + managed software fee</td>
+              <td>Avoids $5M liquid-cooling retrofits</td>
+              <td class="td-mono">35&ndash;45% blended (3.92&times; stress loan cushion)</td>
+            </tr>
+            <tr>
+              <td><strong>4. Private On-Site AI Appliances (Healthcare, Finance, Defense)</strong></td>
+              <td>Organizations barred from public cloud</td>
+              <td>Fixed annual appliance + on-site privacy lock</td>
+              <td>Public clouds earn from centralized usage, not sealed on-site boxes</td>
+              <td class="td-mono">65&ndash;75%</td>
+            </tr>
+            <tr>
+              <td><strong>5. Cross-Chip Workload Routing &amp; Spot Capacity</strong></td>
+              <td>High-volume batch &amp; coding-assistant teams</td>
+              <td>Small fee per million verified words</td>
+              <td>Single-cloud vendors resist routing jobs to cheaper rival clouds</td>
+              <td class="td-mono">80%+</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-label">8.3 The 5 Whys of 2027&ndash;2031 Value Capture</h3>
+
+      <div class="whys-ladder">
+        <div class="whys-header">The Full 5 Whys Ladder &mdash; 2027&ndash;2031 Value Capture</div>
+        <div class="why-step">
+          <div class="why-badge">Why 1</div>
+          <div>
+            <div class="why-q">Why do durable 70&ndash;85% profit margins move from raw chip sales toward neutral control and verification software between 2027 and 2031?</div>
+            <div class="why-a">Because glass light links, 3D stacked memory, 1-to-2-bit native models, and AI-written chip instructions allow rival chipmakers to reach similar words-per-dollar and words-per-watt, turning raw compute supply into a competitive commodity.</div>
+          </div>
+        </div>
+        <div class="why-step">
+          <div class="why-badge">Why 2</div>
+          <div>
+            <div class="why-q">Why can't a dominant chipmaker simply bundle its own multi-chip controller and capture that software margin too?</div>
+            <div class="why-a">Because a chipmaker's primary revenue comes from selling its own high-margin silicon; routing a customer's word-writing workload onto a cheaper competitor's chip directly cannibalizes its own hardware sales.</div>
+          </div>
+        </div>
+        <div class="why-step">
+          <div class="why-badge">Why 3</div>
+          <div>
+            <div class="why-q">Why will enterprises and regulated industries pay recurring subscriptions for independent chip-code verification and safety auditing?</div>
+            <div class="why-a">Because AI-generated chip instructions running across mixed silicon can introduce silent decimal rounding drift and boundary bugs; banks, hospitals, and defense buyers require continuous, independent numerical proof that outputs match reference accuracy.</div>
+          </div>
+        </div>
+        <div class="why-step">
+          <div class="why-badge">Why 4</div>
+          <div>
+            <div class="why-q">Why do air-cooled 20-kilowatt mixed-chip racks and private on-site appliances win real deployments despite giant cloud buildouts?</div>
+            <div class="why-a">Because 3-to-7-year electrical substation queues and $5M liquid-cooling retrofits physically delay giant liquid-cooled buildings, while strict privacy rules legally bar healthcare, finance, and defense teams from sending sensitive data to public clouds.</div>
+          </div>
+        </div>
+        <div class="why-step">
+          <div class="why-badge">Why 5</div>
+          <div>
+            <div class="why-q">What determines which AI infrastructure companies stay profitable through a 50% drop in per-word AI prices over the next five years?</div>
+            <div class="why-a">Capital discipline and hardware neutrality: operators combining lower-cost air-cooled mixed-chip leases (with a 3.92&times; stress loan cushion) and high-margin, hardware-neutral routing and verification software keep expanding even as raw per-word prices decline.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
     <!-- MASTER REFERENCE MATRIX -->
     <!-- ========================================================= -->
     <section class="chapter" id="summary">
-      <div class="chapter-kicker">Reference Synthesis &middot; All Seven Levers</div>
+      <div class="chapter-kicker">Reference Synthesis &middot; All Eight Levers</div>
       <h2 class="chapter-title">Master First-Principles Reference Table</h2>
       <p class="chapter-thesis">Every physical bottleneck, plain-English mechanism, measured gain, and real-world breakpoint in one place.</p>
 
@@ -2123,6 +2305,13 @@
               <td>5-Layer Neutral Mixed-Chip Controller</td>
               <td class="td-mono">42%–75% lower cost</td>
               <td>Cross-brand Ethernet transfers &amp; parity audits</td>
+            </tr>
+            <tr>
+              <td><strong>8. 2027&ndash;2031 Map</strong></td>
+              <td>Copper reach, 2D wires, 16-bit math, 3&ndash;7 yr grid queues</td>
+              <td>Glass light links, 3D stacking, 1&ndash;2-bit, 20 kW air-cooled &amp; neutral software</td>
+              <td class="td-mono">8&ndash;10&times; wire cut; 65&ndash;85% margins</td>
+              <td>Utility delays, third-party proof, &amp; hardware price drops</td>
             </tr>
           </tbody>
         </table>
