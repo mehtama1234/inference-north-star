@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.canary_rollout_receipt.v1",
-  "generated_unix_ts": 1797892601,
+  "generated_unix_ts": 1797923661,
   "preset_key": "kimi-k3-mla",
   "preset_label": "Kimi-K3 Gated MLA (OpenAI + Etched Custom Silicon)",
   "champion_roofline_pct": 89.0,
@@ -67,5 +67,5 @@
     "measured_on_silicon": false,
     "note": "Canary rollout gates run real FP32-vs-FP8 numerical verification and analytical roofline comparisons in simulation."
   },
-  "canary_sha256": "f804453254c6704e72070e99d0825152cd7d018162cb3b099b3d9382462612ba"
+  "canary_sha256": "2949c18b319c4cc46868526e6818cd12055f91855a94cb44e60739f3346e3380"
 }

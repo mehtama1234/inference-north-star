@@ -435,18 +435,22 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
 <meta property="og:description" content="Ten-slide investor pitch deck detailing neutral control software for mixed NVIDIA and challenger AI chips, verified pre-silicon economics, and on-site data privacy." />
 <meta property="og:image" content="../assets/bespoke_five_layer_stack.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {{
-    --paper: #f3ede2;
-    --card: #fbf7f0;
+    --paper: #f4ede1;
+    --card: #fbf8f2;
     --sand: #ece4d5;
-    --ink: #2b2622;
-    --muted: #5a5047;
+    --ink: #211a16;
+    --muted: #54493f;
     --espresso: #3a2e26;
+    --champagne: #e3b98f;
     --stage-bg: #1c1714;
     --dock-btn: #2b241f;
     --accent: #9a4a22;
-    --border: rgba(43, 38, 34, 0.11);
+    --border: rgba(33, 26, 22, 0.11);
   }}
   * {{ box-sizing: border-box; }}
   html, body {{
@@ -454,9 +458,9 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     min-height: 100%;
     background: var(--stage-bg);
     color: var(--ink);
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 15.5px;
-    line-height: 1.52;
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }}
   body {{
@@ -506,18 +510,38 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     to {{ opacity: 1; transform: translateY(0); }}
   }}
   .kicker {{
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
     color: var(--accent);
     text-transform: uppercase;
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 8px;
   }}
-  h1 {{ font-size: 38px; line-height: 1.14; letter-spacing: -0.025em; margin: 0 0 16px; color: var(--ink); }}
-  h2 {{ font-size: 28px; line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 14px; color: var(--ink); }}
-  h3 {{ font-size: 16.5px; line-height: 1.25; margin: 0 0 8px; color: var(--espresso); }}
+  h1 {{ font-family: 'Fraunces', Georgia, serif; font-size: 38px; font-weight: 400; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 14px; color: var(--ink); }}
+  h2 {{ font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 400; line-height: 1.16; letter-spacing: -0.025em; margin: 0 0 12px; color: var(--ink); }}
+  h3 {{ font-family: 'Fraunces', Georgia, serif; font-size: 16.5px; font-weight: 400; line-height: 1.25; margin: 0 0 7px; color: var(--espresso); }}
   h1 em, h2 em {{ font-style: italic; font-weight: 400; color: var(--accent); }}
+  .espresso-band {{
+    background: var(--espresso);
+    color: var(--paper);
+    border-top: 3px solid var(--champagne);
+    border-radius: 2px;
+    padding: 12px 18px 11px;
+    margin-bottom: 14px;
+  }}
+  .espresso-band .kicker {{
+    color: var(--champagne);
+    margin-bottom: 4px;
+  }}
+  .espresso-band h2 {{
+    color: var(--paper);
+    margin: 0;
+    font-size: 24px;
+  }}
+  .espresso-band h2 em {{
+    color: var(--champagne);
+  }}
   .lead {{ font-size: 17.5px; max-width: 64ch; margin: 0 0 22px; color: var(--espresso); }}
   .grid-2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }}
   .grid-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }}
@@ -563,16 +587,18 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
   .box {{
     background: var(--paper);
     border: 1px solid var(--border);
+    border-top: 4px solid var(--espresso);
     border-radius: 2px;
-    padding: 16px 18px;
+    padding: 14px 16px;
     transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }}
   .box:hover {{
     border-color: rgba(154, 74, 34, 0.52);
+    border-top-color: var(--accent);
   }}
   .box.focal {{
-    border-top: 3px solid var(--accent);
-    box-shadow: 0 16px 36px -24px rgba(43, 38, 34, 0.18);
+    border-top: 4px solid var(--accent);
+    box-shadow: 0 16px 36px -24px rgba(33, 26, 22, 0.18);
   }}
   .box-head {{
     display: flex;
@@ -582,21 +608,24 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
   }}
   .ico {{ flex: 0 0 20px; display: block; }}
   .big-num {{
-    font-size: 27px;
-    font-weight: 700;
+    font-family: 'IBM Plex Mono', Consolas, monospace;
+    font-size: 26px;
+    font-weight: 600;
     color: var(--ink);
     margin-bottom: 4px;
     line-height: 1.15;
     font-variant-numeric: tabular-nums;
   }}
   .mono {{
-    font-family: Consolas, 'Courier New', monospace;
+    font-family: 'IBM Plex Mono', Consolas, monospace;
     font-size: 12px;
     font-variant-numeric: tabular-nums;
   }}
   .box-head .mono {{
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }}
   .muted {{ color: var(--muted); font-size: 13.5px; margin: 0; }}
@@ -766,7 +795,7 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     font-variant-numeric: tabular-nums;
   }}
   .dock-brand {{
-    color: #e6dac8;
+    color: var(--champagne);
     font-weight: 700;
   }}
   @media (prefers-reduced-motion: reduce) {{
@@ -932,8 +961,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     <!-- SLIDE 5 -->
     <section class="slide">
       <div>
-        <div class="kicker">SLIDE 05 · WORKING SOFTWARE BUILT TODAY</div>
-        <h2>Working code today: <em>44 passing checks across 4 connected repositories.</em></h2>
+        <div class="espresso-band">
+          <div class="kicker">SLIDE 05 · WORKING SOFTWARE BUILT TODAY</div>
+          <h2>Working code today: <em>44 passing checks across 4 connected repositories.</em></h2>
+        </div>
         <div class="grid-4">
           <div class="box focal">
             <div class="box-head">{ICON_CHECK}<span class="mono" style="color:var(--accent);">VERIFIED</span></div>
@@ -1009,8 +1040,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     <!-- SLIDE 7 -->
     <section class="slide">
       <div>
-        <div class="kicker">SLIDE 07 · UNIT ECONOMICS, RACK POWER &amp; HARDWARE LOAN SAFETY</div>
-        <h2>{rep['cogs_reduction_pct']}% lower running cost, <em>fits standard air-cooled rooms,</em> survives -50% price drops.</h2>
+        <div class="espresso-band">
+          <div class="kicker">SLIDE 07 · UNIT ECONOMICS, RACK POWER &amp; HARDWARE LOAN SAFETY</div>
+          <h2>{rep['cogs_reduction_pct']}% lower running cost, <em>fits standard air-cooled rooms,</em> survives -50% price drops.</h2>
+        </div>
         <div class="grid-3">
           <div class="box focal">
             <div class="big-num">+{margin_lift_pct} pts</div>
@@ -1096,8 +1129,10 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     <!-- SLIDE 10 -->
     <section class="slide">
       <div>
-        <div class="kicker">SLIDE 10 · THE ASK FOR EASTLINK CAPITAL</div>
-        <h2>Partner with us to build the <em>neutral control layer for mixed AI chips.</em></h2>
+        <div class="espresso-band">
+          <div class="kicker">SLIDE 10 · THE ASK FOR EASTLINK CAPITAL</div>
+          <h2>Partner with us to build the <em>neutral control layer for mixed AI chips.</em></h2>
+        </div>
         <div class="grid-2">
           <div class="box focal">
             <div class="box-head">{ICON_COMPASS}<h3>What We Want from Eastlink Capital</h3></div>

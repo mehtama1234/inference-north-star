@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.rack_physics_audit.v1",
-  "generated_unix_ts": 1797892614,
+  "generated_unix_ts": 1797923688,
   "parameters": {
     "nodes_per_rack": 4,
     "rack_breaker_kw": 20.0,
@@ -90,5 +90,5 @@
     "measured_on_silicon": false,
     "note": "Steady-state rack thermal and PUE model; physical CFD airflow and licensed PE MEP sign-off required prior to colocation installation."
   },
-  "audit_sha256": "0bff967f613dd05a750f395862f62d466f36c1779cfb5eff4b19991f15117dcc"
+  "audit_sha256": "27eedbef411b502aae35d3698f3d79ee2bd45d2431b87e5eb72b2438f88a16c1"
 }

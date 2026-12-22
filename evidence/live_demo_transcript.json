@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.executive_demo_transcript.v1",
-  "generated_unix_ts": 1797892600,
+  "generated_unix_ts": 1797923659,
   "audience": "Eastlink Capital & Design-Partner Calls",
   "acts_count": 6,
   "measured_on_silicon": false,
@@ -122,13 +122,13 @@
         },
         "final_roofline_pct": 97.1,
         "partition_layers": 64,
-        "receipt_sha256": "69fe8dcc1aab968fdaeba56627e60681493a65987e1b0fb41b48e76de7b094c2",
+        "receipt_sha256": "3eceb6080cf93b6d5e545d2249de55e1f83cf20c74cd9ef40793209fcc86a651",
         "measured_on_silicon": false
       }
     },
     "act_3_openai_gateway_sovereign": {
       "title": "Act 3: OpenAI Gateway Auto-Routing & Air-Gapped Sovereignty Lock",
-      "response_id": "chatcmpl-ns-978c9408884e",
+      "response_id": "chatcmpl-ns-86625c9a2a9a",
       "requested_model": "auto",
       "bandit_arm": "s2s-32b-chiplet:auto",
       "sovereign_tier": "air_gapped",
@@ -144,7 +144,7 @@
       },
       "headers": {
         "X-NorthStar-Placement": "LOCAL_AFD_AIR_GAPPED_PINNED (1\u00d7 Host GPU / HBM Tile + 16\u00d7 S2S Gen-3 Mixed-Signal Chiplets)",
-        "X-NorthStar-Kernel-SHA256": "b258c0fc598a3682800e529b3882ad8808edcbf3953c9ba6bf4267cab40e1d0a",
+        "X-NorthStar-Kernel-SHA256": "4c8486ca210cfa9a7d2414bdce981f40f0771eda389d268461556265fb71bcb7",
         "X-NorthStar-Sovereign-Lock": "ENFORCED_ON_PREM_NEVER_SPILL",
         "X-NorthStar-Est-Cost-USD": "0.00000552",
         "X-NorthStar-Kernel-Gate": "PROMOTED_TO_FABRIC",
@@ -165,7 +165,7 @@
         "stages_completed": 1,
         "stage_1_status": "ABORT_ROLLBACK",
         "stage_1_cosine_similarity": 0.779646,
-        "canary_sha256": "0bfbd7ce441f905d6cf4b5e765538052063fa21d2c80bce8c78b21cc0da298ae",
+        "canary_sha256": "5eeeb8ff291bdcda5953ccd01991491e3287b0629ebd871290b10244026fcfb6",
         "measured_on_silicon": false
       },
       "partner_eval": {
@@ -177,7 +177,7 @@
         "json_schema_pass_rate": 100.0,
         "eval_passed": true,
         "action": "APPROVED_FOR_PRODUCTION",
-        "eval_sha256": "9dd9d58ece657084595efa971f416cfb166fc96cb7959e2ba778e63ff0b5332e",
+        "eval_sha256": "572a83c7293b657fe374301975d3d2602887747d544ff3f0d4bd25e39268c7fd",
         "measured_on_silicon": false
       }
     },
@@ -193,7 +193,7 @@
         "stress_dscr_monolithic": 1.26,
         "stress_dscr_afd": 3.92,
         "stress_covenant_afd": "PASS",
-        "underwriting_sha256": "794f46a1501350916657385793999ee883e31609b5d59ee881843177dc6aff7a",
+        "underwriting_sha256": "a36cea77824d66c8c4e374caf68e2768f5ac5964ee83bae32d6b7419dff5a889",
         "measured_on_silicon": false
       },
       "rack_physics_audit": {
@@ -205,7 +205,7 @@
         "afd_cooling_regime": "STANDARD_AIR_COOLED_20KW",
         "tok_per_watt_advantage_x": 4.64,
         "heat_wave_afd_safe": true,
-        "audit_sha256": "86179c9273a54670616e5c31ade0518775bbbb628f1ab5b2c99807dee8169810",
+        "audit_sha256": "4c256c81949038edf0cdae98bc3e42723fe41994c2b0fae44acdfcde5c687b97",
         "measured_on_silicon": false
       }
     },
@@ -269,7 +269,7 @@
           ]
         },
         "html_bytes": 12107,
-        "pilot_kit_sha256": "1bf07dc7fce252919118fde2e5a283aa32e27aa46378df9732a3b2b9055228f4",
+        "pilot_kit_sha256": "9e514065eed9a52c182901e3160703cede9c83c84abbea7be0517672e2d63b3e",
         "measured_on_silicon": false
       },
       "epistemic_honesty": {
@@ -281,5 +281,5 @@
       }
     }
   },
-  "demo_sha256": "13191e4ff9c94cd8172efc301dca52c17325b0a0f031e241ea1733e2b3e872e5"
+  "demo_sha256": "db0a44154e5fbac77ff9d4732a84e343ddabd633b98dd6e11507c98c854764b2"
 }
