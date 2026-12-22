@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Inference North Star Works Inside — System Architecture &amp; Technical Design Deck</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="How Inference North Star Works Inside — System Architecture &amp; Technical Design Deck" />
+  <meta property="og:description" content="Twelve-slide system architecture and technical design deck covering request lifecycle, hexagonal adapters, live cost routing, fail-closed privacy, staged safety gates, circuit breakers, tamper-evident logs, pre-hardware gates, trade-offs, and four production deployment modes." />
+  <meta property="og:image" content="../assets/bespoke_five_layer_stack.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4ede1;
+      --paper-warm: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ece4d5;
+      --sand-deep: #dfd4c1;
+      --stone: #c7b8a1;
+      --ink: #211a16;
+      --roast: #54493f;
+      --coffee: #3a2e26;
+      --espresso: #3a2e26;
+      --espresso-deep: #2b231d;
+      --champagne: #e3b98f;
+      --rust: #9a4a22;
+      --rust-soft: #f2e1d5;
+      --rust-deep: #743414;
+      --backdrop: #1c1714;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ── Presentation Shell ─────────────────────────────────── */
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      background: var(--backdrop);
+    }
+
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px 8px;
+      min-height: 0;
+      position: relative;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(100%, calc((100vh - 122px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      box-shadow: 0 24px 60px -24px rgba(10, 7, 5, 0.55), 0 0 0 1px rgba(244, 237, 225, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    body.notes-open .deck-stage {
+      width: min(100%, calc((100vh - 252px) * 16 / 9));
+    }
+
+    body.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 188px) * 16 / 9));
+    }
+
+    body.notes-open.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 318px) * 16 / 9));
+    }
+
+    /* ── Individual Slide ───────────────────────────────────── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--paper);
+      padding: 20px 32px 14px;
+      color: var(--ink);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-surface {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      padding: 20px 28px 14px;
+      min-height: 0;
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 20px 48px -26px rgba(28, 22, 18, 0.32);
+    }
+
+    .slide-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ── Header & Typography ────────────────────────────────── */
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--roast);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1.slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.05vw, 30px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    h1.slide-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rust);
+    }
+
+    .subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(11.5px, 1.02vw, 14px);
+      line-height: 1.4;
+      color: var(--roast);
+      max-width: 88ch;
+      margin-bottom: 10px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      gap: 10px;
+    }
+
+    /* ── Editorial Double-Hairline Footer ─────────────────────── */
+    .slide-footer {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 3px double rgba(33, 26, 22, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 9.8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--roast);
+      flex-shrink: 0;
+    }
+
+    .slide-footer .footer-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--coffee);
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-footer .footer-accent {
+      color: var(--rust);
+      font-weight: 700;
+    }
+
+    /* ── Grid & Card Primitives ─────────────────────────────── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .grid-2-wide-left {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .grid-2-wide-right {
+      display: grid;
+      grid-template-columns: 0.88fr 1.32fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--paper-warm);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      border-top: 3px solid var(--espresso);
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 12px 28px -22px rgba(33, 26, 22, 0.18);
+      border-radius: 2px;
+    }
+
+    .card.sand {
+      background: var(--sand);
+    }
+
+    .card.accent-left {
+      border-top: 3px solid var(--rust);
+    }
+
+    .card-label {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(12.5px, 1.12vw, 15.5px);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .card-text {
+      font-size: clamp(10.5px, 0.9vw, 12.2px);
+      line-height: 1.38;
+      color: var(--roast);
+    }
+
+    .metric-big {
+      font-family: var(--font-mono);
+      font-size: clamp(18px, 1.85vw, 26px);
+      font-weight: 600;
+      color: var(--rust);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .callout-bar {
+      background: var(--sand);
+      border-left: 3px solid var(--rust);
+      padding: 8px 12px;
+      font-size: clamp(10.8px, 0.92vw, 12.5px);
+      line-height: 1.38;
+      color: var(--coffee);
+    }
+
+    .callout-bar strong {
+      color: var(--ink);
+    }
+
+    .mono-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      background: var(--sand);
+      border: 1px solid var(--stone);
+      color: var(--coffee);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .mono-pill.rust {
+      background: var(--rust-soft);
+      border-color: var(--rust);
+      color: var(--rust-deep);
+    }
+
+    /* ── Tables ─────────────────────────────────────────────── */
+    table.arch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(10.4px, 0.88vw, 12px);
+    }
+
+    table.arch-table th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 9.8px;
+      text-align: left;
+      padding: 7px 9px;
+      background: var(--sand);
+      color: var(--coffee);
+      border-top: 2px solid var(--coffee);
+      border-bottom: 1px solid rgba(33, 26, 22, 0.14);
+    }
+
+    table.arch-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid rgba(33, 26, 22, 0.11);
+      color: var(--ink);
+      vertical-align: top;
+      line-height: 1.34;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.arch-table tr:nth-child(even) td {
+      background: rgba(236, 228, 213, 0.34);
+    }
+
+    table.arch-table td.choice-cell {
+      font-weight: 600;
+      color: var(--rust-deep);
+    }
+
+    table.arch-table td.alt-cell {
+      color: var(--roast);
+    }
+
+    /* ── SVG Containers ─────────────────────────────────────── */
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+      border-radius: 2px;
+      box-shadow: 0 12px 28px -22px rgba(33, 26, 22, 0.16);
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ── Dark Espresso Cover & Closing Slides ───────────────── */
+    .slide.slide-dark {
+      background: var(--espresso-deep);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .slide-surface {
+      background: var(--espresso);
+      color: var(--paper);
+      border: 1px solid rgba(227, 185, 143, 0.24);
+      border-top: 4px solid var(--champagne);
+    }
+
+    .slide.slide-dark .kicker {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-tag {
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark h1.slide-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark h1.slide-title em {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .subtitle {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .callout-bar {
+      background: var(--espresso-deep);
+      border-left: 3px solid var(--champagne);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .callout-bar strong {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .mono-pill,
+    .slide.slide-dark .mono-pill.rust {
+      background: var(--espresso);
+      border-color: rgba(227, 185, 143, 0.55);
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .svg-frame {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.24);
+    }
+
+    .slide.slide-dark .card,
+    .slide.slide-dark .card.sand,
+    .slide.slide-dark .card.accent-left {
+      background: var(--espresso-deep);
+      border: 1px solid var(--roast);
+      border-top: 3px solid var(--champagne);
+      color: var(--paper);
+      box-shadow: 0 14px 32px -22px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide.slide-dark .card-label {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .card-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .card-text {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .metric-big {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-footer {
+      border-top-color: rgba(227, 185, 143, 0.26);
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark .slide-footer .footer-accent,
+    .slide.slide-dark .slide-footer .footer-num {
+      color: var(--champagne);
+    }
+
+    /* ── Cover Hero Layout ──────────────────────────────────── */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.92fr;
+      gap: 20px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.75vw, 40px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--paper);
+      margin: 6px 0 10px;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--champagne);
+    }
+
+    .ground-zero-dark {
+      background: var(--espresso-deep);
+      border: 1px solid rgba(227, 185, 143, 0.28);
+      border-left: 3px solid var(--champagne);
+      padding: 9px 12px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ground-zero-dark .gz-title {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .ground-zero-dark .gz-item {
+      font-size: clamp(10.5px, 0.9vw, 12px);
+      line-height: 1.34;
+      color: #e8dccb;
+    }
+
+    .ground-zero-dark .gz-item strong {
+      color: var(--paper);
+    }
+
+    /* ── Plain-English Guide Bar (Outside 16:9 Slide Frame) ─── */
+    .plain-guide-drawer {
+      display: none;
+      background: #211b17;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 8px 24px;
+      min-height: 54px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    body.plain-guide-open .plain-guide-drawer {
+      display: flex;
+    }
+
+    .plain-guide-inner {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      max-width: 128ch;
+    }
+
+    .plain-guide-label {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .plain-guide-text {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.38;
+      color: var(--paper);
+    }
+
+    .plain-guide-hint {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #b7a99a;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ── Presenter Notes Drawer ─────────────────────────────── */
+    .notes-drawer {
+      display: none;
+      background: #26201c;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 12px 28px;
+      height: 128px;
+      overflow-y: auto;
+    }
+
+    body.notes-open .notes-drawer {
+      display: block;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .notes-text {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--paper);
+      max-width: 112ch;
+    }
+
+    /* ── Bottom Presenter Dock ──────────────────────────────── */
+    .control-bar {
+      background: #171310;
+      border-top: 1px solid #342b25;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--paper);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: #2b241f;
+      color: var(--paper);
+      border: 1px solid #493d35;
+      padding: 5px 11px;
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--espresso);
+      border-color: var(--rust);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .ctrl-btn.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+    }
+
+    .jump-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .jump-pill {
+      width: 28px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      background: #26201c;
+      color: #b7a99a;
+      border: 1px solid #3c322b;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--rust);
+      color: var(--paper);
+    }
+
+    .jump-pill.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+      font-weight: 600;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #c7b8a1;
+      min-width: 64px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ── Print-Safe Vector-Crisp Landscape Export ───────────── */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      html, body {
+        background: var(--paper) !important;
+        overflow: visible !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .control-bar,
+      .notes-drawer,
+      .plain-guide-drawer {
+        display: none !important;
+      }
+
+      .deck-shell,
+      .stage-wrap,
+      .deck-stage {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        aspect-ratio: auto !important;
+        background: var(--paper) !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      body::before,
+      .slide::before,
+      .slide-surface::before,
+      .card::before {
+        display: none !important;
+        content: none !important;
+        background-image: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="plain-guide-open">
+  <div class="deck-shell">
+    <div class="stage-wrap">
+      <main class="deck-stage" id="deckStage">
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 01: DARK-ESPRESSO COVER
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark active" data-slide="1" data-title="How Inference North Star Works Inside">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">01 · System Architecture &amp; Technical Design</span>
+              <span class="slide-tag">INFERENCE NORTH STAR · OPEN DESIGN DECK</span>
+            </div>
+
+            <div class="cover-grid">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <h1 class="cover-title">How Inference North Star Works Inside: <em>End-to-End System Architecture &amp; Design Decisions</em></h1>
+                <p class="subtitle" style="margin-bottom:2px;">
+                  A plain-English technical walkthrough of how one user question travels from an application through privacy checks, live chip routing, math verification, fault recovery, and a signed audit log.
+                </p>
+                <div class="ground-zero-dark">
+                  <div class="gz-title">Ground-Zero Architecture Key</div>
+                  <div class="gz-item"><strong>1. Control Software:</strong> Runs above mixed AI chips (NVIDIA, AMD, d-Matrix, Etched) so no single chipmaker locks in your servers.</div>
+                  <div class="gz-item"><strong>2. Zero-Dependency Core:</strong> Every routing, privacy, and math safety rule runs in pure Python standard code; enterprise databases and clusters plug in cleanly.</div>
+                  <div class="gz-item"><strong>3. Honest Measurement Tag:</strong> Every number states <span class="mono-pill">measured_on_silicon: false</span> until physical rack gates pass and four specialists sign off.</div>
+                </div>
+              </div>
+
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 430 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-layer Inference North Star architectural stack diagram">
+                  <rect width="430" height="340" fill="#2b231d" rx="2" />
+                  <text x="215" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f" letter-spacing="1.4">FIVE-LAYER NEUTRAL ARCHITECTURE</text>
+
+                  <!-- Layer 5 -->
+                  <rect x="24" y="36" width="382" height="46" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.3" />
+                  <rect x="24" y="36" width="6" height="46" fill="#e3b98f" />
+                  <text x="42" y="55" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#f4ede1">Layer 5 · Live Cost &amp; Speed Router</text>
+                  <text x="42" y="71" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">telemetry_bandit.py · gateway_proxy.py · OpenAPI 3.1</text>
+
+                  <!-- Layer 4 -->
+                  <rect x="24" y="92" width="382" height="46" rx="2" fill="#3a2e26" stroke="#c7b8a1" stroke-width="1" />
+                  <rect x="24" y="92" width="6" height="46" fill="#9a4a22" />
+                  <text x="42" y="111" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#f4ede1">Layer 4 · Privacy Lock &amp; Tamper-Evident Log</text>
+                  <text x="42" y="127" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">pii_guard.py · oidc_auth.py · compliance_auditor.py</text>
+
+                  <!-- Layer 3 -->
+                  <rect x="24" y="148" width="382" height="46" rx="2" fill="#3a2e26" stroke="#c7b8a1" stroke-width="1" />
+                  <rect x="24" y="148" width="6" height="46" fill="#e3b98f" />
+                  <text x="42" y="167" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#f4ede1">Layer 3 · Math Safety Gate &amp; Fault Switch</text>
+                  <text x="42" y="183" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">canary_engine.py · chaos_failover.py · &lt;2s auto-undo</text>
+
+                  <!-- Layer 2 -->
+                  <rect x="24" y="204" width="382" height="46" rx="2" fill="#3a2e26" stroke="#c7b8a1" stroke-width="1" />
+                  <rect x="24" y="204" width="6" height="46" fill="#9a4a22" />
+                  <text x="42" y="223" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#f4ede1">Layer 2 · Isolated Saved-Note Memory Pool</text>
+                  <text x="42" y="239" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">kv_tier_planner.py · prefix_cache_router.py</text>
+
+                  <!-- Layer 1 -->
+                  <rect x="24" y="260" width="382" height="50" rx="2" fill="#211a16" stroke="#e3b98f" stroke-width="1.3" />
+                  <text x="42" y="280" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#e3b98f">Layer 1 · Mixed AI Chips &amp; Physical Bring-Up</text>
+                  <text x="42" y="297" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">NVIDIA · AMD · d-Matrix · Etched · silicon_bringup_gate.py</text>
+
+                  <text x="215" y="328" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#c7b8a1">395+ VERIFIED TESTS · APACHE-2.0 · ZERO VENDOR LOCK-IN</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">ARCHITECTURE DECK</span> · 12 TECHNICAL BLUEPRINTS IN PLAIN ENGLISH</span>
+              <span>INFERENCE NORTH STAR · 2026</span>
+              <span class="footer-num">01 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 02: 6-STAGE SEQUENCE DIAGRAM
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="2" data-title="Life of One Request: App Question to Signed Receipt">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">02 · End-to-End Request Lifecycle</span>
+              <span class="slide-tag">6-STAGE SEQUENCE FLOW</span>
+            </div>
+            <h1 class="slide-title">Life of One Request: <em>From App Question to Signed Receipt in Milliseconds</em></h1>
+            <p class="subtitle">
+              Every user prompt crosses six strict software checkpoints before any chip runs a single multiplication or a response returns to the caller.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 920 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six-stage sequence diagram from application request to signed tamper-proof receipt">
+                  <rect width="920" height="250" fill="#f4ede1" />
+                  <defs>
+                    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#3a2e26" />
+                    </marker>
+                    <marker id="arrRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+
+                  <!-- 6 Actor Boxes -->
+                  <g font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">
+                    <rect x="14" y="14" width="124" height="38" rx="2" fill="#3a2e26" />
+                    <text x="76" y="31" fill="#fbf8f2">1. Caller App</text>
+                    <text x="76" y="44" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#e3b98f">POST /v1/chat</text>
+
+                    <rect x="166" y="14" width="132" height="38" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.5" />
+                    <text x="232" y="31" fill="#211a16">2. Privacy &amp; Budget</text>
+                    <text x="232" y="44" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#9a4a22">pii_guard.py</text>
+
+                    <rect x="326" y="14" width="132" height="38" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3" />
+                    <text x="392" y="31" fill="#211a16">3. Mixed-Chip Router</text>
+                    <text x="392" y="44" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">telemetry_bandit.py</text>
+
+                    <rect x="486" y="14" width="132" height="38" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.5" />
+                    <text x="552" y="31" fill="#211a16">4. Math Safety Gate</text>
+                    <text x="552" y="44" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#9a4a22">canary_engine.py</text>
+
+                    <rect x="646" y="14" width="124" height="38" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
+                    <text x="708" y="31" fill="#211a16">5. Chip / Backup</text>
+                    <text x="708" y="44" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">chaos_failover.py</text>
+
+                    <rect x="794" y="14" width="112" height="38" rx="2" fill="#3a2e26" />
+                    <text x="850" y="31" fill="#fbf8f2">6. Signed Log</text>
+                    <text x="850" y="44" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#e3b98f">SHA-256 chain</text>
+                  </g>
+
+                  <!-- Vertical Lifelines -->
+                  <g stroke="#c7b8a1" stroke-width="1.2" stroke-dasharray="4 4">
+                    <line x1="76" y1="52" x2="76" y2="232" />
+                    <line x1="232" y1="52" x2="232" y2="232" />
+                    <line x1="392" y1="52" x2="392" y2="232" />
+                    <line x1="552" y1="52" x2="552" y2="232" />
+                    <line x1="708" y1="52" x2="708" y2="232" />
+                    <line x1="850" y1="52" x2="850" y2="232" />
+                  </g>
+
+                  <!-- Forward Arrows -->
+                  <line x1="76" y1="78" x2="226" y2="78" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrRust)" />
+                  <text x="151" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#9a4a22">1. Prompt + API key (&lt;1 ms)</text>
+
+                  <line x1="232" y1="106" x2="386" y2="106" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrDark)" />
+                  <text x="309" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#211a16">2. Clean + under budget (+2 ms)</text>
+
+                  <line x1="392" y1="134" x2="546" y2="134" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrDark)" />
+                  <text x="469" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#211a16">3. Pick lowest-cost chip (+1 ms)</text>
+
+                  <line x1="552" y1="162" x2="702" y2="162" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrRust)" />
+                  <text x="627" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#9a4a22">4. Verified chip code (+1 ms)</text>
+
+                  <line x1="708" y1="190" x2="844" y2="190" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrDark)" />
+                  <text x="776" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#211a16">5. Words + cost seal</text>
+
+                  <!-- Return Arrow -->
+                  <line x1="850" y1="218" x2="82" y2="218" stroke="#9a4a22" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arrRust)" />
+                  <rect x="332" y="207" width="268" height="18" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1" />
+                  <text x="466" y="219.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">6. Answer stream + signed receipt ID</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">Control Overhead</span>
+                  <div class="card-title">Under 5 ms before chip work</div>
+                  <p class="card-text">Privacy scanning, budget checks, and chip scoring run in local memory so control software never slows down user replies.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Automatic Fallback</span>
+                  <div class="card-title">Zero dropped user answers</div>
+                  <p class="card-text">If the chosen chip stalls or returns an error, Stage 5 switches to a healthy backup chip in 280 ms without waking the caller.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">Verifiable Proof</span>
+                  <div class="card-title">Receipt on every single call</div>
+                  <p class="card-text">Stage 6 records chip type, word count, dollar cost, wait time, and a linked digital fingerprint for later finance or legal audits.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">REQUEST LIFECYCLE</span> · SIX DETERMINISTIC CHECKPOINTS PER CALL</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">02 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 03: HEXAGONAL PORTS & ADAPTERS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="3" data-title="Zero-Dependency Core, Pluggable Enterprise Scale">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">03 · Modular Software Boundary</span>
+              <span class="slide-tag">HEXAGONAL PORTS &amp; ADAPTERS</span>
+            </div>
+            <h1 class="slide-title">Zero-Dependency Core, <em>Pluggable Enterprise Scale</em></h1>
+            <p class="subtitle">
+              All routing, privacy, and math rules live inside a pure Python core with zero outside packages; large deployments swap storage, rate limits, login, and server adapters without changing one line of core logic.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 920 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hexagonal ports and adapters diagram with pure Python core and four swappable enterprise adapters">
+                  <rect width="920" height="248" fill="#f4ede1" />
+
+                  <!-- Connecting Spokes -->
+                  <g stroke="#9a4a22" stroke-width="2">
+                    <line x1="258" y1="66" x2="365" y2="96" />
+                    <line x1="258" y1="184" x2="365" y2="154" />
+                    <line x1="662" y1="66" x2="555" y2="96" />
+                    <line x1="662" y1="184" x2="555" y2="154" />
+                  </g>
+
+                  <!-- Center Hexagon -->
+                  <polygon points="460,28 566,76 566,172 460,220 354,172 354,76" fill="#3a2e26" stroke="#9a4a22" stroke-width="2.5" />
+                  <text x="460" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f" letter-spacing="1.2">ZERO-DEPENDENCY CORE</text>
+                  <text x="460" y="114" text-anchor="middle" font-family="Fraunces, serif" font-size="16" fill="#fbf8f2">Pure Python 3.12</text>
+                  <text x="460" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#e8dccb">gateway_proxy.py · pii_guard.py</text>
+                  <text x="460" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#e8dccb">telemetry_bandit.py · canary_engine.py</text>
+                  <text x="460" y="165" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#e8dccb">rack_physics.py · chaos_failover.py</text>
+                  <rect x="404" y="178" width="112" height="19" rx="2" fill="#9a4a22" />
+                  <text x="460" y="191" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#fbf8f2">0 EXTERNAL PACKAGES</text>
+
+                  <!-- Left Top: Storage Port -->
+                  <rect x="18" y="24" width="242" height="84" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="18" y="24" width="242" height="22" fill="#ece4d5" />
+                  <text x="30" y="39" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#9a4a22">PORT 1 · STORAGE ADAPTER</text>
+                  <text x="30" y="62" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">SQLite  ↔  PostgreSQL</text>
+                  <text x="30" y="79" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Single local file on laptop; replicated</text>
+                  <text x="30" y="93" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Postgres cluster in enterprise_store.py</text>
+
+                  <!-- Left Bottom: Rate Limiter Port -->
+                  <rect x="18" y="140" width="242" height="84" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="18" y="140" width="242" height="22" fill="#ece4d5" />
+                  <text x="30" y="155" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#9a4a22">PORT 2 · RATE LIMITER</text>
+                  <text x="30" y="178" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">In-Memory  ↔  Redis</text>
+                  <text x="30" y="195" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Fast local token counters for one box;</text>
+                  <text x="30" y="209" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">shared Redis quota across 50+ replicas.</text>
+
+                  <!-- Right Top: Auth Port -->
+                  <rect x="660" y="24" width="242" height="84" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="660" y="24" width="242" height="22" fill="#ece4d5" />
+                  <text x="672" y="39" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#9a4a22">PORT 3 · IDENTITY &amp; AUTH</text>
+                  <text x="672" y="62" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">API Key  ↔  OIDC JWT</text>
+                  <text x="672" y="79" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Hashed keys for quick tests; signed</text>
+                  <text x="672" y="93" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">company login tokens via oidc_auth.py.</text>
+
+                  <!-- Right Bottom: HTTP Server Port -->
+                  <rect x="660" y="140" width="242" height="84" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="660" y="140" width="242" height="22" fill="#ece4d5" />
+                  <text x="672" y="155" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#9a4a22">PORT 4 · WEB SERVER</text>
+                  <text x="672" y="178" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">Stdlib HTTP  ↔  ASGI 3.0</text>
+                  <text x="672" y="195" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Runs with zero install via server.py;</text>
+                  <text x="672" y="209" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">scales on Uvicorn/Gunicorn via asgi_app.py.</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Why this boundary matters:</strong> Any engineer can clone the repository and run all 395+ tests in seconds with Python alone—while a bank or hospital swaps in PostgreSQL, Redis, OIDC corporate login, and ASGI workers through environment variables alone.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">HEXAGONAL CORE</span> · ONE CODEBASE FROM LAPTOP TO MULTI-NODE CLUSTER</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">03 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 04: AUTOMATIC COST ROUTER (THOMPSON SAMPLING)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="4" data-title="How the Automatic Cost Router Chooses Chips Live">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">04 · Live Multi-Chip Decision Engine</span>
+              <span class="slide-tag">THOMPSON-SAMPLING BANDIT</span>
+            </div>
+            <h1 class="slide-title">How the Automatic Cost Router <em>Chooses Chips Live</em></h1>
+            <p class="subtitle">
+              Instead of brittle hand-edited percentage rules, <span class="mono-pill">telemetry_bandit.py</span> scores every chip pool on real wait time, dollar cost per million words, and error rate after each reply.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 920 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision chart showing Thompson-Sampling score update loop across three chip pools">
+                  <rect width="920" height="236" fill="#f4ede1" />
+                  <defs>
+                    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+
+                  <!-- Left Panel: Incoming Request & Policy Weights -->
+                  <rect x="18" y="20" width="206" height="196" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3" />
+                  <text x="30" y="40" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#9a4a22">1. LIVE SCORING INPUTS</text>
+                  <text x="30" y="64" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">Wait Time (TTFT)</text>
+                  <rect x="30" y="70" width="174" height="8" rx="1" fill="#ece4d5" />
+                  <rect x="30" y="70" width="122" height="8" rx="1" fill="#3a2e26" />
+                  <text x="30" y="100" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">$ / 1M Words</text>
+                  <rect x="30" y="106" width="174" height="8" rx="1" fill="#ece4d5" />
+                  <rect x="30" y="106" width="148" height="8" rx="1" fill="#9a4a22" />
+                  <text x="30" y="136" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">Recent Error Rate</text>
+                  <rect x="30" y="142" width="174" height="8" rx="1" fill="#ece4d5" />
+                  <rect x="30" y="142" width="90" height="8" rx="1" fill="#54493f" />
+                  <text x="30" y="176" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Each pool keeps a running</text>
+                  <text x="30" y="190" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">success/cost distribution.</text>
+                  <text x="30" y="204" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#9a4a22">Zero manual YAML edits.</text>
+
+                  <!-- Arrow 1 -> 2 -->
+                  <line x1="224" y1="118" x2="258" y2="118" stroke="#9a4a22" stroke-width="2" marker-end="url(#arr4)" />
+
+                  <!-- Middle Panel: Live Chip Pool Comparison Chart -->
+                  <rect x="266" y="20" width="386" height="196" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3" />
+                  <text x="282" y="40" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#211a16">2. THOMPSON-SAMPLING LIVE POOL SCORES (0–100)</text>
+
+                  <!-- Pool A: Winner -->
+                  <text x="282" y="70" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#9a4a22">Pool A · 2 H100 + 24 d-Matrix (Selected)</text>
+                  <rect x="282" y="77" width="340" height="22" rx="2" fill="#ece4d5" />
+                  <rect x="282" y="77" width="302" height="22" rx="2" fill="#9a4a22" />
+                  <text x="292" y="91.5" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#fbf8f2">Score 89 · $0.14/1M · 42 ms · 0.02% err</text>
+
+                  <!-- Pool B -->
+                  <text x="282" y="122" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#3a2e26">Pool B · AMD MI355X Cluster</text>
+                  <rect x="282" y="129" width="340" height="22" rx="2" fill="#ece4d5" />
+                  <rect x="282" y="129" width="246" height="22" rx="2" fill="#54493f" />
+                  <text x="292" y="143.5" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#fbf8f2">Score 72 · $0.21/1M · 68 ms · 0.05% err</text>
+
+                  <!-- Pool C -->
+                  <text x="282" y="174" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#54493f">Pool C · 8× H100 Backup Pool</text>
+                  <rect x="282" y="181" width="340" height="22" rx="2" fill="#ece4d5" />
+                  <rect x="282" y="181" width="194" height="22" rx="2" fill="#c7b8a1" />
+                  <text x="292" y="195.5" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#211a16">Score 57 · $0.24/1M · 95 ms · 0.01% err</text>
+
+                  <!-- Arrow 2 -> 3 -->
+                  <line x1="652" y1="118" x2="686" y2="118" stroke="#9a4a22" stroke-width="2" marker-end="url(#arr4)" />
+
+                  <!-- Right Panel: Continuous Feedback Update -->
+                  <rect x="694" y="20" width="208" height="196" rx="2" fill="#3a2e26" />
+                  <text x="708" y="42" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">3. AUTOMATIC UPDATE</text>
+                  <text x="708" y="68" font-family="Fraunces, serif" font-size="14" fill="#fbf8f2">Measure &amp; Re-Score</text>
+                  <text x="708" y="92" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">• Record actual reply ms</text>
+                  <text x="708" y="110" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">• Record exact dollar cost</text>
+                  <text x="708" y="128" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">• Penalize any timeout</text>
+                  <text x="708" y="146" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">• Keep 5% probes on other</text>
+                  <text x="708" y="160" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">  pools to spot price drops</text>
+                  <rect x="708" y="178" width="180" height="24" rx="2" fill="#9a4a22" />
+                  <text x="798" y="193.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#fbf8f2">LOOP REPEATS EVERY CALL</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">Self-Adjusting</span>
+                  <div class="card-title">Reacts to real slowdowns</div>
+                  <p class="card-text">If one chip rack gets busy and wait time climbs, its live score drops immediately and new questions move to faster racks.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Small Exploration</span>
+                  <div class="card-title">Never gets stuck on old prices</div>
+                  <p class="card-text">By sending a small fraction of test requests to secondary pools, the router notices when a newer chip gets cheaper or faster.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">No Config Drift</span>
+                  <div class="card-title">Operators set goals, not percentages</div>
+                  <p class="card-text">Teams specify a target wait time and cost ceiling; the router handles exact chip ratios automatically across all pools.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">ADAPTIVE ROUTING</span> · BALANCING WAIT TIME, COST, AND RELIABILITY LIVE</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">04 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 05: FAIL-CLOSED PRIVACY BOUNDARY
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="5" data-title="Fail-Closed Privacy Architecture: Zero Public-Cloud Leaks">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">05 · Regulated Data Protection</span>
+              <span class="slide-tag">FAIL-CLOSED PRIVACY BOUNDARY</span>
+            </div>
+            <h1 class="slide-title">Fail-Closed Privacy Architecture: <em>Zero Public-Cloud Leaks</em></h1>
+            <p class="subtitle">
+              <span class="mono-pill">pii_guard.py</span> inspects every prompt before any outbound network socket opens; in <span class="mono-pill rust">air_gapped</span> mode, regulated requests never cross the company wall—and uncertain checks always block.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 920 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fail-closed privacy boundary diagram showing PII scanning before network socket creation and air-gapped wall">
+                  <rect width="920" height="236" fill="#f4ede1" />
+                  <defs>
+                    <marker id="arr5d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#3a2e26" />
+                    </marker>
+                    <marker id="arr5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+
+                  <!-- Company Inside Wall Container -->
+                  <rect x="16" y="16" width="602" height="204" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.8" />
+                  <rect x="16" y="16" width="232" height="22" fill="#3a2e26" />
+                  <text x="28" y="31" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">INSIDE COMPANY PRIVATE WALL</text>
+
+                  <!-- Step 1: Incoming Prompt -->
+                  <rect x="32" y="64" width="136" height="84" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" />
+                  <text x="100" y="88" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">User Prompt</text>
+                  <text x="100" y="106" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">Patient records,</text>
+                  <text x="100" y="120" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">SSNs, bank IDs,</text>
+                  <text x="100" y="134" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">or internal code</text>
+
+                  <line x1="168" y1="106" x2="206" y2="106" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr5d)" />
+
+                  <!-- Step 2: pii_guard.py Gate -->
+                  <rect x="214" y="48" width="176" height="116" rx="2" fill="#3a2e26" stroke="#9a4a22" stroke-width="2" />
+                  <text x="302" y="69" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">PRE-SOCKET GATE</text>
+                  <text x="302" y="88" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#fbf8f2">pii_guard.py</text>
+                  <text x="302" y="108" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#e8dccb">Scans text BEFORE any</text>
+                  <text x="302" y="122" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#e8dccb">network connection opens</text>
+                  <rect x="234" y="134" width="136" height="20" rx="2" fill="#9a4a22" />
+                  <text x="302" y="147.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#fbf8f2">UNCERTAIN = BLOCK</text>
+
+                  <!-- Branch Up-Right: Local Private Chips -->
+                  <path d="M390,82 L442,82" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr5d)" />
+                  <rect x="450" y="48" width="152" height="68" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.3" />
+                  <text x="526" y="70" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.8" font-weight="600" fill="#211a16">On-Site Private Chips</text>
+                  <text x="526" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#54493f">air_gapped = true</text>
+                  <text x="526" y="102" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Stays 100% on-premises</text>
+
+                  <!-- Branch Down: Fail-Closed Reject -->
+                  <path d="M302,164 L302,190 L442,190" fill="none" stroke="#9a4a22" stroke-width="2" marker-end="url(#arr5r)" />
+                  <rect x="450" y="170" width="152" height="38" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.4" />
+                  <text x="526" y="187" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#743414">HTTP 403 · FAIL CLOSED</text>
+                  <text x="526" y="200" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#743414">Logged &amp; stopped locally</text>
+
+                  <!-- Air-Gap Vertical Wall -->
+                  <line x1="646" y1="16" x2="646" y2="220" stroke="#9a4a22" stroke-width="3.5" stroke-dasharray="8 5" />
+                  <rect x="626" y="96" width="40" height="44" rx="2" fill="#9a4a22" />
+                  <text x="646" y="115" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#fbf8f2">AIR</text>
+                  <text x="646" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#fbf8f2">GAP</text>
+
+                  <!-- Blocked Line Across Wall -->
+                  <line x1="602" y1="118" x2="674" y2="118" stroke="#9a4a22" stroke-width="2" stroke-dasharray="3 3" />
+                  <text x="676" y="122" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#9a4a22">×</text>
+
+                  <!-- Public Cloud Zone -->
+                  <rect x="698" y="48" width="204" height="140" rx="3" fill="#ece4d5" stroke="#c7b8a1" stroke-width="1.4" stroke-dasharray="5 3" />
+                  <text x="800" y="74" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#54493f">Public Cloud APIs</text>
+                  <text x="800" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9a4a22">ZERO OUTBOUND SOCKETS</text>
+                  <text x="800" y="118" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">Only reached if policy</text>
+                  <text x="800" y="133" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">explicitly allows public</text>
+                  <text x="800" y="148" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">cloud AND scan passes</text>
+                  <text x="800" y="163" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">with zero private fields.</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">Before Any Wire Opens</span>
+                  <div class="card-title">Scan runs pre-connection</div>
+                  <p class="card-text">Personal identifiers, medical terms, and secret keys are caught in local RAM before any external TCP socket is created.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Strict Default</span>
+                  <div class="card-title">Uncertainty stops the request</div>
+                  <p class="card-text">If the privacy scanner times out, hits malformed text, or sees an unknown policy tag, it rejects the call rather than guessing safe.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">Per-Customer Memory</span>
+                  <div class="card-title">Zero cross-tenant note sharing</div>
+                  <p class="card-text">Saved chat notes are tagged by tenant ID so one company's cached prompt can never be read by another customer's request.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">PRIVACY BOUNDARY</span> · FAIL-CLOSED ENFORCEMENT FOR REGULATED WORKLOADS</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">05 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 06: 5-GATE STATE MACHINE FOR AI-WRITTEN CHIP CODE
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="6" data-title="Staged Safety Gate for AI-Written Chip Instructions">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">06 · Automated Kernel Promotion</span>
+              <span class="slide-tag">5-GATE STATE MACHINE</span>
+            </div>
+            <h1 class="slide-title">Staged Safety Gate for <em>AI-Written Chip Instructions</em></h1>
+            <p class="subtitle">
+              AI coding tools can write fast step-by-step chip instructions in 28 hours—so <span class="mono-pill">canary_engine.py</span> enforces five sequential gates before any new instruction serves 100% of users.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 920 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-gate state machine from 0 percent offline 32-digit math verification through 5 percent, 25 percent, and 100 percent rollout with under 2 second automatic undo">
+                  <rect width="920" height="236" fill="#f4ede1" />
+                  <defs>
+                    <marker id="arr6d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#3a2e26" />
+                    </marker>
+                    <marker id="arr6r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+
+                  <!-- 5 Gates -->
+                  <!-- Gate 1 -->
+                  <rect x="18" y="34" width="154" height="106" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5" />
+                  <rect x="18" y="34" width="154" height="24" fill="#3a2e26" />
+                  <text x="95" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">GATE 1 · 0% LIVE</text>
+                  <text x="95" y="78" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">32-Digit Exact Math</text>
+                  <text x="95" y="96" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Offline check against</text>
+                  <text x="95" y="110" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">FP32 gold reference</text>
+                  <text x="95" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#9a4a22">drift &lt;= 0.005</text>
+
+                  <line x1="172" y1="87" x2="196" y2="87" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr6d)" />
+
+                  <!-- Gate 2 -->
+                  <rect x="202" y="34" width="154" height="106" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5" />
+                  <rect x="202" y="34" width="154" height="24" fill="#3a2e26" />
+                  <text x="279" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">GATE 2 · 0% LIVE</text>
+                  <text x="279" y="78" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">Memory Isolation</text>
+                  <text x="279" y="96" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Verify zero out-of-</text>
+                  <text x="279" y="110" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">bounds note reads</text>
+                  <text x="279" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#9a4a22">0 leak faults</text>
+
+                  <line x1="356" y1="87" x2="380" y2="87" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr6d)" />
+
+                  <!-- Gate 3 -->
+                  <rect x="386" y="34" width="154" height="106" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.8" />
+                  <rect x="386" y="34" width="154" height="24" fill="#9a4a22" />
+                  <text x="463" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#fbf8f2">GATE 3 · 5% TRIAL</text>
+                  <text x="463" y="78" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">Live Shadow Pair</text>
+                  <text x="463" y="96" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Compare live word</text>
+                  <text x="463" y="110" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">choices vs baseline</text>
+                  <text x="463" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#9a4a22">KL drift &lt;= 0.015</text>
+
+                  <line x1="540" y1="87" x2="564" y2="87" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr6d)" />
+
+                  <!-- Gate 4 -->
+                  <rect x="570" y="34" width="154" height="106" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5" />
+                  <rect x="570" y="34" width="154" height="24" fill="#54493f" />
+                  <text x="647" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#fbf8f2">GATE 4 · 25% LOAD</text>
+                  <text x="647" y="78" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">Sustained Soak</text>
+                  <text x="647" y="96" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Check tail latency</text>
+                  <text x="647" y="110" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">under real bursts</text>
+                  <text x="647" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#3a2e26">P99 within SLA</text>
+
+                  <line x1="724" y1="87" x2="748" y2="87" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr6d)" />
+
+                  <!-- Gate 5 -->
+                  <rect x="754" y="34" width="148" height="106" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.6" />
+                  <rect x="754" y="34" width="148" height="24" fill="#2b231d" />
+                  <text x="828" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">GATE 5 · 100% LIVE</text>
+                  <text x="828" y="78" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#fbf8f2">Full Production</text>
+                  <text x="828" y="96" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#e8dccb">Continuous drift</text>
+                  <text x="828" y="110" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#e8dccb">watch stays active</text>
+                  <text x="828" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#e3b98f">PROMOTED</text>
+
+                  <!-- Automatic Undo Return Rail -->
+                  <path d="M647,140 L647,194 L95,194 L95,146" fill="none" stroke="#9a4a22" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#arr6r)" />
+                  <path d="M463,140 L463,194" fill="none" stroke="#9a4a22" stroke-width="2.2" />
+                  <rect x="236" y="178" width="388" height="30" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.5" />
+                  <text x="430" y="197" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#743414">AUTOMATIC UNDO IN &lt; 2 SECONDS IF WORD DRIFT &gt; 0.015</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">Exact Math Baseline</span>
+                  <div class="card-title">Catches silent sign errors</div>
+                  <p class="card-text">A single flipped sign in chip math can produce fluent nonsense; Gate 1 checks outputs against a 32-digit reference before any live user sees it.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Bounded Exposure</span>
+                  <div class="card-title">5% first, never 100% blind</div>
+                  <p class="card-text">New chip instructions prove themselves on 5% then 25% of live requests while comparing chosen word probabilities continuously.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">Instant Revert</span>
+                  <div class="card-title">No human paging required</div>
+                  <p class="card-text">If word-choice divergence exceeds 0.015, the prior verified chip code resumes automatically in under two seconds.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">SAFETY GATE</span> · SPEED OF AI-WRITTEN CODE WITH DETERMINISTIC VERIFICATION</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">06 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 07: CIRCUIT BREAKER & 280 MS RECOVERY
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="7" data-title="Backup Switches & 280 ms Hardware Fault Recovery">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">07 · Hardware Fault Isolation</span>
+              <span class="slide-tag">CIRCUIT BREAKER STATE DIAGRAM</span>
+            </div>
+            <h1 class="slide-title">Backup Switches &amp; <em>280 ms Hardware Fault Recovery</em></h1>
+            <p class="subtitle">
+              When 1 of 24 fast-memory cards overheats or stalls, <span class="mono-pill">chaos_failover.py</span> trips its circuit breaker and shifts active users to healthy cards in 280 milliseconds.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-left" style="align-items:stretch;">
+                <div class="svg-frame">
+                  <svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-state circuit breaker state machine showing ACTIVE, PAUSED, and TESTING states">
+                    <rect width="560" height="250" fill="#f4ede1" />
+                    <defs>
+                      <marker id="arr7d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M0,1 L9,5 L0,9 z" fill="#3a2e26" />
+                      </marker>
+                      <marker id="arr7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M0,1 L9,5 L0,9 z" fill="#9a4a22" />
+                      </marker>
+                    </defs>
+
+                    <text x="280" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#54493f">PER-CARD CIRCUIT BREAKER STATE MACHINE</text>
+
+                    <!-- State 1: ACTIVE -->
+                    <rect x="28" y="64" width="148" height="84" rx="4" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.5" />
+                    <text x="102" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#e3b98f">ACTIVE</text>
+                    <text x="102" y="112" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#f4ede1">Serving normal</text>
+                    <text x="102" y="126" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#f4ede1">user requests</text>
+
+                    <!-- Arrow ACTIVE -> PAUSED -->
+                    <path d="M176,94 L376,94" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arr7r)" />
+                    <rect x="210" y="68" width="136" height="20" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1" />
+                    <text x="278" y="81.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">3+ faults in 5 sec</text>
+
+                    <!-- State 2: PAUSED -->
+                    <rect x="384" y="64" width="148" height="84" rx="4" fill="#9a4a22" />
+                    <text x="458" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#fbf8f2">PAUSED</text>
+                    <text x="458" y="112" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#f4ede1">Card isolated;</text>
+                    <text x="458" y="126" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#f4ede1">users rerouted</text>
+
+                    <!-- Arrow PAUSED -> TESTING -->
+                    <path d="M458,148 L458,200 L358,200" fill="none" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr7d)" />
+                    <text x="452" y="178" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#54493f">cooldown timer expires</text>
+
+                    <!-- State 3: TESTING -->
+                    <rect x="204" y="164" width="148" height="72" rx="4" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.8" />
+                    <text x="278" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">TESTING</text>
+                    <text x="278" y="208" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">Send 1 health probe</text>
+                    <text x="278" y="222" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">to check recovery</text>
+
+                    <!-- Arrow TESTING -> ACTIVE -->
+                    <path d="M204,200 L102,200 L102,154" fill="none" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr7d)" />
+                    <text x="110" y="182" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#3a2e26">probe succeeds</text>
+
+                    <!-- Arrow TESTING -> PAUSED (probe fails) -->
+                    <path d="M352,182 L416,152" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr7r)" />
+                    <text x="366" y="158" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#9a4a22">probe fails</text>
+                  </svg>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
+                  <div class="card accent-left">
+                    <span class="card-label">Measured Switchover Target</span>
+                    <div class="metric-big">280 ms</div>
+                    <div class="card-title">Automatic card isolation</div>
+                    <p class="card-text">Users experience a brief pause shorter than a human blink while the remaining 23 fast-memory cards absorb the queue.</p>
+                  </div>
+                  <div class="card">
+                    <span class="card-label">24-Card Rack Resilience</span>
+                    <div class="card-title">23 / 24 cards keep running</div>
+                    <p class="card-text">Losing one fast-memory card removes only 4.2% of rack capacity—avoiding full-server downtime while technicians schedule replacement.</p>
+                  </div>
+                  <div class="card sand">
+                    <span class="card-label">No Retry Storms</span>
+                    <div class="card-title">Protects healthy hardware</div>
+                    <p class="card-text">Pausing a broken card stops thousands of doomed retries from piling up and slowing down the rest of the cluster.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">FAULT RECOVERY</span> · AUTOMATIC ISOLATION &amp; SELF-HEALING HEALTH PROBES</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">07 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 08: TAMPER-EVIDENT HASH CHAIN
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="8" data-title="Tamper-Evident Activity Log: Linked Digital Fingerprints">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">08 · Verifiable Audit Trail</span>
+              <span class="slide-tag">SHA-256 HASH CHAIN</span>
+            </div>
+            <h1 class="slide-title">Tamper-Evident Activity Log: <em>Linked Digital Fingerprints</em></h1>
+            <p class="subtitle">
+              Every routing decision, privacy block, and cost receipt is sealed in <span class="mono-pill">compliance_auditor.py</span> by hashing the previous block's fingerprint together with the new timestamp and data.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 920 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tamper-evident hash chain showing intact blocks on top and instant chain break detection when one digit is edited below">
+                  <rect width="920" height="242" fill="#f4ede1" />
+                  <defs>
+                    <marker id="arr8d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#3a2e26" />
+                    </marker>
+                    <marker id="arr8r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+
+                  <!-- Top Row: Valid Chain -->
+                  <text x="20" y="22" font-family="IBM Plex Mono, monospace" font-size="9.4" font-weight="600" fill="#3a2e26">INTACT AUDIT LOG · EVERY FINGERPRINT MATCHES</text>
+
+                  <!-- Block 1 -->
+                  <rect x="20" y="32" width="268" height="82" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="20" y="32" width="268" height="20" fill="#3a2e26" />
+                  <text x="30" y="45.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">BLOCK 01 · 12:04:01.102 UTC</text>
+                  <text x="30" y="66" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">prev: 0000...genesis</text>
+                  <text x="30" y="81" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#211a16">data: chip=d-Matrix cost=$0.0014</text>
+                  <text x="30" y="99" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">hash: a9f3c1...84b2</text>
+
+                  <line x1="288" y1="73" x2="318" y2="73" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr8d)" />
+
+                  <!-- Block 2 -->
+                  <rect x="326" y="32" width="268" height="82" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="326" y="32" width="268" height="20" fill="#3a2e26" />
+                  <text x="336" y="45.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">BLOCK 02 · 12:04:01.418 UTC</text>
+                  <text x="336" y="66" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">prev: a9f3c1...84b2</text>
+                  <text x="336" y="81" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#211a16">data: pii_scan=BLOCKED (SSN)</text>
+                  <text x="336" y="99" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">hash: 4d18e9...0c77</text>
+
+                  <line x1="594" y1="73" x2="624" y2="73" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr8d)" />
+
+                  <!-- Block 3 -->
+                  <rect x="632" y="32" width="268" height="82" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="632" y="32" width="268" height="20" fill="#3a2e26" />
+                  <text x="642" y="45.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">BLOCK 03 · 12:04:01.890 UTC</text>
+                  <text x="642" y="66" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">prev: 4d18e9...0c77</text>
+                  <text x="642" y="81" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#211a16">data: canary_5pct=PASS drift=0.004</text>
+                  <text x="642" y="99" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">hash: 91b2f4...e510</text>
+
+                  <!-- Divider -->
+                  <line x1="20" y1="128" x2="900" y2="128" stroke="#c7b8a1" stroke-width="1" stroke-dasharray="4 4" />
+
+                  <!-- Bottom Row: Tampered Chain -->
+                  <text x="20" y="146" font-family="IBM Plex Mono, monospace" font-size="9.4" font-weight="600" fill="#9a4a22">IF SOMEONE EDITS 1 DIGIT ON BLOCK 02 · EVERY LATER SEAL BREAKS INSTANTLY</text>
+
+                  <rect x="20" y="156" width="268" height="72" rx="2" fill="#ece4d5" stroke="#54493f" stroke-width="1.2" />
+                  <text x="30" y="177" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">BLOCK 01 · UNCHANGED</text>
+                  <text x="30" y="196" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">hash: a9f3c1...84b2 (OK)</text>
+
+                  <line x1="288" y1="192" x2="318" y2="192" stroke="#9a4a22" stroke-width="2" marker-end="url(#arr8r)" />
+
+                  <rect x="326" y="156" width="268" height="72" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="2" />
+                  <text x="336" y="177" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">BLOCK 02 · 1 DIGIT ALTERED</text>
+                  <text x="336" y="195" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#743414">new hash: f02a71...99aa (MISMATCH)</text>
+                  <text x="336" y="213" font-family="Inter Tight, sans-serif" font-size="9" font-weight="600" fill="#9a4a22">Instant tamper alert triggered</text>
+
+                  <line x1="594" y1="192" x2="624" y2="192" stroke="#9a4a22" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arr8r)" />
+
+                  <rect x="632" y="156" width="268" height="72" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="2" />
+                  <text x="642" y="177" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">BLOCK 03 · SEAL BROKEN</text>
+                  <text x="642" y="195" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#743414">expects prev: 4d18e9...0c77</text>
+                  <text x="642" y="213" font-family="Inter Tight, sans-serif" font-size="9" font-weight="600" fill="#9a4a22">Chain fails verification</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Plain-English Audit Value:</strong> Auditors and enterprise buyers do not have to take a vendor's word that private data stayed on-site or that billing matches chip usage—one command verifies every single line in the log in milliseconds.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">AUDIT INTEGRITY</span> · CRYPTOGRAPHICALLY LINKED RECEIPTS ON EVERY EVENT</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">08 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 09: 5-GATE EPISTEMIC TRUTH DIAGRAM
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="9" data-title="Honest Pre-Hardware Boundary: Simulation to Measured Silicon">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">09 · Epistemic Honesty in Code</span>
+              <span class="slide-tag">SILICON BRING-UP GATE</span>
+            </div>
+            <h1 class="slide-title">Honest Pre-Hardware Boundary: <em>From Simulation to Measured Silicon</em></h1>
+            <p class="subtitle">
+              <span class="mono-pill">silicon_bringup_gate.py</span> hard-codes <span class="mono-pill rust">measured_on_silicon: false</span> until five physical hardware tests pass and four independent human specialists sign off.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 920 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-gate epistemic truth diagram moving from measured_on_silicon false through five physical tests and four specialist stamps to measured_on_silicon true">
+                  <rect width="920" height="238" fill="#f4ede1" />
+                  <defs>
+                    <marker id="arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+
+                  <!-- Left State: FALSE -->
+                  <rect x="16" y="48" width="166" height="142" rx="3" fill="#f2e1d5" stroke="#9a4a22" stroke-width="2" />
+                  <text x="99" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#743414">CURRENT STATUS</text>
+                  <rect x="28" y="88" width="142" height="36" rx="2" fill="#9a4a22" />
+                  <text x="99" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#fbf8f2">measured_on_silicon:</text>
+                  <text x="99" y="117" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf8f2">FALSE</text>
+                  <text x="99" y="146" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#743414">Datasheet physics &amp;</text>
+                  <text x="99" y="160" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#743414">software simulations</text>
+                  <text x="99" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#743414">clearly labeled</text>
+
+                  <line x1="182" y1="119" x2="210" y2="119" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arr9)" />
+
+                  <!-- Center Block: 5 Physical Bring-Up Gates + 4 Specialist Stamps -->
+                  <rect x="218" y="16" width="484" height="206" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5" />
+                  <text x="460" y="36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22">REQUIRED BEFORE FLAG CAN FLIP TO TRUE</text>
+
+                  <!-- 5 Physical Gates Row -->
+                  <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+                    <rect x="232" y="48" width="84" height="68" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.1" />
+                    <text x="274" y="66" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">GATE 1</text>
+                    <text x="274" y="83" font-size="9.4" font-weight="600" fill="#211a16">Wall Power</text>
+                    <text x="274" y="97" font-size="8.6" fill="#54493f">&amp; Air Heat</text>
+
+                    <rect x="325" y="48" width="84" height="68" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.1" />
+                    <text x="367" y="66" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">GATE 2</text>
+                    <text x="367" y="83" font-size="9.4" font-weight="600" fill="#211a16">Chip Link</text>
+                    <text x="367" y="97" font-size="8.6" fill="#54493f">Real Wait ms</text>
+
+                    <rect x="418" y="48" width="84" height="68" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.1" />
+                    <text x="460" y="66" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">GATE 3</text>
+                    <text x="460" y="83" font-size="9.4" font-weight="600" fill="#211a16">32-Digit</text>
+                    <text x="460" y="97" font-size="8.6" fill="#54493f">Math Match</text>
+
+                    <rect x="511" y="48" width="84" height="68" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.1" />
+                    <text x="553" y="66" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">GATE 4</text>
+                    <text x="553" y="83" font-size="9.4" font-weight="600" fill="#211a16">Tenant</text>
+                    <text x="553" y="97" font-size="8.6" fill="#54493f">Note Lock</text>
+
+                    <rect x="604" y="48" width="84" height="68" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.1" />
+                    <text x="646" y="66" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">GATE 5</text>
+                    <text x="646" y="83" font-size="9.4" font-weight="600" fill="#211a16">5% Live</text>
+                    <text x="646" y="97" font-size="8.6" fill="#54493f">Soak Run</text>
+                  </g>
+
+                  <!-- 4 Human Specialist Stamps -->
+                  <text x="460" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#54493f">+ FOUR INDEPENDENT HUMAN SPECIALIST STAMPS</text>
+                  <g font-family="Inter Tight, sans-serif" text-anchor="middle">
+                    <rect x="232" y="148" width="108" height="58" rx="2" fill="#3a2e26" />
+                    <text x="286" y="170" font-size="10" font-weight="600" fill="#e3b98f">1. Hardware Eng</text>
+                    <text x="286" y="187" font-size="8.6" fill="#f4ede1">Watts &amp; thermals</text>
+
+                    <rect x="348" y="148" width="108" height="58" rx="2" fill="#3a2e26" />
+                    <text x="402" y="170" font-size="10" font-weight="600" fill="#e3b98f">2. Kernel Eng</text>
+                    <text x="402" y="187" font-size="8.6" fill="#f4ede1">Math &amp; drift logs</text>
+
+                    <rect x="464" y="148" width="108" height="58" rx="2" fill="#3a2e26" />
+                    <text x="518" y="170" font-size="10" font-weight="600" fill="#e3b98f">3. Security Lead</text>
+                    <text x="518" y="187" font-size="8.6" fill="#f4ede1">Air-gap &amp; isolation</text>
+
+                    <rect x="580" y="148" width="108" height="58" rx="2" fill="#3a2e26" />
+                    <text x="634" y="170" font-size="10" font-weight="600" fill="#e3b98f">4. Finance Lead</text>
+                    <text x="634" y="187" font-size="8.6" fill="#f4ede1">Verified unit cost</text>
+                  </g>
+
+                  <line x1="702" y1="119" x2="730" y2="119" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arr9)" />
+
+                  <!-- Right State: TRUE -->
+                  <rect x="738" y="48" width="166" height="142" rx="3" fill="#3a2e26" stroke="#e3b98f" stroke-width="2" />
+                  <text x="821" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">VERIFIED STATUS</text>
+                  <rect x="750" y="88" width="142" height="36" rx="2" fill="#e3b98f" />
+                  <text x="821" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#211a16">measured_on_silicon:</text>
+                  <text x="821" y="117" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#211a16">TRUE</text>
+                  <text x="821" y="146" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#f4ede1">Physical rack</text>
+                  <text x="821" y="160" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#f4ede1">evidence published</text>
+                  <text x="821" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#f4ede1">with signed bundle</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Why enforce honesty in code?</strong> Software cannot accidentally present a datasheet calculation as a wall-plug lab measurement; every API response and report carries the exact status flag automatically.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">EPISTEMIC BOUNDARY</span> · CLEAR SEPARATION BETWEEN CALCULATIONS AND PHYSICAL BENCHMARKS</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">09 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 10: FIVE CORE ENGINEERING TRADE-OFFS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="10" data-title="Five Core Engineering Trade-Offs & Why We Chose Them">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">10 · Architectural Decisions</span>
+              <span class="slide-tag">TRADE-OFF MATRIX</span>
+            </div>
+            <h1 class="slide-title">Five Core Engineering Trade-Offs <em>&amp; Why We Chose Them</em></h1>
+            <p class="subtitle">
+              Good system design states what you gave up as clearly as what you gained. Here are the five defining choices behind Inference North Star.
+            </p>
+
+            <div class="slide-body">
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">Design Area</th>
+                    <th style="width:24%;">What We Chose</th>
+                    <th style="width:21%;">Alternative Rejected</th>
+                    <th style="width:35%;">Plain-English Reason</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Core Runtime</strong></td>
+                    <td class="choice-cell">Zero-dependency Python standard core</td>
+                    <td class="alt-cell">Heavy web &amp; ML framework bundle</td>
+                    <td>Starts in under one second, passes security audits easily, and avoids broken package upgrades in air-gapped rooms.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. State Storage</strong></td>
+                    <td class="choice-cell">SQLite default + Postgres adapter</td>
+                    <td class="alt-cell">Mandatory external Postgres on day one</td>
+                    <td>Developers test locally with zero database setup, while production clusters switch to replicated Postgres with one config flag.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Privacy Policy</strong></td>
+                    <td class="choice-cell">Fail-closed scanning before socket</td>
+                    <td class="alt-cell">Fail-open (warn after sending)</td>
+                    <td>A brief rejected request is recoverable; one leaked patient chart or bank ID to a public cloud API cannot be undone.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Chip-Code Updates</strong></td>
+                    <td class="choice-cell">5% staged rollout + &lt;2s undo</td>
+                    <td class="alt-cell">Instant 100% swap of new code</td>
+                    <td>Limits any subtle numerical bug to a tiny slice of requests and reverts automatically before users notice degraded answers.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Hardware Control</strong></td>
+                    <td class="choice-cell">Neutral multi-chip router</td>
+                    <td class="alt-cell">Single-vendor proprietary SDK</td>
+                    <td>Lets operators mix NVIDIA, AMD, d-Matrix, and Etched racks freely so they can adopt cheaper chips without rewriting apps.</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="callout-bar">
+                <strong>Common thread across all five choices:</strong> Keep the default path simple enough for one engineer to verify on a laptop, while keeping every production safety and scale boundary strict by default.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">DESIGN DISCIPLINE</span> · EXPLICIT TRADE-OFFS OVER HIDDEN COMPLEXITY</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">10 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 11: FOUR PRODUCTION DEPLOYMENT MODES
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="11" data-title="Four Production Deployment Modes: Laptop to Air-Gapped VPC">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">11 · Deployment Topology</span>
+              <span class="slide-tag">FOUR PRODUCTION TIERS</span>
+            </div>
+            <h1 class="slide-title">Four Production Deployment Modes: <em>Laptop to Air-Gapped VPC</em></h1>
+            <p class="subtitle">
+              The exact same application code and OpenAPI contract ship across four ready-to-run deployment tiers in <span class="mono-pill">deploy/</span>.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <svg viewBox="0 0 920 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-tier deployment topology progression from local single-node laptop to Docker Compose, Kubernetes Helm, and Terraform Private VPC">
+                  <rect width="920" height="218" fill="#f4ede1" />
+                  <defs>
+                    <marker id="arr11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+
+                  <!-- Tier 1 -->
+                  <rect x="16" y="24" width="202" height="170" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3" />
+                  <rect x="16" y="24" width="202" height="24" fill="#ece4d5" />
+                  <text x="117" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#3a2e26">TIER 1 · LOCAL NODE</text>
+                  <text x="117" y="68" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#211a16">Single Laptop</text>
+                  <rect x="34" y="82" width="166" height="28" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                  <text x="117" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#211a16">python server.py</text>
+                  <text x="117" y="130" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">SQLite + Local RAM</text>
+                  <text x="117" y="146" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Zero installs needed</text>
+                  <text x="117" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#9a4a22">Setup: 30 seconds</text>
+
+                  <line x1="218" y1="109" x2="240" y2="109" stroke="#9a4a22" stroke-width="2" marker-end="url(#arr11)" />
+
+                  <!-- Tier 2 -->
+                  <rect x="246" y="24" width="202" height="170" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3" />
+                  <rect x="246" y="24" width="202" height="24" fill="#dfd4c1" />
+                  <text x="347" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#3a2e26">TIER 2 · TEAM SERVER</text>
+                  <text x="347" y="68" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#211a16">Docker Compose</text>
+                  <rect x="264" y="82" width="166" height="28" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                  <text x="347" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#211a16">deploy/docker-compose</text>
+                  <text x="347" y="130" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">ASGI + Postgres + Redis</text>
+                  <text x="347" y="146" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Repeatable containers</text>
+                  <text x="347" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#9a4a22">Pilot &amp; staging rooms</text>
+
+                  <line x1="448" y1="109" x2="470" y2="109" stroke="#9a4a22" stroke-width="2" marker-end="url(#arr11)" />
+
+                  <!-- Tier 3 -->
+                  <rect x="476" y="24" width="202" height="170" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.5" />
+                  <rect x="476" y="24" width="202" height="24" fill="#54493f" />
+                  <text x="577" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#fbf8f2">TIER 3 · KUBERNETES</text>
+                  <text x="577" y="68" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#211a16">Helm + NetworkPolicy</text>
+                  <rect x="494" y="82" width="166" height="28" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                  <text x="577" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#211a16">deploy/helm/chart</text>
+                  <text x="577" y="130" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Auto-scaling replicas</text>
+                  <text x="577" y="146" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Strict pod-to-pod rules</text>
+                  <text x="577" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#9a4a22">Multi-rack production</text>
+
+                  <line x1="678" y1="109" x2="700" y2="109" stroke="#9a4a22" stroke-width="2" marker-end="url(#arr11)" />
+
+                  <!-- Tier 4 -->
+                  <rect x="706" y="24" width="198" height="170" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.6" />
+                  <rect x="706" y="24" width="198" height="24" fill="#2b231d" />
+                  <text x="805" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">TIER 4 · AIR-GAPPED</text>
+                  <text x="805" y="68" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#fbf8f2">Terraform Private VPC</text>
+                  <rect x="724" y="82" width="162" height="28" rx="2" fill="#2b231d" stroke="#e3b98f" stroke-width="1" />
+                  <text x="805" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#e3b98f">TLS 1.3 NGINX + VPC</text>
+                  <text x="805" y="130" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#e8dccb">No public internet route</text>
+                  <text x="805" y="146" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#e8dccb">OIDC + HSM audit keys</text>
+                  <text x="805" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#e3b98f">Health · Finance · Gov</text>
+                </svg>
+              </div>
+
+              <div class="grid-4">
+                <div class="card">
+                  <span class="card-label">Zero Friction</span>
+                  <div class="card-title">Instant local trial</div>
+                  <p class="card-text">Evaluate routing math and privacy blocks on a laptop before provisioning any cloud server.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Shared State</span>
+                  <div class="card-title">One-command stack</div>
+                  <p class="card-text">Docker Compose brings up ASGI workers, Postgres, and Redis for team integration tests.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Zero-Trust Pods</span>
+                  <div class="card-title">Locked cluster egress</div>
+                  <p class="card-text">Kubernetes NetworkPolicy blocks unintended outbound connections at the container firewall.</p>
+                </div>
+                <div class="card accent-left sand">
+                  <span class="card-label">Regulated Ready</span>
+                  <div class="card-title">Encrypted edge + VPC</div>
+                  <p class="card-text">Terraform provisions private subnets with TLS 1.3 NGINX termination and air-gap enforcement.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">DEPLOYMENT MODES</span> · IDENTICAL API CONTRACT ACROSS ALL FOUR SCALES</span>
+              <span>SYSTEM ARCHITECTURE · 2026</span>
+              <span class="footer-num">11 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 12: DARK-ESPRESSO CLOSING
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark" data-slide="12" data-title="Agent-Ready, Test-Verified Engineering">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">12 · Verification &amp; Open Engineering</span>
+              <span class="slide-tag">AGENT-READY · APACHE-2.0</span>
+            </div>
+            <h1 class="slide-title">Agent-Ready, <em>Test-Verified Engineering</em></h1>
+            <p class="subtitle">
+              Built so both human engineers and automated coding agents can inspect contracts, run reproducible tests, and verify every architectural claim without guesswork.
+            </p>
+
+            <div class="slide-body">
+              <!-- Verification Rail SVG -->
+              <div class="svg-frame" style="padding:8px 12px;">
+                <svg viewBox="0 0 880 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four engineering verification milestones: 395+ passing tests, 25 automation tools, AGENTS.md and llms.txt, and OpenAPI 3.1.0 contract sync">
+                  <rect width="880" height="62" fill="#2b231d" />
+                  <line x1="88" y1="24" x2="792" y2="24" stroke="#e3b98f" stroke-width="2.5" />
+                  <circle cx="88" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="88" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#f4ede1">395+ PASSING TESTS</text>
+
+                  <circle cx="322" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="322" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#f4ede1">25 MCP TOOLS</text>
+
+                  <circle cx="556" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="556" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#f4ede1">AGENTS.MD + LLMS.TXT</text>
+
+                  <circle cx="792" cy="24" r="7" fill="#9a4a22" stroke="#e3b98f" stroke-width="2" />
+                  <text x="792" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#e3b98f">OPENAPI 3.1.0 SYNC</text>
+                </svg>
+              </div>
+
+              <div class="grid-4">
+                <div class="card">
+                  <span class="card-label">Automated Proof</span>
+                  <div class="metric-big">395+</div>
+                  <div class="card-title">Passing Unit &amp; Fault Tests</div>
+                  <p class="card-text">Covers privacy blocking, bandit routing, circuit breakers, hash chains, and failover in seconds.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Machine Operable</span>
+                  <div class="metric-big">25</div>
+                  <div class="card-title">Automation Tools</div>
+                  <p class="card-text">Exposed cleanly through <span class="mono-pill">mcp_server.py</span> so agents can audit racks, simulate faults, and check policies.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Clear Maps</span>
+                  <div class="metric-big">2 Files</div>
+                  <div class="card-title">AGENTS.md &amp; llms.txt</div>
+                  <p class="card-text">Direct, structured entry guides so new engineers and AI tools locate every module and rule immediately.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Open Standard</span>
+                  <div class="metric-big">3.1.0</div>
+                  <div class="card-title">OpenAPI &amp; Apache-2.0</div>
+                  <p class="card-text">Automated contract tests keep docs and endpoints locked in sync under a permissive open-source license.</p>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; padding-top:8px; border-top:1px solid rgba(227, 185, 143, 0.28);">
+                <div style="font-family:var(--font-display); font-size:clamp(15px, 1.4vw, 20px); font-weight:400; color:#f4ede1;">
+                  Architecture Complete. <em style="color:#e3b98f; font-weight:400;">Inspect the code, run the tests, stay chip-neutral.</em>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:11px; color:#d6c5b0;">
+                  PRESS <strong style="color:#e3b98f;">CTRL+P</strong> FOR 12-PAGE VECTOR PDF
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">APACHE-2.0 OPEN SOURCE</span> · VERIFIABLE MULTI-CHIP CONTROL SOFTWARE</span>
+              <span>INFERENCE NORTH STAR · 2026</span>
+              <span class="footer-num">12 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Plain-English Guide Bar (ON by default, Toggle with H) -->
+    <aside class="plain-guide-drawer" id="plainGuideDrawer" aria-label="Plain-English Guide">
+      <div class="plain-guide-inner">
+        <span class="plain-guide-label" id="plainGuideLabel">PLAIN-ENGLISH GUIDE · SLIDE 01</span>
+        <span class="plain-guide-text" id="plainGuideBody"></span>
+      </div>
+      <span class="plain-guide-hint">PRESS [H] TO HIDE</span>
+    </aside>
+
+    <!-- Presenter Speaker Notes Drawer (Toggle with N) -->
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Presenter Speaker Notes">
+      <div class="notes-header">
+        <span id="notesTitle">SPEAKER NOTES · SLIDE 01</span>
+        <span>PRESS [N] TO HIDE</span>
+      </div>
+      <p class="notes-text" id="notesBody"></p>
+    </aside>
+
+    <!-- Bottom Presenter Dock -->
+    <nav class="control-bar" aria-label="Slide Navigation Controls">
+      <div class="nav-group">
+        <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">← Prev</button>
+        <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">Next →</button>
+        <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
+        <button class="ctrl-btn active" id="btnPlainGuide" title="Toggle Plain-English Guide (H)">Plain Guide (H)</button>
+        <button class="ctrl-btn" id="btnPrint" title="Print / Export 12-Page Landscape PDF">PDF</button>
+      </div>
+
+      <div class="jump-strip" id="jumpStrip" aria-label="Jump to slide"></div>
+
+      <div class="slide-counter" id="slideCounter">01 / 12</div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const speakerNotes = [
+        "Slide 1 — Welcome to the system architecture walkthrough for Inference North Star. Over twelve slides, we will trace how one user question travels from an application through privacy checks, live chip routing, math verification, hardware fault recovery, and a tamper-evident activity log—all built on a zero-dependency Python core that stays neutral across NVIDIA, AMD, d-Matrix, and Etched hardware.",
+        "Slide 2 — Here is the life of a single request in milliseconds. An application posts a prompt to /v1/chat. First, pii_guard.py checks for private data and budget limits in under two milliseconds. Second, telemetry_bandit.py selects the lowest-cost healthy chip pool. Third, canary_engine.py verifies that the chip instructions passed math safety checks. Fourth, chaos_failover.py runs the chip or switches to backup on any stall. Finally, the system streams the reply and appends a signed receipt to the audit log.",
+        "Slide 3 — We use a hexagonal ports-and-adapters structure. Every core rule—routing, privacy scanning, math gates, and fault switching—runs in pure Python 3.12 with zero external packages. Around that core sit four swappable ports: SQLite or PostgreSQL for storage, local memory or Redis for rate limits, API keys or corporate OIDC tokens for login, and built-in Python HTTP or ASGI 3.0 for high-concurrency serving.",
+        "Slide 4 — Hand-tuned routing percentages go stale the moment a chip rack slows down or cloud prices change. telemetry_bandit.py uses Thompson sampling to keep a live score for every chip pool based on actual wait time, dollar cost per million words, and recent errors. After every reply, it updates the pool's score automatically while keeping a small five-percent probe on secondary pools to detect improvements.",
+        "Slide 5 — Privacy enforcement is strictly fail-closed. pii_guard.py scans every prompt in local server memory before any outbound network socket is even opened. In air-gapped mode, regulated prompts stay exclusively on company-owned chips. If a privacy check times out, sees malformed input, or hits an unclear policy, the server returns HTTP 403 and logs the block locally instead of risking a public-cloud leak.",
+        "Slide 6 — AI coding tools can generate fast step-by-step chip instructions in twenty-eight hours, which makes automated verification the primary safety job. canary_engine.py puts every new instruction set through five gates: offline thirty-two-digit math checks, memory isolation tests, a five-percent live shadow trial, a twenty-five-percent load soak, and finally full rollout. If live word-choice drift ever crosses 0.015, the system reverts to the prior verified code in under two seconds.",
+        "Slide 7 — Hardware fails in real data centers, so every chip card sits behind a three-state circuit breaker in chaos_failover.py. Cards run in ACTIVE state until three or more faults occur within five seconds, which moves the card to PAUSED and shifts users to healthy cards in 280 milliseconds. After a cooldown timer, the card enters TESTING for one health probe, returning to ACTIVE only if the probe succeeds.",
+        "Slide 8 — Every billing receipt, routing choice, and privacy block is written to an append-only chain in compliance_auditor.py. Each block hashes the previous block's SHA-256 fingerprint along with its timestamp and payload. If anyone alters even a single digit on an earlier line, its fingerprint changes and breaks every subsequent seal, allowing instant automated detection during compliance reviews.",
+        "Slide 9 — We enforce epistemic honesty directly in code via silicon_bringup_gate.py. Right now, every datasheet and simulation report outputs measured_on_silicon: false. That flag cannot flip to true until five physical rack tests—wall power and heat, real chip link wait time, thirty-two-digit math, tenant note isolation, and a five-percent live soak—pass alongside sign-off stamps from hardware, kernel, security, and finance specialists.",
+        "Slide 10 — Every architecture involves explicit trade-offs. We chose a zero-dependency Python core over heavy frameworks for fast startup and easy security audits; SQLite default plus Postgres adapter for instant local testing; fail-closed privacy over fail-open warnings; five-percent staged rollouts over instant code swaps; and a neutral multi-chip router over single-vendor SDKs.",
+        "Slide 11 — The exact same codebase and API contract deploy across four progressive tiers. Tier 1 runs locally on a laptop with python server.py in thirty seconds. Tier 2 launches ASGI, Postgres, and Redis via Docker Compose. Tier 3 runs on Kubernetes using our Helm chart and strict NetworkPolicy pod firewalls. Tier 4 provisions an air-gapped Terraform private VPC with TLS 1.3 NGINX edge encryption.",
+        "Slide 12 — To close, Inference North Star is built for both human engineers and automated coding agents. More than 395 automated tests verify every safety and routing rule, 25 automation tools are exposed through mcp_server.py, AGENTS.md and llms.txt document every module clearly, and OpenAPI 3.1.0 contract tests keep documentation and code synchronized under the Apache-2.0 open-source license."
+      ];
+
+      const plainGuides = [
+        "This 12-slide technical deck explains in plain English how Inference North Star safely routes AI questions across mixed computer chips without locking a company into one chipmaker.",
+        "One user question passes through six fast software steps—privacy check, chip choice, math safety check, chip execution or backup, and a signed digital receipt—adding less than 5 milliseconds of control overhead.",
+        "All core logic runs in standard Python with zero outside packages so anyone can test it on a laptop, while large companies plug in PostgreSQL, Redis, corporate OIDC login, and ASGI web servers without rewriting the core.",
+        "Instead of static configuration files, the automatic cost router scores every chip pool on real wait time, dollar cost per million words, and error rate after each reply so requests always flow to the best-value healthy chips.",
+        "The privacy scanner checks every prompt in local memory before opening any internet connection, locks regulated requests inside company walls in air-gapped mode, and blocks uncertain requests instead of risking a leak.",
+        "Before AI-written chip instructions reach all users, they must pass offline 32-digit math checks, memory isolation checks, a 5% live trial, and a 25% load test—with automatic undo in under 2 seconds if word choices drift past 0.015.",
+        "Each hardware card has a backup switch that pauses a failing card after repeated faults and shifts active users to healthy cards in 280 milliseconds, then sends one test probe later to confirm recovery.",
+        "Every activity log entry includes a digital fingerprint of the entry before it, so changing even one digit on an earlier line breaks every seal after it and triggers an instant tamper alert.",
+        "The codebase labels all current physics and cost figures as measured_on_silicon: false until five physical rack tests pass and four independent human specialists sign off.",
+        "Five deliberate choices shape the system: a zero-dependency Python core, SQLite with a Postgres upgrade path, fail-closed privacy, 5% staged chip-code rollouts, and a vendor-neutral router.",
+        "The same software runs in four deployment modes: a single laptop, a Docker Compose team server, a Kubernetes cluster with strict pod firewalls, or an air-gapped Terraform private network with TLS 1.3.",
+        "Every design claim is backed by 395+ passing automated tests, 25 automation tools, clear AGENTS.md and llms.txt guides, synchronized OpenAPI 3.1.0 contracts, and an Apache-2.0 open-source license."
+      ];
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const jumpStrip = document.getElementById('jumpStrip');
+      const counter = document.getElementById('slideCounter');
+      const notesTitle = document.getElementById('notesTitle');
+      const notesBody = document.getElementById('notesBody');
+      const plainGuideLabel = document.getElementById('plainGuideLabel');
+      const plainGuideBody = document.getElementById('plainGuideBody');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnPlainGuide = document.getElementById('btnPlainGuide');
+      const btnPrint = document.getElementById('btnPrint');
+
+      let current = 0;
+
+      slides.forEach((s, idx) => {
+        const pill = document.createElement('button');
+        pill.className = 'jump-pill' + (idx === 0 ? ' active' : '');
+        pill.textContent = String(idx + 1).padStart(2, '0');
+        pill.title = `${idx + 1}. ${s.dataset.title || ''}`;
+        pill.addEventListener('click', () => goTo(idx));
+        jumpStrip.appendChild(pill);
+      });
+
+      const pills = Array.from(jumpStrip.querySelectorAll('.jump-pill'));
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        pills.forEach((p, i) => p.classList.toggle('active', i === current));
+        counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        notesTitle.textContent = `SPEAKER NOTES · SLIDE ${pad(current + 1)} — ${(slides[current].dataset.title || '').toUpperCase()}`;
+        notesBody.textContent = speakerNotes[current] || '';
+        plainGuideLabel.textContent = `PLAIN-ENGLISH GUIDE · SLIDE ${pad(current + 1)}`;
+        plainGuideBody.textContent = plainGuides[current] || '';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+      }
+
+      function toggleNotes() {
+        document.body.classList.toggle('notes-open');
+        btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
+      }
+
+      function togglePlainGuide() {
+        document.body.classList.toggle('plain-guide-open');
+        btnPlainGuide.classList.toggle('active', document.body.classList.contains('plain-guide-open'));
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnPlainGuide.addEventListener('click', togglePlainGuide);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleNotes();
+        } else if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          togglePlainGuide();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

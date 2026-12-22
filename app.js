@@ -1043,6 +1043,7 @@
     { title: '6-Module Interactive Course', sub: '/course/course.html — Plain-English AI hardware academy', tag: 'LIVE SURFACE', href: '/course/course.html' },
     { title: '7-Chapter 5-Whys Whitepaper', sub: '/course/First-Principles-AI-Inference-Whitepaper.html', tag: 'LIVE SURFACE', href: '/course/First-Principles-AI-Inference-Whitepaper.html' },
     { title: '16-Slide Conference Keynote', sub: '/course/Conference-Keynote-Slide-Deck.html', tag: 'LIVE SURFACE', href: '/course/Conference-Keynote-Slide-Deck.html' },
+    { title: '12-Slide System Architecture Deck', sub: '/course/System-Architecture-and-Design-Deck.html', tag: 'LIVE SURFACE', href: '/course/System-Architecture-and-Design-Deck.html' },
     { title: 'Eastlink 10-Slide Pitch Deck', sub: '/evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html', tag: 'LIVE SURFACE', href: '/evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html' },
     { title: 'Eastlink Executive One-Pager', sub: '/evidence/Eastlink-Capital-Executive-One-Pager.html', tag: 'LIVE SURFACE', href: '/evidence/Eastlink-Capital-Executive-One-Pager.html' },
     { title: 'Enterprise Security & Privacy Brief', sub: '/evidence/Enterprise-Security-Compliance-Brief.html', tag: 'LIVE SURFACE', href: '/evidence/Enterprise-Security-Compliance-Brief.html' },
