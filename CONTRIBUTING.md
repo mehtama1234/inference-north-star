@@ -6,7 +6,7 @@ follow the user interface rules, and submit a pull request.
 
 ## 1. Local Setup and Running Tests
 
-Inference North Star uses only the Python standard library at runtime. You need
+Inference North Star uses only Python's built-in standard modules at runtime. You need
 Python 3.11 or newer (Python 3.12 is used in continuous integration) and
 `pytest` for running tests.
 
@@ -72,7 +72,7 @@ Latency and throughput benchmarks live in `load_benchmark.py` and
 
 To add a benchmark:
 
-1. Keep runtime code restricted to the Python standard library so any machine
+1. Keep runtime code restricted to Python's built-in standard modules so any machine
    can execute the benchmark without extra packages.
 2. Return deterministic, structured JSON fields including sample count, p50 and
    p99 latency in milliseconds, throughput in requests per second, and whether

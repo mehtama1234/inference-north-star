@@ -10,9 +10,9 @@ Every folder and module in this repository is explained below in one plain-Engli
 | :--- | :--- |
 | `.github/` | Automated test workflows that run whenever code changes are pushed. |
 | `assets/` | Brand icon (`favicon.svg`) and 2.5D hardware diagrams shown in the web screens and decks. |
-| `course/` | Self-paced interactive course, 7-chapter whitepaper, 16-slide conference keynote, and 12-slide system architecture deck. |
+| `course/` | Self-paced interactive course, 8-chapter whitepaper, 18-slide conference keynote, and 12-slide system architecture deck. |
 | `deploy/` | Container, Kubernetes Helm, Terraform private-cloud, TLS proxy, and Grafana/Prometheus monitoring templates. |
-| `docs/` | Plain-English architecture guide, repository map, production runbook, launch kit, and 2026 research landscape. |
+| `docs/` | Enterprise vision plan (`docs/ENTERPRISE-VISION-AND-PLAN.md`), architecture guide, repository map, production runbook, launch kit, and 2026 research landscape. |
 | `evidence/` | Signed JSON verification receipts, tamper-evident SQLite state files, investor HTML briefs, and print-ready offline PDFs (`evidence/pdfs/`). |
 | `sdk/` | Zero-dependency JavaScript/Node.js 18+ client module (`north_star_client.mjs`) for calling the control server. |
 | `tests/` | Automated test suite verifying every calculator, privacy lock, HTTP route, OpenAPI spec, UI rule, and deck. |
@@ -27,7 +27,7 @@ Every folder and module in this repository is explained below in one plain-Engli
 | `AGENTS.md` | Operating guide for AI agents and engineers listing the 6 subsystems, exact commands, and 4 repository laws. |
 | `llms.txt` | Machine-readable index linking all docs, web screens, HTTP endpoints, MCP tools, decks, and offline PDFs. |
 | `NORTH_STAR_CHARTER.md` | Three-phase technical and business charter defining project goals and boundaries. |
-| `CHANGELOG.md` | Complete release log documenting every milestone from `v1.0.0` through `v18.0.0`. |
+| `CHANGELOG.md` | Complete release log documenting every milestone from `v1.0.0` through `v25.0.0`. |
 | `CONTRIBUTING.md` | Rules and checklist for contributing code and keeping tests green. |
 | `LICENSE` | Open-source license governing how this software can be used and shared. |
 | `pyproject.toml` | Python package definition, entry points, and test configuration. |

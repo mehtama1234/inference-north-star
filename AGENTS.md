@@ -63,7 +63,8 @@ Do **not** move or rename root `.py` modules; all 395+ automated tests import th
 - `index.html`, `app.js`, `styles.css` — 4-Step Executive Explorer (`GET /`) with Plain-words/Technical-codes toggle, live 3-second router demo, roofline sliders, Unified Suite Hub, and `Ctrl+K` Quick-Jump Palette.
 - `ops.html` — Live Operations Console (`GET /ops.html`) with tenant spend, bandit stats, failover drills, SSO switcher, and sign-offs.
 - `api-docs.html` — Interactive OpenAPI 3.1.0 API Playground (`GET /api-docs.html`).
-- `course/` — Self-paced 6-module interactive course (`course.html`), 7-chapter 5-Whys whitepaper (`First-Principles-AI-Inference-Whitepaper.html` / `.md`), 16-slide conference keynote (`Conference-Keynote-Slide-Deck.html`), and 12-slide system architecture deck (`System-Architecture-and-Design-Deck.html`).
+- `course/` — Self-paced 6-module interactive course (`course.html`), 8-chapter 5-Whys whitepaper (`First-Principles-AI-Inference-Whitepaper.html` / `.md`), 18-slide conference keynote (`Conference-Keynote-Slide-Deck.html`), and 12-slide system architecture deck (`System-Architecture-and-Design-Deck.html`).
+- `docs/` — Enterprise vision and 3-stage expansion plan (`docs/ENTERPRISE-VISION-AND-PLAN.md`), plain-English module map (`docs/REPO-MAP.md`), architecture and design patterns (`docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md`), production runbook (`docs/PRODUCTION-RUNBOOK.md`), launch kit (`docs/LAUNCH-AND-OUTREACH-KIT.md`), and 2026 research landscape (`docs/SOTA-Research-and-Startups-Landscape-2026.md`).
 - `assets/` — Brand favicon (`favicon.svg`) and bespoke 2.5D architectural hardware plates.
 - `sdk/north_star_client.mjs` — Zero-dependency Node.js 18+ client (`NorthStarClient`).
 

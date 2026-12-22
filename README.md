@@ -1,4 +1,4 @@
-# Inference North Star (`inference-north-star`) — `v18.0.0`
+# Inference North Star (`inference-north-star`) — `v25.0.0`
 
 **Independent Control Software for Mixed-Chip AI** — a single control server that splits AI math across different types of computer chips, checks low-level chip math programs before customers use them, keeps private data inside a company's own servers, models server-rack electricity and loan economics, and provides live operations dashboards.
 
@@ -48,13 +48,13 @@ All educational materials, slide decks, and executive briefs are written in zero
 
 | Deliverable | File Link | What It Covers |
 | :--- | :--- | :--- |
-| **Interactive 6-Module Course** | [course/course.html](course/course.html) | Self-paced Signal-Desk course explaining tokens, conversation memory, mixed-chip math splitting, and private data locks with a `Plain words ↔ Technical codes` switch. |
-| **16-Slide Conference Keynote** | [course/Conference-Keynote-Slide-Deck.html](course/Conference-Keynote-Slide-Deck.html) | Full 16-slide browser presentation with speaker notes and custom 2.5D hardware and financing diagrams. |
+| **Interactive 6-Module Course** | [course/course.html](course/course.html) | Self-paced interactive course explaining tokens, conversation memory, mixed-chip math splitting, and private data locks with a `Plain words ↔ Technical codes` switch. |
+| **18-Slide Conference Keynote** | [course/Conference-Keynote-Slide-Deck.html](course/Conference-Keynote-Slide-Deck.html) | Full 18-slide browser presentation with speaker notes and custom 2.5D hardware and financing diagrams. |
 | **12-Slide System Architecture Deck** | [course/System-Architecture-and-Design-Deck.html](course/System-Architecture-and-Design-Deck.html) | 12-slide plain-English visual guide to the 6-step request lifecycle, 7 core design patterns, trade-offs, and failure recovery. |
-| **7-Chapter 5-Whys Whitepaper** | [course/First-Principles-AI-Inference-Whitepaper.html](course/First-Principles-AI-Inference-Whitepaper.html) | First-principles technical paper tracing AI serving costs, chip memory limits, and private-rack economics down to root causes across 7 chapters. |
+| **8-Chapter 5-Whys Whitepaper** | [course/First-Principles-AI-Inference-Whitepaper.html](course/First-Principles-AI-Inference-Whitepaper.html) | First-principles technical paper tracing AI serving costs, chip memory limits, and private-rack economics down to root causes across 8 chapters. |
 | **Eastlink Capital 10-Slide Pitch Deck** | [evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html](evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html) | Investor presentation covering market structure, mixed-chip cost math, privacy locks, and deployment roadmap. |
 | **Eastlink Capital Executive One-Pager** | [evidence/Eastlink-Capital-Executive-One-Pager.html](evidence/Eastlink-Capital-Executive-One-Pager.html) | Single-page executive summary of architecture, verified local software tests, modeled hardware economics, and next lab gates. |
-| **Print-Ready Offline PDFs** | [evidence/pdfs/](evidence/pdfs/) | Self-contained offline PDF exports of the 16-Slide Keynote, 7-Chapter Whitepaper, Eastlink Pitch Deck, Eastlink One-Pager, and Enterprise Security & Compliance Brief. |
+| **Print-Ready Offline PDFs** | [evidence/pdfs/](evidence/pdfs/) | Self-contained offline PDF exports of the 18-Slide Keynote, 8-Chapter Whitepaper, 12-Slide System Architecture Deck, Eastlink Pitch Deck, Eastlink One-Pager, and Enterprise Security & Compliance Brief. |
 
 ---
 
@@ -154,4 +154,4 @@ const { body, headers } = await client.chat([{ role: "user", content: "Hello" }]
 
 ---
 
-See [AGENTS.md](AGENTS.md) for the AI-agent and engineer operating guide, [llms.txt](llms.txt) for the machine-readable repository index, [docs/REPO-MAP.md](docs/REPO-MAP.md) for the plain-English module map, [docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md](docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md) for the technical architecture and design-pattern deep dive, [CHANGELOG.md](CHANGELOG.md) for the complete release history from `v1.0.0` through `v11.0.0` (core control server, offline batch queue, and signed webhooks) and `v12.0.0` through `v18.0.0` (course, whitepaper, keynote, custom 2.5D scale models, and offline PDFs), [NORTH_STAR_CHARTER.md](NORTH_STAR_CHARTER.md) for the 3-phase business and technical charter, and [docs/SOTA-Research-and-Startups-Landscape-2026.md](docs/SOTA-Research-and-Startups-Landscape-2026.md) for the full 2026 research and startup landscape.
+See [docs/ENTERPRISE-VISION-AND-PLAN.md](docs/ENTERPRISE-VISION-AND-PLAN.md) for the executive and technical enterprise vision and 3-stage expansion plan, [AGENTS.md](AGENTS.md) for the AI-agent and engineer operating guide, [llms.txt](llms.txt) for the machine-readable repository index, [docs/REPO-MAP.md](docs/REPO-MAP.md) for the plain-English module map, [docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md](docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md) for the technical architecture and design-pattern deep dive, [CHANGELOG.md](CHANGELOG.md) for the complete release history from `v1.0.0` through `v11.0.0` (core control server, offline batch queue, and signed webhooks), `v12.0.0` through `v18.0.0` (course, whitepaper, keynote, custom 2.5D scale models, and offline PDFs), and `v19.0.0` through `v25.0.0` (enterprise scale, SSO, agent-ready repo organization, and enterprise vision), [NORTH_STAR_CHARTER.md](NORTH_STAR_CHARTER.md) for the 3-phase business and technical charter, and [docs/SOTA-Research-and-Startups-Landscape-2026.md](docs/SOTA-Research-and-Startups-Landscape-2026.md) for the full 2026 research and startup landscape.

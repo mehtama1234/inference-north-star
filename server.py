@@ -295,11 +295,31 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
 
         return (True, tenant_id)
 
+    SHORTCUT_REDIRECTS: dict[str, str] = {
+        "/tech-deck": "/course/System-Architecture-and-Design-Deck.html",
+        "/architecture": "/course/System-Architecture-and-Design-Deck.html",
+        "/keynote": "/course/Conference-Keynote-Slide-Deck.html",
+        "/whitepaper": "/course/First-Principles-AI-Inference-Whitepaper.html",
+        "/course": "/course/course.html",
+        "/pitch": "/evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html",
+        "/favicon.ico": "/assets/favicon.svg",
+    }
+
     def do_GET(self) -> None:
+        path = self.path.split("?")[0]
+        if path in self.SHORTCUT_REDIRECTS:
+            target = self.SHORTCUT_REDIRECTS[path]
+            self.send_response(HTTPStatus.FOUND)
+            self.send_header("Location", target)
+            self.send_header("Content-Length", "0")
+            self.send_header("Cache-Control", "no-store")
+            for sk, sv in SECURITY_HEADERS.items():
+                self.send_header(sk, sv)
+            self.end_headers()
+            return
         allowed, _tenant_id = self._enforce_request_guards()
         if not allowed:
             return
-        path = self.path.split("?")[0]
         if path == "/api/health":
             self._send_json(get_ecosystem_health())
             return

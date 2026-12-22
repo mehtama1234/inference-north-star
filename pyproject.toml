@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inference-north-star"
-version = "19.0.0"
+version = "25.0.0"
 description = "Autonomous Heterogeneous AI Inference Fabric — AFD Compiler, OpenAI SSE Gateway, MCP Server & Eastlink Diligence Suite"
 readme = "README.md"
 requires-python = ">=3.11"

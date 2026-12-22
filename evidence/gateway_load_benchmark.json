@@ -1,6 +1,6 @@
 {
   "schema": "inference_north_star.gateway_load_benchmark.v1",
-  "generated_unix_ts": 1797923669,
+  "generated_unix_ts": 1797965688,
   "config": {
     "total_requests": 24,
     "concurrent_workers": 6
@@ -8,11 +8,11 @@
   "measured_http_gateway": {
     "success_200_count": 24,
     "success_rate_pct": 100.0,
-    "total_elapsed_s": 0.127,
-    "throughput_req_s": 188.91,
-    "p50_latency_ms": 29.81,
-    "p95_latency_ms": 36.02,
-    "p99_latency_ms": 40.67,
+    "total_elapsed_s": 0.113,
+    "throughput_req_s": 213.03,
+    "p50_latency_ms": 26.61,
+    "p95_latency_ms": 34.36,
+    "p99_latency_ms": 41.04,
     "auto_bandit_routed": 12,
     "sse_streams_verified": 6,
     "air_gapped_sent": 8,
@@ -24,5 +24,5 @@
     "silicon_kernels_measured_on_hardware": false,
     "note": "HTTP concurrency, latency, SSE framing, and Prometheus reconciliation are measured live on localhost; underlying silicon FLOPs remain pre-silicon analytical/simulation estimates."
   },
-  "benchmark_sha256": "cede39023e315c2e53887082ae8b468259dccb66d753759a88a95b83c39dca8d"
+  "benchmark_sha256": "87ebb579dd37d48e7b565019c0c487afdd4277ac47f2ad9b092bf49b8fad936a"
 }

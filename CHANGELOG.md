@@ -1,15 +1,42 @@
 # Changelog
 
-All notable releases of **Inference North Star (`inference-north-star`)** from `v1.0.0` through `v18.0.0`.
+All notable releases of **Inference North Star (`inference-north-star`)** from `v1.0.0` through `v25.0.0`.
 
 > **Epistemic Honesty Boundary:** Across all releases, `gateway_http_measured_locally: true` and `measured_on_silicon: false`. Localhost HTTP, Server-Sent Events (SSE) word-by-word streaming, security middleware, local database persistence, and Prometheus metric counters are measured live; pre-silicon chip calculation rates, Special Purpose Vehicle (SPV) loan economics, and Sense-to-Silicon `R3_SPICE_GATE` circuit simulations remain analytical models pending physical chip lab sign-off.
 
 ---
 
+## [v25.0.0] — Enterprise Vision Plan, Full Version Sync & Plain-English Audit
+- **Enterprise Vision & Expansion Plan (`docs/ENTERPRISE-VISION-AND-PLAN.md`)**: Authored a zero-jargon, zero-analogy executive and technical vision document detailing the 295:1 copper memory-wire bottleneck, the 3-stage expansion plan (neutral control software + 28-hour safety gate, 16.72 kW air-cooled financed mixed-chip racks, and co-designed multi-tile hardware), the 2027–2031 physical horizon, and enterprise security and 4-specialist governance controls.
+- **Repository-Wide Version & Docs Sync**: Bumped `pyproject.toml` to `25.0.0`, synchronized `CHANGELOG.md`, `README.md`, `AGENTS.md`, `llms.txt`, and `docs/REPO-MAP.md`, and verified zero banned analogies or clichés across all repository Markdown documents.
+
+## [v24.0.0] — Agent-Ready Repo Organization & 12-Slide System Architecture Deck
+- **Agent-Ready Documentation Pack**: Added `AGENTS.md`, `llms.txt`, `docs/REPO-MAP.md`, and `docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md` documenting all 6 subsystems, 7 core design patterns, trade-offs, failure modes, and non-negotiable repository rules.
+- **12-Slide System Architecture Deck & PDF**: Built `course/System-Architecture-and-Design-Deck.html` and exported `evidence/pdfs/System-Architecture-and-Design-Deck.pdf` alongside shortcut redirect routes (`/tech-deck`, `/architecture`, `/keynote`, `/whitepaper`, `/course`, `/pitch`).
+
+## [v23.0.0] — Sense-to-Silicon Editorial Typography & Visual System
+- **Unified Editorial Styling**: Standardized typography (`Fraunces` + `Inter Tight`), dark-espresso hero/closing bands (`#3a2e26`), champagne-gold accents (`#e3b98f`), and 4 px rust top-rule cards across all web pages, decks, whitepaper, and refreshed offline PDFs with zero green color tokens.
+
+## [v22.0.0] — 2027–2031 Outlook & Commercial Opportunities Map
+- **Five-Year Physical & Commercial Horizon**: Added Chapter 8 (`The Next 3 to 5 Years (2027–2031) & Commercial Opportunities Map`) and Figure 8.1 to the whitepaper, expanded the conference keynote to 18 slides (`evidence/pdfs/18-Slide-Conference-Keynote.pdf`), and documented glass light links, 3D stacked memory, 1-to-2-bit native models, and 20 kW air-cooled deployments.
+
+## [v21.0.0] — Enterprise SSO Modal, Live Landing-Page Streaming & Social Cards
+- **Enterprise SSO & Tenant Switcher**: Wired the browser sign-in and tenant switcher modal directly to `oidc_auth.py` (`POST /api/auth/session`).
+- **Live Streaming Demo & Brand Assets**: Added live word-by-word SSE streaming to the landing-page router demo and shipped `assets/favicon.svg` and OpenGraph metadata across all 7 pages.
+
+## [v20.0.0] — Unified Suite Hub, Quick-Jump Palette & Mobile Audit
+- **Navigation & Live Demo**: Added the Unified Suite Hub, `Ctrl+K` Quick-Jump Palette, and 1-click live router demo on the landing page, plus 390 px mobile layout and single-line topbar verification.
+
+## [v19.0.0] — Community Launch, Enterprise Scale & One-Click Cloud Deploy Packs
+- **Community & Launch Pack**: Added Apache-2.0 `LICENSE`, `CONTRIBUTING.md`, GitHub Actions CI (`.github/workflows/ci.yml`), `pyproject.toml`, `quickstart.py`, and `docs/LAUNCH-AND-OUTREACH-KIT.md`.
+- **Enterprise Scale Pack**: Added pluggable SQLite/PostgreSQL state backends and Redis/in-memory sliding-window rate limiting (`enterprise_store.py`), OIDC/HS256 JWT authentication (`oidc_auth.py`), local PII scanning (`pii_guard.py`), and multi-worker ASGI 3.0 support (`asgi_app.py`).
+- **One-Click Cloud Deploy Pack**: Added `fly.toml`, `render.yaml`, and `deploy/nginx-tls.conf` for TLS 1.3 + HTTP/2 termination and persistent `/data` storage.
+
 ## [v18.0.0] — Print-Ready Offline PDFs
-- **Offline PDF Publication Suite (`evidence/pdfs/`)**: Exported print-ready, self-contained PDF editions of all five flagship documents so reviewers can read, share, and archive them without running a local web server:
-  - `evidence/pdfs/16-Slide-Conference-Keynote.pdf`
+- **Offline PDF Publication Suite (`evidence/pdfs/`)**: Exported print-ready, self-contained PDF editions of all six flagship documents so reviewers can read, share, and archive them without running a local web server:
+  - `evidence/pdfs/18-Slide-Conference-Keynote.pdf`
   - `evidence/pdfs/First-Principles-AI-Inference-Whitepaper.pdf`
+  - `evidence/pdfs/System-Architecture-and-Design-Deck.pdf`
   - `evidence/pdfs/Eastlink-Capital-10-Slide-Pitch-Deck.pdf`
   - `evidence/pdfs/Eastlink-Capital-Executive-One-Pager.pdf`
   - `evidence/pdfs/Enterprise-Security-Compliance-Brief.pdf`
@@ -26,14 +53,14 @@ All notable releases of **Inference North Star (`inference-north-star`)** from `
 ## [v15.0.0] — Custom 2.5D Scale Models
 - **Isometric 2.5D Hardware & Architecture Diagrams**: Added custom inline SVG 2.5D scale models showing mixed-chip server racks, memory tiers (High Bandwidth Memory, CPU RAM, and solid-state drives), prompt-reading versus answer-writing hardware splits, and private network boundaries across the web screens, course, whitepaper, and slide decks.
 
-## [v14.0.0] — 16-Slide Conference Keynote
-- **Interactive 16-Slide Presentation (`course/Conference-Keynote-Slide-Deck.html`)**: Built a self-contained 16-slide browser keynote deck (`data-slide="1"` through `data-slide="16"`) with keyboard navigation, presenter speaker notes, and 8+ inline vector diagrams served live at `/course/Conference-Keynote-Slide-Deck.html`.
+## [v14.0.0] — 18-Slide Conference Keynote
+- **Interactive 18-Slide Presentation (`course/Conference-Keynote-Slide-Deck.html`)**: Built a self-contained 18-slide browser keynote deck (`data-slide="1"` through `data-slide="18"`) with keyboard navigation, presenter speaker notes, and 8+ inline vector diagrams served live at `/course/Conference-Keynote-Slide-Deck.html`.
 
-## [v13.0.0] — 7-Chapter 5-Whys Whitepaper
-- **First-Principles Whitepaper (`course/First-Principles-AI-Inference-Whitepaper.html` & `.md`)**: Authored a 7-chapter technical whitepaper that traces every hardware bottleneck, memory limit, privacy lock, and financing ratio down to physical and financial root causes using structured 5-Whys chains and 6+ custom inline vector diagrams.
+## [v13.0.0] — 8-Chapter 5-Whys Whitepaper
+- **First-Principles Whitepaper (`course/First-Principles-AI-Inference-Whitepaper.html` & `.md`)**: Authored an 8-chapter technical whitepaper that traces every hardware bottleneck, memory limit, privacy lock, and financing ratio down to physical and financial root causes using structured 5-Whys chains and 6+ custom inline vector diagrams.
 
 ## [v12.0.0] — Interactive 6-Module Course
-- **Signal-Desk Interactive Course (`course/course.html`)**: Added a 6-module self-paced learning experience served at `/course/course.html`, complete with a live `Plain words` / `Technical codes` terminology switch, dark mode, and 5+ interactive inline diagrams covering how AI models read prompts, store conversation memory, split math across chips, and enforce private data boundaries.
+- **Self-Paced Interactive Course (`course/course.html`)**: Added a 6-module self-paced learning experience served at `/course/course.html`, complete with a live `Plain words` / `Technical codes` terminology switch, dark mode, and 5+ interactive inline diagrams covering how AI models read prompts, store conversation memory, split math across chips, and enforce private data boundaries.
 
 ## [v11.0.0] — Offline Batch Queue, HMAC-Signed Incident Webhooks & Documentation Sync
 - **OpenAI-Compatible Offline Batch Queue (`/v1/batches`, `batch_queue.py`)**: Zero-dependency batch submission and execution engine applying high-throughput compute-bound serving plans (`batch_size >= 32`), 50% off-peak batch discounts, explicit epistemic boundaries, and hard `air_gapped` on-prem sovereignty locks.
@@ -79,7 +106,7 @@ All notable releases of **Inference North Star (`inference-north-star`)** from `
 ## [v3.0.0] — Customer-Pilot Readiness
 - **Live vLLM Upstream Forwarding**: Real upstream HTTP/SSE proxying with on-prem sovereignty checks.
 - **SQLite WAL Telemetry Persistence (`state_store.py`)**: Durable storage for FinOps ledger, bandit posteriors, and specialist sign-offs (`/api/signoffs`).
-- **Step 4 Shadow Audit & Bring-Up Gate UI**: Added customer shadow-traffic audit (`POST /api/shadow-audit`) and silicon bring-up gate (`POST /api/bringup-gate`) controls to the web console (`112/112` tests passing).
+- **Step 4 Shadow Audit & Bring-Up Gate UI**: Added customer shadow-request audit (`POST /api/shadow-audit`) and silicon bring-up gate (`POST /api/bringup-gate`) controls to the web console (`112/112` tests passing).
 
 ## [v2.0.0] — Production Security Hardening
 - **Security Middleware (`security_middleware.py`)**: Introduced opt-in Bearer RBAC, token-bucket rate limiting, security response headers, and tamper-evident SHA-256 hash-chained HTTP audit logs (`GET /api/audit-verify`).

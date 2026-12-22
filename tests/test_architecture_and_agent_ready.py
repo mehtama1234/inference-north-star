@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import threading
+import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -183,6 +184,54 @@ def test_live_server_serves_architecture_deck_http_200() -> None:
             body = resp.read().decode("utf-8")
             assert 'data-slide="12"' in body
             assert "<svg" in body
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def test_shortcut_redirects_and_updated_pdfs_exist() -> None:
+    expected_shortcuts = {
+        "/tech-deck": "/course/System-Architecture-and-Design-Deck.html",
+        "/architecture": "/course/System-Architecture-and-Design-Deck.html",
+        "/keynote": "/course/Conference-Keynote-Slide-Deck.html",
+        "/whitepaper": "/course/First-Principles-AI-Inference-Whitepaper.html",
+        "/course": "/course/course.html",
+        "/pitch": "/evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html",
+        "/favicon.ico": "/assets/favicon.svg",
+    }
+
+    keynote_pdf = ROOT / "evidence" / "pdfs" / "18-Slide-Conference-Keynote.pdf"
+    arch_pdf = ROOT / "evidence" / "pdfs" / "System-Architecture-and-Design-Deck.pdf"
+    assert keynote_pdf.is_file(), "evidence/pdfs/18-Slide-Conference-Keynote.pdf must exist"
+    assert arch_pdf.is_file(), "evidence/pdfs/System-Architecture-and-Design-Deck.pdf must exist"
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), NorthStarHandler)
+    port = httpd.server_address[1]
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    no_redirect_opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        _NoRedirectHandler(),
+    )
+    follow_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        for shortcut, expected_target in expected_shortcuts.items():
+            url = f"http://127.0.0.1:{port}{shortcut}"
+            try:
+                no_redirect_opener.open(url, timeout=5)
+                raise AssertionError(f"Expected HTTP 302 for {shortcut}, got 200 without redirect")
+            except urllib.error.HTTPError as exc:
+                assert exc.code == 302, f"Expected 302 for {shortcut}, got {exc.code}"
+                assert exc.headers.get("Location") == expected_target, (
+                    f"Expected Location {expected_target} for {shortcut}, got {exc.headers.get('Location')}"
+                )
+            with follow_opener.open(url, timeout=5) as resp:
+                assert resp.status == 200, f"Following {shortcut} should return HTTP 200, got {resp.status}"
     finally:
         httpd.shutdown()
         httpd.server_close()

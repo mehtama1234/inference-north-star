@@ -5,13 +5,14 @@
 ## Core Documentation
 - [README.md](README.md): Plain-English overview, quickstart commands, companion repos, and endpoint summary.
 - [AGENTS.md](AGENTS.md): AI-agent and engineer operating guide, 6-area subsystem map, exact commands, and 4 non-negotiable repo laws.
+- [docs/ENTERPRISE-VISION-AND-PLAN.md](docs/ENTERPRISE-VISION-AND-PLAN.md): Plain-English executive and technical vision covering physical chip limits, the 3-stage expansion plan, 2027–2031 hardware shifts, and enterprise security and governance.
 - [docs/REPO-MAP.md](docs/REPO-MAP.md): Plain-English directory and module map for every folder and Python file in the repository.
 - [docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md](docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md): 6-step request lifecycle, 7 core design patterns, engineering trade-offs, and failure-mode recovery tables.
 - [docs/PRODUCTION-RUNBOOK.md](docs/PRODUCTION-RUNBOOK.md): Operator procedures for deployment, health checks, failover, and incident response.
 - [docs/LAUNCH-AND-OUTREACH-KIT.md](docs/LAUNCH-AND-OUTREACH-KIT.md): Community launch and partner outreach materials.
 - [docs/SOTA-Research-and-Startups-Landscape-2026.md](docs/SOTA-Research-and-Startups-Landscape-2026.md): 2026 technical research and startup landscape analysis.
 - [NORTH_STAR_CHARTER.md](NORTH_STAR_CHARTER.md): 3-phase technical and business charter.
-- [CHANGELOG.md](CHANGELOG.md): Release history from `v1.0.0` through `v18.0.0`.
+- [CHANGELOG.md](CHANGELOG.md): Release history from `v1.0.0` through `v25.0.0`.
 - [CONTRIBUTING.md](CONTRIBUTING.md): Contribution standards and verification workflow.
 
 ## Live Web Screens & APIs (`python server.py` on `:8765`)
@@ -30,9 +31,9 @@ Exposes 25 JSON-RPC 2.0 tools:
 
 ## Interactive Course, Whitepaper & Slide Decks
 - [course/course.html](course/course.html): 6-module self-paced plain-English interactive course.
-- [course/First-Principles-AI-Inference-Whitepaper.html](course/First-Principles-AI-Inference-Whitepaper.html): 7-chapter 5-Whys technical whitepaper (HTML).
-- [course/First-Principles-AI-Inference-Whitepaper.md](course/First-Principles-AI-Inference-Whitepaper.md): 7-chapter 5-Whys technical whitepaper (Markdown).
-- [course/Conference-Keynote-Slide-Deck.html](course/Conference-Keynote-Slide-Deck.html): 16-slide browser keynote deck with speaker notes.
+- [course/First-Principles-AI-Inference-Whitepaper.html](course/First-Principles-AI-Inference-Whitepaper.html): 8-chapter 5-Whys technical whitepaper (HTML).
+- [course/First-Principles-AI-Inference-Whitepaper.md](course/First-Principles-AI-Inference-Whitepaper.md): 8-chapter 5-Whys technical whitepaper (Markdown).
+- [course/Conference-Keynote-Slide-Deck.html](course/Conference-Keynote-Slide-Deck.html): 18-slide browser keynote deck with speaker notes.
 - [course/System-Architecture-and-Design-Deck.html](course/System-Architecture-and-Design-Deck.html): 12-slide plain-English system architecture and design-patterns deck.
 - [evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html](evidence/Eastlink-Capital-10-Slide-Pitch-Deck.html): 10-slide investor presentation.
 - [evidence/Eastlink-Capital-Executive-One-Pager.html](evidence/Eastlink-Capital-Executive-One-Pager.html): Single-page executive diligence summary.
@@ -40,7 +41,8 @@ Exposes 25 JSON-RPC 2.0 tools:
 
 ## Offline Print-Ready PDFs
 - [evidence/pdfs/First-Principles-AI-Inference-Whitepaper.pdf](evidence/pdfs/First-Principles-AI-Inference-Whitepaper.pdf)
-- [evidence/pdfs/16-Slide-Conference-Keynote.pdf](evidence/pdfs/16-Slide-Conference-Keynote.pdf)
+- [evidence/pdfs/18-Slide-Conference-Keynote.pdf](evidence/pdfs/18-Slide-Conference-Keynote.pdf)
+- [evidence/pdfs/System-Architecture-and-Design-Deck.pdf](evidence/pdfs/System-Architecture-and-Design-Deck.pdf)
 - [evidence/pdfs/Eastlink-Capital-10-Slide-Pitch-Deck.pdf](evidence/pdfs/Eastlink-Capital-10-Slide-Pitch-Deck.pdf)
 - [evidence/pdfs/Eastlink-Capital-Executive-One-Pager.pdf](evidence/pdfs/Eastlink-Capital-Executive-One-Pager.pdf)
 - [evidence/pdfs/Enterprise-Security-Compliance-Brief.pdf](evidence/pdfs/Enterprise-Security-Compliance-Brief.pdf)

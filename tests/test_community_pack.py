@@ -86,7 +86,7 @@ def test_pyproject_metadata_scripts_and_pytest_settings() -> None:
     assert "setuptools" in " ".join(data["build-system"]["requires"])
     project = data["project"]
     assert project["name"] == "inference-north-star"
-    assert project["version"] == "19.0.0"
+    assert project["version"] == "25.0.0"
     assert project["requires-python"] == ">=3.11"
     assert project["license"] == {"text": "Apache-2.0"}
     assert project["scripts"]["north-star"] == "north_star_cli:main"
