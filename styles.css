@@ -161,7 +161,7 @@ body::before {
 
 .tab-num {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   opacity: 0.75;
 }
@@ -182,7 +182,7 @@ body::before {
   border: 1px solid var(--border-strong);
   border-radius: 2px;
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
@@ -205,8 +205,8 @@ body::before {
 }
 
 .icon-btn {
-  width: 34px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -236,7 +236,7 @@ body::before {
 
 .mono-meta {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -259,7 +259,7 @@ body::before {
   border: none;
   padding: 2px 4px;
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   text-decoration: underline;
@@ -313,7 +313,7 @@ body::before {
 
 .kicker {
   font-family: var(--font-ui);
-  font-size: 11.5px;
+  font-size: 14px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
@@ -334,8 +334,8 @@ body::before {
 .display-title em,
 .display-title-sm em {
   font-style: italic;
-  font-weight: 400;
-  color: var(--accent);
+  font-weight: 300;
+  color: var(--ink);
 }
 
 .display-title-sm {
@@ -343,7 +343,7 @@ body::before {
   font-size: clamp(26px, 2.5vw, 36px);
   line-height: 1.15;
   letter-spacing: -0.02em;
-  font-weight: 400;
+  font-weight: 300;
   margin: 0 0 18px;
 }
 
@@ -352,7 +352,6 @@ body::before {
   padding: 9px 14px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   border-radius: 2px;
   font-family: var(--font-body);
   font-size: 14px;
@@ -362,7 +361,7 @@ body::before {
 
 .step-guide strong {
   font-family: var(--font-ui);
-  font-size: 12.5px;
+  font-size: 14px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--accent);
@@ -382,69 +381,79 @@ body::before {
   font-size: 14px;
 }
 
-/* ==================== Step 1 Hero & RevealPair (Sense-to-Silicon Espresso Masthead) ==================== */
+/* ==================== Step 1 Hero (house style: light opening band, drawing beside the headline) ==================== */
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 40px;
   align-items: start;
-  background: #3a2e26;
-  color: #f4ede1;
+  background: var(--card);
+  color: var(--ink);
   padding: 36px 40px;
-  border-top: 4px solid #e3b98f;
-  border-radius: 2px;
-  box-shadow: var(--shadow);
-}
-
-[data-theme="dark"] .hero-grid {
-  background: #2b221c;
-  border-top-color: var(--champagne);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--ink);
+  border-radius: 6px;
 }
 
 .hero-grid .kicker {
-  color: #e3b98f;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 500;
 }
 
 .hero-grid .display-title {
-  color: #f4ede1;
+  font-weight: 300;
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.06;
 }
 
 .hero-grid .display-title em {
-  color: #e3b98f;
-}
-
-.hero-grid .lead-prose {
-  color: #e8dccb;
-}
-
-.hero-grid .btn-primary {
-  background: #e3b98f;
-  color: #211a16;
-  border-color: #e3b98f;
-}
-
-.hero-grid .btn-primary:hover {
-  background: #f4ede1;
-  border-color: #f4ede1;
-  color: #211a16;
-}
-
-.hero-grid .btn-secondary {
-  background: rgba(244, 237, 225, 0.08);
-  color: #f4ede1;
-  border-color: rgba(227, 185, 143, 0.45);
-}
-
-.hero-grid .btn-secondary:hover {
-  background: rgba(244, 237, 225, 0.16);
-  border-color: #e3b98f;
-  color: #f4ede1;
-}
-
-.hero-grid .reveal-card {
   color: var(--ink);
-  border-top: 4px solid var(--accent);
 }
+
+.hero-figure {
+  align-self: center;
+}
+
+/* one evidence label under each plate */
+.plate-label {
+  display: flex;
+  width: fit-content;
+  margin-top: 10px;
+}
+
+/* the before/after comparison now sits in its own band under the opening band */
+.reveal-band {
+  margin-top: 24px;
+}
+
+.reveal-band .reveal-card {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;   /* narrower than the drawing: it scrolls sideways in its own box */
+}
+
+/* the comparison is drawn at one size, 670px wide: its smallest label (11 drawing units) then shows at 14px */
+.reveal-band .reveal-stage {
+  width: 670px;
+  max-width: none;
+}
+
+.reveal-band .reveal-stage .svg-label-bold,
+.reveal-band .reveal-stage .svg-label-muted {
+  font-size: 13px;
+}
+
+.reveal-band .reveal-stage .svg-mono,
+.reveal-band .reveal-stage .svg-mono-accent {
+  font-size: 11px;
+}
+
+.reveal-band .boundary-note {
+  max-width: 670px;
+}
+
 
 .kpi-strip {
   display: grid;
@@ -485,7 +494,7 @@ body::before {
 }
 
 .kpi-label {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.35;
   color: var(--muted);
   margin-bottom: 8px;
@@ -494,7 +503,7 @@ body::before {
 .kpi-state,
 .card-footer-state {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   padding-top: 6px;
   border-top: 1px solid var(--border);
   color: var(--ink);
@@ -557,7 +566,7 @@ body::before {
 .btn-sm {
   min-height: 34px;
   padding: 0 12px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* Reveal Card & Primary Focal Panels */
@@ -590,7 +599,7 @@ body::before {
 
 .card-tag {
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: var(--ink);
@@ -624,7 +633,7 @@ body::before {
   top: 8px;
   padding: 3px 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   border: 1px solid var(--ink);
   background: var(--card);
@@ -638,7 +647,7 @@ body::before {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 28px;
+  width: 44px;
   transform: translateX(-50%);
   cursor: ew-resize;
   z-index: 5;
@@ -680,7 +689,7 @@ body::before {
 
 .svg-label-bold {
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   fill: var(--ink);
   letter-spacing: 0.03em;
@@ -688,7 +697,7 @@ body::before {
 
 .svg-label-muted {
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   fill: var(--muted);
   letter-spacing: 0.03em;
@@ -696,13 +705,13 @@ body::before {
 
 .svg-mono {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   fill: var(--muted);
 }
 
 .svg-mono-accent {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   fill: var(--accent);
 }
@@ -710,9 +719,10 @@ body::before {
 .boundary-note {
   margin-top: 12px;
   padding: 10px 12px;
-  background: var(--paper);
-  border-left: 3px solid var(--muted);
-  font-size: 13px;
+  background: var(--sand);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -813,7 +823,7 @@ img[src*="bespoke_"] {
 
 .plate-caption {
   margin-top: 10px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.48;
   color: var(--muted);
 }
@@ -845,7 +855,7 @@ img[src*="bespoke_"] {
 
 .primer-kicker {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -888,14 +898,14 @@ img[src*="bespoke_"] {
 
 .primer-card p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.48;
   color: var(--muted);
 }
 
 .card-meta {
   font-family: var(--font-ui);
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
@@ -926,7 +936,6 @@ img[src*="bespoke_"] {
   flex-wrap: wrap;
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   padding: 11px 16px;
   margin-bottom: 18px;
   box-shadow: var(--shadow);
@@ -940,7 +949,7 @@ img[src*="bespoke_"] {
 
 .repo-pill {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   padding: 3px 8px;
   background: var(--paper);
@@ -960,7 +969,7 @@ img[src*="bespoke_"] {
   grid-template-columns: 1fr 1fr;
   gap: 6px 12px;
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1014,7 +1023,7 @@ img[src*="bespoke_"] {
 .trace-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1028,7 +1037,7 @@ img[src*="bespoke_"] {
 
 .trace-table th {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1206,7 +1215,7 @@ img[src*="bespoke_"] {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   margin-top: 2px;
@@ -1235,7 +1244,7 @@ img[src*="bespoke_"] {
 }
 
 .sim-sub {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.3;
 }
@@ -1259,7 +1268,7 @@ img[src*="bespoke_"] {
   border: 1px solid var(--accent);
   color: var(--accent);
   font-family: var(--font-ui);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: background var(--dur-motion) var(--ease-editorial), color var(--dur-motion) var(--ease-editorial), transform var(--dur-motion) var(--ease-editorial);
@@ -1283,7 +1292,7 @@ img[src*="bespoke_"] {
   border: 1px solid var(--border-strong);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -1310,7 +1319,7 @@ img[src*="bespoke_"] {
   gap: 10px 16px;
   margin-top: 10px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 14px;
 }
 
 .legend-item {
@@ -1319,10 +1328,12 @@ img[src*="bespoke_"] {
   gap: 6px;
 }
 
+/* the key draws each line's own dash, so lines that share a shade still tell apart */
 .legend-swatch {
-  width: 14px;
-  height: 3px;
+  width: 24px;
+  height: 6px;
   display: inline-block;
+  overflow: visible;
 }
 
 /* ==================== Step 4: Investor Sign-Off & Stamp Seals ==================== */
@@ -1396,13 +1407,13 @@ img[src*="bespoke_"] {
 
 .stamp-info p {
   margin: 0 0 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .stamp-status {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -1420,7 +1431,7 @@ img[src*="bespoke_"] {
   border: 2px dashed var(--muted);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -1445,7 +1456,7 @@ img[src*="bespoke_"] {
   padding: 12px 14px;
   background: var(--paper);
   border: 1px solid var(--border);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .manifest-box ul {
@@ -1591,7 +1602,6 @@ img[src*="bespoke_"] {
 .live-reply-box {
   background: var(--paper);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
   padding: 12px 14px;
   border-radius: 2px;
 }
@@ -1642,7 +1652,7 @@ img[src*="bespoke_"] {
 
 .suite-tile-kicker {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   color: var(--accent);
   font-weight: 600;
@@ -1656,7 +1666,7 @@ img[src*="bespoke_"] {
 }
 
 .suite-tile span:last-child {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--muted);
 }
@@ -1685,7 +1695,7 @@ img[src*="bespoke_"] {
   border: 1px solid var(--border-strong);
   border-radius: 2px;
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
@@ -1761,7 +1771,7 @@ img[src*="bespoke_"] {
   border: 1px solid var(--border-strong);
   border-radius: 2px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   color: var(--ink);
   cursor: pointer;
 }
@@ -1817,13 +1827,13 @@ img[src*="bespoke_"] {
 }
 
 .palette-item-sub {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .palette-item-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   color: var(--accent);
   white-space: nowrap;
@@ -1880,15 +1890,25 @@ img[src*="bespoke_"] {
     gap: 6px;
   }
   .brand {
-    font-size: 11px;
+    font-size: 14px;
     letter-spacing: 0.04em;
   }
   .mode-toggle {
-    font-size: 10px;
+    font-size: 14px;
     padding: 0 8px;
   }
   .theme-btn {
     padding: 0 8px;
+  }
+  /* house style: the top bar fits a 390px phone; the brand mark stays, its words go */
+  .brand-title {
+    display: none;
+  }
+  .topbar-inner {
+    padding: 0 12px;
+  }
+  .pill-toggle {
+    padding: 0 10px;
   }
 }
 
@@ -1939,7 +1959,7 @@ img[src*="bespoke_"] {
     border: none;
     border-right: 1px solid var(--border);
     font-family: var(--font-ui);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--muted);
     cursor: pointer;

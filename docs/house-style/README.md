@@ -1,0 +1,71 @@
+# House style for the three web screens
+
+This folder records how the three web screens (`/`, `/ops.html`, `/api-docs.html`) moved to the Sense to Silicon house style.
+It holds the design choices, the evidence labels, how to redraw the figures, and before and after screenshots.
+
+## What changed
+
+- **One shared layer**, `assets/house/house.css`, loads last on each screen. It sets the house colours, the house fonts (self-hosted, no outside font requests) and the drawing styles.
+- **Light opening band.** Each screen opens on light paper with a 4px ink top edge, in place of the dark espresso band.
+- **One rust mark per screen.** The page colour name `--accent` now means ink. Rust (`--rust`) appears only on the focus part of each screen's drawing.
+- **One isometric drawing per screen**, drawn from words the screen already uses. No new numbers.
+- **Floors:** text is 14px or larger, tap targets are 44px or larger, one `<h1>` per screen, no sideways scroll at 390px.
+- **Dark mode** follows the reader's system setting on all three screens. The explorer's own switch still works.
+
+## Three directions per screen, and the pick
+
+**Explorer (`/`)**
+1. Light opening band, headline with an italic turn, and an isometric drawing of the control program and its two kinds of chip beside it. *Picked.*
+2. Keep the dark espresso band and change only the type. Rejected: the house style has no dark fields.
+3. A board layout with the four steps as a side panel of checks. Rejected: the screen is already a four-step tab set, and moving it would break the keyboard steps.
+
+Why: the drawing names the one thing the screen is about, the control program. It also shows the lab test on real chips as a gap, which matches `measured_on_silicon: false`.
+
+**Live Operations (`/ops.html`)**
+1. Light opening band, then the four stations a request passes, drawn in isometric, then the live panels. *Picked.*
+2. Panels only, no drawing. Rejected: every house screen carries one drawing.
+3. One long single column. Rejected: operators compare panels side by side at 1440px.
+
+Why: the private-data lock is the station operators watch most, so it carries the rust. The old flat diagram scaled its words down to 9px on a phone.
+
+**API Playground (`/api-docs.html`)**
+1. Light opening band, then a drawing of "change one web address", then the four steps as words, then the tester. *Picked.*
+2. Keep the flat four-box diagram and restyle it. Rejected: its words shrink below 14px on a phone and it had no dark form.
+3. Lead with the tester and drop the explainer. Rejected: first-time readers need to know what the screen is for.
+
+Why: the one web address is the whole idea of the screen, so it is the focus part.
+
+## Evidence labels
+
+Each figure carries exactly one of these labels. The list lives in `tools/house_figures.py` (`LABELS`).
+
+| Label | Meaning |
+| :--- | :--- |
+| Measured locally | Measured on this computer by the running server |
+| Analytical model | Worked out from published hardware figures; not measured on chips |
+| Published result | A number a public source states; not re-measured here |
+| Illustrative | A drawing of how the parts fit; not to scale and not a measurement |
+
+The three drawings are **Illustrative**. The three hardware plates on the explorer carry **Illustrative** or **Analytical model** (the 16.72 kW cabinet comes from the rack power model).
+
+## Redraw the figures
+
+The drawings are made at build time by `tools/house_figures.py` with drawkit (`tools/drawkit`, MIT, copied from the house kit).
+The script writes each figure between its markers, for example `<!-- house-figure:ops --> ... <!-- /house-figure:ops -->`.
+
+```bash
+python tools/house_figures.py          # redraw and write all three figures
+python tools/house_figures.py --check  # exit 1 if a page holds an old figure
+```
+
+Change the drawing in the script, never the generated markup in the page.
+
+## Screenshots
+
+`screens/` holds the first screen of each page before and after, at 1440px and 390px, in light and dark.
+The "before" dark shots of `/ops.html` and `/api-docs.html` look light because those screens had no dark mode.
+
+## Licences
+
+- `assets/house/LICENSE-house-kit.txt`: MIT, for the drawing styles and `tools/drawkit`.
+- `assets/house/fonts/OFL-*.txt`: SIL Open Font License, for Fraunces, Inter Tight and JetBrains Mono.
