@@ -72,3 +72,8 @@ h1.doc-title em { color: var(--ink); }
 /* Evidence label and its basis line under each whitepaper figure. */
 .fig-label { margin-right: 8px; vertical-align: 1px; }
 .fig-basis { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; text-transform: none; letter-spacing: 0; font-weight: 400; font-family: var(--font-body); }
+
+/* Course page diagrams: text is drawn at 14 units, so each diagram keeps at least its drawn width (--svg-w) and its
+   text renders at 14px or more. On narrow screens the diagram scrolls sideways inside .svg-frame. */
+.svg-frame svg[style*="--svg-w"] { min-width: var(--svg-w); }
+.svg-frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
