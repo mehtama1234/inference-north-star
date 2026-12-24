@@ -72,7 +72,7 @@ Change the drawing in the script, never the generated markup in the page.
 The second file points each page's own colour names (for example `--coffee`, `--rust-accent`) at the house tokens, so the words and diagrams are unchanged.
 
 - Fonts come from the self-hosted house files; the Google Fonts links are gone.
-- Text is 14px or larger, outside the diagrams. Links and sliders are at least 44px tall.
+- Text is 14px or larger. On the course page each diagram keeps at least its drawn width (`--svg-w`), so its 14-unit text renders at 14px or more; on phones the diagram scrolls sideways inside its frame. Links and sliders are at least 44px tall.
 - Left-edge colour bars are removed. The page accent is ink, so these pages carry no rust.
 - The course page keeps its light and dark switch, and now starts in the reader's system setting when nothing is saved.
 - The whitepaper stays light, because its diagrams use fixed colours. Its cover is now a light band with a 4px ink top edge.
@@ -96,7 +96,7 @@ Each of the 11 figures has one evidence label, set by the source of its numbers,
 | Figure 4.1 | Not known | Group sizes are from the published NVFP4 and MXFP4 formats; the accuracy figure has no named source |
 | Chart 5.1 | Not known | The 3.1&times;, 1.0&times; and 0.82&times; values could not be traced to a source or a model output |
 | Figure 7.1 | Not known | The percentages in the layers have no named source on the page |
-| Figure 8.1 | Assumed | A forecast with no named source |
+| Figure 8.1 | Planning estimate | A forecast with no named source |
 
 ## Screenshots
 
