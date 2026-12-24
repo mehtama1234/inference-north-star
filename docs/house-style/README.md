@@ -1,6 +1,6 @@
 # House style for the three web screens
 
-This folder records how the three web screens (`/`, `/ops.html`, `/api-docs.html`) moved to the Sense to Silicon house style.
+This folder records how the three web screens (`/`, `/ops.html`, `/api-docs.html`) moved to the house style.
 It holds the design choices, the evidence labels, how to redraw the figures, and before and after screenshots.
 
 ## What changed
@@ -48,8 +48,11 @@ Each figure carries exactly one of these labels, with nothing added. The list li
 | Not known | No source yet; drawn as a gap |
 | Illustrative | A drawing of how the parts fit; for drawings only, never for a number |
 
-The three drawings and the three hardware plates on the explorer are drawings, so each carries **Illustrative**.
+The three drawings carry **Illustrative**. Two of the explorer's hardware plates carry **Illustrative**.
+The cabinet plate carries **Simulated**: its 16.72 kW figure comes from the rack power model (`rack_physics.py`), not from a measurement.
 No label upgrades a claim: the plates' words are unchanged.
+
+Older labels map onto this set as follows: an analytical model's output is Simulated; a number measured locally by the running server is Measured; a published result is Measured, with its source named in the caption.
 
 ## Redraw the figures
 

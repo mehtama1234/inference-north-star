@@ -1,10 +1,9 @@
 /* ==========================================================================
-   Sense to Silicon house layer for Inference North Star.
+   House style layer for Inference North Star.
    Load it LAST, after a page's own stylesheet, so its tokens win.
 
-   Colour and type values are copied from the house kit's "Sense to Silicon look"
-   ([data-look="sense"], light and dark). The drawing
-   styles are copied from house-kit/drawkit/drawkit.css (MIT, see LICENSE-house-kit.txt).
+   Colour and type values are copied from the house kit's own look, in light
+   and dark. The drawing styles are copied from house-kit/drawkit/drawkit.css (MIT, see LICENSE-house-kit.txt).
    Fonts are OFL (see fonts/OFL-*.txt).
 
    Name bridge: this repo's pages call the page colour --paper and a raised sheet
@@ -20,7 +19,7 @@
 @font-face{font-family:'Inter Tight';src:url('fonts/inter-tight-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono-normal.woff2') format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
 
-/* ---- tokens: light (the Sense look) ---- */
+/* ---- tokens: light (the house look) ---- */
 :root,
 [data-theme="light"] {
   --page: #f4ede1;
@@ -83,7 +82,7 @@
   color-scheme: light;
 }
 
-/* ---- tokens: dark (the Sense look, near-black). By the reader's setting unless a page pins light. ---- */
+/* ---- tokens: dark (the house look, near-black). By the reader's setting unless a page pins light. ---- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --page: #0f0b09; --card: #1a1411; --sand: #221a16; --line: #3b3029; --line-strong: #7a6858;
