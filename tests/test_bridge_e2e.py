@@ -17,13 +17,13 @@ def test_ecosystem_health_connects_all_three_repos() -> None:
     repos = health["repos"]
     assert repos["inferlens_bench"]["connected"] is True
     assert repos["llm_router_xray"]["connected"] is True
-    s2s = repos["ai_hardware_analysis"]
-    assert s2s["connected"] is True
-    assert s2s["pack_count"] >= 52
-    assert s2s["grand_total_signed_runs"] >= 18201
-    # Honesty invariant: Sense-to-Silicon is pre-silicon simulation until taped out
-    assert s2s["checked_in_simulation"] is True
-    assert s2s["measured_on_silicon"] is False
+    guide = repos["ai_hardware_analysis"]
+    assert guide["connected"] is True
+    assert guide["pack_count"] >= 52
+    assert guide["grand_total_signed_runs"] >= 18201
+    # Honesty invariant: drawing-set is pre-silicon simulation until taped out
+    assert guide["checked_in_simulation"] is True
+    assert guide["measured_on_silicon"] is False
 
 
 def test_afd_120b_beats_monolithic_8x_h100_at_batch_1() -> None:
@@ -91,7 +91,7 @@ def test_live_http_server_health_and_simulate() -> None:
             assert resp.status == 200
             sim = json.loads(resp.read().decode("utf-8"))
             assert sim["metrics"]["afd_decode_tok_s"] > 0
-            assert sim["live_repo_evidence"]["sense_to_silicon_ledger"]["pack_count"] >= 52
+            assert sim["live_repo_evidence"]["drawing_set_ledger"]["pack_count"] >= 52
     finally:
         httpd.shutdown()
         httpd.server_close()

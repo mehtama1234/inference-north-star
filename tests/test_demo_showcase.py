@@ -27,16 +27,16 @@ def test_run_executive_demo_all_six_acts_and_persistence() -> None:
     acts = transcript["acts"]
     assert len(acts) == 6
 
-    # Act 1: Cross-repo health + Sense-to-Silicon 52-pack / 18,201-run ledger
+    # Act 1: Cross-repo health + Drawing Set 52-pack / 18,201-run ledger
     a1 = acts["act_1_ecosystem_and_ledger"]
     assert a1["status"] == "ok"
     assert a1["repos_connected"]["inferlens_bench"] is True
     assert a1["repos_connected"]["llm_router_xray"] is True
-    s2s = a1["sense_to_silicon_ledger"]
-    assert s2s["connected"] is True
-    assert s2s["pack_count"] == 52
-    assert s2s["grand_total_signed_runs"] == 18201
-    assert s2s["measured_on_silicon"] is False
+    guide = a1["drawing_set_ledger"]
+    assert guide["connected"] is True
+    assert guide["pack_count"] == 52
+    assert guide["grand_total_signed_runs"] == 18201
+    assert guide["measured_on_silicon"] is False
 
     # Act 2: AFD 120B simulation + Kimi-K3 MLA kernel verification
     a2 = acts["act_2_afd_sim_and_kernel_verify"]

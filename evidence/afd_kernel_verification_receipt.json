@@ -1,18 +1,18 @@
 {
   "schema": "inference_north_star.afd_kernel_receipt.v1",
   "generated_unix_ts": 1797965665,
-  "preset_key": "s2s-32b-chiplet",
-  "preset_label": "S2S-32B Multi-Chiplet (Sense-to-Silicon Pack 48/50 Target)",
+  "preset_key": "guide-32b-chiplet",
+  "preset_label": "Guide-32B Multi-Chiplet (Drawing Set Pack 48/50 Target)",
   "epistemic_boundary": {
     "checked_in_simulation": true,
     "measured_on_silicon": false,
-    "sense_to_silicon_rung": "R3_SPICE_GATE",
-    "sense_to_silicon_packs": 52,
-    "sense_to_silicon_runs": 18201,
+    "drawing_set_rung": "R3_SPICE_GATE",
+    "drawing_set_packs": 52,
+    "drawing_set_runs": 18201,
     "note": "Verified mathematically in simulation and analytical roofline; physical rack bring-up still requires 4 specialist sign-offs."
   },
   "partition_plan": {
-    "model_name": "S2S-RobotVLA-32B",
+    "model_name": "Guide-RobotVLA-32B",
     "total_layers": 48,
     "attention_placement": {
       "pool": "1\u00d7 Host GPU / HBM Tile",
@@ -25,7 +25,7 @@
       "kv_per_token_kb_fp8": 96.0
     },
     "ffn_placement": {
-      "pool": "16\u00d7 S2S Gen-3 Mixed-Signal Chiplets",
+      "pool": "16\u00d7 Guide Gen-3 Mixed-Signal Chiplets",
       "sublayers": [
         "MoE FFN (2/8 active experts)",
         "SRAM Weight Streaming"
@@ -41,7 +41,7 @@
     }
   },
   "numerical_verification": {
-    "kernel_name": "s2s-32b-chiplet_gqa_fp8_synthesized",
+    "kernel_name": "guide-32b-chiplet_gqa_fp8_synthesized",
     "attention_type": "GQA",
     "test_shape": "seq=16, head_dim=64, seed=20261219",
     "max_abs_error": 0.00076,

@@ -10,8 +10,8 @@
   "epistemic_boundary": {
     "checked_in_simulation": true,
     "measured_on_silicon": false,
-    "sense_to_silicon_packs": 52,
-    "sense_to_silicon_runs": 18201
+    "drawing_set_packs": 52,
+    "drawing_set_runs": 18201
   },
   "connected_sibling_repos": [
     "inferlens-bench",

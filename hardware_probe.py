@@ -171,7 +171,7 @@ def _select_recommendation(
         if total_vram_gb >= 80.0:
             recommended_preset = "gpt-oss-120b"
         elif total_vram_gb >= 24.0:
-            recommended_preset = "s2s-32b-chiplet"
+            recommended_preset = "guide-32b-chiplet"
         else:
             recommended_preset = "gpt-oss-20b"
     else:

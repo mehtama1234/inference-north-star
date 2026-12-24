@@ -37,7 +37,7 @@ class TestListOpenAIModels:
             "gpt-oss-120b",
             "kimi-k3-mla",
             "gpt-oss-20b",
-            "s2s-32b-chiplet",
+            "guide-32b-chiplet",
         ]
         assert ids[0] == "auto"
         assert set(expected_presets) == set(TARGET_PRESETS.keys())
@@ -90,7 +90,7 @@ class TestHandleEmbeddings:
         inputs = [
             "GPT-OSS-120B MoE routing",
             "Kimi-K3 Gated MLA",
-            "S2S-32B multi-chiplet verification",
+            "Guide-32B multi-chiplet verification",
         ]
         resp = handle_embeddings(
             {"input": inputs, "model": "custom-embed-v2", "dimensions": 128}

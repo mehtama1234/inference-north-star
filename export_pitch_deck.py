@@ -32,7 +32,7 @@ PLAIN_PRESET_DESCRIPTIONS: dict[str, tuple[str, str]] = {
         "20B Open Model (Compact)",
         "1 big-memory NVIDIA chip + 8 fast on-chip memory cards (d-Matrix)",
     ),
-    "s2s-32b-chiplet": (
+    "guide-32b-chiplet": (
         "32B Multi-Tile Model",
         "Custom multi-tile chip design from pre-hardware study packs 48 and 50",
     ),
@@ -376,7 +376,7 @@ def _svg_milestone_timeline() -> str:
 
 def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
     bundle = cmd_export_bundle(write_disk=True)
-    s2s = bundle["ecosystem_health"]["repos"]["ai_hardware_analysis"]
+    guide = bundle["ecosystem_health"]["repos"]["ai_hardware_analysis"]
     rep = bundle["replay_underwriting_summary"]
     spv = bundle["spv_credit_summary"]
     rack = bundle["rack_physics_summary"]
@@ -983,8 +983,8 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
           </div>
           <div class="box">
             <div class="box-head">{ICON_CHIP}<span class="mono" style="color:var(--accent);">CHIP LEDGER</span></div>
-            <div class="big-num">{s2s['pack_count']} Packs</div>
-            <p class="muted">Pre-hardware chip design records ({s2s['grand_total_signed_runs']:,} signed simulation runs).</p>
+            <div class="big-num">{guide['pack_count']} Packs</div>
+            <p class="muted">Pre-hardware chip design records ({guide['grand_total_signed_runs']:,} signed simulation runs).</p>
           </div>
         </div>
         <div class="box" style="margin-top:16px;">
@@ -998,7 +998,7 @@ def generate_pitch_deck(write_disk: bool = True) -> dict[str, Any]:
         </div>
       </div>
       <div>
-        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> Our software already works today with 44 passing checks, {load_data['throughput_req_s']} live requests per second, and {s2s['pack_count']} signed pre-hardware chip study packs.</div>
+        <div class="plain-line"><strong>Plain-English Bottom Line:</strong> Our software already works today with 44 passing checks, {load_data['throughput_req_s']} live requests per second, and {guide['pack_count']} signed pre-hardware chip study packs.</div>
         <div class="slide-foot"><span>ENGINEERING PROOF</span><span>SLIDE 5 / 10</span></div>
       </div>
     </section>
