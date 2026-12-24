@@ -526,12 +526,12 @@
 
   /* ==================== 8. Step 3 ARR Velocity Chart (Linear & Log) ==================== */
   const ARR_SERIES = [
-    { name: 'Cursor (Anysphere)', color: '#9a4a22', width: 2.8, dash: '', pts: [[18, 1], [24, 15], [30, 100], [36, 300], [42, 650], [46, 1000]] },
-    { name: 'Anthropic', color: '#2b2622', width: 2.4, dash: '', pts: [[24, 5], [30, 50], [36, 150], [42, 480], [47, 1000]] },
-    { name: 'Perplexity', color: '#5a5047', width: 2.0, dash: '5 3', pts: [[18, 2], [28, 35], [38, 180], [46, 550], [51, 1000]] },
-    { name: 'Cognition (Windsurf)', color: '#7a6354', width: 2.0, dash: '2 2', pts: [[40, 10], [46, 120], [52, 320], [58, 520], [62, 1000]] },
-    { name: 'OpenAI', color: '#8f8478', width: 1.8, dash: '8 3', pts: [[66, 20], [72, 120], [78, 500], [82, 1000]] },
-    { name: 'Databricks (Eastlink Early)', color: '#3a2e26', width: 2.4, dash: '10 4', pts: [[42, 15], [54, 55], [68, 110], [82, 420], [92, 780], [98, 1000]] }
+    { name: 'Cursor (Anysphere)', color: 'var(--ink)', width: 2.8, dash: '', pts: [[18, 1], [24, 15], [30, 100], [36, 300], [42, 650], [46, 1000]] },
+    { name: 'Anthropic', color: 'var(--muted)', width: 2.4, dash: '', pts: [[24, 5], [30, 50], [36, 150], [42, 480], [47, 1000]] },
+    { name: 'Perplexity', color: 'var(--muted)', width: 2.0, dash: '5 3', pts: [[18, 2], [28, 35], [38, 180], [46, 550], [51, 1000]] },
+    { name: 'Cognition (Windsurf)', color: 'var(--muted)', width: 2.0, dash: '2 2', pts: [[40, 10], [46, 120], [52, 320], [58, 520], [62, 1000]] },
+    { name: 'OpenAI', color: 'var(--line-strong)', width: 1.8, dash: '8 3', pts: [[66, 20], [72, 120], [78, 500], [82, 1000]] },
+    { name: 'Databricks (Eastlink Early)', color: 'var(--ink)', width: 2.4, dash: '10 4', pts: [[42, 15], [54, 55], [68, 110], [82, 420], [92, 780], [98, 1000]] }
   ];
 
   let arrScale = 'linear';
@@ -591,7 +591,7 @@
     const legend = document.getElementById('arrLegend');
     legend.innerHTML = ARR_SERIES.map((s) => `
       <span class="legend-item">
-        <span class="legend-swatch" style="background:${s.color};"></span>
+        <svg class="legend-swatch" viewBox="0 0 24 6" aria-hidden="true"><line x1="0" y1="3" x2="24" y2="3" stroke="${s.color}" stroke-width="${s.width}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} /></svg>
         <span>${s.name}</span>
       </span>
     `).join('');
