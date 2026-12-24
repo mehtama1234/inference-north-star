@@ -37,16 +37,19 @@ Why: the one web address is the whole idea of the screen, so it is the focus par
 
 ## Evidence labels
 
-Each figure carries exactly one of these labels. The list lives in `tools/house_figures.py` (`LABELS`).
+Each figure carries exactly one of these labels, with nothing added. The list lives in `tools/house_figures.py` (`LABELS`).
 
 | Label | Meaning |
 | :--- | :--- |
-| Measured locally | Measured on this computer by the running server |
-| Analytical model | Worked out from published hardware figures; not measured on chips |
-| Published result | A number a public source states; not re-measured here |
-| Illustrative | A drawing of how the parts fit; not to scale and not a measurement |
+| Measured | Measured on real equipment or by the running server |
+| Simulated | Produced by a simulation or a model run, not measured |
+| Planning estimate | Worked out for planning from stated inputs |
+| Assumed | A value taken as given, not checked here |
+| Not known | No source yet; drawn as a gap |
+| Illustrative | A drawing of how the parts fit; for drawings only, never for a number |
 
-The three drawings are **Illustrative**. The three hardware plates on the explorer carry **Illustrative** or **Analytical model** (the 16.72 kW cabinet comes from the rack power model).
+The three drawings and the three hardware plates on the explorer are drawings, so each carries **Illustrative**.
+No label upgrades a claim: the plates' words are unchanged.
 
 ## Redraw the figures
 
