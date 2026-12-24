@@ -3,7 +3,7 @@
 Milestone 19:
   Enforces the strict epistemic contract required to ever flip `measured_on_silicon`
   from `False` to `True` on real hardware (AMD MI300X, d-Matrix Corsair, Etched Sohu,
-  or Sense-to-Silicon physical bring-up boards).
+  or drawing-set physical bring-up boards).
 
   Requires ALL 5 verifiable lab attestation gates:
     1. Non-empty physical `board_serial_id` and `lab_timestamp_iso`

@@ -30,7 +30,7 @@ def test_real_host_probe_execution() -> None:
     assert result["recommended_preset"] in {
         "gpt-oss-120b",
         "gpt-oss-20b",
-        "s2s-32b-chiplet",
+        "guide-32b-chiplet",
     }
     assert result["epistemic_boundary"] == {
         "host_probe_measured": True,
@@ -94,7 +94,7 @@ def test_graceful_behavior_on_nvidia_smi_timeout_and_error(
     ("stdout", "expected_count", "expected_vram_gb", "expected_preset"),
     [
         ("NVIDIA L4, 16384\n", 1, 16.0, "gpt-oss-20b"),
-        ("NVIDIA GeForce RTX 4090, 24576\n", 1, 24.0, "s2s-32b-chiplet"),
+        ("NVIDIA GeForce RTX 4090, 24576\n", 1, 24.0, "guide-32b-chiplet"),
         (
             "NVIDIA H100 80GB HBM3, 81920\nNVIDIA H100 80GB HBM3, 81920\n",
             2,

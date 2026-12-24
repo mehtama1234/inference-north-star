@@ -3,7 +3,7 @@
 Connects three live sibling repositories into one end-to-end North Star engine:
   1. inferlens-bench       -> Analytical KV-cache & hardware roofline (kv_model.py)
   2. llm-router-xray       -> Hybrid vLLM/llm-d spillover & sovereignty invariant (cluster_spillover.py)
-  3. ai-hardware-analysis  -> Sense-to-Silicon pre-silicon ledger & honesty boundary (master_10k_ledger.json)
+  3. ai-hardware-analysis  -> drawing-set pre-silicon ledger & honesty boundary (master_10k_ledger.json)
 
 Adds:
   4. AI-Synthesized Kernel Verification Gate (OpenAI + Etched 28h / 97% roofline pattern)
@@ -20,9 +20,9 @@ from typing import Any
 SCRATCH_ROOT = Path(r"C:\Users\mehta\.gemini\antigravity\scratch")
 INFERLENS_SRC = SCRATCH_ROOT / "inferlens-bench" / "src"
 ROUTER_XRAY_ROOT = SCRATCH_ROOT / "llm-router-xray"
-S2S_ROOT = SCRATCH_ROOT / "ai-hardware-analysis"
-S2S_LEDGER_PATH = (
-    S2S_ROOT
+GUIDE_ROOT = SCRATCH_ROOT / "ai-hardware-analysis"
+GUIDE_LEDGER_PATH = (
+    GUIDE_ROOT
     / "evidence"
     / "v181-compiler-concurrency-and-master-ledger"
     / "master_10k_ledger.json"
@@ -53,17 +53,17 @@ class KernelVerificationResult:
     action: str
 
 
-def load_s2s_ledger_summary() -> dict[str, Any]:
-    """Read real Sense-to-Silicon pre-silicon signed ledger from ai-hardware-analysis."""
-    if not S2S_LEDGER_PATH.exists():
+def load_guide_ledger_summary() -> dict[str, Any]:
+    """Read real drawing-set pre-silicon signed ledger from ai-hardware-analysis."""
+    if not GUIDE_LEDGER_PATH.exists():
         return {
             "connected": False,
-            "error": f"Ledger not found at {S2S_LEDGER_PATH}",
+            "error": f"Ledger not found at {GUIDE_LEDGER_PATH}",
         }
-    data = json.loads(S2S_LEDGER_PATH.read_text(encoding="utf-8"))
+    data = json.loads(GUIDE_LEDGER_PATH.read_text(encoding="utf-8"))
     return {
         "connected": True,
-        "repo": "ai-hardware-analysis (Sense-to-Silicon)",
+        "repo": "ai-hardware-analysis (Drawing Set)",
         "schema": data.get("schema"),
         "evidence_label": data.get("evidence_label"),
         "evidence_rung": data.get("evidence_rung"),
@@ -79,7 +79,7 @@ def load_s2s_ledger_summary() -> dict[str, Any]:
 
 def get_ecosystem_health() -> dict[str, Any]:
     """Report live integration status across all sibling repositories."""
-    s2s = load_s2s_ledger_summary()
+    guide = load_guide_ledger_summary()
     return {
         "status": "ok",
         "repos": {
@@ -93,7 +93,7 @@ def get_ecosystem_health() -> dict[str, Any]:
                 "module": "router_core.cluster_spillover",
                 "capabilities": ["vLLM/llm-d HBM spillover", "air_gapped sovereignty invariant"],
             },
-            "ai_hardware_analysis": s2s,
+            "ai_hardware_analysis": guide,
         },
     }
 
@@ -134,7 +134,7 @@ def run_unified_simulation(
     roofline_pct: float = 97.0,
     failure_mode: str | None = None,
 ) -> dict[str, Any]:
-    """Run live cross-repo Attention-FFN Disaggregation + Spillover + S2S simulation."""
+    """Run live cross-repo Attention-FFN Disaggregation + Spillover + Guide simulation."""
     seq_len = max(256, int(context_k) * 1024)
     batch = max(1, int(batch_size))
     roof_eff = max(0.40, min(0.99, float(roofline_pct) / 100.0))
@@ -284,8 +284,8 @@ def run_unified_simulation(
             f"Action: {kernel_gate.action}."
         )
 
-    # 4) Sense-to-Silicon pre-silicon ledger grounding
-    s2s_ledger = load_s2s_ledger_summary()
+    # 4) drawing-set pre-silicon ledger grounding
+    guide_ledger = load_guide_ledger_summary()
 
     speedup_vs_mono = round(afd_tok_s / max(1.0, mono_tok_s), 2)
     cost_per_1m = round(max(0.06, (0.36 * (model_params_b / 120.0)) / (batch ** 0.45) / roof_eff), 2)
@@ -326,6 +326,6 @@ def run_unified_simulation(
                 "air_gapped_spillover_triggered": spillover_air_gapped,
             },
             "kernel_verification_gate": asdict(kernel_gate),
-            "sense_to_silicon_ledger": s2s_ledger,
+            "drawing_set_ledger": guide_ledger,
         },
     }

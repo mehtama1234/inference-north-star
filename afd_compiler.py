@@ -5,11 +5,11 @@ Next North Star Milestone:
      - GPT-OSS-120B (d-Matrix 2x H100 PCIe + 24x Corsair SRAM)
      - Kimi-K3 Gated MLA (OpenAI + Etched 28h / 97% roofline target)
      - GPT-OSS-20B (d-Matrix 1x H100 + 8x Corsair baseline)
-     - S2S-32B Multi-Chiplet (Sense-to-Silicon Pack 48/50 pre-silicon target)
+     - Guide-32B Multi-Chiplet (Drawing Set Pack 48/50 pre-silicon target)
   2. Real Numerical Equivalence Verifier (FP32 reference vs. quantized FP8-style
      simulated Gated-MLA / MoE FFN dot-product math using pure Python 3.12 stdlib).
   3. Multi-Iteration Agentic Roofline Optimizer trace (52% -> 97.1% ceiling).
-  4. Cryptographically signed SHA-256 Evidence Receipt honoring Sense-to-Silicon's
+  4. Cryptographically signed SHA-256 Evidence Receipt honoring Drawing Set's
      epistemic boundary (checked_in_simulation=True, measured_on_silicon=False).
 """
 
@@ -24,7 +24,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from bridge_engine import load_s2s_ledger_summary
+from bridge_engine import load_guide_ledger_summary
 from inferlens_bench.kv_model import GPUSpec, ModelSpec, kv_bytes_per_token
 
 APP_DIR = Path(__file__).resolve().parent
@@ -112,11 +112,11 @@ TARGET_PRESETS: dict[str, TargetPreset] = {
         target_roofline_pct=94.2,
         synthesis_hours=18.0,
     ),
-    "s2s-32b-chiplet": TargetPreset(
-        key="s2s-32b-chiplet",
-        label="S2S-32B Multi-Chiplet (Sense-to-Silicon Pack 48/50 Target)",
+    "guide-32b-chiplet": TargetPreset(
+        key="guide-32b-chiplet",
+        label="Guide-32B Multi-Chiplet (Drawing Set Pack 48/50 Target)",
         model=ModelSpec(
-            name="S2S-RobotVLA-32B",
+            name="Guide-RobotVLA-32B",
             params_billion=32.0,
             num_layers=48,
             num_q_heads=40,
@@ -125,7 +125,7 @@ TARGET_PRESETS: dict[str, TargetPreset] = {
             attention="gqa",
         ),
         attention_pool=GPUSpec("1× Host GPU / HBM Tile", 80.0, 2.0, 756.0, 1513.0, gpu_count=1),
-        ffn_pool=GPUSpec("16× S2S Gen-3 Mixed-Signal Chiplets", 8.0, 1.6, 180.0, 360.0, gpu_count=16),
+        ffn_pool=GPUSpec("16× Guide Gen-3 Mixed-Signal Chiplets", 8.0, 1.6, 180.0, 360.0, gpu_count=16),
         interconnect_gb_s=96.0,
         hidden_dim=5120,
         active_experts=2,
@@ -305,7 +305,7 @@ def compile_and_verify(
     partition = build_afd_partition_plan(preset, batch_size=batch_size)
     verification = run_numerical_kernel_verification(preset=preset, inject_drift=inject_drift)
     trace = build_synthesis_trace(preset, passed=verification["numerical_gate_passed"])
-    s2s = load_s2s_ledger_summary()
+    guide = load_guide_ledger_summary()
 
     payload: dict[str, Any] = {
         "schema": "inference_north_star.afd_kernel_receipt.v1",
@@ -315,9 +315,9 @@ def compile_and_verify(
         "epistemic_boundary": {
             "checked_in_simulation": True,
             "measured_on_silicon": False,
-            "sense_to_silicon_rung": s2s.get("evidence_rung", "R3_SPICE_GATE"),
-            "sense_to_silicon_packs": s2s.get("pack_count", 0),
-            "sense_to_silicon_runs": s2s.get("grand_total_signed_runs", 0),
+            "drawing_set_rung": guide.get("evidence_rung", "R3_SPICE_GATE"),
+            "drawing_set_packs": guide.get("pack_count", 0),
+            "drawing_set_runs": guide.get("grand_total_signed_runs", 0),
             "note": "Verified mathematically in simulation and analytical roofline; physical rack bring-up still requires 4 specialist sign-offs.",
         },
         "partition_plan": partition,

@@ -8,19 +8,19 @@
     "checked_in_simulation": true,
     "measured_on_silicon": false,
     "all_subsystems_simulation_only": true,
-    "sense_to_silicon_rung": "R3_SPICE_GATE",
+    "drawing_set_rung": "R3_SPICE_GATE",
     "note": "All 6 executive demo acts execute live analytical, numerical, cryptographic, and financial models in simulation. Physical silicon rack measurements require on-premise hardware bring-up during the 30-day pilot."
   },
   "acts": {
     "act_1_ecosystem_and_ledger": {
-      "title": "Act 1: Cross-Repo Ecosystem Health & Sense-to-Silicon Ledger",
+      "title": "Act 1: Cross-Repo Ecosystem Health & Drawing Set Ledger",
       "status": "ok",
       "repos_connected": {
         "inferlens_bench": true,
         "llm_router_xray": true,
         "ai_hardware_analysis": true
       },
-      "sense_to_silicon_ledger": {
+      "drawing_set_ledger": {
         "connected": true,
         "pack_count": 52,
         "grand_total_signed_runs": 18201,
@@ -49,8 +49,8 @@
           },
           "ai_hardware_analysis": {
             "connected": true,
-            "repo": "ai-hardware-analysis (Sense-to-Silicon)",
-            "schema": "s2s.master_signed_benchmark_ledger.v1",
+            "repo": "ai-hardware-analysis (Drawing Set)",
+            "schema": "guide.master_signed_benchmark_ledger.v1",
             "evidence_label": "Planning estimate",
             "evidence_rung": "R3_SPICE_GATE",
             "epistemic_note": "Checked in simulation, not on silicon. First test chip is not measured yet.",
@@ -130,10 +130,10 @@
       "title": "Act 3: OpenAI Gateway Auto-Routing & Air-Gapped Sovereignty Lock",
       "response_id": "chatcmpl-ns-a9376bf9807b",
       "requested_model": "auto",
-      "bandit_arm": "s2s-32b-chiplet:auto",
+      "bandit_arm": "guide-32b-chiplet:auto",
       "sovereign_tier": "air_gapped",
       "sovereign_lock": "ENFORCED_ON_PREM_NEVER_SPILL",
-      "placement": "LOCAL_AFD_AIR_GAPPED_PINNED (1\u00d7 Host GPU / HBM Tile + 16\u00d7 S2S Gen-3 Mixed-Signal Chiplets)",
+      "placement": "LOCAL_AFD_AIR_GAPPED_PINNED (1\u00d7 Host GPU / HBM Tile + 16\u00d7 Guide Gen-3 Mixed-Signal Chiplets)",
       "kernel_gate_passed": true,
       "afd_decode_tok_s": 5899.8,
       "speedup_vs_8xh100": 2.57,
@@ -143,12 +143,12 @@
         "total_tokens": 92
       },
       "headers": {
-        "X-NorthStar-Placement": "LOCAL_AFD_AIR_GAPPED_PINNED (1\u00d7 Host GPU / HBM Tile + 16\u00d7 S2S Gen-3 Mixed-Signal Chiplets)",
+        "X-NorthStar-Placement": "LOCAL_AFD_AIR_GAPPED_PINNED (1\u00d7 Host GPU / HBM Tile + 16\u00d7 Guide Gen-3 Mixed-Signal Chiplets)",
         "X-NorthStar-Kernel-SHA256": "acf5a28853497037a5f6ff95c3d808cec505211b8a0747e83d8d92dd6b17be67",
         "X-NorthStar-Sovereign-Lock": "ENFORCED_ON_PREM_NEVER_SPILL",
         "X-NorthStar-Est-Cost-USD": "0.00000552",
         "X-NorthStar-Kernel-Gate": "PROMOTED_TO_FABRIC",
-        "X-NorthStar-Bandit-Arm": "s2s-32b-chiplet:auto",
+        "X-NorthStar-Bandit-Arm": "guide-32b-chiplet:auto",
         "X-NorthStar-Tenant-Spend-USD": "0.00000552",
         "X-NorthStar-PII-Escalated": "false",
         "X-NorthStar-Upstream-Mode": "LOCAL_SIMULATED"
@@ -276,7 +276,7 @@
         "checked_in_simulation": true,
         "measured_on_silicon": false,
         "all_subsystems_simulation_only": true,
-        "sense_to_silicon_rung": "R3_SPICE_GATE",
+        "drawing_set_rung": "R3_SPICE_GATE",
         "note": "All 6 executive demo acts execute live analytical, numerical, cryptographic, and financial models in simulation. Physical silicon rack measurements require on-premise hardware bring-up during the 30-day pilot."
       }
     }

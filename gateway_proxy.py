@@ -3,7 +3,7 @@
 Milestone 5:
   Accepts standard OpenAI chat completion payloads and routes them through:
     1. afd_compiler     -> Verified kernel gate + layer-level AFD placement
-    2. bridge_engine    -> inferlens-bench KV-cache & roofline + Sense-to-Silicon ledger
+    2. bridge_engine    -> inferlens-bench KV-cache & roofline + drawing-set ledger
     3. llm-router-xray  -> ClusterSpilloverController + hard `air_gapped` sovereignty lock
 
   Returns a schema-valid OpenAI `chat.completion` JSON payload plus `X-NorthStar-*`
@@ -34,7 +34,7 @@ MODEL_TO_PRESET: dict[str, str] = {
     "gpt-oss-120b": "gpt-oss-120b",
     "kimi-k3-mla": "kimi-k3-mla",
     "gpt-oss-20b": "gpt-oss-20b",
-    "s2s-32b-chiplet": "s2s-32b-chiplet",
+    "guide-32b-chiplet": "guide-32b-chiplet",
 }
 
 

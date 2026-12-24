@@ -22,8 +22,8 @@
       },
       "ai_hardware_analysis": {
         "connected": true,
-        "repo": "ai-hardware-analysis (Sense-to-Silicon)",
-        "schema": "s2s.master_signed_benchmark_ledger.v1",
+        "repo": "ai-hardware-analysis (Drawing Set)",
+        "schema": "guide.master_signed_benchmark_ledger.v1",
         "evidence_label": "Planning estimate",
         "evidence_rung": "R3_SPICE_GATE",
         "epistemic_note": "Checked in simulation, not on silicon. First test chip is not measured yet.",
@@ -64,8 +64,8 @@
       "gate_passed": true,
       "receipt_sha256": "c33b76de7ee309619df487364b71eeb0471d4b1ce11fe673e2dee50983943e0a"
     },
-    "s2s-32b-chiplet": {
-      "preset_label": "S2S-32B Multi-Chiplet (Sense-to-Silicon Pack 48/50 Target)",
+    "guide-32b-chiplet": {
+      "preset_label": "Guide-32B Multi-Chiplet (Drawing Set Pack 48/50 Target)",
       "roofline_pct": 92.8,
       "cosine_similarity": 0.999989,
       "gate_passed": true,

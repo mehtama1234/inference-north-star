@@ -48,7 +48,7 @@ MCP_PROTOCOL_VERSION = "2024-11-05"
 TOOLS_SPEC: list[dict[str, Any]] = [
     {
         "name": "north_star_doctor",
-        "description": "Check live connectivity across inferlens-bench, llm-router-xray, and Sense-to-Silicon (52 packs / 18,201 runs).",
+        "description": "Check live connectivity across inferlens-bench, llm-router-xray, and Drawing Set (52 packs / 18,201 runs).",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {

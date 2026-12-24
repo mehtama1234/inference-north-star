@@ -338,15 +338,15 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       liveBackendAvailable = true;
-      const s2s = data.repos.ai_hardware_analysis;
+      const guide = data.repos.ai_hardware_analysis;
       label.textContent = 'LIVE PYTHON BRIDGE CONNECTED · 3 SIBLING REPOS ACTIVE';
       pills.innerHTML = `
         <span class="repo-pill">inferlens-bench · LIVE</span>
         <span class="repo-pill">llm-router-xray · LIVE</span>
-        <span class="repo-pill">Sense-to-Silicon · ${s2s.pack_count} packs / ${s2s.grand_total_signed_runs.toLocaleString()} signed runs (${s2s.evidence_rung} · Pre-Silicon)</span>
+        <span class="repo-pill">Drawing Set · ${guide.pack_count} packs / ${guide.grand_total_signed_runs.toLocaleString()} signed runs (${guide.evidence_rung} · Pre-Silicon)</span>
       `;
       const telS2s = document.getElementById('telS2s');
-      if (telS2s) telS2s.textContent = `${s2s.evidence_rung} · ${s2s.pack_count} packs · Pre-Silicon`;
+      if (telS2s) telS2s.textContent = `${guide.evidence_rung} · ${guide.pack_count} packs · Pre-Silicon`;
       recomputeSim();
     } catch (_) {
       liveBackendAvailable = false;

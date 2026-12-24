@@ -2,7 +2,7 @@
 
 Built for Eastlink Capital & Design-Partner technical diligence calls.
 Orchestrates live end-to-end execution across the entire Inference North Star stack:
-  - Act 1: Cross-repo ecosystem health + Sense-to-Silicon 52-pack / 18,201-run ledger
+  - Act 1: Cross-repo ecosystem health + Drawing Set 52-pack / 18,201-run ledger
   - Act 2: AFD 120B simulation + Kimi-K3 Gated MLA kernel verification
   - Act 3: OpenAI Gateway `model="auto"` + hard `air_gapped` sovereignty lock
   - Act 4: Canary 5% drift abort + Partner Accuracy Eval harness
@@ -46,24 +46,24 @@ def run_executive_demo(write_transcript: bool = True) -> dict[str, Any]:
     started_ts = int(time.time())
 
     # -------------------------------------------------------------------------
-    # Act 1: Cross-repo ecosystem health + Sense-to-Silicon ledger
+    # Act 1: Cross-repo ecosystem health + drawing-set ledger
     # -------------------------------------------------------------------------
     health = get_ecosystem_health()
-    s2s = health["repos"]["ai_hardware_analysis"]
+    guide = health["repos"]["ai_hardware_analysis"]
     act_1: dict[str, Any] = {
-        "title": "Act 1: Cross-Repo Ecosystem Health & Sense-to-Silicon Ledger",
+        "title": "Act 1: Cross-Repo Ecosystem Health & Drawing Set Ledger",
         "status": health["status"],
         "repos_connected": {
             name: bool(info.get("connected", False))
             for name, info in health["repos"].items()
         },
-        "sense_to_silicon_ledger": {
-            "connected": bool(s2s.get("connected", False)),
-            "pack_count": int(s2s.get("pack_count", 0)),
-            "grand_total_signed_runs": int(s2s.get("grand_total_signed_runs", 0)),
-            "evidence_rung": s2s.get("evidence_rung"),
-            "checked_in_simulation": bool(s2s.get("checked_in_simulation", True)),
-            "measured_on_silicon": bool(s2s.get("measured_on_silicon", False)),
+        "drawing_set_ledger": {
+            "connected": bool(guide.get("connected", False)),
+            "pack_count": int(guide.get("pack_count", 0)),
+            "grand_total_signed_runs": int(guide.get("grand_total_signed_runs", 0)),
+            "evidence_rung": guide.get("evidence_rung"),
+            "checked_in_simulation": bool(guide.get("checked_in_simulation", True)),
+            "measured_on_silicon": bool(guide.get("measured_on_silicon", False)),
         },
         "ecosystem_health": health,
     }
@@ -234,7 +234,7 @@ def run_executive_demo(write_transcript: bool = True) -> dict[str, Any]:
     )
 
     all_sub_measured_flags = [
-        act_1["sense_to_silicon_ledger"]["measured_on_silicon"],
+        act_1["drawing_set_ledger"]["measured_on_silicon"],
         act_2["kimi_k3_mla_verification"]["measured_on_silicon"],
         act_3["measured_on_silicon"],
         act_4["canary_drift_abort"]["measured_on_silicon"],
@@ -249,7 +249,7 @@ def run_executive_demo(write_transcript: bool = True) -> dict[str, Any]:
         "checked_in_simulation": True,
         "measured_on_silicon": measured_on_silicon,
         "all_subsystems_simulation_only": not measured_on_silicon,
-        "sense_to_silicon_rung": act_1["sense_to_silicon_ledger"]["evidence_rung"] or "R3_SPICE_GATE",
+        "drawing_set_rung": act_1["drawing_set_ledger"]["evidence_rung"] or "R3_SPICE_GATE",
         "note": (
             "All 6 executive demo acts execute live analytical, numerical, cryptographic, "
             "and financial models in simulation. Physical silicon rack measurements require "
@@ -312,7 +312,7 @@ def format_executive_summary(transcript: dict[str, Any]) -> str:
     a5 = acts["act_5_spv_credit_and_rack_physics"]
     a6 = acts["act_6_pilot_kit_and_epistemic_honesty"]
 
-    s2s = a1["sense_to_silicon_ledger"]
+    guide = a1["drawing_set_ledger"]
     sim_m = a2["afd_120b_simulation"]["metrics"]
     kimi_nv = a2["kimi_k3_mla_verification"]["numerical_verification"]
     canary = a4["canary_drift_abort"]
@@ -328,8 +328,8 @@ def format_executive_summary(transcript: dict[str, Any]) -> str:
         "=" * 78,
         (
             f"[Act 1] Ecosystem Health: {a1['status'].upper()} | "
-            f"S2S Ledger: {s2s['pack_count']} packs / {s2s['grand_total_signed_runs']:,} signed runs "
-            f"({s2s['evidence_rung']})"
+            f"Guide Ledger: {guide['pack_count']} packs / {guide['grand_total_signed_runs']:,} signed runs "
+            f"({guide['evidence_rung']})"
         ),
         (
             f"[Act 2] AFD 120B Sim: {sim_m['afd_decode_tok_s']} tok/s "

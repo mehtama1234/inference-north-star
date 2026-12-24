@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from afd_compiler import compile_and_verify
-from bridge_engine import load_s2s_ledger_summary, run_unified_simulation
+from bridge_engine import load_guide_ledger_summary, run_unified_simulation
 from router_core.cluster_spillover import ClusterSpilloverController
 
 APP_DIR = Path(__file__).resolve().parent
@@ -195,7 +195,7 @@ def run_autonomous_replay(
     sorted_afd_ttft = sorted(afd_ttft_list)
     p99_idx = max(0, int(len(sorted_afd_ttft) * 0.99) - 1)
 
-    s2s = load_s2s_ledger_summary()
+    guide = load_guide_ledger_summary()
 
     dossier: dict[str, Any] = {
         "schema": "inference_north_star.eastlink_diligence_dossier.v1",
@@ -233,10 +233,10 @@ def run_autonomous_replay(
         "epistemic_boundary": {
             "checked_in_simulation": True,
             "measured_on_silicon": False,
-            "sense_to_silicon_rung": s2s.get("evidence_rung", "R3_SPICE_GATE"),
-            "sense_to_silicon_packs": s2s.get("pack_count", 0),
-            "sense_to_silicon_runs": s2s.get("grand_total_signed_runs", 0),
-            "note": "Replay economics and CapEx underwriting are simulation-grounded planning estimates anchored to published d-Matrix/Etched ratios and Sense-to-Silicon R3_SPICE_GATE ledger.",
+            "drawing_set_rung": guide.get("evidence_rung", "R3_SPICE_GATE"),
+            "drawing_set_packs": guide.get("pack_count", 0),
+            "drawing_set_runs": guide.get("grand_total_signed_runs", 0),
+            "note": "Replay economics and CapEx underwriting are simulation-grounded planning estimates anchored to published d-Matrix/Etched ratios and Drawing Set R3_SPICE_GATE ledger.",
         },
         "tick_trace": trace,
     }

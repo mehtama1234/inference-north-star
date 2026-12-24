@@ -30,7 +30,7 @@ def test_compile_and_verify_passes_for_all_target_presets(preset_key: str) -> No
     assert len(receipt["receipt_sha256"]) == 64
     assert receipt["epistemic_boundary"]["checked_in_simulation"] is True
     assert receipt["epistemic_boundary"]["measured_on_silicon"] is False
-    assert receipt["epistemic_boundary"]["sense_to_silicon_packs"] >= 52
+    assert receipt["epistemic_boundary"]["drawing_set_packs"] >= 52
     assert len(receipt["synthesis_trace"]) == 5
     assert receipt["synthesis_trace"][-1]["gate_status"] == "PASS"
 
@@ -71,14 +71,14 @@ def test_live_http_compile_endpoint() -> None:
     try:
         req = urllib.request.Request(
             f"http://127.0.0.1:{port}/api/compile",
-            data=json.dumps({"preset_key": "s2s-32b-chiplet", "batch_size": 4, "inject_drift": False}).encode("utf-8"),
+            data=json.dumps({"preset_key": "guide-32b-chiplet", "batch_size": 4, "inject_drift": False}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
         with opener.open(req, timeout=5) as resp:
             assert resp.status == 200
             data = json.loads(resp.read().decode("utf-8"))
-            assert data["preset_key"] == "s2s-32b-chiplet"
+            assert data["preset_key"] == "guide-32b-chiplet"
             assert data["numerical_verification"]["numerical_gate_passed"] is True
             assert len(data["receipt_sha256"]) == 64
     finally:

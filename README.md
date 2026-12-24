@@ -64,7 +64,7 @@ All educational materials, slide decks, and executive briefs are written in zero
 | :--- | :--- | :--- |
 | **Memory & Speed Ceiling Math** | `inferlens-bench` (`inferlens_bench.kv_model`) | Calculates conversation-memory (KV cache) sizes, memory waste, and theoretical speed limits (**roofline**) comparing an 8-chip NVIDIA H100 server against a split mixed-chip setup. |
 | **Privacy & Spillover Control** | `llm-router-xray` (`router_core.cluster_spillover`) | Decides when public (`global`) requests can spill over to another server during heavy load, while enforcing a hard `NEVER_SPILL_OFF_PREM` lock for private (`air_gapped`) workloads. |
-| **Pre-Silicon Hardware Ledger** | `ai-hardware-analysis` (*Sense-to-Silicon*) | Reads `master_10k_ledger.json` (**52 test packs / 18,201 signed runs**, `R3_SPICE_GATE` pre-manufacturing circuit checks). |
+| **Pre-Silicon Hardware Ledger** | `ai-hardware-analysis` (*Drawing Set*) | Reads `master_10k_ledger.json` (**52 test packs / 18,201 signed runs**, `R3_SPICE_GATE` pre-manufacturing circuit checks). |
 | **Cross-Project Registry** | `deep-tech-meta-hub` (`:8300`) | Publishes `GET /api/federation` (`ADVISORY_SHADOW_ONLY`, `measured_verified: false`) and `GET /openapi.json`. |
 
 ---

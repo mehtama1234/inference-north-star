@@ -2,7 +2,7 @@
 
 All notable releases of **Inference North Star (`inference-north-star`)** from `v1.0.0` through `v25.0.0`.
 
-> **Epistemic Honesty Boundary:** Across all releases, `gateway_http_measured_locally: true` and `measured_on_silicon: false`. Localhost HTTP, Server-Sent Events (SSE) word-by-word streaming, security middleware, local database persistence, and Prometheus metric counters are measured live; pre-silicon chip calculation rates, Special Purpose Vehicle (SPV) loan economics, and Sense-to-Silicon `R3_SPICE_GATE` circuit simulations remain analytical models pending physical chip lab sign-off.
+> **Epistemic Honesty Boundary:** Across all releases, `gateway_http_measured_locally: true` and `measured_on_silicon: false`. Localhost HTTP, Server-Sent Events (SSE) word-by-word streaming, security middleware, local database persistence, and Prometheus metric counters are measured live; pre-silicon chip calculation rates, Special Purpose Vehicle (SPV) loan economics, and Drawing Set `R3_SPICE_GATE` circuit simulations remain analytical models pending physical chip lab sign-off.
 
 ---
 
@@ -14,7 +14,7 @@ All notable releases of **Inference North Star (`inference-north-star`)** from `
 - **Agent-Ready Documentation Pack**: Added `AGENTS.md`, `llms.txt`, `docs/REPO-MAP.md`, and `docs/ARCHITECTURE-AND-DESIGN-PATTERNS.md` documenting all 6 subsystems, 7 core design patterns, trade-offs, failure modes, and non-negotiable repository rules.
 - **12-Slide System Architecture Deck & PDF**: Built `course/System-Architecture-and-Design-Deck.html` and exported `evidence/pdfs/System-Architecture-and-Design-Deck.pdf` alongside shortcut redirect routes (`/tech-deck`, `/architecture`, `/keynote`, `/whitepaper`, `/course`, `/pitch`).
 
-## [v23.0.0] — Sense-to-Silicon Editorial Typography & Visual System
+## [v23.0.0] — Editorial Typography & Visual System
 - **Unified Editorial Styling**: Standardized typography (`Fraunces` + `Inter Tight`), dark-espresso hero/closing bands (`#3a2e26`), champagne-gold accents (`#e3b98f`), and 4 px rust top-rule cards across all web pages, decks, whitepaper, and refreshed offline PDFs with zero green color tokens.
 
 ## [v22.0.0] — 2027–2031 Outlook & Commercial Opportunities Map
