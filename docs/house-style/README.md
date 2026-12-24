@@ -77,8 +77,26 @@ The second file points each page's own colour names (for example `--coffee`, `--
 - The course page keeps its light and dark switch, and now starts in the reader's system setting when nothing is saved.
 - The whitepaper stays light, because its diagrams use fixed colours. Its cover is now a light band with a 4px ink top edge.
 
-Not done here: the whitepaper's diagrams still hold text under 14px, and its 11 figures carry no evidence label yet.
-Choosing a label for each needs the source of each number, so it is left for a review of the content.
+### Whitepaper figures
+
+Each whitepaper diagram carries `--fig-w`: the width at which its smallest drawing text renders at 14px or more.
+On wide screens the figure grows past the text column up to that width. On narrow screens the drawing scrolls sideways inside its own box; the page does not.
+
+Each of the 11 figures has one evidence label, set by the source of its numbers, with a short basis line under the caption:
+
+| Figure | Label | Basis |
+|---|---|---|
+| Plate I | Simulated | Calculated from NVIDIA's published H100 figures, the inputs `bridge_engine.py` uses |
+| Plate II | Simulated | The configuration modelled in `bridge_engine.py` and `afd_compiler.py` |
+| Plate III | Simulated | `rack_physics.py` |
+| Figure 1.1 | Simulated | The same H100 calculation |
+| Chart 1.2 | Simulated | The same calculation; the 97% point is a published result whose source is not named on the page |
+| Figure 2.1 | Not known | The 2&times; speed and 42% lower cost could not be traced to a source or a model output |
+| Figure 3.1 | Assumed | The per-gigabyte prices have no named source |
+| Figure 4.1 | Not known | Group sizes are from the published NVFP4 and MXFP4 formats; the accuracy figure has no named source |
+| Chart 5.1 | Not known | The 3.1&times;, 1.0&times; and 0.82&times; values could not be traced to a source or a model output |
+| Figure 7.1 | Not known | The percentages in the layers have no named source on the page |
+| Figure 8.1 | Assumed | A forecast with no named source |
 
 ## Screenshots
 
