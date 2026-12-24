@@ -66,10 +66,25 @@ python tools/house_figures.py --check  # exit 1 if a page holds an old figure
 
 Change the drawing in the script, never the generated markup in the page.
 
+## Course pages
+
+`course/course.html` and `course/First-Principles-AI-Inference-Whitepaper.html` load `assets/house/house.css` and then `assets/house/course-pages.css`.
+The second file points each page's own colour names (for example `--coffee`, `--rust-accent`) at the house tokens, so the words and diagrams are unchanged.
+
+- Fonts come from the self-hosted house files; the Google Fonts links are gone.
+- Text is 14px or larger, outside the diagrams. Links and sliders are at least 44px tall.
+- Left-edge colour bars are removed. The page accent is ink, so these pages carry no rust.
+- The course page keeps its light and dark switch, and now starts in the reader's system setting when nothing is saved.
+- The whitepaper stays light, because its diagrams use fixed colours. Its cover is now a light band with a 4px ink top edge.
+
+Not done here: the whitepaper's diagrams still hold text under 14px, and its 11 figures carry no evidence label yet.
+Choosing a label for each needs the source of each number, so it is left for a review of the content.
+
 ## Screenshots
 
 `screens/` holds the first screen of each page before and after, at 1440px and 390px, in light and dark.
 The "before" dark shots of `/ops.html` and `/api-docs.html` look light because those screens had no dark mode.
+The course page is shot in both themes; the whitepaper only in light, because it has no dark mode.
 
 ## Licences
 

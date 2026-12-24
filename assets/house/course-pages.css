@@ -1,0 +1,58 @@
+/* House style for the course pages (course/course.html and the whitepaper).
+   Load after house.css. Each page names its colours its own way; this file points those names at the house tokens,
+   so light and dark follow the house values. Rust is not used on these pages: their accent names mean ink. */
+
+/* html:root:root outranks the pages' own [data-theme="dark"] blocks and house.css's dark block, so these names hold in both
+   themes. Note that the course page's --rust is not the house --rust: here it means the page's accent, which is ink. */
+html:root:root {
+  /* course/course.html */
+  --paper: var(--page);
+  --shadow: none;
+  --paper-warm: var(--page);
+  --sand-deep: var(--line);
+  --coffee: var(--ink);
+  --champagne: var(--muted);
+  --rust: var(--ink);
+  --rust-soft: var(--sand);
+  --rust-border: var(--line-strong);
+  --ochre: var(--muted);
+  --ochre-soft: var(--sand);
+  --rule: var(--line);
+  --rule-strong: var(--line-strong);
+  --ambient-shadow: none;
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+
+  /* course/First-Principles-AI-Inference-Whitepaper.html */
+  --cream-paper: var(--page);
+  --card-paper: var(--card);
+  --warm-sand: var(--sand);
+  --sand-border: var(--line);
+  --editorial-hairline: var(--line);
+  --hairline: var(--line);
+  --espresso-ink: var(--ink);
+  --muted-roast: var(--muted);
+  --dark-coffee: var(--ink);
+  --rust-accent: var(--ink);
+  --rust-dark: var(--ink);
+}
+
+/* Tap targets of at least 44 px on the course page. */
+.back-link { min-height: 44px; display: inline-flex; align-items: center; }
+input[type="range"] { min-height: 44px; }
+
+/* Inline code stays at 14 px or more. */
+code { font-size: max(14px, 0.9em); }
+
+/* Whitepaper cover: a light band with a 4 px ink top edge, in place of the dark cover block. */
+.masthead { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 4px solid var(--ink); box-shadow: none; }
+.masthead-meta, .masthead-badge { color: var(--muted); }
+.masthead-badge { background: transparent; border-color: var(--line-strong); }
+h1.doc-title { color: var(--ink); font-weight: 300; }
+h1.doc-title em { color: var(--ink); }
+.doc-subtitle { color: var(--muted); }
+.masthead-stats { border-top-color: var(--line); }
+.stat-box { background: var(--page); border-color: var(--line); }
+
+/* Whitepaper contents links: 44 px tall rows. */
+.toc-grid a { display: inline-flex; align-items: center; min-height: 44px; }
