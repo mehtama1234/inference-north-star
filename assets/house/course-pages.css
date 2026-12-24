@@ -56,3 +56,19 @@ h1.doc-title em { color: var(--ink); }
 
 /* Whitepaper contents links: 44 px tall rows. */
 .toc-grid a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Whitepaper diagrams. Each figure carries --fig-w, the width at which its smallest drawing text renders at 14px or more.
+   On wide screens the figure grows past the text column up to that width; on narrow screens the drawing scrolls
+   sideways inside its own box, so the page itself never does. */
+.figure-block[style*="--fig-w"] {
+  --fig-box: min(calc(var(--fig-w) + 46px), calc(100vw - 64px));
+  width: max(100%, var(--fig-box));
+  margin-left: calc(50% - max(100%, var(--fig-box)) / 2);
+}
+.fig-scroll { overflow-x: auto; }
+.fig-scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.figure-block .fig-scroll > svg { width: var(--fig-w); max-width: none; }
+
+/* Evidence label and its basis line under each whitepaper figure. */
+.fig-label { margin-right: 8px; vertical-align: 1px; }
+.fig-basis { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; text-transform: none; letter-spacing: 0; font-weight: 400; font-family: var(--font-body); }
