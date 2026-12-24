@@ -1,6 +1,6 @@
 # House style for the three web screens
 
-This folder records how the three web screens (`/`, `/ops.html`, `/api-docs.html`) moved to the Sense to Silicon house style.
+This folder records how the three web screens (`/`, `/ops.html`, `/api-docs.html`) moved to the house style.
 It holds the design choices, the evidence labels, how to redraw the figures, and before and after screenshots.
 
 ## What changed
@@ -37,16 +37,22 @@ Why: the one web address is the whole idea of the screen, so it is the focus par
 
 ## Evidence labels
 
-Each figure carries exactly one of these labels. The list lives in `tools/house_figures.py` (`LABELS`).
+Each figure carries exactly one of these labels, with nothing added. The list lives in `tools/house_figures.py` (`LABELS`).
 
 | Label | Meaning |
 | :--- | :--- |
-| Measured locally | Measured on this computer by the running server |
-| Analytical model | Worked out from published hardware figures; not measured on chips |
-| Published result | A number a public source states; not re-measured here |
-| Illustrative | A drawing of how the parts fit; not to scale and not a measurement |
+| Measured | Measured on real equipment or by the running server |
+| Simulated | Produced by a simulation or a model run, not measured |
+| Planning estimate | Worked out for planning from stated inputs |
+| Assumed | A value taken as given, not checked here |
+| Not known | No source yet; drawn as a gap |
+| Illustrative | A drawing of how the parts fit; for drawings only, never for a number |
 
-The three drawings are **Illustrative**. The three hardware plates on the explorer carry **Illustrative** or **Analytical model** (the 16.72 kW cabinet comes from the rack power model).
+The three drawings carry **Illustrative**. Two of the explorer's hardware plates carry **Illustrative**.
+The cabinet plate carries **Simulated**: its 16.72 kW figure comes from the rack power model (`rack_physics.py`), not from a measurement.
+No label upgrades a claim: the plates' words are unchanged.
+
+Older labels map onto this set as follows: an analytical model's output is Simulated; a number measured locally by the running server is Measured; a published result is Measured, with its source named in the caption.
 
 ## Redraw the figures
 
@@ -60,10 +66,25 @@ python tools/house_figures.py --check  # exit 1 if a page holds an old figure
 
 Change the drawing in the script, never the generated markup in the page.
 
+## Course pages
+
+`course/course.html` and `course/First-Principles-AI-Inference-Whitepaper.html` load `assets/house/house.css` and then `assets/house/course-pages.css`.
+The second file points each page's own colour names (for example `--coffee`, `--rust-accent`) at the house tokens, so the words and diagrams are unchanged.
+
+- Fonts come from the self-hosted house files; the Google Fonts links are gone.
+- Text is 14px or larger, outside the diagrams. Links and sliders are at least 44px tall.
+- Left-edge colour bars are removed. The page accent is ink, so these pages carry no rust.
+- The course page keeps its light and dark switch, and now starts in the reader's system setting when nothing is saved.
+- The whitepaper stays light, because its diagrams use fixed colours. Its cover is now a light band with a 4px ink top edge.
+
+Not done here: the whitepaper's diagrams still hold text under 14px, and its 11 figures carry no evidence label yet.
+Choosing a label for each needs the source of each number, so it is left for a review of the content.
+
 ## Screenshots
 
 `screens/` holds the first screen of each page before and after, at 1440px and 390px, in light and dark.
 The "before" dark shots of `/ops.html` and `/api-docs.html` look light because those screens had no dark mode.
+The course page is shot in both themes; the whitepaper only in light, because it has no dark mode.
 
 ## Licences
 

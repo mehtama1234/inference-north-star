@@ -24,10 +24,12 @@ from drawkit.scene import Scene, defs  # noqa: E402
 
 # The evidence labels a figure on these pages may carry, and what each means.
 LABELS = {
-    "Measured locally": "measured on this computer by the running server",
-    "Analytical model": "worked out from published hardware figures; not measured on chips",
-    "Published result": "a number a public source states; not re-measured here",
-    "Illustrative": "a drawing of how the parts fit; not to scale and not a measurement",
+    "Measured": "measured on real equipment or by the running server",
+    "Simulated": "produced by a simulation or a model run, not measured",
+    "Planning estimate": "worked out for planning from stated inputs",
+    "Assumed": "a value taken as given, not checked here",
+    "Not known": "no source yet; drawn as a gap",
+    "Illustrative": "a drawing of how the parts fit; for drawings only, never for a number",
 }
 
 
