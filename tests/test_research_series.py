@@ -1,0 +1,68 @@
+"""Automated quality, zero-green, zero-analogy, and structural tests for the 6-Volume SOTA Research Series."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SERIES_DIR = ROOT / "research-series"
+
+VOLUMES = [
+    ("01-wire-physics-and-split-chips", "Trend-01-Keynote-Deck.html", 3),
+    ("02-shrinking-and-storing-saved-chat-notes", "Trend-02-Keynote-Deck.html", 3),
+    ("03-smaller-numbers-and-multi-word-guessing", "Trend-03-Keynote-Deck.html", 2),
+    ("04-ai-written-chip-instructions-and-safety-gates", "Trend-04-Keynote-Deck.html", 2),
+    ("05-chipmaker-buyouts-and-neutral-control-layer", "Trend-05-Keynote-Deck.html", 2),
+    ("06-power-heat-chip-loans-and-2027-2031-horizon", "Trend-06-Keynote-Deck.html", 3),
+]
+
+BANNED = re.compile(
+    r"\b(warehouse|factory floor|supply road|highway|hallway|shelves|scratchpad|half of the brain|math desk|kitchen|library|chef|game-changer|unlocks? massive|supercharge|breakthroughs?|paradigm|inflection|drastically|seamless|next-gen|revolutionary|ecosystem|moat)\b",
+    re.IGNORECASE,
+)
+
+
+def _extract_css(html_text: str) -> str:
+    blocks = re.findall(r"<style[^>]*>(.*?)</style>", html_text, flags=re.DOTALL | re.IGNORECASE)
+    return re.sub(r"/\*.*?\*/", "", "\n".join(blocks), flags=re.DOTALL)
+
+
+def test_research_series_master_readme_exists() -> None:
+    readme = SERIES_DIR / "README.md"
+    assert readme.exists()
+    text = readme.read_text(encoding="utf-8")
+    for i in range(1, 7):
+        assert f"Trend-0{i}-Keynote-Deck.html" in text
+    assert BANNED.search(text) is None
+
+
+def test_all_15_sota_monographs_have_5_whys_and_zero_banned_words() -> None:
+    total_md = 0
+    for folder, _deck, expected_count in VOLUMES:
+        vol_dir = SERIES_DIR / folder
+        mds = sorted(vol_dir.glob("*.md"))
+        assert len(mds) == expected_count, f"Expected {expected_count} monographs in {folder}, got {len(mds)}"
+        for md in mds:
+            text = md.read_text(encoding="utf-8")
+            assert len(text) > 5_000, f"{md.name} is too short"
+            assert "why 5" in text.lower(), f"{md.name} missing Why 5 depth"
+            match = BANNED.search(text)
+            assert match is None, f"Banned word '{match.group(0)}' in {md.name}"
+            total_md += 1
+    assert total_md == 15
+
+
+def test_all_6_trend_keynote_decks_are_10_slides_zero_green_and_custom_svgs() -> None:
+    for folder, deck_name, _count in VOLUMES:
+        deck = SERIES_DIR / folder / deck_name
+        assert deck.exists(), f"Missing {deck}"
+        html = deck.read_text(encoding="utf-8")
+        for s in range(1, 11):
+            assert f'data-slide="{s}"' in html, f"{deck_name} missing data-slide={s}"
+        assert html.count("<svg") >= 6, f"{deck_name} needs >= 6 custom SVGs"
+        css = _extract_css(html)
+        assert re.search(r"\bgreen\b", css, re.IGNORECASE) is None, f"Green CSS found in {deck_name}"
+        assert "#9a4a22" in css and "#3a2e26" in css
+        match = BANNED.search(html)
+        assert match is None, f"Banned word '{match.group(0)}' in {deck_name}"

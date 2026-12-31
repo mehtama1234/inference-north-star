@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trend 02 · Shrinking &amp; Storing Saved Chat Notes — Sense-to-Silicon Keynote</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stage: #1c1714;
+      --paper: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ece4d5;
+      --sand-deep: #dfd4c1;
+      --stone: #c7b8a1;
+      --ink: #211a16;
+      --roast: #54493f;
+      --espresso: #3a2e26;
+      --espresso-deep: #2b231d;
+      --champagne: #e3b98f;
+      --champagne-soft: #e8dccb;
+      --rust: #9a4a22;
+      --rust-soft: #f2e1d5;
+      --rust-deep: #743414;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--stage);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      background: var(--stage);
+    }
+
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 10px;
+      min-height: 0;
+      position: relative;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(100%, calc((100vh - 130px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      box-shadow: 0 22px 54px -26px rgba(15, 11, 9, 0.55), 0 0 0 1px rgba(244, 237, 225, 0.14);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    body.notes-open .deck-stage {
+      width: min(100%, calc((100vh - 260px) * 16 / 9));
+    }
+
+    body.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 196px) * 16 / 9));
+    }
+
+    body.notes-open.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 326px) * 16 / 9));
+    }
+
+    /* ── Slide Frame ────────────────────────────────────────── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--paper);
+      padding: 24px 36px 16px;
+      color: var(--ink);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-surface {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid rgba(33, 26, 22, 0.12);
+      border-top: 4px solid var(--espresso);
+      padding: 22px 30px 16px;
+      min-height: 0;
+      position: relative;
+      box-shadow: 0 20px 48px -26px rgba(28, 22, 18, 0.32);
+    }
+
+    /* ── Dark Espresso Cover & Closing Slides ───────────────── */
+    .slide.slide-dark {
+      background: var(--espresso-deep);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .slide-surface {
+      background: var(--espresso);
+      color: var(--paper);
+      border: 1px solid rgba(227, 185, 143, 0.26);
+      border-top: 4px solid var(--champagne);
+    }
+
+    .slide.slide-dark .kicker { color: var(--champagne); }
+    .slide.slide-dark .slide-tag { color: #d6c5b0; }
+    .slide.slide-dark h1.slide-title { color: var(--paper); }
+    .slide.slide-dark h1.slide-title em { color: var(--champagne); }
+    .slide.slide-dark .subtitle { color: var(--champagne-soft); }
+
+    .slide.slide-dark .card,
+    .slide.slide-dark .card.sand,
+    .slide.slide-dark .card.accent {
+      background: var(--espresso-deep);
+      border: 1px solid rgba(227, 185, 143, 0.24);
+      border-top: 4px solid var(--champagne);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .card-label { color: var(--champagne); }
+    .slide.slide-dark .card-title { color: var(--paper); }
+    .slide.slide-dark .card-text { color: var(--champagne-soft); }
+    .slide.slide-dark .metric-big { color: var(--champagne); }
+
+    .slide.slide-dark .callout-bar {
+      background: var(--espresso-deep);
+      border-left: 4px solid var(--champagne);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .callout-bar strong { color: var(--champagne); }
+    .slide.slide-dark .svg-frame {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.24);
+    }
+
+    .slide.slide-dark .mono-pill {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.5);
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-footer {
+      border-top-color: rgba(227, 185, 143, 0.25);
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark .slide-footer .footer-accent,
+    .slide.slide-dark .slide-footer .footer-num {
+      color: var(--champagne);
+    }
+
+    /* ── Header & Typography ────────────────────────────────── */
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--roast);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1.slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.3vw, 33px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    h1.slide-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rust);
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.1vw, 44px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--paper);
+      margin: 8px 0 12px;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      color: var(--champagne);
+    }
+
+    .subtitle {
+      font-size: clamp(12px, 1.1vw, 15px);
+      line-height: 1.44;
+      color: var(--roast);
+      max-width: 84ch;
+      margin-bottom: 12px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      gap: 12px;
+    }
+
+    .slide-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 3px double rgba(33, 26, 22, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--roast);
+    }
+
+    .slide-footer .footer-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--espresso);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-footer .footer-accent {
+      color: var(--rust);
+      font-weight: 700;
+    }
+
+    /* ── Grid & Cards ───────────────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    .grid-2-wide-left { display: grid; grid-template-columns: 1.28fr 0.96fr; gap: 18px; align-items: stretch; }
+    .grid-2-wide-right { display: grid; grid-template-columns: 0.94fr 1.3fr; gap: 18px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: stretch; }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      border-top: 4px solid var(--espresso);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-radius: 2px;
+    }
+
+    .card.sand { background: var(--sand); }
+    .card.accent { border-top: 4px solid var(--rust); }
+
+    .card-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(13.5px, 1.25vw, 17px);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .card-text {
+      font-size: clamp(11px, 0.96vw, 13px);
+      line-height: 1.42;
+      color: var(--roast);
+    }
+
+    .metric-big {
+      font-family: var(--font-mono);
+      font-size: clamp(20px, 2.2vw, 31px);
+      font-weight: 600;
+      color: var(--rust);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-dark {
+      font-family: var(--font-mono);
+      font-size: clamp(18px, 1.9vw, 26px);
+      font-weight: 600;
+      color: var(--espresso);
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-caption {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--roast);
+    }
+
+    .callout-bar {
+      background: var(--sand);
+      border-left: 4px solid var(--rust);
+      padding: 9px 13px;
+      font-size: clamp(11.2px, 0.98vw, 13.2px);
+      line-height: 1.42;
+      color: var(--espresso);
+    }
+
+    .callout-bar strong { color: var(--ink); }
+
+    .mono-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      background: var(--sand);
+      border: 1px solid var(--stone);
+      color: var(--espresso);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .mono-pill.rust {
+      background: var(--rust-soft);
+      border-color: var(--rust);
+      color: var(--rust-deep);
+    }
+
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.12);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ── 5 Whys Ladder ──────────────────────────────────────── */
+    .why-ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .why-step {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      border-left: 3px solid var(--espresso);
+      padding: 7px 12px;
+      gap: 10px;
+    }
+
+    .why-step.root {
+      background: var(--rust-soft);
+      border-color: var(--rust);
+      border-left: 4px solid var(--rust);
+    }
+
+    .why-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--rust);
+      text-transform: uppercase;
+    }
+
+    .why-step.root .why-badge { color: var(--rust-deep); }
+
+    .why-copy {
+      font-size: clamp(11px, 0.96vw, 13px);
+      line-height: 1.36;
+      color: var(--ink);
+    }
+
+    /* ── Table ──────────────────────────────────────────────── */
+    table.keynote-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(10.5px, 0.92vw, 12.2px);
+    }
+
+    table.keynote-table th {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 10px;
+      text-align: left;
+      padding: 6px 8px;
+      background: var(--sand);
+      color: var(--espresso);
+      border-top: 2px solid var(--espresso);
+      border-bottom: 1px solid rgba(33, 26, 22, 0.14);
+    }
+
+    table.keynote-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(33, 26, 22, 0.11);
+      color: var(--ink);
+      vertical-align: top;
+      line-height: 1.32;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.keynote-table tr:nth-child(even) td {
+      background: rgba(236, 228, 213, 0.38);
+    }
+
+    table.keynote-table td.mono {
+      font-family: var(--font-mono);
+      font-size: 0.94em;
+      color: var(--espresso);
+    }
+
+    table.keynote-table td.rust-cell {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--rust);
+    }
+
+    /* ── Plain-English Guide Bar ────────────────────────────── */
+    .plain-guide-drawer {
+      display: none;
+      background: #211b17;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 8px 24px;
+      min-height: 56px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    body.plain-guide-open .plain-guide-drawer { display: flex; }
+
+    .plain-guide-inner {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      max-width: 128ch;
+    }
+
+    .plain-guide-label {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .plain-guide-text {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--paper);
+    }
+
+    .plain-guide-hint {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #b7a99a;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ── Speaker Notes Drawer ───────────────────────────────── */
+    .notes-drawer {
+      display: none;
+      background: #26201c;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 12px 26px;
+      height: 130px;
+      overflow-y: auto;
+    }
+
+    body.notes-open .notes-drawer { display: block; }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .notes-text {
+      font-size: 13.8px;
+      line-height: 1.5;
+      color: var(--paper);
+      max-width: 112ch;
+    }
+
+    /* ── Bottom Presenter Dock ──────────────────────────────── */
+    .control-bar {
+      background: #171310;
+      border-top: 1px solid #342b25;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--paper);
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 8px; }
+
+    .ctrl-btn {
+      background: #2b241f;
+      color: var(--paper);
+      border: 1px solid #493d35;
+      padding: 5px 11px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .ctrl-btn:hover { background: var(--espresso); border-color: var(--rust); }
+    .ctrl-btn.active { background: var(--rust); border-color: var(--rust); color: var(--surface); }
+    .ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .jump-strip { display: flex; align-items: center; gap: 4px; }
+
+    .jump-pill {
+      width: 28px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #26201c;
+      color: #b7a99a;
+      border: 1px solid #3c322b;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .jump-pill:hover { border-color: var(--rust); color: var(--paper); }
+    .jump-pill.active { background: var(--rust); border-color: var(--rust); color: var(--surface); font-weight: 600; }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--stone);
+      min-width: 60px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Print-Safe Landscape PDF Export ────────────────────── */
+    @media print {
+      @page { size: landscape; margin: 0; }
+      html, body {
+        background: var(--paper) !important;
+        overflow: visible !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .control-bar, .notes-drawer, .plain-guide-drawer { display: none !important; }
+      .deck-shell, .stage-wrap, .deck-stage {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        aspect-ratio: auto !important;
+        background: var(--paper) !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="plain-guide-open">
+  <div class="deck-shell">
+    <div class="stage-wrap">
+      <main class="deck-stage" id="deckStage">
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 1: DARK ESPRESSO COVER
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark active" data-slide="1" data-title="Volume 2 Cover: Shrinking & Storing Saved Chat Notes">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">Sense-to-Silicon Research Series · Volume 02</span>
+              <span class="slide-tag">TREND 02 · KV-CACHE PHYSICS</span>
+            </div>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-left" style="align-items: center;">
+                <div>
+                  <span class="mono-pill">2A COMPRESSION · 2B PREFIX REUSE · 2C 4-TIER STORAGE</span>
+                  <h1 class="cover-title">Shrinking &amp; Storing <em>Saved Chat Notes</em></h1>
+                  <p class="subtitle" style="margin-bottom: 14px;">
+                    Why long-context AI conversations overflow $40,000 chips—and how 93%–96% latent compression, fail-closed prefix trees, and four-tier memory pools multiply concurrent users by 15× to 25×.
+                  </p>
+                  <div class="grid-3" style="gap: 10px;">
+                    <div class="card">
+                      <span class="card-label">2A · Compress</span>
+                      <div class="metric-big">93–96%</div>
+                      <div class="card-text">41 GB down to ~2 GB via DeepSeek MLA</div>
+                    </div>
+                    <div class="card">
+                      <span class="card-label">2B · Reuse</span>
+                      <div class="metric-big">70–90%</div>
+                      <div class="card-text">Shared enterprise prompt beginnings</div>
+                    </div>
+                    <div class="card">
+                      <span class="card-label">2C · Tier</span>
+                      <div class="metric-big">400×</div>
+                      <div class="card-text">Cheaper storage ($0.10 vs. $40/GB)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SVG 1: Three-Pillar KV-Cache Stack Overview -->
+                <div class="svg-frame">
+                  <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-layer diagram of Volume 2: MLA latent compression, Radix prefix tree reuse, and four-tier memory storage">
+                    <rect width="420" height="300" fill="#2b231d" />
+                    <text x="210" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f" letter-spacing="1">VOLUME 02 · THREE-STAGE MEMORY STACK</text>
+
+                    <!-- Stage 2A -->
+                    <rect x="28" y="42" width="364" height="66" rx="3" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.4" />
+                    <rect x="28" y="42" width="6" height="66" fill="#9a4a22" />
+                    <text x="46" y="64" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">2A · SHRINK EACH WORD'S NOTES</text>
+                    <text x="46" y="82" font-family="Inter Tight, sans-serif" font-size="12" fill="#f4ede1">Multi-Head Latent Attention (MLA) + Weight Absorption</text>
+                    <text x="46" y="98" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#d6c5b0">41 GB (MHA) → 10.2 GB (GQA) → ~2.0 GB (MLA + FP8)</text>
+
+                    <!-- Connector Arrow -->
+                    <path d="M 210 108 L 210 124" stroke="#e3b98f" stroke-width="1.8" />
+                    <polygon points="210,126 205,119 215,119" fill="#e3b98f" />
+
+                    <!-- Stage 2B -->
+                    <rect x="28" y="128" width="364" height="66" rx="3" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.4" />
+                    <rect x="28" y="128" width="6" height="66" fill="#e3b98f" />
+                    <text x="46" y="150" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">2B · REUSE SHARED PROMPT BEGINNINGS</text>
+                    <text x="46" y="168" font-family="Inter Tight, sans-serif" font-size="12" fill="#f4ede1">RadixAttention (SGLang) + PagedAttention (vLLM APC)</text>
+                    <text x="46" y="184" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#d6c5b0">Tenant-salted SHA-256 keys prevent TTFT timing leaks</text>
+
+                    <!-- Connector Arrow -->
+                    <path d="M 210 194 L 210 210" stroke="#e3b98f" stroke-width="1.8" />
+                    <polygon points="210,212 205,205 215,205" fill="#e3b98f" />
+
+                    <!-- Stage 2C -->
+                    <rect x="28" y="214" width="364" height="66" rx="3" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.4" />
+                    <rect x="28" y="214" width="6" height="66" fill="#9a4a22" />
+                    <text x="46" y="236" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">2C · FOUR-TIER DISAGGREGATED POOL</text>
+                    <text x="46" y="254" font-family="Inter Tight, sans-serif" font-size="12" fill="#f4ede1">Mooncake (FAST '25) · LMCache · NVIDIA Dynamo</text>
+                    <text x="46" y="270" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#d6c5b0">Rule: Copy Time &lt; Recalculate Time ($350 → $0.10/GB)</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">INFERENCE NORTH STAR</span> · VOLUME 02 MONOGRAPH BRIEFING</span>
+              <span>2024–2026 SOTA + 2027–2031 OUTLOOK</span>
+              <span class="footer-num">01 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 2: 2A — THE 41 GB MEMORY OVERFLOW & COMPRESSION BARS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="2" data-title="2A · Why Saved Chat Notes Overflow Chip Memory">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">2A · Compressing Saved Chat Notes</span>
+              <span class="slide-tag">41 GB → 10.2 GB → 2.0 GB</span>
+            </div>
+            <h1 class="slide-title">One 128,000-Word Chat Needs 41 GB: <em>Compressing saved notes 93%–96%</em></h1>
+            <p class="subtitle">
+              Standard attention saves 320 KB+ of Key and Value numbers for every single word. One long conversation fills an 80 GB chip's free memory until Grouped-Query Attention (GQA) and DeepSeek MLA shrink those notes by up to 20×.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-right">
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="card accent">
+                    <span class="card-label">Exact Byte Formula</span>
+                    <div class="card-title">320 KiB/word × 128,000 words = 41.9 GB</div>
+                    <p class="card-text">Formula: <span class="mono-pill">2 × Layers × KV_Heads × Head_Dim × 2B</span>. On an 80 GB H100 where model weights already take 35–70 GB, a single 128K-word user overflows remaining HBM and collapses batching to 1 user.</p>
+                  </div>
+                  <div class="grid-2" style="gap:10px;">
+                    <div class="card sand">
+                      <span class="card-label">GQA (4:1)</span>
+                      <div class="metric-dark">−75%</div>
+                      <div class="metric-caption">41 GB → 10.2 GB/user</div>
+                    </div>
+                    <div class="card sand">
+                      <span class="card-label">DeepSeek MLA + FP8</span>
+                      <div class="metric-big">−93–96%</div>
+                      <div class="metric-caption">41 GB → ~2.0 GB/user</div>
+                    </div>
+                  </div>
+                  <div class="callout-bar">
+                    <strong>Capacity Payoff:</strong> Shrinking per-user saved notes from 41 GB down to ~2 GB lets the exact same GPU serve <strong>15× to 25× more concurrent long-context users</strong> without adding a single extra chip.
+                  </div>
+                </div>
+
+                <!-- SVG 2: Compression Bar Chart (41 GB -> 10.2 GB -> 2.0 GB) -->
+                <div class="svg-frame">
+                  <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing KV cache memory for a 128,000-word chat: 41 GB standard, 10.2 GB GQA, 2.7 GB MLA BF16, and 2.0 GB MLA FP8">
+                    <rect width="500" height="300" fill="#f4ede1" />
+                    <text x="250" y="24" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="700" fill="#211a16" letter-spacing="0.4">SAVED CHAT NOTES PER USER (128,000 WORDS · GIGABYTES)</text>
+
+                    <!-- Gridlines -->
+                    <g stroke="#dfd4c1" stroke-width="1" stroke-dasharray="4 3">
+                      <line x1="60" y1="54" x2="476" y2="54" />
+                      <line x1="60" y1="100" x2="476" y2="100" />
+                      <line x1="60" y1="146" x2="476" y2="146" />
+                      <line x1="60" y1="192" x2="476" y2="192" />
+                    </g>
+                    <!-- Axes -->
+                    <line x1="60" y1="46" x2="60" y2="238" stroke="#3a2e26" stroke-width="1.6" />
+                    <line x1="60" y1="238" x2="476" y2="238" stroke="#3a2e26" stroke-width="1.6" />
+
+                    <!-- Y Labels -->
+                    <text x="52" y="58" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">45 GB</text>
+                    <text x="52" y="104" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">34 GB</text>
+                    <text x="52" y="150" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">22 GB</text>
+                    <text x="52" y="196" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">11 GB</text>
+                    <text x="52" y="241" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">0 GB</text>
+
+                    <!-- Bar 1: Standard Baseline (41 GB -> height 168px, y=70) -->
+                    <rect x="86" y="70" width="72" height="168" fill="#3a2e26" rx="2" />
+                    <rect x="86" y="70" width="72" height="5" fill="#54493f" />
+                    <text x="122" y="61" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#211a16">41.0 GB</text>
+                    <text x="122" y="256" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" fill="#211a16">Standard Baseline</text>
+                    <text x="122" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#54493f">320 KB/word · 1 user</text>
+
+                    <!-- Bar 2: GQA 4:1 (10.2 GB -> height 42px, y=196) -->
+                    <rect x="194" y="196" width="72" height="42" fill="#8b6b52" rx="2" />
+                    <text x="230" y="187" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#3a2e26">10.2 GB</text>
+                    <text x="230" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9a4a22">−75%</text>
+                    <text x="230" y="256" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" fill="#211a16">GQA (4:1)</text>
+                    <text x="230" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#54493f">Shared KV heads</text>
+
+                    <!-- Bar 3: MLA BF16 (2.7 GB -> height 12px, y=226) -->
+                    <rect x="302" y="226" width="72" height="12" fill="#c78a5b" rx="2" />
+                    <text x="338" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">2.7 GB</text>
+                    <text x="338" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#9a4a22">−93.3%</text>
+                    <text x="338" y="256" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" fill="#211a16">DeepSeek MLA</text>
+                    <text x="338" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#54493f">BF16 latent vector</text>
+
+                    <!-- Bar 4: MLA + FP8 (~1.8-2.0 GB -> height 8px, y=230) -->
+                    <rect x="396" y="230" width="72" height="8" fill="#9a4a22" rx="1.5" />
+                    <text x="432" y="220" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9a4a22">~1.8 GB</text>
+                    <text x="432" y="205" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#9a4a22">−95.6%</text>
+                    <text x="432" y="256" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">MLA + FP8</text>
+                    <text x="432" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#9a4a22">15–25× users/chip</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">MONOGRAPH 2A</span> · LOW-RANK LATENT COMPRESSION</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">02 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 3: 2A — DEEPSEEK MLA & MATRIX ABSORPTION
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="3" data-title="2A · How DeepSeek MLA Absorbs Projection Weights">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">2A · Architectural Mechanism</span>
+              <span class="slide-tag">MULTI-HEAD LATENT ATTENTION (MLA)</span>
+            </div>
+            <h1 class="slide-title">Inside DeepSeek MLA: <em>One compact latent vector + weight absorption</em></h1>
+            <p class="subtitle">
+              Instead of saving separate Key and Value lists for every attention head, MLA compresses each word into one 512-number summary vector plus a 64-number position key—and absorbs decompression matrices into fixed weights.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG 3: MLA Compression & Matrix Absorption Diagram -->
+              <div class="svg-frame" style="height: 225px;">
+                <svg viewBox="0 0 880 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow diagram showing how DeepSeek MLA projects hidden token vector into a 512-dim latent vector plus 64-dim RoPE vector, and absorbs up-projection matrices into Query and Output weights">
+                  <rect width="880" height="210" fill="#f4ede1" />
+                  <text x="18" y="22" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">DECODE MEMORY PATH — NEVER MATERIALIZES FULL K OR V IN OFF-CHIP HBM</text>
+
+                  <!-- Box 1: Input Token Activation -->
+                  <rect x="18" y="48" width="128" height="96" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+                  <text x="82" y="76" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Token State</text>
+                  <text x="82" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#3a2e26">h_t (5,120)</text>
+                  <text x="82" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">Incoming word</text>
+
+                  <!-- Arrow 1 -->
+                  <path d="M 146 96 L 194 96" stroke="#3a2e26" stroke-width="1.8" />
+                  <polygon points="196,96 188,91 188,101" fill="#3a2e26" />
+                  <text x="170" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">W^DKV</text>
+
+                  <!-- Box 2: Cached Latent Vector (HBM) -->
+                  <rect x="198" y="38" width="194" height="118" rx="3" fill="#3a2e26" stroke="#9a4a22" stroke-width="2" />
+                  <text x="295" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">SAVED IN HBM (576 NUMS)</text>
+                  <rect x="214" y="70" width="162" height="34" rx="2" fill="#9a4a22" />
+                  <text x="295" y="91" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf8f2">c_t^KV · Latent (512)</text>
+                  <rect x="214" y="110" width="162" height="30" rx="2" fill="#54493f" stroke="#e3b98f" stroke-width="1" />
+                  <text x="295" y="129" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#f4ede1">k_t^R · Decoupled RoPE (64)</text>
+
+                  <!-- Arrow 2 -->
+                  <path d="M 392 96 L 444 96" stroke="#9a4a22" stroke-width="2" />
+                  <polygon points="446,96 438,91 438,101" fill="#9a4a22" />
+                  <text x="419" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">16× fewer</text>
+                  <text x="419" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">HBM bytes</text>
+
+                  <!-- Box 3: Absorbed Query Multiplication -->
+                  <rect x="448" y="42" width="196" height="108" rx="3" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.6" />
+                  <text x="546" y="64" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="700" fill="#743414">Matrix Absorption</text>
+                  <text x="546" y="86" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">(q_t · W^UK) · c_s^KV</text>
+                  <text x="546" y="108" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">W^UK absorbed into W^Q</text>
+                  <text x="546" y="124" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">W^UV absorbed into W^O</text>
+                  <text x="546" y="140" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9a4a22">Executed in on-chip SRAM</text>
+
+                  <!-- Arrow 3 -->
+                  <path d="M 644 96 L 690 96" stroke="#3a2e26" stroke-width="1.8" />
+                  <polygon points="692,96 684,91 684,101" fill="#3a2e26" />
+
+                  <!-- Box 4: Output -->
+                  <rect x="694" y="48" width="168" height="96" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+                  <text x="778" y="76" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="700" fill="#211a16">Next Word Output</text>
+                  <text x="778" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">FlashMLA Kernel</text>
+                  <text x="778" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#54493f">&gt;3,000 GB/s HBM eff.</text>
+                  <text x="778" y="131" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#54493f">5.76× max throughput</text>
+
+                  <!-- Bottom Note -->
+                  <text x="440" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">Decoupling RoPE (64 dims) breaks position entanglement so W^UK and W^UV merge algebraically into fixed weights.</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">1 · Why RoPE Blocked Merging</span>
+                  <div class="card-title">Position rotation broke associativity</div>
+                  <p class="card-text">Standard RoPE multiplies every Key channel by a position-dependent angle, preventing up-projection matrices from merging with Query weights.</p>
+                </div>
+                <div class="card accent">
+                  <span class="card-label">2 · Decoupled RoPE Fix</span>
+                  <div class="card-title">512 content + 64 position dims</div>
+                  <p class="card-text">Moving positional rotation to a tiny 64-dim side channel makes the 512-dim content vector position-free, enabling exact weight absorption.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">3 · Dual-Path Reality</span>
+                  <div class="card-title">Prefill unabsorbed, decode absorbed</div>
+                  <p class="card-text">Engines run materialized attention during long prefill (compute-bound) and absorbed FlashMLA during decode (wire-bound).</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">DEEPSEEK-V2 / V3 / R1</span> · FLASHMLA KERNELS</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">03 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 4: THE 5 WHYS OF SAVED CHAT NOTE OVERLOAD
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="4" data-title="Deep 5 Whys: Physics & Economics of KV Memory">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">Root-Cause Analysis</span>
+              <span class="slide-tag">THE 5 WHYS · SILICON TO SECURITY</span>
+            </div>
+            <h1 class="slide-title">Why Saved Chat Notes Are Hard: <em>Five causal steps from cost to physics</em></h1>
+            <p class="subtitle">
+              Long-context AI bottlenecks are not a software accident—they trace directly to quadratic prefill math, off-chip memory wire physics, block fragmentation, and cross-tenant timing channels.
+            </p>
+
+            <div class="slide-body">
+              <div class="why-ladder">
+                <div class="why-step">
+                  <span class="why-badge">WHY #1</span>
+                  <div class="why-copy"><strong>Why do long conversations multiply serving cost by 15×–20×?</strong> Because 41 GB of saved chat notes per 128K-word user fills an 80 GB chip immediately, collapsing concurrent batch size from 32+ users down to 1.</div>
+                </div>
+                <div class="why-step">
+                  <span class="why-badge">WHY #2</span>
+                  <div class="why-copy"><strong>Why must the chip re-read all prior saved notes on every single output word?</strong> Because self-attention computes dot products against all <em>N</em> previous tokens: prefill scales as <strong>O(N²)</strong> math, while every decode word streams <strong>O(N)</strong> bytes across HBM pins.</div>
+                </div>
+                <div class="why-step">
+                  <span class="why-badge">WHY #3</span>
+                  <div class="why-copy"><strong>Why does memory allocation waste 60%–80% of chip RAM without paging?</strong> Because contiguous pre-allocation reserves maximum-length buffers per request; non-contiguous virtual paging (PagedAttention) cuts fragmentation below 4%.</div>
+                </div>
+                <div class="why-step">
+                  <span class="why-badge">WHY #4</span>
+                  <div class="why-copy"><strong>Why can't we simply spill everything to cheap disk or share one global cache?</strong> PCIe Gen5 RAM (~55 GB/s) and NVMe flash (~10 GB/s) are 60×–335× slower than HBM3 (3,350 GB/s), and sharing cached prefixes across customers creates a <strong>TTFT timing side-channel</strong>.</div>
+                </div>
+                <div class="why-step root">
+                  <span class="why-badge">WHY #5 · ROOT</span>
+                  <div class="why-copy"><strong>Physical &amp; Economic Root Cause:</strong> Hardware enforces a steep bandwidth-vs.-cost curve ($350/GB SRAM → $40/GB HBM → $4/GB RAM → $0.10/GB Flash). Scaling long-context AI requires <em>shrinking bytes per token (MLA)</em>, <em>reusing tenant-isolated prefixes (Radix)</em>, and <em>overlapping tiered copies with layer math</em>.</div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">FIRST PRINCIPLES</span> · O(N²) PREFILL · O(N) DECODE · SIDE-CHANNEL ISOLATION</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">04 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 5: 2B — REUSING SHARED PROMPT BEGINNINGS (RADIX TREE)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="5" data-title="2B · Reusing Shared Prompt Beginnings (RadixAttention & APC)">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">2B · Prefix Reuse &amp; Paging</span>
+              <span class="slide-tag">VLLM APC · SGLANG RADIXATTENTION</span>
+            </div>
+            <h1 class="slide-title">70%–90% of Enterprise Prompts Start Identically: <em>Reuse via prefix trees</em></h1>
+            <p class="subtitle">
+              Coding agents, policy copilots, and multi-turn chats repeat the same multi-page instructions on every call. PagedAttention + RadixAttention store finished KV pages in a prefix tree so chips skip duplicate prefill math.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-right">
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="card">
+                    <span class="card-label">vLLM · SOSP 2023 + APC</span>
+                    <div class="card-title">PagedAttention + Block Chain Hashing</div>
+                    <p class="card-text">Splits KV notes into 16–32 token virtual blocks (&lt;4% waste). Automatic Prefix Caching chains hashes across blocks for O(1) lookup and 5×–12× faster Time-to-First-Token.</p>
+                  </div>
+                  <div class="card accent">
+                    <span class="card-label">SGLang · NeurIPS 2024</span>
+                    <div class="card-title">RadixAttention Prefix Tree + LRU</div>
+                    <p class="card-text">Retains finished KV pages inside a branching radix tree with LRU leaf eviction—delivering up to <strong>6.4× higher throughput</strong> on multi-turn agent and tree-search workloads.</p>
+                  </div>
+                  <div class="callout-bar">
+                    <strong>Cluster Requirement:</strong> Blind round-robin routing destroys prefix hit rates. Cache-aware routers (SGLang Router, NVIDIA Dynamo) steer each prompt to the worker holding the longest warm prefix.
+                  </div>
+                </div>
+
+                <!-- SVG 4: Shared-Start Prefix Tree Diagram -->
+                <div class="svg-frame">
+                  <svg viewBox="0 0 510 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radix prefix tree diagram showing a shared company system prompt branching into a shared code repository and three distinct employee queries with LRU eviction">
+                    <rect width="510" height="300" fill="#f4ede1" />
+                    <text x="255" y="22" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="700" fill="#211a16" letter-spacing="0.4">RADIX PREFIX TREE · TENANT-SCOPED SHARED MEMORY PAGES</text>
+
+                    <!-- Root Node: System Prompt -->
+                    <rect x="135" y="36" width="240" height="44" rx="3" fill="#3a2e26" stroke="#9a4a22" stroke-width="1.8" />
+                    <text x="255" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">ROOT · COMPANY SYSTEM PROMPT</text>
+                    <text x="255" y="71" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#f4ede1">Tokens 1–8,000 · Computed ONCE (Pinned)</text>
+
+                    <!-- Branches from Root -->
+                    <path d="M 210 80 L 145 116" stroke="#3a2e26" stroke-width="1.8" />
+                    <path d="M 300 80 L 385 116" stroke="#3a2e26" stroke-width="1.8" />
+
+                    <!-- Branch A: Shared Code Repo -->
+                    <rect x="42" y="116" width="212" height="44" rx="3" fill="#9a4a22" />
+                    <text x="148" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf8f2">SHARED REPO SNAPSHOT</text>
+                    <text x="148" y="151" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#f2e1d5">Tokens 8,001–48,000 · 88% Reused</text>
+
+                    <!-- Branch B: Policy Filing -->
+                    <rect x="288" y="116" width="196" height="44" rx="3" fill="#ece4d5" stroke="#54493f" stroke-width="1.4" />
+                    <text x="386" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">10-K LEGAL FILING</text>
+                    <text x="386" y="151" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">Tokens 8,001–32,000 · Warm</text>
+
+                    <!-- Leaf connectors -->
+                    <path d="M 105 160 L 78 202" stroke="#9a4a22" stroke-width="1.6" />
+                    <path d="M 190 160 L 218 202" stroke="#9a4a22" stroke-width="1.6" />
+                    <path d="M 386 160 L 386 202" stroke="#54493f" stroke-width="1.4" stroke-dasharray="4 3" />
+
+                    <!-- Leaf 1 -->
+                    <rect x="16" y="202" width="128" height="50" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.4" />
+                    <text x="80" y="221" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="700" fill="#211a16">Engineer A · Turn 6</text>
+                    <text x="80" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#9a4a22">+140 new tokens</text>
+                    <text x="80" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">TTFT: 48 ms (Hit)</text>
+
+                    <!-- Leaf 2 -->
+                    <rect x="156" y="202" width="128" height="50" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.4" />
+                    <text x="220" y="221" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="700" fill="#211a16">Engineer B · PR Diff</text>
+                    <text x="220" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#9a4a22">+320 new tokens</text>
+                    <text x="220" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">TTFT: 62 ms (Hit)</text>
+
+                    <!-- Leaf 3 (LRU Evictable) -->
+                    <rect x="314" y="202" width="166" height="50" rx="2" fill="#ece4d5" stroke="#54493f" stroke-width="1.2" stroke-dasharray="4 2" />
+                    <text x="397" y="221" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="700" fill="#54493f">Idle Leaf · 18m ago</text>
+                    <text x="397" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">LRU Evict → Tier 3 RAM</text>
+                    <text x="397" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">Zero active ref-count</text>
+
+                    <!-- Bottom note -->
+                    <text x="255" y="282" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">Only the tiny new leaf tokens run prefill; 48,000 opening tokens reuse exact HBM blocks.</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">MONOGRAPH 2B</span> · PAGEDATTENTION + RADIXATTENTION</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">05 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 6: 2B — CROSS-TENANT TIMING LEAKS & FAIL-CLOSED ISOLATION
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="6" data-title="2B · Cross-Tenant Timing Leaks & Fail-Closed Isolation">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">2B · Multi-Tenant Security Boundary</span>
+              <span class="slide-tag">FAIL-CLOSED TENANT ISOLATION</span>
+            </div>
+            <h1 class="slide-title">Global Prefix Caches Leak Secrets: <em>Fail-closed per-customer key isolation</em></h1>
+            <p class="subtitle">
+              If two different companies share an unsalted prefix cache, an attacker measures Time-to-First-Token (55 ms hit vs. 1,850 ms miss) to confirm whether a rival submitted confidential M&amp;A or medical text.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG 5: Fail-Closed Per-Customer Key Isolation Diagram -->
+              <div class="svg-frame" style="height: 220px;">
+                <svg viewBox="0 0 880 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Security comparison diagram showing an unsafe global cache leaking 55 ms hit versus 1850 ms miss timing, contrasted with a fail-closed tenant-salted SHA-256 isolated cache">
+                  <rect width="880" height="205" fill="#f4ede1" />
+
+                  <!-- Left Panel: UNSAFE GLOBAL CACHE -->
+                  <rect x="14" y="14" width="414" height="177" rx="3" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.6" />
+                  <text x="221" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="700" fill="#743414">UNSAFE · GLOBAL UNSALTED CACHE (LEAKS DATA)</text>
+
+                  <rect x="28" y="48" width="132" height="44" rx="2" fill="#fbf8f2" stroke="#3a2e26" />
+                  <text x="94" y="66" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" fill="#211a16">Tenant A (Bank)</text>
+                  <text x="94" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#54493f">"Acme acquires Beta"</text>
+
+                  <rect x="28" y="108" width="132" height="44" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.5" />
+                  <text x="94" y="126" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="700" fill="#9a4a22">Tenant B (Probe)</text>
+                  <text x="94" y="141" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9a4a22">Tests exact sentence</text>
+
+                  <path d="M 160 70 L 214 96" stroke="#3a2e26" stroke-width="1.5" />
+                  <path d="M 160 130 L 214 106" stroke="#9a4a22" stroke-width="1.8" />
+
+                  <rect x="216" y="56" width="196" height="92" rx="2" fill="#3a2e26" />
+                  <text x="314" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">SHARED HASH KEY</text>
+                  <text x="314" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#f4ede1">H(tokens_only)</text>
+                  <rect x="230" y="106" width="168" height="30" rx="2" fill="#9a4a22" />
+                  <text x="314" y="125" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#fbf8f2">55 ms HIT vs 1,850 ms</text>
+
+                  <text x="221" y="176" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#743414">33× latency gap proves Tenant A sent that confidential text</text>
+
+                  <!-- Right Panel: FAIL-CLOSED TENANT-SALTED CACHE -->
+                  <rect x="448" y="14" width="418" height="177" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+                  <text x="657" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="700" fill="#211a16">SAFE · FAIL-CLOSED TENANT-SALTED ISOLATION</text>
+
+                  <rect x="462" y="48" width="170" height="48" rx="2" fill="#ece4d5" stroke="#3a2e26" />
+                  <text x="547" y="66" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="700" fill="#211a16">Tenant A Namespace</text>
+                  <text x="547" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#3a2e26">SHA256(id_A || salt_A || tok)</text>
+
+                  <rect x="462" y="110" width="170" height="48" rx="2" fill="#ece4d5" stroke="#3a2e26" />
+                  <text x="547" y="128" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="700" fill="#211a16">Tenant B Namespace</text>
+                  <text x="547" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#3a2e26">SHA256(id_B || salt_B || tok)</text>
+
+                  <!-- Hard Partition Wall -->
+                  <line x1="656" y1="48" x2="656" y2="158" stroke="#9a4a22" stroke-width="2.4" stroke-dasharray="5 3" />
+
+                  <rect x="674" y="48" width="178" height="48" rx="2" fill="#3a2e26" />
+                  <text x="763" y="67" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">TENANT A POOL</text>
+                  <text x="763" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#f4ede1">100% intra-org reuse</text>
+
+                  <rect x="674" y="110" width="178" height="48" rx="2" fill="#3a2e26" />
+                  <text x="763" y="129" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">TENANT B MISS</text>
+                  <text x="763" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#f4ede1">Always 1,850 ms · 0 leak</text>
+
+                  <text x="657" y="176" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#3a2e26">Missing tenant_id → fail closed (bypass shared cache entirely)</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">Rule 1 · Cryptographic Key</span>
+                  <div class="card-title">Bind tenant + salt + model rev</div>
+                  <p class="card-text">Every paged KV block key hashes <span class="mono-pill">tenant_id || secret_salt || model_rev || tokens</span> so colliding keys across customers are mathematically impossible.</p>
+                </div>
+                <div class="card accent">
+                  <span class="card-label">Rule 2 · Fail-Closed Default</span>
+                  <div class="card-title">Never fall back to global scope</div>
+                  <p class="card-text">If an upstream request arrives without a verified customer identity token, the router disables prefix caching rather than falling back to a shared pool.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">Rule 3 · Quota Partitioning</span>
+                  <div class="card-title">Stop eviction side-channels</div>
+                  <p class="card-text">Per-tenant HBM and RAM cache quotas prevent one noisy or adversarial customer from flooding memory to evict another customer's warm prefixes.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">PRIVACY ARCHITECTURE</span> · ZERO CROSS-TENANT TIMING LEAKS</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">06 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 7: 2C — FOUR-TIER STORAGE PYRAMID
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="7" data-title="2C · Four-Tier Memory Storage Pyramid">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">2C · Disaggregated KV-Cache Pools</span>
+              <span class="slide-tag">MOONCAKE · LMCACHE · NVIDIA DYNAMO</span>
+            </div>
+            <h1 class="slide-title">Four-Tier Storage for Saved Notes: <em>$350/GB on-chip down to $0.10/GB flash</em></h1>
+            <p class="subtitle">
+              Holding thousands of idle users in $40/GB GPU HBM is unaffordable. Mooncake (FAST 2025 Best Paper), LMCache, and NVIDIA Dynamo pool cluster RAM and flash drives into a four-tier hierarchy spanning 400× in cost per GB.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-left">
+                <!-- SVG 6: 4-Tier Storage Pyramid -->
+                <div class="svg-frame">
+                  <svg viewBox="0 0 500 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-tier memory storage pyramid from Tier 1 On-Chip SRAM at 350 dollars per GB down to Tier 4 Flash NVMe at 0.10 dollars per GB">
+                    <rect width="500" height="295" fill="#f4ede1" />
+                    <text x="250" y="22" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="700" fill="#211a16" letter-spacing="0.4">FOUR-TIER KV MEMORY HIERARCHY (COST VS. SPEED)</text>
+
+                    <!-- Tier 1: On-Chip SRAM -->
+                    <polygon points="188,40 312,40 338,94 162,94" fill="#9a4a22" stroke="#743414" stroke-width="1.4" />
+                    <text x="250" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="700" fill="#fbf8f2">TIER 1 · ON-CHIP SRAM</text>
+                    <text x="250" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#f2e1d5">$350+/GB · 20–80 TB/s · ~100 MB</text>
+
+                    <!-- Tier 2: Side Memory HBM -->
+                    <polygon points="154,100 346,100 382,154 118,154" fill="#3a2e26" stroke="#211a16" stroke-width="1.4" />
+                    <text x="250" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f">TIER 2 · SIDE MEMORY (HBM3e)</text>
+                    <text x="250" y="141" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#f4ede1">~$40/GB · 3.35–8 TB/s · 80–288 GB/chip</text>
+
+                    <!-- Tier 3: Server RAM -->
+                    <polygon points="110,160 390,160 432,214 68,214" fill="#8b6b52" stroke="#3a2e26" stroke-width="1.4" />
+                    <text x="250" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf8f2">TIER 3 · MAIN SERVER RAM (DDR5)</text>
+                    <text x="250" y="201" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#f4ede1">~$4/GB · ~55 GB/s (PCIe 5) · 1–4 TB/server</text>
+
+                    <!-- Tier 4: Flash Drives -->
+                    <polygon points="60,220 440,220 482,276 18,276" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+                    <text x="250" y="244" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">TIER 4 · FLASH DRIVES (NVMe SSD / 3FS)</text>
+                    <text x="250" y="262" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#54493f">~$0.10/GB · ~10 GB/s/drive (6.6 TiB/s cluster) · 30–120 TB/server</text>
+                  </svg>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="card accent">
+                    <span class="card-label">Mooncake · USENIX FAST 2025 Best Paper</span>
+                    <div class="card-title">+525% throughput on long-context chats</div>
+                    <p class="card-text">Moonshot AI's Kimi serving architecture separates prefill from decode and pools idle host RAM and NVMe SSDs via RDMA—handling 75% more requests under strict latency guarantees.</p>
+                  </div>
+                  <div class="card">
+                    <span class="card-label">Async Layer-Wise Prefetching</span>
+                    <div class="card-title">Hide PCIe &amp; flash latency behind math</div>
+                    <p class="card-text">Systems like LMCache and NVIDIA Dynamo (NIXL) stream Layer L+1 saved notes from RAM/SSD over DMA while the GPU executes Layer L, coalescing flash writes into 2–64 MB slabs to stop SSD wear.</p>
+                  </div>
+                  <div class="callout-bar">
+                    <strong>400× Cost Span:</strong> Moving warm 5-minute-idle chat notes from HBM ($40/GB) to Server RAM ($4/GB) and Flash ($0.10/GB) frees GPU memory for active decodes without throwing away prefill work.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">MONOGRAPH 2C</span> · FOUR-TIER MEMORY ECONOMICS</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">07 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 8: 2C — COPY TIME VS RECALCULATE TIME CROSSOVER CHART
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="8" data-title="2C · Exact Break-Even Rule: Copy Time < Recalculate Time">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">2C · The Governing Decision Rule</span>
+              <span class="slide-tag">COPY TIME &lt; RECALCULATE TIME</span>
+            </div>
+            <h1 class="slide-title">When Should You Copy vs. Recalculate? <em>MLA makes $0.10/GB flash beat 8 GPUs</em></h1>
+            <p class="subtitle">
+              Fetching saved chat notes from RAM or flash only wins when transfer time is shorter than recomputing prefill. Shrinking notes 93%–96% with MLA multiplies effective RAM and flash speed by 16×.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-left">
+                <!-- SVG 7: Copy Time vs Recalculate Time Crossover Chart -->
+                <div class="svg-frame">
+                  <svg viewBox="0 0 510 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart comparing prefill recalculate time against Tier 3 RAM and Tier 4 Flash copy times for standard KV versus MLA compressed KV across prompt lengths up to 64,000 tokens">
+                    <rect width="510" height="290" fill="#f4ede1" />
+                    <text x="255" y="21" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="700" fill="#211a16" letter-spacing="0.3">LATENCY (SECONDS): RECALCULATE VS. COPY (70B MODEL · 1× H100)</text>
+
+                    <!-- Gridlines -->
+                    <g stroke="#dfd4c1" stroke-width="1" stroke-dasharray="4 3">
+                      <line x1="58" y1="46" x2="484" y2="46" />
+                      <line x1="58" y1="92" x2="484" y2="92" />
+                      <line x1="58" y1="138" x2="484" y2="138" />
+                      <line x1="58" y1="184" x2="484" y2="184" />
+                    </g>
+                    <!-- Axes -->
+                    <line x1="58" y1="40" x2="58" y2="230" stroke="#3a2e26" stroke-width="1.6" />
+                    <line x1="58" y1="230" x2="484" y2="230" stroke="#3a2e26" stroke-width="1.6" />
+
+                    <!-- Y Axis -->
+                    <text x="50" y="50" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">10 s</text>
+                    <text x="50" y="96" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">7.5 s</text>
+                    <text x="50" y="142" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">5.0 s</text>
+                    <text x="50" y="188" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">2.5 s</text>
+                    <text x="50" y="233" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">0 s</text>
+
+                    <!-- X Axis -->
+                    <text x="58" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">0K</text>
+                    <text x="164" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">8K</text>
+                    <text x="271" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">16K</text>
+                    <text x="378" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">24K</text>
+                    <text x="484" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">32K tokens</text>
+
+                    <!-- Curve 1: Recalculate Prefill (Quadratic-ish: 0 -> 9.2s at 32K -> y=60) -->
+                    <path d="M 58 230 Q 271 164 484 60" fill="none" stroke="#9a4a22" stroke-width="3" />
+                    <text x="410" y="64" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="700" fill="#9a4a22">Recalculate (9.2s)</text>
+
+                    <!-- Curve 2: Copy Standard KV from Tier 4 Flash (10 GB/s -> 1.02s at 32K -> y=211) -->
+                    <line x1="58" y1="230" x2="484" y2="194" stroke="#54493f" stroke-width="2" stroke-dasharray="5 3" />
+                    <text x="352" y="188" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#54493f">Std KV · Flash 10 GB/s (1.02s)</text>
+
+                    <!-- Curve 3: Copy Standard KV from Tier 3 RAM (55 GB/s -> 0.19s at 32K -> y=220) -->
+                    <line x1="58" y1="230" x2="484" y2="217" stroke="#3a2e26" stroke-width="2.2" />
+                    <text x="348" y="213" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">Std KV · RAM 55 GB/s (0.19s)</text>
+
+                    <!-- Curve 4: Copy MLA KV from Tier 4 Flash (10 GB/s -> 0.064s at 32K -> y=227) -->
+                    <line x1="58" y1="230" x2="484" y2="227" stroke="#c78a5b" stroke-width="2.8" />
+                    <circle cx="484" cy="227" r="4" fill="#9a4a22" />
+
+                    <!-- Legend Box -->
+                    <rect x="68" y="48" width="218" height="58" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
+                    <text x="78" y="64" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="700" fill="#9a4a22">EXACT RULE: Bytes_KV / BW &lt; T_prefill</text>
+                    <text x="78" y="80" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#211a16">MLA Flash Copy (32K): 64 ms (0.064s)</text>
+                    <text x="78" y="95" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">MLA RAM Copy (32K): 12 ms (0.012s)</text>
+
+                    <text x="270" y="276" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">MLA + Flash (64 ms) is 144× faster than 1-GPU prefill and 18× faster than 8-GPU prefill.</text>
+                  </svg>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="card sand">
+                    <span class="card-label">32,000-Token Worked Math</span>
+                    <div class="card-title">Standard KV (10.24 GB)</div>
+                    <p class="card-text"><strong>Tier 3 RAM (55 GB/s):</strong> 186 ms (49× faster than 1× H100 prefill).<br/><strong>Tier 4 Flash (10 GB/s):</strong> 1,024 ms (beats 1 GPU, ties 8 GPUs unless striped).</p>
+                  </div>
+                  <div class="card accent">
+                    <span class="card-label">Compounding Synergy (2A × 2C)</span>
+                    <div class="card-title">MLA Compressed KV (0.64 GB)</div>
+                    <p class="card-text"><strong>Tier 3 RAM (55 GB/s):</strong> 12 ms.<br/><strong>Tier 4 Flash (10 GB/s):</strong> <strong>64 ms</strong> — 18× faster than recomputing across 8× H100s, making $0.10/GB SSDs viable even for 2,000-token prompts.</p>
+                  </div>
+                  <div class="callout-bar">
+                    <strong>Control Rule:</strong> Never hardcode tiering. The scheduler checks <span class="mono-pill">Bytes_KV ÷ Tier_BW &lt; Prefill_Est</span> dynamically per prompt and recomputes short misses instead of thrashing disk.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">BREAK-EVEN PHYSICS</span> · COMPRESSION MULTIPLIES EFFECTIVE STORAGE BANDWIDTH</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">08 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 9: STATE OF THE ART & COMPETING APPROACHES (2024–2026)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="9" data-title="State of the Art & Competing Trade-Offs (2024–2026)">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">2024–2026 Industry Landscape</span>
+              <span class="slide-tag">SYSTEMS &amp; TRADE-OFF MATRIX</span>
+            </div>
+            <h1 class="slide-title">Production Stack Comparison: <em>How leading systems combine 2A, 2B, and 2C</em></h1>
+            <p class="subtitle">
+              No single trick solves long-context serving alone. Production leaders pair architectural compression (2A), prefix-tree reuse (2B), and disaggregated tiered storage (2C).
+            </p>
+
+            <div class="slide-body">
+              <table class="keynote-table">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">System / Paper</th>
+                    <th style="width:12%;">Layer</th>
+                    <th style="width:26%;">Core Mechanism</th>
+                    <th style="width:20%;">Measured Impact</th>
+                    <th style="width:22%;">Primary Trade-Off</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>vLLM PagedAttention &amp; APC</strong> (SOSP '23)</td>
+                    <td class="mono">2B · Paging</td>
+                    <td>Virtual 16–32 token blocks + chained block hashing</td>
+                    <td class="rust-cell">&lt;4% waste · 5–12× TTFT</td>
+                    <td>Fixed block boundary misalignment on partial prefixes</td>
+                  </tr>
+                  <tr>
+                    <td><strong>SGLang RadixAttention</strong> (NeurIPS '24)</td>
+                    <td class="mono">2B · Tree</td>
+                    <td>In-memory Radix Tree + LRU eviction + HiCache</td>
+                    <td class="rust-cell">Up to 6.4× throughput</td>
+                    <td>Needs prefix-aware router + tenant salting</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DeepSeek-V2/V3 MLA + FlashMLA</strong> ('24–'25)</td>
+                    <td class="mono">2A · Shrink</td>
+                    <td>512-dim latent + 64-dim RoPE + weight absorption</td>
+                    <td class="rust-cell">93–96% smaller KV</td>
+                    <td>Requires model architecture change + dual kernels</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mooncake (Kimi)</strong> (FAST '25 Best Paper)</td>
+                    <td class="mono">2C · Pool</td>
+                    <td>Disaggregated prefill/decode + RDMA RAM/SSD pool</td>
+                    <td class="rust-cell">+525% long-ctx thruput</td>
+                    <td>High cluster networking &amp; scheduling complexity</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LMCache</strong> ('24–'26)</td>
+                    <td class="mono">2C · Tiering</td>
+                    <td>Drop-in HBM → RAM → NVMe connector + layer prefetch</td>
+                    <td class="rust-cell">3–10× lower TTFT</td>
+                    <td>Bound by PCIe Gen5 / NIC speed on uncompressed KV</td>
+                  </tr>
+                  <tr>
+                    <td><strong>NVIDIA Dynamo + NIXL</strong> ('25–'26)</td>
+                    <td class="mono">2B + 2C</td>
+                    <td>Global KV-aware router + unified NVLink/RDMA/GDS xfer</td>
+                    <td class="rust-cell">Zero-copy tiered xfer</td>
+                    <td>Tightly tuned to NVIDIA Grace/Blackwell hardware</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="callout-bar">
+                <strong>Combined Stack Math:</strong> Pairing <strong>MLA (20× smaller bytes)</strong> + <strong>Tenant-Salted Radix Trees (80% prefix skip)</strong> + <strong>4-Tier RAM/Flash Pool (400× cheaper storage)</strong> turns million-token enterprise agents from an HBM bottleneck into an affordable utility.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">2024–2026 BENCHMARKS</span> · VERIFIED SYSTEMS &amp; PUBLISHED PAPERS</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">09 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 10: DARK ESPRESSO CLOSING — 2027–2031 DIRECTION
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark" data-slide="10" data-title="Closing · Open Problems & 2027–2031 Direction">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">Open Problems &amp; 2027–2031 Direction</span>
+              <span class="slide-tag">FROM 128K TO 10M-TOKEN AGENTS</span>
+            </div>
+            <h1 class="slide-title">What Remains Unsolved: <em>Sparse selection, encrypted pools, and optical memory</em></h1>
+            <p class="subtitle">
+              Even at 2 GB per 128,000 words, a 10-million-token enterprise workspace still demands 156 GB per user. Three hardware-and-software shifts define the 2027–2031 horizon.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG 8: 2027-2031 Horizon Milestone Rail -->
+              <div class="svg-frame" style="height: 66px; padding: 6px 12px;">
+                <svg viewBox="0 0 880 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline from 2026 MLA and Mooncake to 2027 encrypted CXL pools, 2029 native sparse attention, and 2031 co-packaged optical memory pooling">
+                  <rect width="880" height="56" fill="#2b231d" />
+                  <line x1="74" y1="22" x2="806" y2="22" stroke="#54493f" stroke-width="3" />
+                  <line x1="74" y1="22" x2="562" y2="22" stroke="#e3b98f" stroke-width="3" stroke-dasharray="6 4" />
+                  <circle cx="74" cy="22" r="6" fill="#e3b98f" />
+                  <text x="74" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e8dccb">2026 · MLA + 4-TIER</text>
+                  <circle cx="318" cy="22" r="6" fill="#e3b98f" />
+                  <text x="318" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#f4ede1">2027–28 · ENCRYPTED CXL 3.x</text>
+                  <circle cx="562" cy="22" r="6" fill="#e3b98f" />
+                  <text x="562" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#f4ede1">2028–30 · NATIVE SPARSE (NSA)</text>
+                  <circle cx="806" cy="22" r="7" fill="#9a4a22" stroke="#e3b98f" stroke-width="2" />
+                  <text x="806" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="700" fill="#e3b98f">2030–31 · OPTICAL MEMORY POOL</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">1 · Sparse Long-Context Selection</span>
+                  <div class="card-title">Read top 5%–10% of blocks</div>
+                  <p class="card-text">Native Sparse Attention (NSA) and MoBA train models to select only relevant KV blocks per decode step—cutting HBM reads another 10× for 10M-token agents.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">2 · Encrypted Customer Pools</span>
+                  <div class="card-title">Hardware AES-GCM-256 at rest</div>
+                  <p class="card-text">Regulated healthcare and banking workloads require per-tenant encrypted RAM/SSD pools with ephemeral session keys shredded on TTL expiry + confidential enclaves.</p>
+                </div>
+                <div class="card accent">
+                  <span class="card-label">3 · CXL 3.x &amp; Optical Pooling</span>
+                  <div class="card-title">Rack-scale coherent memory</div>
+                  <p class="card-text">CXL 3.x creates a $5–$8/GB Tier 2.5 blade, while co-packaged optics (1.6–3.2 Tbps at ~5× lower energy) unify an entire row's RAM into one flat KV pool.</p>
+                </div>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Volume 2 Synthesis:</strong> Treat saved chat notes as a first-class data tier—compress every token 93%–96% (2A), reuse shared starts behind fail-closed tenant keys (2B), and place blocks across four tiers strictly where <strong>Copy Time &lt; Recalculate Time</strong> (2C).
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">VOLUME 02 COMPLETE</span> · PRESS CTRL+P FOR 10-PAGE LANDSCAPE PDF</span>
+              <span>TREND 02 · SAVED CHAT NOTES</span>
+              <span class="footer-num">10 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Plain-English Guide Drawer (ON by default, toggle with H) -->
+    <aside class="plain-guide-drawer" id="plainGuideDrawer" aria-label="Plain-English Guide">
+      <div class="plain-guide-inner">
+        <span class="plain-guide-label" id="plainGuideLabel">PLAIN-ENGLISH GUIDE · SLIDE 01</span>
+        <span class="plain-guide-text" id="plainGuideBody"></span>
+      </div>
+      <span class="plain-guide-hint">PRESS [H] TO HIDE</span>
+    </aside>
+
+    <!-- Presenter Speaker Notes Drawer (toggle with N) -->
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Presenter Speaker Notes">
+      <div class="notes-header">
+        <span id="notesTitle">SPEAKER NOTES · SLIDE 01</span>
+        <span>PRESS [N] TO HIDE</span>
+      </div>
+      <p class="notes-text" id="notesBody"></p>
+    </aside>
+
+    <!-- Bottom Presenter Dock -->
+    <nav class="control-bar" aria-label="Slide Navigation Controls">
+      <div class="nav-group">
+        <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">← PREV</button>
+        <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">NEXT →</button>
+        <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">NOTES (N)</button>
+        <button class="ctrl-btn active" id="btnPlainGuide" title="Toggle Plain-English Guide (H)">PLAIN GUIDE (H)</button>
+        <button class="ctrl-btn" id="btnPrint" title="Print / Export 10-Page Landscape PDF">PDF</button>
+      </div>
+      <div class="jump-strip" id="jumpStrip" aria-label="Jump to slide"></div>
+      <div class="slide-counter" id="slideCounter">01 / 10</div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const speakerNotes = [
+        "Slide 1 — Welcome to Volume 2 of the Sense-to-Silicon Research Series: Shrinking and Storing Saved Chat Notes. When an AI answers long conversations, the biggest memory bottleneck is no longer just the model's fixed weights—it is the growing list of saved math notes for every past word. Over these ten slides, we cover three engineering layers: shrinking those notes by ninety-three to ninety-six percent, reusing shared prompt beginnings safely across users, and storing terabytes of notes across four memory tiers.",
+        "Slide 2 — Start with the raw byte arithmetic. Standard attention stores three hundred twenty kilobytes or more of key and value notes per word. Multiply that by one hundred twenty-eight thousand words and one single user consumes forty-one gigabytes of memory—filling all remaining space on an eighty-gigabyte H100 GPU. Grouped-Query Attention cuts that by seventy-five percent down to ten gigabytes. DeepSeek's Multi-Head Latent Attention plus eight-bit storage shrinks it ninety-three to ninety-six percent down to roughly two gigabytes, fitting fifteen to twenty-five times more active users on the same chip.",
+        "Slide 3 — How does DeepSeek MLA achieve a ninety-three percent cut without losing accuracy? Instead of storing separate key and value lists for every attention head, it compresses each word into a single five-hundred-twelve-number latent vector plus a sixty-four-number decoupled position key. Because position rotation is separated out, the up-projection matrices absorb algebraically into the model's fixed query and output weights. During decoding, FlashMLA reads only the tiny latent vector from off-chip HBM and never materializes full keys or values in memory.",
+        "Slide 4 — Five causal steps trace why saved chat notes are physically and economically hard. First, forty-one gigabytes per user collapses batching to one user. Second, every output word must scan all prior notes across HBM pins. Third, contiguous buffers waste sixty to eighty percent of memory until virtual paging fixes fragmentation. Fourth, spilling to server RAM or flash hits a sixty-to-three-hundred-thirty-five-times wire slowdown, while global sharing creates timing leaks. The root cause is the hardware cost-versus-speed curve from three-hundred-fifty-dollar SRAM down to ten-cent flash.",
+        "Slide 5 — In business workloads—coding agents, policy assistants, and multi-turn tool loops—seventy to ninety percent of input words are identical prompt beginnings. vLLM PagedAttention with Automatic Prefix Caching hashes fixed sixteen-to-thirty-two-token blocks for instant reuse. SGLang RadixAttention stores finished KV pages in a branching prefix tree with least-recently-used leaf eviction, delivering up to six-point-four times higher throughput when paired with a cache-aware cluster router.",
+        "Slide 6 — Sharing a prefix cache within one company saves enormous compute, but sharing one global unsalted cache across different companies creates a severe timing side-channel. If Tenant A submits a confidential merger draft, Tenant B can probe that exact sentence and distinguish a fifty-five-millisecond cache hit from an eighteen-hundred-fifty-millisecond cache miss. Production multi-tenant servers must enforce fail-closed cryptographic key isolation—hashing tenant ID, secret salt, model revision, and tokens—and partition memory quotas per customer.",
+        "Slide 7 — Even after compression and prefix reuse, thousands of active enterprise users generate terabytes of saved notes. Mooncake—Moonshot AI's USENIX FAST 2025 Best Paper—alongside LMCache and NVIDIA Dynamo pools idle cluster memory into four tiers: three-hundred-fifty-dollar on-chip SRAM, forty-dollar HBM, four-dollar server DDR5 RAM at fifty-five gigabytes per second, and ten-cent NVMe flash drives at ten gigabytes per second per drive. Asynchronous layer-wise prefetching hides transfer latency behind earlier layer math.",
+        "Slide 8 — Every tiered cache obeys one exact break-even equation: Copy Time must be less than Recalculate Time. For a thirty-two-thousand-token prompt on a seventy-billion-parameter model, recalculating prefill takes about nine-point-two seconds on one H100. Standard uncompressed notes take one hundred eighty-six milliseconds from server RAM and one second from a single flash drive. Once DeepSeek MLA shrinks those notes sixteen times, copying from server RAM drops to twelve milliseconds and copying from a ten-cent flash drive drops to sixty-four milliseconds—eighteen times faster even than an eight-GPU prefill.",
+        "Slide 9 — Here is how the 2024 to 2026 production systems fit together. vLLM PagedAttention and APC solve fragmentation and fixed-block reuse. SGLang RadixAttention adds variable-length branching trees and hierarchical caching. DeepSeek MLA and FlashMLA shrink per-token bytes by ninety-three to ninety-six percent. Mooncake, LMCache, and NVIDIA Dynamo with NIXL unify multi-tier RAM, RDMA, and flash pools across disaggregated clusters.",
+        "Slide 10 — Looking ahead to 2027 through 2031, three unsolved frontiers remain. Even with MLA, a ten-million-token agent workspace still requires one hundred fifty-six gigabytes per user. Native Sparse Attention will read only the top five to ten percent of relevant blocks per step. Regulated industries will require hardware-encrypted per-customer memory pools with ephemeral keys. Finally, CXL 3.x memory blades and co-packaged optical links will unify an entire rack row's RAM into one coherent, low-energy KV pool. Press Control-P to export this ten-slide deck as a landscape PDF."
+      ];
+
+      const plainGuides = [
+        "Volume 2 explains why long AI chats fill up $40,000 chip memory with saved notes, and how compression (93%–96%), safe prefix reuse (70%–90%), and four-tier storage ($350 down to $0.10/GB) solve the bottleneck.",
+        "Standard AI models save 320 KB+ of math notes per word—41 GB for one 128,000-word chat—filling an 80 GB chip with just one user. GQA cuts this 75% to 10.2 GB, and DeepSeek MLA + FP8 cuts it 93%–96% to ~2 GB.",
+        "DeepSeek MLA packs each word's notes into one 512-number summary plus a 64-number position key, then merges decompression weights into the model's fixed weights so the chip never expands full notes in off-chip memory.",
+        "Long-context AI is hard because every new word re-reads all prior notes over slow memory wires, naive buffers waste 60%–80% of space, cheap storage is 60×–335× slower than chip memory, and careless sharing leaks customer data.",
+        "Because 70%–90% of business prompts start with the exact same company rules or code files, vLLM PagedAttention and SGLang RadixAttention keep those saved notes in a branching prefix tree so repeat requests skip re-reading them.",
+        "Never share one global prefix cache across different companies: a 55 ms cache hit versus a 1,850 ms miss tells a rival what text another customer sent. Fail-closed per-customer cryptographic keys block that leak completely.",
+        "Mooncake, LMCache, and NVIDIA Dynamo store saved chat notes across four cost tiers—$350+/GB on-chip SRAM, $40/GB HBM, $4/GB server RAM (~55 GB/s), and $0.10/GB flash drives (~10 GB/s)—spanning a 400× price gap.",
+        "Copy saved notes from RAM or flash only when Copy Time is shorter than Recalculate Time. Shrinking notes 93%–96% with MLA makes copying 32,000 words from $0.10/GB flash take just 64 ms—18× faster than 8 GPUs recalculating it.",
+        "Modern production stacks combine all three layers: DeepSeek MLA shrinks bytes per word, vLLM/SGLang reuse shared starts via paged prefix trees, and Mooncake/LMCache/Dynamo pool cheap RAM and flash across the cluster.",
+        "From 2027 to 2031, scaling to 10-million-token agents depends on sparse block selection (reading only the top 5%–10% of notes), hardware-encrypted per-customer memory pools, CXL 3.x memory blades, and optical memory pooling."
+      ];
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const jumpStrip = document.getElementById('jumpStrip');
+      const counter = document.getElementById('slideCounter');
+      const notesTitle = document.getElementById('notesTitle');
+      const notesBody = document.getElementById('notesBody');
+      const plainGuideLabel = document.getElementById('plainGuideLabel');
+      const plainGuideBody = document.getElementById('plainGuideBody');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnPlainGuide = document.getElementById('btnPlainGuide');
+      const btnPrint = document.getElementById('btnPrint');
+
+      let current = 0;
+
+      slides.forEach((s, idx) => {
+        const pill = document.createElement('button');
+        pill.className = 'jump-pill' + (idx === 0 ? ' active' : '');
+        pill.textContent = String(idx + 1).padStart(2, '0');
+        pill.title = `${idx + 1}. ${s.dataset.title || ''}`;
+        pill.addEventListener('click', () => goTo(idx));
+        jumpStrip.appendChild(pill);
+      });
+
+      const pills = Array.from(jumpStrip.querySelectorAll('.jump-pill'));
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        pills.forEach((p, i) => p.classList.toggle('active', i === current));
+        counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        notesTitle.textContent = `SPEAKER NOTES · SLIDE ${pad(current + 1)} — ${(slides[current].dataset.title || '').toUpperCase()}`;
+        notesBody.textContent = speakerNotes[current] || '';
+        plainGuideLabel.textContent = `PLAIN-ENGLISH GUIDE · SLIDE ${pad(current + 1)}`;
+        plainGuideBody.textContent = plainGuides[current] || '';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+      }
+
+      function toggleNotes() {
+        document.body.classList.toggle('notes-open');
+        btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
+      }
+
+      function togglePlainGuide() {
+        document.body.classList.toggle('plain-guide-open');
+        btnPlainGuide.classList.toggle('active', document.body.classList.contains('plain-guide-open'));
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnPlainGuide.addEventListener('click', togglePlainGuide);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleNotes();
+        } else if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          togglePlainGuide();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

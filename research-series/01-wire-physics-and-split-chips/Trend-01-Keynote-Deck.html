@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volume 1: Moving Numbers Across Copper Wires &amp; Splitting Chips by Job — Sense-to-Silicon Keynote Deck</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Volume 1: Moving Numbers Across Copper Wires &amp; Splitting Chips by Job" />
+  <meta property="og:description" content="Ten-slide Sense-to-Silicon keynote deck covering the memory wall (1A), splitting reading from writing across mixed chips (1B), and hard-wired single-purpose AI silicon (1C)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4ede1;
+      --paper-warm: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ece4d5;
+      --sand-deep: #dfd4c1;
+      --stone: #c7b8a1;
+      --ink: #211a16;
+      --roast: #54493f;
+      --coffee: #3a2e26;
+      --espresso: #3a2e26;
+      --espresso-deep: #2b231d;
+      --champagne: #e3b98f;
+      --rust: #9a4a22;
+      --rust-soft: #f2e1d5;
+      --rust-deep: #743414;
+      --backdrop: #1c1714;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ── Presentation Shell ─────────────────────────────────── */
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      background: var(--backdrop);
+    }
+
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px 8px;
+      min-height: 0;
+      position: relative;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(100%, calc((100vh - 122px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      box-shadow: 0 24px 60px -24px rgba(10, 7, 5, 0.55), 0 0 0 1px rgba(244, 237, 225, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    body.notes-open .deck-stage {
+      width: min(100%, calc((100vh - 252px) * 16 / 9));
+    }
+
+    body.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 188px) * 16 / 9));
+    }
+
+    body.notes-open.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 318px) * 16 / 9));
+    }
+
+    /* ── Individual Slide ───────────────────────────────────── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--paper);
+      padding: 20px 32px 14px;
+      color: var(--ink);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-surface {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      border-top: 4px solid var(--rust);
+      padding: 18px 26px 12px;
+      min-height: 0;
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 20px 48px -26px rgba(28, 22, 18, 0.32);
+    }
+
+    .slide-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ── Header & Typography ────────────────────────────────── */
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--roast);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1.slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.02vw, 29px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    h1.slide-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rust);
+    }
+
+    .subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(11.2px, 0.98vw, 13.5px);
+      line-height: 1.38;
+      color: var(--roast);
+      max-width: 92ch;
+      margin-bottom: 8px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      gap: 9px;
+    }
+
+    /* ── Editorial Double-Hairline Footer ─────────────────────── */
+    .slide-footer {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 3px double rgba(33, 26, 22, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 9.6px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--roast);
+      flex-shrink: 0;
+    }
+
+    .slide-footer .footer-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--coffee);
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-footer .footer-accent {
+      color: var(--rust);
+      font-weight: 700;
+    }
+
+    /* ── Grid & Card Primitives ─────────────────────────────── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .grid-2-wide-left {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .grid-2-wide-right {
+      display: grid;
+      grid-template-columns: 0.88fr 1.32fr;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--paper-warm);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      border-top: 3px solid var(--espresso);
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 12px 28px -22px rgba(33, 26, 22, 0.18);
+      border-radius: 2px;
+    }
+
+    .card.sand {
+      background: var(--sand);
+    }
+
+    .card.accent-left {
+      border-top: 3px solid var(--rust);
+    }
+
+    .card-label {
+      font-family: var(--font-label);
+      font-size: 9.2px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(12.2px, 1.08vw, 15px);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .card-text {
+      font-size: clamp(10.2px, 0.88vw, 11.8px);
+      line-height: 1.36;
+      color: var(--roast);
+    }
+
+    .metric-big {
+      font-family: var(--font-mono);
+      font-size: clamp(17px, 1.75vw, 24px);
+      font-weight: 600;
+      color: var(--rust);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .callout-bar {
+      background: var(--sand);
+      border-left: 3px solid var(--rust);
+      padding: 7px 11px;
+      font-size: clamp(10.5px, 0.9vw, 12.2px);
+      line-height: 1.36;
+      color: var(--coffee);
+    }
+
+    .callout-bar strong {
+      color: var(--ink);
+    }
+
+    .mono-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9.6px;
+      font-weight: 500;
+      background: var(--sand);
+      border: 1px solid var(--stone);
+      color: var(--coffee);
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    .mono-pill.rust {
+      background: var(--rust-soft);
+      border-color: var(--rust);
+      color: var(--rust-deep);
+    }
+
+    /* ── Tables ─────────────────────────────────────────────── */
+    table.arch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(10px, 0.85vw, 11.6px);
+    }
+
+    table.arch-table th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 9.4px;
+      text-align: left;
+      padding: 6px 8px;
+      background: var(--sand);
+      color: var(--coffee);
+      border-top: 2px solid var(--coffee);
+      border-bottom: 1px solid rgba(33, 26, 22, 0.14);
+    }
+
+    table.arch-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(33, 26, 22, 0.11);
+      color: var(--ink);
+      vertical-align: top;
+      line-height: 1.32;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.arch-table tr:nth-child(even) td {
+      background: rgba(236, 228, 213, 0.34);
+    }
+
+    table.arch-table td.choice-cell {
+      font-weight: 600;
+      color: var(--rust-deep);
+    }
+
+    table.arch-table td.alt-cell {
+      color: var(--roast);
+    }
+
+    /* ── SVG Containers ─────────────────────────────────────── */
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+      border-radius: 2px;
+      box-shadow: 0 12px 28px -22px rgba(33, 26, 22, 0.16);
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ── Dark Espresso Cover & Closing Slides ───────────────── */
+    .slide.slide-dark {
+      background: var(--espresso-deep);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .slide-surface {
+      background: var(--espresso);
+      color: var(--paper);
+      border: 1px solid rgba(227, 185, 143, 0.24);
+      border-top: 4px solid var(--champagne);
+    }
+
+    .slide.slide-dark .kicker {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-tag {
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark h1.slide-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark h1.slide-title em {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .subtitle {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .callout-bar {
+      background: var(--espresso-deep);
+      border-left: 3px solid var(--champagne);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .callout-bar strong {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .mono-pill,
+    .slide.slide-dark .mono-pill.rust {
+      background: var(--espresso);
+      border-color: rgba(227, 185, 143, 0.55);
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .svg-frame {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.24);
+    }
+
+    .slide.slide-dark .card,
+    .slide.slide-dark .card.sand,
+    .slide.slide-dark .card.accent-left {
+      background: var(--espresso-deep);
+      border: 1px solid var(--roast);
+      border-top: 3px solid var(--champagne);
+      color: var(--paper);
+      box-shadow: 0 14px 32px -22px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide.slide-dark .card-label {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .card-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .card-text {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .metric-big {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-footer {
+      border-top-color: rgba(227, 185, 143, 0.26);
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark .slide-footer .footer-accent,
+    .slide.slide-dark .slide-footer .footer-num {
+      color: var(--champagne);
+    }
+
+    /* ── Cover Hero Layout ──────────────────────────────────── */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 18px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(23px, 2.65vw, 38px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--paper);
+      margin: 6px 0 9px;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--champagne);
+    }
+
+    .ground-zero-dark {
+      background: var(--espresso-deep);
+      border: 1px solid rgba(227, 185, 143, 0.28);
+      border-left: 3px solid var(--champagne);
+      padding: 9px 12px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ground-zero-dark .gz-title {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .ground-zero-dark .gz-item {
+      font-size: clamp(10.3px, 0.88vw, 11.8px);
+      line-height: 1.34;
+      color: #e8dccb;
+    }
+
+    .ground-zero-dark .gz-item strong {
+      color: var(--paper);
+    }
+
+    /* ── Plain-English Guide Bar (Outside 16:9 Slide Frame) ─── */
+    .plain-guide-drawer {
+      display: none;
+      background: #211b17;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 8px 24px;
+      min-height: 54px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    body.plain-guide-open .plain-guide-drawer {
+      display: flex;
+    }
+
+    .plain-guide-inner {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      max-width: 128ch;
+    }
+
+    .plain-guide-label {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .plain-guide-text {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.38;
+      color: var(--paper);
+    }
+
+    .plain-guide-hint {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #b7a99a;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ── Presenter Notes Drawer ─────────────────────────────── */
+    .notes-drawer {
+      display: none;
+      background: #26201c;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 12px 28px;
+      height: 128px;
+      overflow-y: auto;
+    }
+
+    body.notes-open .notes-drawer {
+      display: block;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .notes-text {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--paper);
+      max-width: 112ch;
+    }
+
+    /* ── Bottom Presenter Dock ──────────────────────────────── */
+    .control-bar {
+      background: #171310;
+      border-top: 1px solid #342b25;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--paper);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: #2b241f;
+      color: var(--paper);
+      border: 1px solid #493d35;
+      padding: 5px 11px;
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--espresso);
+      border-color: var(--rust);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .ctrl-btn.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+    }
+
+    .jump-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .jump-pill {
+      width: 28px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      background: #26201c;
+      color: #b7a99a;
+      border: 1px solid #3c322b;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--rust);
+      color: var(--paper);
+    }
+
+    .jump-pill.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+      font-weight: 600;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #c7b8a1;
+      min-width: 64px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ── Print-Safe Vector-Crisp Landscape Export ───────────── */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      html, body {
+        background: var(--paper) !important;
+        overflow: visible !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .control-bar,
+      .notes-drawer,
+      .plain-guide-drawer {
+        display: none !important;
+      }
+
+      .deck-shell,
+      .stage-wrap,
+      .deck-stage {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        aspect-ratio: auto !important;
+        background: var(--paper) !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      body::before,
+      .slide::before,
+      .slide-surface::before,
+      .card::before {
+        display: none !important;
+        content: none !important;
+        background-image: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="plain-guide-open">
+  <div class="deck-shell">
+    <div class="stage-wrap">
+      <main class="deck-stage" id="deckStage">
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 01: DARK-ESPRESSO COVER
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark active" data-slide="1" data-title="Moving Numbers Across Copper Wires &amp; Splitting Chips by Job">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">01 · Sense-to-Silicon Research Series · Volume 1</span>
+              <span class="slide-tag">TREND 01 · 1A · 1B · 1C</span>
+            </div>
+
+            <div class="cover-grid">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <h1 class="cover-title">Moving Numbers Across Copper Wires &amp; <em>Splitting Chips by Job</em></h1>
+                <p class="subtitle" style="margin-bottom:4px;">
+                  Why $40,000 AI chips sit 99.6% idle waiting on memory wires, how splitting prompt reading from answer writing doubles cluster speed, and when hard-wired single-purpose silicon beats general-purpose GPUs.
+                </p>
+
+                <div class="ground-zero-dark">
+                  <span class="gz-title">Three Physical Chapters in Volume 1</span>
+                  <div class="gz-item"><strong>1A · Wire Physics:</strong> 989 trillion multiplications/sec vs. 3.35 trillion bytes/sec leaves math circuits idle 99.6% of the time.</div>
+                  <div class="gz-item"><strong>1B · Split Silicon:</strong> Separating compute-heavy Reading from bandwidth-bound Writing—and Attention from FFN—across mixed chips.</div>
+                  <div class="gz-item"><strong>1C · Fixed Silicon:</strong> Hard-wired transformer ASICs, wafer-scale SRAM, and 3-tier dataflow vs. 18–30 month lock-in risk.</div>
+                </div>
+              </div>
+
+              <div class="svg-frame" style="padding:12px;">
+                <svg viewBox="0 0 420 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-part progression of Volume 1: 1A Copper Wire Wall, 1B Split Chips by Job, 1C Hard-Wired Silicon">
+                  <defs>
+                    <marker id="arrCover" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e3b98f" />
+                    </marker>
+                  </defs>
+                  <rect width="420" height="295" fill="#2b231d" />
+
+                  <!-- Chapter 1A -->
+                  <rect x="20" y="18" width="380" height="72" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.3" />
+                  <rect x="20" y="18" width="6" height="72" fill="#9a4a22" />
+                  <text x="38" y="39" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">1A · THE COPPER WIRE WALL</text>
+                  <text x="38" y="58" font-family="Fraunces, serif" font-size="15.5" fill="#fbf8f2">41.8 ms Wire Read vs. 0.14 ms Math</text>
+                  <text x="38" y="77" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#d6c5b0">295:1 balance point · 100x-1,000x off-chip electricity penalty</text>
+
+                  <line x1="210" y1="90" x2="210" y2="110" stroke="#e3b98f" stroke-width="1.8" marker-end="url(#arrCover)" />
+
+                  <!-- Chapter 1B -->
+                  <rect x="20" y="114" width="380" height="72" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.3" />
+                  <rect x="20" y="114" width="6" height="72" fill="#e3b98f" />
+                  <text x="38" y="135" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">1B · SPLITTING CHIPS BY JOB</text>
+                  <text x="38" y="154" font-family="Fraunces, serif" font-size="15.5" fill="#fbf8f2">Prefill vs. Decode &amp; Attention vs. FFN</text>
+                  <text x="38" y="173" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#d6c5b0">DistServe · Splitwise · 2 H100 + 24 Corsair (2x) · DeepSeek EP320</text>
+
+                  <line x1="210" y1="186" x2="210" y2="206" stroke="#e3b98f" stroke-width="1.8" marker-end="url(#arrCover)" />
+
+                  <!-- Chapter 1C -->
+                  <rect x="20" y="210" width="380" height="72" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.3" />
+                  <rect x="20" y="210" width="6" height="72" fill="#9a4a22" />
+                  <text x="38" y="231" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">1C · HARD-WIRED AI SILICON</text>
+                  <text x="38" y="250" font-family="Fraunces, serif" font-size="15.5" fill="#fbf8f2">Removing General Control Overhead</text>
+                  <text x="38" y="269" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#d6c5b0">Etched Sohu · Cerebras WSE-3 · SambaNova SN40L · Positron · MatX</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">VOLUME 1 KEYNOTE</span> · ZERO METAPHORS · REAL SILICON PHYSICS</span>
+              <span>SENSE-TO-SILICON · 2026</span>
+              <span class="footer-num">01 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 02: 1A · MEMORY WALL 2.5D CUTAWAY
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="2" data-title="Why a $40,000 Chip Waits 99.6% Idle">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">02 · Monograph 1A · Physical Cutaway</span>
+              <span class="slide-tag">NVIDIA H100 SXM5 · 70B MODEL</span>
+            </div>
+            <h1 class="slide-title">Why a $40,000 AI Chip Waits <em>99.6% Idle</em></h1>
+            <p class="subtitle">
+              To write one output token of a 70-billion-parameter model (16-bit), 140 billion bytes must cross 2.5D silicon-interposer copper traces from stacked side memory to the processor die.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #1: Memory Wall 2.5D Cutaway -->
+              <div class="svg-frame" style="padding:8px;">
+                <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D chip package cutaway showing HBM3 memory stacks, copper traces across a silicon interposer, and the H100 logic die waiting 41.8 milliseconds per 0.14 milliseconds of math">
+                  <defs>
+                    <marker id="arrRust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+                  <rect width="900" height="220" fill="#f4ede1" />
+
+                  <!-- Organic Package Substrate -->
+                  <rect x="28" y="176" width="844" height="26" rx="2" fill="#3a2e26" />
+                  <text x="450" y="193" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">ORGANIC PACKAGE SUBSTRATE · 700W POWER DELIVERY &amp; BOARD PINS</text>
+
+                  <!-- 2.5D Silicon Interposer -->
+                  <rect x="52" y="138" width="796" height="34" rx="2" fill="#dfd4c1" stroke="#54493f" stroke-width="1.2" />
+                  <text x="450" y="159" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">2.5D SILICON INTERPOSER · 5,120 COPPER WIRES (3.35 TB/s TOTAL · MILLIMETER TRACE LENGTH)</text>
+
+                  <!-- Left HBM3 Stack -->
+                  <g>
+                    <rect x="74" y="34" width="150" height="18" fill="#ece4d5" stroke="#54493f" />
+                    <rect x="74" y="54" width="150" height="18" fill="#ece4d5" stroke="#54493f" />
+                    <rect x="74" y="74" width="150" height="18" fill="#ece4d5" stroke="#54493f" />
+                    <rect x="74" y="94" width="150" height="18" fill="#ece4d5" stroke="#54493f" />
+                    <rect x="74" y="114" width="150" height="20" fill="#c7b8a1" stroke="#3a2e26" />
+                    <text x="149" y="25" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">STACKED SIDE MEMORY (HBM3)</text>
+                    <text x="149" y="67" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#211a16">80 GB Model Weights</text>
+                    <text x="149" y="86" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">1T1C Vertical DRAM Dies</text>
+                    <text x="149" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#211a16">HBM BASE DIE (1,024 BITS)</text>
+                  </g>
+
+                  <!-- Right HBM3 Stack -->
+                  <g>
+                    <rect x="676" y="34" width="150" height="18" fill="#ece4d5" stroke="#54493f" />
+                    <rect x="676" y="54" width="150" height="18" fill="#ece4d5" stroke="#54493f" />
+                    <rect x="676" y="74" width="150" height="18" fill="#ece4d5" stroke="#54493f" />
+                    <rect x="676" y="94" width="150" height="18" fill="#ece4d5" stroke="#54493f" />
+                    <rect x="676" y="114" width="150" height="20" fill="#c7b8a1" stroke="#3a2e26" />
+                    <text x="751" y="25" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">STACKED SIDE MEMORY (HBM3)</text>
+                    <text x="751" y="67" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#211a16">140 GB Read / Token</text>
+                    <text x="751" y="86" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">41.8 ms Wire Transfer</text>
+                    <text x="751" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#211a16">HBM BASE DIE (1,024 BITS)</text>
+                  </g>
+
+                  <!-- Center Logic Die -->
+                  <rect x="300" y="34" width="300" height="100" rx="2" fill="#3a2e26" stroke="#9a4a22" stroke-width="2" />
+                  <text x="450" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">PROCESSOR LOGIC DIE (814 mm2 · 4nm)</text>
+                  <text x="450" y="79" text-anchor="middle" font-family="Fraunces, serif" font-size="17" fill="#fbf8f2">989 Trillion Ops / Sec</text>
+                  <rect x="326" y="90" width="248" height="32" rx="2" fill="#2b231d" stroke="#e3b98f" stroke-width="1" />
+                  <text x="450" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#e3b98f">ON-CHIP L2 SRAM: ONLY 50 MB (0.04% OF MODEL)</text>
+                  <text x="450" y="117" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#f4ede1">Math time: 0.14 ms · Idle wait: 41.66 ms (99.6%)</text>
+
+                  <!-- Copper Wire Flow Arrows -->
+                  <path d="M 224 124 L 258 124 L 258 147 L 315 147 L 315 136" fill="none" stroke="#9a4a22" stroke-width="2.5" marker-end="url(#arrRust)" />
+                  <path d="M 676 124 L 642 124 L 642 147 L 585 147 L 585 136" fill="none" stroke="#9a4a22" stroke-width="2.5" marker-end="url(#arrRust)" />
+                  <text x="262" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">100x-1,000x</text>
+                  <text x="262" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">MORE ENERGY</text>
+                  <text x="638" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">COPPER RC</text>
+                  <text x="638" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">BOTTLENECK</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">Time Split (Batch 1)</span>
+                  <div class="metric-big">41.8 ms vs 0.14 ms</div>
+                  <p class="card-text">Reading 140 GB across 3.35 TB/s copper traces takes 298x longer than multiplying those 70B numbers.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Electricity Ratio</span>
+                  <div class="metric-big">100x – 1,000x</div>
+                  <p class="card-text">Off-chip byte movement burns 40-160 picojoules versus 0.1-0.4 picojoules for an on-die 16-bit multiply-add.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">Hardware Divergence</span>
+                  <div class="metric-big">3.0x vs 1.6x</div>
+                  <p class="card-text">Per IEEE Micro (2024), chip math grows 3x every 2 years while DRAM wire speed grows only 1.6x.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">1A · WIRE PHYSICS</span> · DATA MOVEMENT SETS BOTH SPEED AND POWER FLOORS</span>
+              <span>VOLUME 1 · 2026</span>
+              <span class="footer-num">02 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 03: 1A · 295:1 BALANCE CURVE
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="3" data-title="The 295:1 Arithmetic Balance Curve">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">03 · Monograph 1A · Roofline Physics</span>
+              <span class="slide-tag">OPS PER BYTE · BATCH SCALING</span>
+            </div>
+            <h1 class="slide-title">Math Speed Outran Wire Speed: <em>The 295:1 Balance Point</em></h1>
+            <p class="subtitle">
+              A chip only reaches peak arithmetic speed when every byte fetched from side memory is reused across 295 multiply-add operations. Single-user writing sits at 1 op/byte.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-left">
+                <!-- SVG #2: 295:1 Balance Curve -->
+                <div class="svg-frame" style="padding:10px;">
+                  <svg viewBox="0 0 540 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Roofline balance curve for NVIDIA H100 showing copper wire slope rising from 1 op per byte to the 295:1 ridge point at 989 TFLOPS">
+                    <rect width="540" height="285" fill="#f4ede1" />
+                    <!-- Plot Frame -->
+                    <rect x="64" y="26" width="446" height="205" fill="#fbf8f2" stroke="#c7b8a1" />
+                    <!-- Horizontal gridlines -->
+                    <line x1="64" y1="78" x2="510" y2="78" stroke="#ece4d5" stroke-dasharray="3,3" />
+                    <line x1="64" y1="130" x2="510" y2="130" stroke="#ece4d5" stroke-dasharray="3,3" />
+                    <line x1="64" y1="182" x2="510" y2="182" stroke="#ece4d5" stroke-dasharray="3,3" />
+
+                    <!-- Shaded Memory-Bound Zone -->
+                    <polygon points="64,231 334,54 334,231" fill="#f2e1d5" opacity="0.65" />
+                    <!-- Shaded Compute-Bound Zone -->
+                    <rect x="334" y="54" width="176" height="177" fill="#ece4d5" opacity="0.55" />
+
+                    <!-- Roofline Path -->
+                    <polyline points="64,231 334,54 504,54" fill="none" stroke="#3a2e26" stroke-width="3.2" />
+
+                    <!-- Ridge Point Dashed Line -->
+                    <line x1="334" y1="54" x2="334" y2="231" stroke="#9a4a22" stroke-width="1.5" stroke-dasharray="4,3" />
+                    <circle cx="334" cy="54" r="6" fill="#9a4a22" stroke="#fbf8f2" stroke-width="2" />
+                    <text x="334" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.8" font-weight="600" fill="#743414">295:1 BALANCE POINT (989 TFLOPS)</text>
+
+                    <!-- Point 1: Batch 1 Decode -->
+                    <circle cx="88" cy="215" r="6.5" fill="#9a4a22" stroke="#fbf8f2" stroke-width="2" />
+                    <text x="98" y="206" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#743414">BATCH 1 WRITING</text>
+                    <text x="98" y="218" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">1 op/byte · 0.34% math active</text>
+
+                    <!-- Point 2: Batch 32 Decode -->
+                    <circle cx="194" cy="146" r="5.5" fill="#3a2e26" stroke="#fbf8f2" stroke-width="1.8" />
+                    <text x="204" y="142" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#211a16">BATCH 32 WRITING</text>
+                    <text x="204" y="154" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">~32 ops/byte · ~11% active</text>
+
+                    <!-- Point 3: Prefill / Reading -->
+                    <circle cx="436" cy="54" r="6.5" fill="#3a2e26" stroke="#e3b98f" stroke-width="2" />
+                    <text x="436" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#211a16">PROMPT READING</text>
+                    <text x="436" y="87" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">&gt;1,000 ops/byte · Compute-bound</text>
+
+                    <!-- Zone Labels -->
+                    <text x="195" y="220" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#9a4a22">COPPER WIRE-BOUND ZONE</text>
+                    <text x="422" y="220" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#3a2e26">MATH-BOUND ZONE</text>
+
+                    <!-- Axes Labels -->
+                    <text x="287" y="268" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#3a2e26">ARITHMETIC INTENSITY (OPERATIONS PER BYTE MOVED · LOG SCALE)</text>
+                    <text x="22" y="130" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#3a2e26" transform="rotate(-90 22 130)">ACHIEVED SPEED (TFLOPS)</text>
+
+                    <!-- Ticks -->
+                    <text x="88" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">1</text>
+                    <text x="194" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">32</text>
+                    <text x="334" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#9a4a22">295</text>
+                    <text x="436" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">1,000+</text>
+                    <text x="58" y="58" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">989</text>
+                    <text x="58" y="134" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">100</text>
+                    <text x="58" y="218" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">3.3</text>
+                  </svg>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:9px;">
+                  <div class="card accent-left">
+                    <span class="card-label">Why Batching Hits a Ceiling</span>
+                    <div class="card-title">KV Cache Overflows HBM First</div>
+                    <p class="card-text">Serving 295 concurrent long-context users multiplies conversation history memory linearly, exhausting 80-141 GB HBM before arithmetic saturates.</p>
+                  </div>
+                  <div class="card">
+                    <span class="card-label">FP8 &amp; FP4 Compression</span>
+                    <div class="card-title">Fewer Bytes Per Weight</div>
+                    <p class="card-text">Cutting weights from 16-bit to 4-bit shrinks a 70B model from 140 GB to 35 GB—quadrupling wire speed—yet Blackwell's FP4 balance point climbs to 562:1.</p>
+                  </div>
+                  <div class="card sand">
+                    <span class="card-label">Speculative Verification</span>
+                    <div class="card-title">Draft 4-8 Tokens, Read Once</div>
+                    <p class="card-text">Verifying multiple guessed tokens inside one weight read uses idle multipliers to deliver 1.8x-3.2x faster single-user output.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">ROOFLINE LIMIT</span> · BELOW 295 OPS/BYTE, EXTRA MULTIPLIERS ADD ZERO SPEED</span>
+              <span>VOLUME 1 · 2026</span>
+              <span class="footer-num">03 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 04: 1A · SILICON AREA 20x COMPARISON
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="4" data-title="Why On-Chip Memory Costs 20x More Silicon Area">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">04 · Monograph 1A · Transistor &amp; Reticle Physics</span>
+              <span class="slide-tag">6T SRAM VS 1T1C DRAM</span>
+            </div>
+            <h1 class="slide-title">Why Fast On-Chip Memory Costs <em>20x More Silicon Area</em></h1>
+            <p class="subtitle">
+              Putting all 140 GB of model weights directly beside the multipliers fails because on-chip SRAM uses 6 transistors per bit, hitting the 858 mm² optical reticle wall immediately.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #3: Silicon Area 20x Comparison -->
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 900 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silicon area comparison showing 6-transistor on-chip SRAM occupying 20 times the area per bit of 1-transistor 1-capacitor HBM DRAM">
+                  <rect width="900" height="225" fill="#f4ede1" />
+
+                  <!-- Left Panel: 6T SRAM -->
+                  <rect x="24" y="18" width="410" height="190" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.6" />
+                  <rect x="24" y="18" width="410" height="26" fill="#9a4a22" />
+                  <text x="229" y="35" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#fbf8f2">ON-CHIP SRAM · 6 TRANSISTORS PER BIT (~20x AREA)</text>
+
+                  <!-- 20-unit area block (5x4 grid of cells representing 20x footprint) -->
+                  <g transform="translate(46, 58)">
+                    <rect x="0" y="0" width="200" height="100" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.4" />
+                    <!-- 6T sub-blocks inside -->
+                    <rect x="10" y="12" width="54" height="32" rx="2" fill="#9a4a22" />
+                    <text x="37" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf8f2">T1</text>
+                    <rect x="73" y="12" width="54" height="32" rx="2" fill="#9a4a22" />
+                    <text x="100" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf8f2">T2</text>
+                    <rect x="136" y="12" width="54" height="32" rx="2" fill="#9a4a22" />
+                    <text x="163" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf8f2">T3</text>
+                    <rect x="10" y="56" width="54" height="32" rx="2" fill="#743414" />
+                    <text x="37" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf8f2">T4</text>
+                    <rect x="73" y="56" width="54" height="32" rx="2" fill="#743414" />
+                    <text x="100" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf8f2">T5</text>
+                    <rect x="136" y="56" width="54" height="32" rx="2" fill="#743414" />
+                    <text x="163" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf8f2">T6</text>
+                  </g>
+
+                  <text x="262" y="78" font-family="Fraunces, serif" font-size="16" fill="#211a16">~20x Silicon Area</text>
+                  <text x="262" y="98" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">Instant local read (~1 ns)</text>
+                  <text x="262" y="114" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">Zero off-chip wire energy</text>
+                  <text x="262" y="132" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">H100 L2 FIT: 50 MB</text>
+                  <text x="262" y="148" font-family="Inter Tight, sans-serif" font-size="10" fill="#54493f">(0.04% of 140 GB model)</text>
+                  <text x="229" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#743414">CAPPED BY 858 mm2 OPTICAL RETICLE LIMIT</text>
+
+                  <!-- Right Panel: 1T1C HBM DRAM -->
+                  <rect x="466" y="18" width="410" height="190" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+                  <rect x="466" y="18" width="410" height="26" fill="#3a2e26" />
+                  <text x="671" y="35" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">STACKED SIDE HBM DRAM · 1T + 1 CAPACITOR (1x AREA)</text>
+
+                  <!-- 1-unit area block to exact 1:20 visual scale (200x100 = 20,000 px2 -> 1/20 = 1,000 px2 = 32x32) -->
+                  <g transform="translate(494, 58)">
+                    <rect x="0" y="0" width="200" height="100" fill="#ece4d5" stroke="#c7b8a1" stroke-dasharray="4,3" />
+                    <rect x="84" y="34" width="32" height="32" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.4" />
+                    <text x="100" y="53" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#e3b98f">1T1C</text>
+                    <text x="100" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#54493f">1/20th FOOTPRINT + 8-12 DIES HIGH</text>
+                  </g>
+
+                  <text x="710" y="78" font-family="Fraunces, serif" font-size="16" fill="#211a16">1x Area + 3D Stack</text>
+                  <text x="710" y="98" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">Deep vertical capacitor</text>
+                  <text x="710" y="114" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">8-12 stacked memory dies</text>
+                  <text x="710" y="132" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">H200 FIT: 141 GB</text>
+                  <text x="710" y="148" font-family="Inter Tight, sans-serif" font-size="10" fill="#54493f">B200 FIT: 192 GB (8 TB/s)</text>
+                  <text x="671" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#3a2e26">CHEAP CAPACITY · SLOW &amp; POWER-HUNGRY OFF-DIE WIRE</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>The Five-Why Root Cause:</strong> 6T SRAM needs ~20x the area of 1T1C DRAM &rarr; EUV scanners cap monolithic dies at 858 mm² &rarr; Poisson defect yield crashes on larger dies &rarr; weights move to side-mounted HBM stacks &rarr; millimeter copper traces impose capacitance, resistance, and perimeter shoreline ceilings.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">TRANSISTOR PHYSICS</span> · CAPACITY VS SPEED IS A LITERAL SILICON FLOOR-SPACE TRADE</span>
+              <span>VOLUME 1 · 2026</span>
+              <span class="footer-num">04 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 05: 1B · READING VS WRITING BARS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="5" data-title="Splitting Reading (Prefill) From Writing (Decode)">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">05 · Monograph 1B · Phase Disaggregation</span>
+              <span class="slide-tag">DISTSERVE (OSDI 24) · SPLITWISE (ISCA 24)</span>
+            </div>
+            <h1 class="slide-title">Two Physically Opposite Jobs: <em>Reading vs. Writing</em></h1>
+            <p class="subtitle">
+              Reading a user prompt saturates every multiplier in parallel; writing a reply starves multipliers waiting on copper wires. Running both on the same chip stalls active users.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #4: Reading vs Writing Utilization Bars -->
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 900 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison bars showing Reading (Prefill) saturating compute multipliers at 92% while Writing (Decode) leaves multipliers at 1% to 15% and saturates copper memory bandwidth at 94%">
+                  <rect width="900" height="205" fill="#f4ede1" />
+
+                  <!-- Left Card: Reading (Prefill) -->
+                  <rect x="20" y="16" width="420" height="173" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <text x="38" y="39" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#3a2e26">PHASE 1 · READING THE PROMPT (PREFILL)</text>
+                  <text x="38" y="56" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">All 4,000 prompt tokens processed in parallel · Compute-bound</text>
+
+                  <!-- Bar 1: Multiplier Utilization -->
+                  <text x="38" y="84" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">MULTIPLIER UTILIZATION</text>
+                  <rect x="38" y="90" width="340" height="22" rx="2" fill="#ece4d5" />
+                  <rect x="38" y="90" width="312" height="22" rx="2" fill="#3a2e26" />
+                  <text x="386" y="105" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#211a16">92%</text>
+
+                  <!-- Bar 2: Memory Wire Pressure -->
+                  <text x="38" y="135" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">MEMORY WIRE BOTTLENECK</text>
+                  <rect x="38" y="141" width="340" height="22" rx="2" fill="#ece4d5" />
+                  <rect x="38" y="141" width="75" height="22" rx="2" fill="#c7b8a1" />
+                  <text x="386" y="156" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#54493f">22%</text>
+
+                  <text x="38" y="179" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#9a4a22">NEEDS: HIGH TFLOPS CHIPS (E.G., H100 / B200)</text>
+
+                  <!-- Right Card: Writing (Decode) -->
+                  <rect x="460" y="16" width="420" height="173" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.6" />
+                  <text x="478" y="39" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">PHASE 2 · WRITING THE ANSWER (DECODE)</text>
+                  <text x="478" y="56" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">One output token at a time · Full weight reload · Wire-bound</text>
+
+                  <!-- Bar 1: Multiplier Utilization -->
+                  <text x="478" y="84" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">MULTIPLIER UTILIZATION (LOW BATCH)</text>
+                  <rect x="478" y="90" width="340" height="22" rx="2" fill="#ece4d5" />
+                  <rect x="478" y="90" width="18" height="22" rx="2" fill="#c7b8a1" />
+                  <text x="826" y="105" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#54493f">&lt;5%</text>
+
+                  <!-- Bar 2: Memory Wire Pressure -->
+                  <text x="478" y="135" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">MEMORY WIRE SATURATION</text>
+                  <rect x="478" y="141" width="340" height="22" rx="2" fill="#ece4d5" />
+                  <rect x="478" y="141" width="320" height="22" rx="2" fill="#9a4a22" />
+                  <text x="826" y="156" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#743414">94%</text>
+
+                  <text x="478" y="179" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#743414">NEEDS: HIGH MEMORY BANDWIDTH + LARGE KV CAPACITY</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">DistServe (OSDI 2024)</span>
+                  <div class="metric-big">4.48x – 7.4x</div>
+                  <p class="card-text">Separating Prefill and Decode pools removes cross-phase stalls, raising request rate meeting strict TTFT &amp; TPOT targets.</p>
+                </div>
+                <div class="card accent-left">
+                  <span class="card-label">Splitwise (ISCA 2024)</span>
+                  <div class="metric-big">1.4x @ -20% Cost</div>
+                  <p class="card-text">Pairs high-compute H100 nodes for Reading with bandwidth-optimized pools for Writing, streaming KV caches layer by layer.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">The New Bottleneck</span>
+                  <div class="metric-big">67x Slower Link</div>
+                  <p class="card-text">Copying a 1.3 GB KV cache over 400G Ethernet (50 GB/s) is 67x slower than local HBM3 (3,350 GB/s)—requiring RDMA or NVLink.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">1B · PHASE SPLIT</span> · DEDICATED POOLS PREVENT LONG PROMPTS FROM STALLING STREAMED REPLIES</span>
+              <span>VOLUME 1 · 2026</span>
+              <span class="footer-num">05 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 06: 1B · 2 BIG-MEMORY + 24 FAST-MEMORY ARCHITECTURE
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="6" data-title="Attention-FFN Split Across Mixed Chips">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">06 · Monograph 1B · Heterogeneous Disaggregation</span>
+              <span class="slide-tag">D-MATRIX AFD (2026) · DEEPSEEK-V3 EP320</span>
+            </div>
+            <h1 class="slide-title">Splitting Inside Every Layer: <em>2 Big-Memory + 24 Fast-Memory</em></h1>
+            <p class="subtitle">
+              Attention needs large HBM capacity for conversation history (KV cache); Feed-Forward / MoE weights need fast local SRAM bandwidth. Pairing both chip types doubles decode speed.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #5: 2 Big-Memory + 24 Fast-Memory Architecture -->
+              <div class="svg-frame" style="padding:9px;">
+                <svg viewBox="0 0 900 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heterogeneous Attention-FFN architecture pairing 2 NVIDIA H100 GPUs for Attention and KV cache with 24 d-Matrix Corsair SRAM cards for Feed-Forward and MoE weights">
+                  <defs>
+                    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a2e26" />
+                    </marker>
+                    <marker id="arrRust2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+                  <rect width="900" height="218" fill="#f4ede1" />
+
+                  <!-- Left Pool: 2 NVIDIA H100 -->
+                  <rect x="20" y="20" width="275" height="178" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.6" />
+                  <rect x="20" y="20" width="275" height="26" fill="#3a2e26" />
+                  <text x="157" y="37" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">2x BIG-MEMORY GPUS (NVIDIA H100)</text>
+
+                  <rect x="38" y="60" width="112" height="62" rx="2" fill="#ece4d5" stroke="#3a2e26" />
+                  <text x="94" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">H100 #1</text>
+                  <text x="94" y="100" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">80 GB HBM3</text>
+                  <text x="94" y="113" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">KV Cache + Attn</text>
+
+                  <rect x="164" y="60" width="112" height="62" rx="2" fill="#ece4d5" stroke="#3a2e26" />
+                  <text x="220" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">H100 #2</text>
+                  <text x="220" y="100" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">80 GB HBM3</text>
+                  <text x="220" y="113" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">KV Cache + Attn</text>
+
+                  <text x="157" y="148" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Owns: Attention &amp; Long History</text>
+                  <text x="157" y="166" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">Holds growing KV cache for all active users</text>
+                  <text x="157" y="185" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#3a2e26">HIGH CAPACITY · LOWER COST PER GB</text>
+
+                  <!-- Center Interconnect Exchange -->
+                  <line x1="295" y1="88" x2="392" y2="88" stroke="#9a4a22" stroke-width="2.4" marker-end="url(#arrRust2)" />
+                  <line x1="396" y1="126" x2="299" y2="126" stroke="#3a2e26" stroke-width="2.4" marker-end="url(#arrDark)" />
+                  <rect x="303" y="54" width="84" height="24" rx="2" fill="#f2e1d5" stroke="#9a4a22" />
+                  <text x="345" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#743414">ACTIVATIONS</text>
+                  <rect x="303" y="136" width="84" height="36" rx="2" fill="#ece4d5" stroke="#54493f" />
+                  <text x="345" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#211a16">120-160 HOPS</text>
+                  <text x="345" y="165" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">PER TOKEN</text>
+
+                  <!-- Right Pool: 24 d-Matrix Corsair Cards -->
+                  <rect x="398" y="20" width="482" height="178" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.6" />
+                  <rect x="398" y="20" width="482" height="26" fill="#9a4a22" />
+                  <text x="639" y="37" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf8f2">24x FAST-MEMORY CARDS (D-MATRIX CORSAIR DIGITAL IN-MEMORY)</text>
+
+                  <!-- 24 cards rendered as 8x3 grid -->
+                  <g transform="translate(416, 57)">
+                    <!-- Row 1 -->
+                    <rect x="0" y="0" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="56" y="0" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="112" y="0" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="168" y="0" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="224" y="0" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="280" y="0" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="336" y="0" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="392" y="0" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <!-- Row 2 -->
+                    <rect x="0" y="28" width="50" height="22" rx="1.5" fill="#e3b98f" stroke="#9a4a22" />
+                    <rect x="56" y="28" width="50" height="22" rx="1.5" fill="#e3b98f" stroke="#9a4a22" />
+                    <rect x="112" y="28" width="50" height="22" rx="1.5" fill="#e3b98f" stroke="#9a4a22" />
+                    <rect x="168" y="28" width="50" height="22" rx="1.5" fill="#e3b98f" stroke="#9a4a22" />
+                    <rect x="224" y="28" width="50" height="22" rx="1.5" fill="#e3b98f" stroke="#9a4a22" />
+                    <rect x="280" y="28" width="50" height="22" rx="1.5" fill="#e3b98f" stroke="#9a4a22" />
+                    <rect x="336" y="28" width="50" height="22" rx="1.5" fill="#e3b98f" stroke="#9a4a22" />
+                    <rect x="392" y="28" width="50" height="22" rx="1.5" fill="#e3b98f" stroke="#9a4a22" />
+                    <!-- Row 3 -->
+                    <rect x="0" y="56" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="56" y="56" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="112" y="56" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="168" y="56" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="224" y="56" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="280" y="56" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="336" y="56" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                    <rect x="392" y="56" width="50" height="22" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" />
+                  </g>
+
+                  <text x="639" y="156" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Owns: Feed-Forward (FFN) &amp; Sparse MoE Weights</text>
+                  <text x="639" y="172" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">20B to 120B models at 2x speed with lower rack watts per token</text>
+                  <text x="639" y="188" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#743414">LOCAL SRAM BANDWIDTH · NO HBM RELOAD BOTTLENECK</text>
+                </svg>
+              </div>
+
+              <div class="grid-2">
+                <div class="card accent-left">
+                  <span class="card-label">d-Matrix AFD (2026)</span>
+                  <div class="card-title">2 H100 + 24 Corsair: 2x Speed (20B &rarr; 120B)</div>
+                  <p class="card-text">Matches each sub-layer to its ideal memory type: HBM3 for variable-length KV history and local SRAM chiplets for fixed FFN weights.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">DeepSeek-V3 Production (2025)</span>
+                  <div class="card-title">EP144–EP320 + 93% MLA KV Compression</div>
+                  <p class="card-text">Spreads 256 routed experts across 144–320 H800 GPUs (1–2 experts per GPU) and overlaps network all-to-all transfers using dual micro-batches.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">1B · SUB-LAYER SPLIT</span> · MICROSECOND LINK LATENCY IS THE GATING PHYSICS FOR MIXED SILICON</span>
+              <span>VOLUME 1 · 2026</span>
+              <span class="footer-num">06 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 07: 1C · HARD-WIRED SINGLE-PURPOSE AI SILICON
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="7" data-title="Hard-Wired &amp; Single-Purpose AI Silicon">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">07 · Monograph 1C · Silicon Specialization</span>
+              <span class="slide-tag">ETCHED · CEREBRAS · SAMBANOVA · CHALLENGERS</span>
+            </div>
+            <h1 class="slide-title">Stripping Away Control Overhead: <em>Single-Purpose AI Silicon</em></h1>
+            <p class="subtitle">
+              General-purpose GPUs spend 20%–40% of die area on warp schedulers, instruction decoders, and cache directories. Six specialized designs reclaim that silicon directly.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">Hard-Wired Transformer ASIC</span>
+                  <div class="metric-big">&gt;90% Math Area</div>
+                  <div class="card-title">Etched (Sohu · TSMC 4nm)</div>
+                  <p class="card-text">Etches the transformer computation graph directly into fixed circuits. Targets &gt;500,000 tokens/sec per 8-chip Llama 70B server by eliminating instruction scheduling.</p>
+                </div>
+
+                <div class="card">
+                  <span class="card-label">Wafer-Scale On-Chip SRAM</span>
+                  <div class="metric-big">21 PB/s Internal</div>
+                  <div class="card-title">Cerebras (WSE-3 · 46,225 mm²)</div>
+                  <p class="card-text">One intact 300 mm wafer holding 4 trillion transistors, 900,000 cores, and 44 GB of on-chip SRAM—driving &gt;1,800–2,500 tokens/sec on Llama 70B.</p>
+                </div>
+
+                <div class="card sand">
+                  <span class="card-label">3-Tier Spatial Dataflow</span>
+                  <div class="metric-big">1.5 TB DDR / Chip</div>
+                  <div class="card-title">SambaNova (SN40L RDU)</div>
+                  <p class="card-text">Combines 520 MB on-chip SRAM + 64 GB HBM + 1.5 TB DDR DRAM per chip, fusing layers spatially while switching across 100+ models in milliseconds.</p>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">Bandwidth-First Decode</span>
+                  <div class="card-title">Positron (Atlas)</div>
+                  <p class="card-text">Targets &gt;90% real-world HBM bandwidth utilization on autoregressive decoding at lower wall power than general GPUs.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Systolic LLM Silicon</span>
+                  <div class="card-title">MatX</div>
+                  <p class="card-text">Ex-TPU architects combining dense systolic matrix arrays and rich on-chip SRAM without legacy GPU warp machinery.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Open Tile Mesh + Ethernet</span>
+                  <div class="card-title">Tenstorrent (Blackhole)</div>
+                  <p class="card-text">RISC-V-controlled matrix tiles with native 400G–800G Ethernet ports etched on-die to avoid proprietary switch lock-in.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">1C · SPECIALIZED SILICON</span> · EVERY DESIGN TRADES FLEXIBILITY OR AREA COST FOR WIRE-FREE SPEED</span>
+              <span>VOLUME 1 · 2026</span>
+              <span class="footer-num">07 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 08: 1C · HARD-WIRED VS GENERAL-PURPOSE MATRIX
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="8" data-title="Hard-Wired vs. General-Purpose Decision Matrix">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">08 · Monograph 1C · Lock-In &amp; Yield Physics</span>
+              <span class="slide-tag">$100M–$500M TAPE-OUT · 18–30 MO CYCLE</span>
+            </div>
+            <h1 class="slide-title">Efficiency vs. Survival: <em>The Hard-Wired Lock-In Matrix</em></h1>
+            <p class="subtitle">
+              Leading-edge 3nm–4nm ASIC masks cost $100M–$500M+ and take 18–30 months. When models shift to sparse MoE, MLA, or state-space hybrids, rigid silicon carries acute obsolescence risk.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-left">
+                <!-- SVG #6: Hard-Wired vs General-Purpose Matrix -->
+                <div class="svg-frame" style="padding:10px;">
+                  <svg viewBox="0 0 540 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2D quadrant matrix comparing silicon efficiency and tokens per watt against model architecture flexibility across NVIDIA H100/B200, Tenstorrent/MatX, SambaNova SN40L, Cerebras WSE-3, and Etched Sohu">
+                    <rect width="540" height="282" fill="#f4ede1" />
+                    <rect x="64" y="22" width="446" height="208" fill="#fbf8f2" stroke="#c7b8a1" />
+
+                    <!-- Quadrant Dividers -->
+                    <line x1="287" y1="22" x2="287" y2="230" stroke="#c7b8a1" stroke-dasharray="4,3" />
+                    <line x1="64" y1="126" x2="510" y2="126" stroke="#c7b8a1" stroke-dasharray="4,3" />
+
+                    <!-- Quadrant Corner Tags -->
+                    <text x="74" y="38" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">HIGH FLEXIBILITY · LOWER EFFICIENCY</text>
+                    <text x="500" y="38" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">TARGET FRONTIER (SEMI-RIGID)</text>
+                    <text x="74" y="220" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">LEGACY FIXED ACCELERATORS</text>
+                    <text x="500" y="220" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#743414">PEAK SPEED · HIGH LOCK-IN RISK</text>
+
+                    <!-- Bubble 1: NVIDIA H100 / B200 -->
+                    <circle cx="136" cy="64" r="14" fill="#3a2e26" stroke="#e3b98f" stroke-width="2" />
+                    <text x="156" y="61" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">NVIDIA H100 / B200</text>
+                    <text x="156" y="73" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Day-zero PyTorch · Any architecture</text>
+
+                    <!-- Bubble 2: Tenstorrent / MatX -->
+                    <circle cx="256" cy="86" r="11" fill="#54493f" stroke="#fbf8f2" stroke-width="1.8" />
+                    <text x="272" y="83" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#211a16">MATX / TENSTORRENT</text>
+                    <text x="272" y="95" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Programmable systolic / RISC-V mesh</text>
+
+                    <!-- Bubble 3: SambaNova SN40L -->
+                    <circle cx="332" cy="110" r="11" fill="#9a4a22" stroke="#fbf8f2" stroke-width="1.8" />
+                    <text x="348" y="107" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#743414">SAMBANOVA SN40L</text>
+                    <text x="348" y="119" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Reconfigurable dataflow + 3-tier mem</text>
+
+                    <!-- Bubble 4: Cerebras WSE-3 -->
+                    <circle cx="404" cy="146" r="13" fill="#9a4a22" stroke="#e3b98f" stroke-width="2" />
+                    <text x="386" y="143" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#743414">CEREBRAS WSE-3</text>
+                    <text x="386" y="155" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Wafer SRAM · 23 kW &amp; yield complexity</text>
+
+                    <!-- Bubble 5: Etched Sohu -->
+                    <circle cx="468" cy="188" r="13" fill="#743414" stroke="#e3b98f" stroke-width="2" />
+                    <text x="450" y="185" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">ETCHED SOHU</text>
+                    <text x="450" y="197" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Hard-wired transformer · Zero non-transformer flexibility</text>
+
+                    <!-- Axes -->
+                    <text x="287" y="256" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#3a2e26">TRANSFORMER EFFICIENCY (TOKENS / SECOND / WATT) &rarr;</text>
+                    <text x="24" y="126" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#3a2e26" transform="rotate(-90 24 126)">MODEL FLEXIBILITY &amp; LONGEVITY &rarr;</text>
+                  </svg>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:9px;">
+                  <div class="card accent-left">
+                    <span class="card-label">Why 2 · Model Mutation Speed</span>
+                    <div class="card-title">Algorithms Outpace Lithography</div>
+                    <p class="card-text">Shifts from dense transformers to sparse MoE, MLA, or state-space hybrids happen in 6 months—3x faster than an ASIC mask cycle.</p>
+                  </div>
+                  <div class="card">
+                    <span class="card-label">Why 3 · Wafer Yield &amp; Cooling</span>
+                    <div class="card-title">23 kW &amp; Redundant Routing</div>
+                    <p class="card-text">Keeping a 46,225 mm² wafer alive requires spare cores, fault-bypass circuits, and thermal-expansion connectors across a 21.5 cm plate.</p>
+                  </div>
+                  <div class="card sand">
+                    <span class="card-label">Why 5 · Compiler Velocity</span>
+                    <div class="card-title">Day-Zero Support Wins Budgets</div>
+                    <p class="card-text">Even 5x faster silicon sits unused if porting a new quantization format or attention variant takes 8 weeks of manual compiler work.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">LOCK-IN PHYSICS</span> · HARD-WIRED SILICON PAYS OFF ONLY WHEN MODEL ARCHITECTURE STABILIZES</span>
+              <span>VOLUME 1 · 2026</span>
+              <span class="footer-num">08 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 09: CROSS-TREND COMPARISON TABLE
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="9" data-title="Comparing Six Real-World Silicon Strategies (2024–2026)">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">09 · Volume 1 Synthesis · Trade-Offs</span>
+              <span class="slide-tag">EXACT PHYSICAL COMPARISON</span>
+            </div>
+            <h1 class="slide-title">Six Silicon Strategies: <em>Exact Physical Trade-Offs</em></h1>
+            <p class="subtitle">
+              No single chip dominates every workload. Optimal inference infrastructure matches each model phase to its dominant physical constraint: compute, HBM capacity, or wire bandwidth.
+            </p>
+
+            <div class="slide-body">
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th style="width:19%;">Strategy</th>
+                    <th style="width:20%;">Representative System</th>
+                    <th style="width:21%;">Physical Mechanism</th>
+                    <th style="width:20%;">Primary Measured Edge</th>
+                    <th style="width:20%;">Hard Physical Limit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="choice-cell">1. Wider HBM GPU</td>
+                    <td>NVIDIA H200 / B200</td>
+                    <td>8 stacks HBM3e (8 TB/s) on 2.5D interposer</td>
+                    <td>Day-zero support for any model; 192 GB capacity</td>
+                    <td class="alt-cell">99%+ idle at batch 1; 100x–1,000x off-chip energy</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">2. Homogeneous P/D Split</td>
+                    <td>DistServe / NVL72</td>
+                    <td>Separate Reading &amp; Writing GPU pools</td>
+                    <td>4.48x–7.4x request rate meeting latency SLAs</td>
+                    <td class="alt-cell">Still pays full GPU cost on bandwidth-bound pool</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">3. Heterogeneous AFD</td>
+                    <td>d-Matrix (2 H100 + 24 Corsair)</td>
+                    <td>HBM GPUs for Attention + SRAM cards for FFN</td>
+                    <td>2x decode speed (20B &rarr; 120B); lower watts/token</td>
+                    <td class="alt-cell">120–160 inter-chip hops per token require fast links</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">4. Large-Scale MoE EP</td>
+                    <td>DeepSeek-V3 (EP144–320)</td>
+                    <td>1–2 experts/GPU + 93% MLA KV compression</td>
+                    <td>Multiplies aggregate HBM bandwidth across 40 nodes</td>
+                    <td class="alt-cell">High minimum cluster size; strict all-to-all balance</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">5. Hard-Wired ASIC</td>
+                    <td>Etched Sohu (4nm)</td>
+                    <td>Fixed transformer circuits (&gt;90% math area)</td>
+                    <td>&gt;500k tok/s projected on 8-chip Llama 70B server</td>
+                    <td class="alt-cell">18–30 mo tape-out; vulnerable to model shifts</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">6. Wafer / 3-Tier SRAM</td>
+                    <td>Cerebras WSE-3 / SN40L</td>
+                    <td>44 GB on-wafer SRAM (21 PB/s) or 3-tier RDU</td>
+                    <td>1,800–2,500 tok/s single-user or 100+ model swap</td>
+                    <td class="alt-cell">20x SRAM silicon area cost/GB; 23 kW wafer cooling</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="callout-bar">
+                <strong>Engineering Takeaway:</strong> Treat chip selection as a live physics allocation problem—keep control software vendor-neutral so requests route cleanly across HBM GPUs, mixed AFD pools, and specialized SRAM silicon as model designs evolve.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">TRADE-OFF MATRIX</span> · EVERY ARCHITECTURE OPTIMIZES ONE TERM OF THE COPPER WIRE EQUATION</span>
+              <span>VOLUME 1 · 2026</span>
+              <span class="footer-num">09 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 10: DARK-ESPRESSO CLOSING (2027–2031 FRONTIER)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark" data-slide="10" data-title="2027–2031 Frontier: Vertical Stacking &amp; Light Links">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">10 · Unsolved Physics &amp; 2027–2031 Direction</span>
+              <span class="slide-tag">VOLUME 1 CLOSING · OPEN FRONTIER</span>
+            </div>
+            <h1 class="slide-title">2027–2031 Frontier: <em>Vertical Stacking &amp; Glass Light Links</em></h1>
+            <p class="subtitle">
+              Breaking the copper wire wall permanently requires shrinking vertical memory distance from millimeters to micrometers and replacing copper rack cables with laser light.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #7: 2027-2031 Hardware Rail -->
+              <div class="svg-frame" style="padding:8px 12px;">
+                <svg viewBox="0 0 880 66" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four 2027 to 2031 hardware milestones: HBM4 2048-bit base dies, 3D hybrid-bonded memory stacking, co-packaged glass light links, and open UALink cross-vendor meshes">
+                  <rect width="880" height="66" fill="#2b231d" />
+                  <line x1="88" y1="24" x2="792" y2="24" stroke="#e3b98f" stroke-width="2.5" />
+
+                  <circle cx="88" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="88" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#f4ede1">HBM4 · 2,048-BIT STACKS</text>
+
+                  <circle cx="322" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="322" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#f4ede1">3D MEMORY-ON-LOGIC</text>
+
+                  <circle cx="556" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="556" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#f4ede1">GLASS LIGHT LINKS (CPO)</text>
+
+                  <circle cx="792" cy="24" r="7" fill="#9a4a22" stroke="#e3b98f" stroke-width="2" />
+                  <text x="792" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">OPEN UALINK MESHES</text>
+                </svg>
+              </div>
+
+              <div class="grid-4">
+                <div class="card">
+                  <span class="card-label">2026–2027</span>
+                  <div class="metric-big">13–22 TB/s</div>
+                  <div class="card-title">HBM4 &amp; Logic Base Dies</div>
+                  <p class="card-text">Doubles stack pins to 2,048 bits and moves 4-bit weight unpacking into the HBM base die to cut interposer bytes.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">2028–2030</span>
+                  <div class="metric-big">500x Shorter</div>
+                  <div class="card-title">3D Hybrid-Bonded Memory</div>
+                  <p class="card-text">Vertical copper pillars cut wire length from ~5 mm to ~10 um, but stacking memory atop 1,000W dies demands microfluidic cooling.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">2027–2031</span>
+                  <div class="metric-big">3x–5x Less W</div>
+                  <div class="card-title">Co-Packaged Glass Light</div>
+                  <p class="card-text">Laser waveguides inside the chip package replace distance-limited copper cables, letting split pools span multi-rack rows.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Software Layer</span>
+                  <div class="metric-big">Chip-Neutral</div>
+                  <div class="card-title">Automated Kernel + Routing</div>
+                  <p class="card-text">Open UALink links and verified AI-synthesized kernels let enterprises pair GPUs, AFD cards, and ASICs without vendor lock-in.</p>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; padding-top:8px; border-top:1px solid rgba(227, 185, 143, 0.28);">
+                <div style="font-family:var(--font-display); font-size:clamp(14.5px, 1.35vw, 19px); font-weight:400; color:#f4ede1;">
+                  Volume 1 Complete. <em style="color:#e3b98f; font-weight:400;">Follow the copper wire, split the job, keep software neutral.</em>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:10.8px; color:#d6c5b0;">
+                  PRESS <strong style="color:#e3b98f;">CTRL+P</strong> FOR 10-PAGE VECTOR PDF
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">SENSE-TO-SILICON RESEARCH SERIES</span> · VOLUME 1 (1A · 1B · 1C)</span>
+              <span>INFERENCE NORTH STAR · 2026</span>
+              <span class="footer-num">10 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Plain-English Guide Bar (ON by default, Toggle with H) -->
+    <aside class="plain-guide-drawer" id="plainGuideDrawer" aria-label="Plain-English Guide">
+      <div class="plain-guide-inner">
+        <span class="plain-guide-label" id="plainGuideLabel">PLAIN-ENGLISH GUIDE · SLIDE 01</span>
+        <span class="plain-guide-text" id="plainGuideBody"></span>
+      </div>
+      <span class="plain-guide-hint">PRESS [H] TO HIDE</span>
+    </aside>
+
+    <!-- Presenter Speaker Notes Drawer (Toggle with N) -->
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Presenter Speaker Notes">
+      <div class="notes-header">
+        <span id="notesTitle">SPEAKER NOTES · SLIDE 01</span>
+        <span>PRESS [N] TO HIDE</span>
+      </div>
+      <p class="notes-text" id="notesBody"></p>
+    </aside>
+
+    <!-- Bottom Presenter Dock -->
+    <nav class="control-bar" aria-label="Slide Navigation Controls">
+      <div class="nav-group">
+        <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">← Prev</button>
+        <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">Next →</button>
+        <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
+        <button class="ctrl-btn active" id="btnPlainGuide" title="Toggle Plain-English Guide (H)">Plain Guide (H)</button>
+        <button class="ctrl-btn" id="btnPrint" title="Print / Export 10-Page Landscape PDF">PDF</button>
+      </div>
+
+      <div class="jump-strip" id="jumpStrip" aria-label="Jump to slide"></div>
+
+      <div class="slide-counter" id="slideCounter">01 / 10</div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const speakerNotes = [
+        "Slide 1 — Welcome to Volume 1 of the Sense-to-Silicon Research Series: Moving Numbers Across Copper Wires and Splitting Chips by Job. Over ten slides, we cover three linked physical chapters: 1A explains why a $40,000 AI chip waits 99.6% idle during single-user text generation; 1B explains why splitting prompt reading from answer writing—and Attention from Feed-Forward layers—across mixed chips doubles speed; and 1C evaluates hard-wired single-purpose silicon against 18-to-30-month architectural lock-in risk.",
+        "Slide 2 — Here is the literal 2.5D physical cutaway of an NVIDIA H100 package. To produce one output word-piece from a 70-billion-parameter model at 16-bit precision, 140 billion bytes must travel from stacked side memory (HBM3) across 5,120 millimeter-scale copper traces on a silicon interposer into the logic die. At 3.35 terabytes per second, moving those bytes takes 41.8 milliseconds, whereas multiplying them at 989 trillion operations per second takes just 0.14 milliseconds—leaving arithmetic circuits idle 99.6% of the time while off-chip data movement burns 100x to 1,000x more electricity than the math itself.",
+        "Slide 3 — Plotting achieved speed against arithmetic intensity—operations performed per byte loaded—reveals the H100's 295:1 hardware balance point. Single-user decoding sits at 1 operation per byte on the far left of the copper wire slope. Batching 295 users together would saturate the multipliers, but conversation history memory (KV cache) overflows the 80 to 141 gigabytes of HBM first. Lower-precision weights (FP8 and FP4) and speculative decoding help directly by reducing bytes moved per verified token.",
+        "Slide 4 — Why not simply place all 140 gigabytes of model weights inside the main processor silicon right next to the multipliers? Because fast on-chip SRAM uses 6 transistors per bit, taking roughly 20 times more silicon floor area per bit than the 1-transistor, 1-capacitor cell used in vertically stacked HBM DRAM. Combined with the 858 square millimeter optical reticle limit of EUV scanners and Poisson defect yield laws, an H100 die fits only 50 megabytes of L2 SRAM—0.04% of a 70B model.",
+        "Slide 5 — Every AI request contains two physically opposite phases. Reading the prompt (Prefill) processes thousands of input tokens in parallel, saturating multipliers at over 90% utilization. Writing the answer (Decode) produces one token at a time, starving multipliers below 5% while saturating memory wires at 94%. DistServe (OSDI 2024) and Splitwise (ISCA 2024) proved that separating these phases onto distinct chip pools eliminates cross-phase stalls, delivering 4.48x to 7.4x higher request rates under strict latency targets or 1.4x throughput at 20% lower cost.",
+        "Slide 6 — Going one level deeper, we can split inside every single transformer layer. Attention compares each new token against the growing KV cache and needs large HBM capacity, while Feed-Forward and Mixture-of-Experts weights need fast local SRAM bandwidth. In 2026, d-Matrix demonstrated pairing 2 NVIDIA H100 GPUs for Attention with 24 Corsair digital in-memory cards for FFN, reaching 2x generation speed from 20B to 120B models. At frontier scale, DeepSeek-V3 runs EP144 to EP320 across 40 nodes while compressing KV caches by 93% via Multi-head Latent Attention.",
+        "Slide 7 — General-purpose GPUs spend 20% to 40% of their silicon area on warp schedulers, instruction fetch units, and coherent cache directories. Specialized silicon strips that overhead away: Etched Sohu hard-wires the transformer graph onto TSMC 4nm with over 90% math area; Cerebras WSE-3 prints an entire 46,225 square millimeter wafer with 44 gigabytes of on-chip SRAM at 21 petabytes per second; SambaNova SN40L combines 3 memory tiers up to 1.5 terabytes of DDR per chip; and Positron, MatX, and Tenstorrent target bandwidth utilization, systolic arrays, and native on-die Ethernet.",
+        "Slide 8 — Specialized chips face three harsh economic and physical constraints plotted on this decision matrix. First, leading-edge 3nm to 4nm ASIC tape-outs cost $100M to $500M+ and take 18 to 30 months—while AI models mutate toward sparse MoE, MLA, and state-space hybrids in 6 months. Second, wafer-scale SRAM requires redundant fault-bypass routing and 23 kilowatts of uniform liquid cooling. Third, compiler and kernel velocity determines whether enterprises can actually deploy a new model on day zero.",
+        "Slide 9 — This synthesis table places all six real-world 2024-to-2026 silicon strategies side by side. Wider HBM GPUs win flexibility; homogeneous Prefill-Decode splits eliminate interference; heterogeneous AFD matches each sub-layer to its ideal memory physics; large-scale MoE expert parallelism multiplies aggregate HBM bandwidth; hard-wired ASICs maximize fixed-transformer tokens per watt; and wafer-scale or 3-tier SRAM systems collapse single-user latency at higher capital cost per gigabyte.",
+        "Slide 10 — Looking ahead to 2027 through 2031, four physical shifts attack the copper wire wall directly: HBM4 doubling stack interfaces to 2,048 bits with logic-grade base dies; 3D hybrid-bonded memory stacked vertically atop logic dies to shorten wires 500x (pending microfluidic cooling for 1,000-watt stacks); co-packaged glass light links replacing distance-limited copper cables across racks; and open UALink meshes paired with chip-neutral routing software."
+      ];
+
+      const plainGuides = [
+        "Volume 1 explains three physical facts: why $40,000 AI chips wait 99.6% idle on copper wires, why splitting reading from writing across mixed chips doubles speed, and when single-purpose silicon beats general GPUs.",
+        "Reading 140 billion bytes from side-mounted memory takes 41.8 milliseconds, while multiplying those numbers takes 0.14 milliseconds—so moving data across copper wires uses 100x to 1,000x more electricity than the math.",
+        "An NVIDIA H100 must do 295 math steps per byte fetched to stay busy, but single-user writing does only 1 step per byte—and adding 295 users fills up memory with conversation history before math saturates.",
+        "Fast on-chip memory uses 6 transistors per bit instead of 1 transistor plus 1 capacitor, so it takes 20 times more silicon area and cannot fit a 140-gigabyte model inside one processor die.",
+        "Reading a prompt uses almost all of a chip's multipliers at once, while writing an answer leaves multipliers idle waiting on memory wires—so moving them to separate chip pools stops long prompts from stalling active replies.",
+        "Even inside each model layer, pairing 2 large-memory GPUs for conversation history with 24 fast-memory cards for fixed math weights doubles generation speed on 20B to 120B models.",
+        "Six specialized chip designs remove general-purpose GPU control circuits—ranging from hard-wired transformer ASICs (Etched) to whole-wafer memory chips (Cerebras) and 3-tier dataflow racks (SambaNova).",
+        "Hard-wired chips run transformers far faster per watt, but $100M to $500M design costs and 18-to-30-month build cycles mean a sudden change in AI model design can leave rigid silicon stranded.",
+        "Every 2024-to-2026 chip strategy trades one physical resource for another—making vendor-neutral routing software essential so teams can combine general GPUs, split pools, and specialized silicon.",
+        "Through 2031, breaking the copper wire wall depends on wider HBM4 stacks, vertical 3D memory stacked on top of logic, laser light links through glass, and open chip-to-chip standards."
+      ];
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const jumpStrip = document.getElementById('jumpStrip');
+      const counter = document.getElementById('slideCounter');
+      const notesTitle = document.getElementById('notesTitle');
+      const notesBody = document.getElementById('notesBody');
+      const plainGuideLabel = document.getElementById('plainGuideLabel');
+      const plainGuideBody = document.getElementById('plainGuideBody');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnPlainGuide = document.getElementById('btnPlainGuide');
+      const btnPrint = document.getElementById('btnPrint');
+
+      let current = 0;
+
+      slides.forEach((s, idx) => {
+        const pill = document.createElement('button');
+        pill.className = 'jump-pill' + (idx === 0 ? ' active' : '');
+        pill.textContent = String(idx + 1).padStart(2, '0');
+        pill.title = `${idx + 1}. ${s.dataset.title || ''}`;
+        pill.addEventListener('click', () => goTo(idx));
+        jumpStrip.appendChild(pill);
+      });
+
+      const pills = Array.from(jumpStrip.querySelectorAll('.jump-pill'));
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        pills.forEach((p, i) => p.classList.toggle('active', i === current));
+        counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        notesTitle.textContent = `SPEAKER NOTES · SLIDE ${pad(current + 1)} — ${(slides[current].dataset.title || '').toUpperCase()}`;
+        notesBody.textContent = speakerNotes[current] || '';
+        plainGuideLabel.textContent = `PLAIN-ENGLISH GUIDE · SLIDE ${pad(current + 1)}`;
+        plainGuideBody.textContent = plainGuides[current] || '';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+      }
+
+      function toggleNotes() {
+        document.body.classList.toggle('notes-open');
+        btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
+      }
+
+      function togglePlainGuide() {
+        document.body.classList.toggle('plain-guide-open');
+        btnPlainGuide.classList.toggle('active', document.body.classList.contains('plain-guide-open'));
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnPlainGuide.addEventListener('click', togglePlainGuide);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleNotes();
+        } else if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          togglePlainGuide();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

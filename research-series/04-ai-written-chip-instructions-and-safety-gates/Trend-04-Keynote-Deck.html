@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volume 4: AI Writing Step-by-Step Chip Instructions &amp; Automated Safety Gates — Sense-to-Silicon Keynote Deck</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Volume 4: AI Writing Step-by-Step Chip Instructions &amp; Automated Safety Gates" />
+  <meta property="og:description" content="Ten-slide Sense-to-Silicon keynote deck covering automated 28-hour chip code generation (4A) and automated math safety checks with 5% to 25% to 100% live trials and under-2-second undo (4B)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4ede1;
+      --paper-warm: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ece4d5;
+      --sand-deep: #dfd4c1;
+      --stone: #c7b8a1;
+      --ink: #211a16;
+      --roast: #54493f;
+      --coffee: #3a2e26;
+      --espresso: #3a2e26;
+      --espresso-deep: #2b231d;
+      --champagne: #e3b98f;
+      --rust: #9a4a22;
+      --rust-soft: #f2e1d5;
+      --rust-deep: #743414;
+      --backdrop: #1c1714;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--backdrop);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ── Presentation Shell ─────────────────────────────────── */
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      background: var(--backdrop);
+    }
+
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px 8px;
+      min-height: 0;
+      position: relative;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(100%, calc((100vh - 122px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      box-shadow: 0 24px 60px -24px rgba(10, 7, 5, 0.55), 0 0 0 1px rgba(244, 237, 225, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    body.notes-open .deck-stage {
+      width: min(100%, calc((100vh - 252px) * 16 / 9));
+    }
+
+    body.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 188px) * 16 / 9));
+    }
+
+    body.notes-open.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 318px) * 16 / 9));
+    }
+
+    /* ── Individual Slide ───────────────────────────────────── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--paper);
+      padding: 20px 32px 14px;
+      color: var(--ink);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-surface {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      border-top: 4px solid var(--rust);
+      padding: 18px 26px 12px;
+      min-height: 0;
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 20px 48px -26px rgba(28, 22, 18, 0.32);
+    }
+
+    .slide-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ── Header & Typography ────────────────────────────────── */
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--roast);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1.slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.02vw, 29px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    h1.slide-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rust);
+    }
+
+    .subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(11.2px, 0.98vw, 13.5px);
+      line-height: 1.38;
+      color: var(--roast);
+      max-width: 92ch;
+      margin-bottom: 8px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      gap: 9px;
+    }
+
+    /* ── Editorial Double-Hairline Footer ───────────────────── */
+    .slide-footer {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 3px double rgba(33, 26, 22, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 9.6px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--roast);
+      flex-shrink: 0;
+    }
+
+    .slide-footer .footer-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--coffee);
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-footer .footer-accent {
+      color: var(--rust);
+      font-weight: 700;
+    }
+
+    /* ── Grid & Card Primitives ─────────────────────────────── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .grid-2-wide-left {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .grid-2-wide-right {
+      display: grid;
+      grid-template-columns: 0.88fr 1.32fr;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--paper-warm);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      border-top: 3px solid var(--espresso);
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 12px 28px -22px rgba(33, 26, 22, 0.18);
+      border-radius: 2px;
+    }
+
+    .card.sand {
+      background: var(--sand);
+    }
+
+    .card.accent-left {
+      border-top: 3px solid var(--rust);
+    }
+
+    .card-label {
+      font-family: var(--font-label);
+      font-size: 9.2px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(12.2px, 1.08vw, 15px);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .card-text {
+      font-size: clamp(10.2px, 0.88vw, 11.8px);
+      line-height: 1.36;
+      color: var(--roast);
+    }
+
+    .metric-big {
+      font-family: var(--font-mono);
+      font-size: clamp(17px, 1.75vw, 24px);
+      font-weight: 600;
+      color: var(--rust);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .callout-bar {
+      background: var(--sand);
+      border-left: 3px solid var(--rust);
+      padding: 7px 11px;
+      font-size: clamp(10.5px, 0.9vw, 12.2px);
+      line-height: 1.36;
+      color: var(--coffee);
+    }
+
+    .callout-bar strong {
+      color: var(--ink);
+    }
+
+    .mono-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9.6px;
+      font-weight: 500;
+      background: var(--sand);
+      border: 1px solid var(--stone);
+      color: var(--coffee);
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+
+    .mono-pill.rust {
+      background: var(--rust-soft);
+      border-color: var(--rust);
+      color: var(--rust-deep);
+    }
+
+    /* ── Tables ─────────────────────────────────────────────── */
+    table.arch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(10px, 0.85vw, 11.6px);
+    }
+
+    table.arch-table th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 9.4px;
+      text-align: left;
+      padding: 6px 8px;
+      background: var(--sand);
+      color: var(--coffee);
+      border-top: 2px solid var(--coffee);
+      border-bottom: 1px solid rgba(33, 26, 22, 0.14);
+    }
+
+    table.arch-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(33, 26, 22, 0.11);
+      color: var(--ink);
+      vertical-align: top;
+      line-height: 1.32;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.arch-table tr:nth-child(even) td {
+      background: rgba(236, 228, 213, 0.34);
+    }
+
+    table.arch-table td.choice-cell {
+      font-weight: 600;
+      color: var(--rust-deep);
+    }
+
+    table.arch-table td.alt-cell {
+      color: var(--roast);
+    }
+
+    /* ── SVG Containers ─────────────────────────────────────── */
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.11);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+      border-radius: 2px;
+      box-shadow: 0 12px 28px -22px rgba(33, 26, 22, 0.16);
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ── Dark Espresso Cover & Closing Slides ───────────────── */
+    .slide.slide-dark {
+      background: var(--espresso-deep);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .slide-surface {
+      background: var(--espresso);
+      color: var(--paper);
+      border: 1px solid rgba(227, 185, 143, 0.24);
+      border-top: 4px solid var(--champagne);
+    }
+
+    .slide.slide-dark .kicker {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-tag {
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark h1.slide-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark h1.slide-title em {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .subtitle {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .callout-bar {
+      background: var(--espresso-deep);
+      border-left: 3px solid var(--champagne);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .callout-bar strong {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .mono-pill,
+    .slide.slide-dark .mono-pill.rust {
+      background: var(--espresso);
+      border-color: rgba(227, 185, 143, 0.55);
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .svg-frame {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.24);
+    }
+
+    .slide.slide-dark .card,
+    .slide.slide-dark .card.sand,
+    .slide.slide-dark .card.accent-left {
+      background: var(--espresso-deep);
+      border: 1px solid var(--roast);
+      border-top: 3px solid var(--champagne);
+      color: var(--paper);
+      box-shadow: 0 14px 32px -22px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide.slide-dark .card-label {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .card-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .card-text {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .metric-big {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-footer {
+      border-top-color: rgba(227, 185, 143, 0.26);
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark .slide-footer .footer-accent,
+    .slide.slide-dark .slide-footer .footer-num {
+      color: var(--champagne);
+    }
+
+    /* ── Cover Hero Layout ──────────────────────────────────── */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 18px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(23px, 2.65vw, 38px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--paper);
+      margin: 6px 0 9px;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--champagne);
+    }
+
+    .ground-zero-dark {
+      background: var(--espresso-deep);
+      border: 1px solid rgba(227, 185, 143, 0.28);
+      border-left: 3px solid var(--champagne);
+      padding: 9px 12px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ground-zero-dark .gz-title {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .ground-zero-dark .gz-item {
+      font-size: clamp(10.3px, 0.88vw, 11.8px);
+      line-height: 1.34;
+      color: #e8dccb;
+    }
+
+    .ground-zero-dark .gz-item strong {
+      color: var(--paper);
+    }
+
+    /* ── Plain-English Guide Bar (Outside 16:9 Slide Frame) ─── */
+    .plain-guide-drawer {
+      display: none;
+      background: #211b17;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 8px 24px;
+      min-height: 54px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    body.plain-guide-open .plain-guide-drawer {
+      display: flex;
+    }
+
+    .plain-guide-inner {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      max-width: 128ch;
+    }
+
+    .plain-guide-label {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .plain-guide-text {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.38;
+      color: var(--paper);
+    }
+
+    .plain-guide-hint {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #b7a99a;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ── Presenter Notes Drawer ─────────────────────────────── */
+    .notes-drawer {
+      display: none;
+      background: #26201c;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 12px 28px;
+      height: 128px;
+      overflow-y: auto;
+    }
+
+    body.notes-open .notes-drawer {
+      display: block;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .notes-text {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--paper);
+      max-width: 112ch;
+    }
+
+    /* ── Bottom Presenter Dock ──────────────────────────────── */
+    .control-bar {
+      background: #171310;
+      border-top: 1px solid #342b25;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--paper);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: #2b241f;
+      color: var(--paper);
+      border: 1px solid #493d35;
+      padding: 5px 11px;
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--espresso);
+      border-color: var(--rust);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .ctrl-btn.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+    }
+
+    .jump-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .jump-pill {
+      width: 28px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      background: #26201c;
+      color: #b7a99a;
+      border: 1px solid #3c322b;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--rust);
+      color: var(--paper);
+    }
+
+    .jump-pill.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+      font-weight: 600;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #c7b8a1;
+      min-width: 64px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ── Print-Safe Vector-Crisp Landscape Export ───────────── */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      html, body {
+        background: var(--paper) !important;
+        overflow: visible !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .control-bar,
+      .notes-drawer,
+      .plain-guide-drawer {
+        display: none !important;
+      }
+
+      .deck-shell,
+      .stage-wrap,
+      .deck-stage {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        aspect-ratio: auto !important;
+        background: var(--paper) !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      body::before,
+      .slide::before,
+      .slide-surface::before,
+      .card::before {
+        display: none !important;
+        content: none !important;
+        background-image: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="plain-guide-open">
+  <div class="deck-shell">
+    <div class="stage-wrap">
+      <main class="deck-stage" id="deckStage">
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 01: DARK-ESPRESSO COVER
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark active" data-slide="1" data-title="AI Writing Step-by-Step Chip Instructions &amp; Automated Safety Gates">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">01 · Sense-to-Silicon Research Series · Volume 4</span>
+              <span class="slide-tag">TREND 04 · 4A · 4B</span>
+            </div>
+
+            <div class="cover-grid">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <h1 class="cover-title">AI Writing Chip Instructions &amp; <em>Automated Safety Gates</em></h1>
+                <p class="subtitle" style="margin-bottom:4px;">
+                  How autonomous 28-hour AI loops generate 97%-speed-limit hardware kernels—ending a 15-year manual CUDA advantage—and why production reliability now hinges on exact math checks and 5% live trials with under-2-second undo.
+                </p>
+
+                <div class="ground-zero-dark">
+                  <span class="gz-title">Two Linked Chapters in Volume 4</span>
+                  <div class="gz-item"><strong>4A · 28-Hour Chip Code Generation:</strong> Replacing 3–9 month manual CUDA tuning with closed-loop Search-Compile-Profile synthesis reaching 97% of the chip's physical speed limit.</div>
+                  <div class="gz-item"><strong>4B · Automated Math Safety Gates:</strong> Blocking silent FP4/FP8 numerical corruption and cross-tenant SRAM leaks with 32-digit reference checks, KL &le; 0.015 gating, and 5% &rarr; 25% &rarr; 100% live trials.</div>
+                </div>
+              </div>
+
+              <!-- SVG #1: Cover Two-Part Architecture -->
+              <div class="svg-frame" style="padding:12px;">
+                <svg viewBox="0 0 420 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-part architecture of Volume 4: 4A 28-hour AI kernel synthesis feeding 4B 5-gate automated verification and staged live trials">
+                  <defs>
+                    <marker id="arrCover4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e3b98f" />
+                    </marker>
+                  </defs>
+                  <rect width="420" height="295" fill="#2b231d" />
+
+                  <!-- Chapter 4A -->
+                  <rect x="20" y="20" width="380" height="96" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.4" />
+                  <rect x="20" y="20" width="6" height="96" fill="#9a4a22" />
+                  <text x="38" y="42" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">4A · AUTOMATED 28-HOUR KERNEL SYNTHESIS</text>
+                  <text x="38" y="65" font-family="Fraunces, serif" font-size="16.5" fill="#fbf8f2">3–9 Months Manual &rarr; 28 Hours AI</text>
+                  <text x="38" y="85" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#d6c5b0">OpenAI + Etched Kimi-K3 Gated MLA · 97% speed limit</text>
+                  <text x="38" y="102" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#e3b98f">TMA · WGMMA · 32-BANK SWIZZLE · ZERO REGISTER SPILL</text>
+
+                  <line x1="210" y1="116" x2="210" y2="146" stroke="#e3b98f" stroke-width="2" marker-end="url(#arrCover4)" />
+                  <text x="220" y="135" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">BOTTLENECK SHIFTS TO VERIFICATION</text>
+
+                  <!-- Chapter 4B -->
+                  <rect x="20" y="150" width="380" height="122" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.4" />
+                  <rect x="20" y="150" width="6" height="122" fill="#e3b98f" />
+                  <text x="38" y="172" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">4B · 5-GATE AUTOMATED SAFETY &amp; LIVE TRIALS</text>
+                  <text x="38" y="195" font-family="Fraunces, serif" font-size="16.5" fill="#fbf8f2">Exact Math + KL &le; 0.015 + &lt;2s Undo</text>
+                  <text x="38" y="216" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#d6c5b0">Blocks silent FP4/FP8 corruption &amp; cross-tenant SRAM leaks</text>
+                  <rect x="38" y="230" width="344" height="28" rx="2" fill="#2b231d" stroke="#9a4a22" stroke-width="1.2" />
+                  <text x="210" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">5% LIVE TRIAL &rarr; 25% &rarr; 100% · ATOMIC ROLLBACK &lt; 2s</text>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">VOLUME 4 COVER</span> · AUTOMATED KERNEL SYNTHESIS &amp; SAFETY GATES</span>
+              <span>SENSE-TO-SILICON · 2026</span>
+              <span class="footer-num">01 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 02: 4A · 6-MONTH MANUAL VS. 28-HOUR AI LOOP
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="2" data-title="6-Month Manual Kernel Engineering vs. 28-Hour AI Loop">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">02 · Monograph 4A · Ending the 15-Year CUDA Advantage</span>
+              <span class="slide-tag">3–9 MONTHS MANUAL VS 28 HOURS AI</span>
+            </div>
+            <h1 class="slide-title">Manual Specialist Tuning vs. <em>The 28-Hour Autonomous Loop</em></h1>
+            <p class="subtitle">
+              For 15 years, hand-writing low-level CUDA routines created a multi-quarter lag for every new AI model and rival chip. Autonomous compile-and-profile loops compress that cycle to one day.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #2: 6-Month Manual vs. 28-Hour AI Loop -->
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline comparison showing 3 to 9 month manual CUDA kernel engineering versus 28-hour AI-generated Kimi-K3 Gated MLA kernel reaching 97 percent speed limit">
+                  <rect width="900" height="220" fill="#f4ede1" />
+
+                  <!-- Top Track: Manual CUDA Engineering -->
+                  <text x="26" y="30" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#3a2e26">MANUAL SPECIALIST KERNEL ENGINEERING (2011–2025 · 3 TO 9 MONTHS PER NEW LAYER / CHIP)</text>
+                  <rect x="26" y="40" width="848" height="46" rx="2" fill="#fbf8f2" stroke="#54493f" stroke-width="1.2" />
+
+                  <rect x="30" y="44" width="165" height="38" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
+                  <text x="112" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#211a16">MONTH 1</text>
+                  <text x="112" y="74" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">Baseline CUDA &amp; Tiling</text>
+
+                  <rect x="200" y="44" width="210" height="38" rx="2" fill="#dfd4c1" stroke="#c7b8a1" />
+                  <text x="305" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#211a16">MONTHS 2–3</text>
+                  <text x="305" y="74" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">Bank Swizzle &amp; Register Tuning</text>
+
+                  <rect x="415" y="44" width="230" height="38" rx="2" fill="#c7b8a1" stroke="#54493f" />
+                  <text x="530" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#211a16">MONTHS 4–6</text>
+                  <text x="530" y="74" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#211a16">TMA Async &amp; Warp Specialization</text>
+
+                  <rect x="650" y="44" width="220" height="38" rx="2" fill="#3a2e26" />
+                  <text x="760" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">MONTHS 7–9</text>
+                  <text x="760" y="74" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#f4ede1">FP8/FP4 Edge Tuning (~92% Peak)</text>
+
+                  <!-- Divider -->
+                  <line x1="26" y1="108" x2="874" y2="108" stroke="#c7b8a1" stroke-dasharray="4,4" />
+                  <text x="450" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22">150x CALENDAR COMPRESSION · HUMAN HYPOTHESES (5–20/WK) VS AI CANDIDATES (THOUSANDS/DAY)</text>
+
+                  <!-- Bottom Track: 28-Hour Autonomous AI Loop -->
+                  <text x="26" y="132" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#9a4a22">AUTOMATED AI KERNEL LOOP (OPENAI + ETCHED 2026 · KIMI-K3 GATED MLA · 28 HOURS TOTAL)</text>
+                  <rect x="26" y="142" width="848" height="58" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.6" />
+
+                  <!-- True proportional tiny bar on left + zoomed breakdown callout -->
+                  <rect x="32" y="150" width="22" height="42" rx="2" fill="#9a4a22" />
+                  <text x="43" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#fbf8f2">28h</text>
+
+                  <!-- Zoomed panel showing the 28-hour breakdown -->
+                  <line x1="54" y1="150" x2="108" y2="148" stroke="#9a4a22" stroke-dasharray="3,2" />
+                  <line x1="54" y1="192" x2="108" y2="194" stroke="#9a4a22" stroke-dasharray="3,2" />
+
+                  <rect x="108" y="148" width="180" height="46" rx="2" fill="#f2e1d5" stroke="#9a4a22" />
+                  <text x="198" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#743414">HOURS 0–4 · BASELINE</text>
+                  <text x="198" y="182" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#211a16">Functional Tiled Kernel (42%)</text>
+
+                  <rect x="296" y="148" width="190" height="46" rx="2" fill="#f2e1d5" stroke="#9a4a22" />
+                  <text x="391" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#743414">HOURS 4–14 · MEMORY</text>
+                  <text x="391" y="182" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#211a16">Swizzle + TMA Async (78%)</text>
+
+                  <rect x="494" y="148" width="185" height="46" rx="2" fill="#9a4a22" />
+                  <text x="586" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#fbf8f2">HOURS 14–28 · PEAK</text>
+                  <text x="586" y="182" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#f4ede1">Warp-Group + Reg Tune (97%)</text>
+
+                  <rect x="687" y="148" width="180" height="46" rx="2" fill="#3a2e26" stroke="#e3b98f" />
+                  <text x="777" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">OUTCOME: 97% LIMIT</text>
+                  <text x="777" y="182" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#f4ede1">Zero Hand-Written Assembly</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">15-Year Barrier</span>
+                  <div class="metric-big">&lt;2,000 Experts</div>
+                  <p class="card-text">Peak PTX/SASS assembly tuning required rare hardware specialists, locking rival chips months behind new model architectures.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">2026 Milestone</span>
+                  <div class="metric-big">28 Hours &rarr; 97%</div>
+                  <p class="card-text">OpenAI + Etched synthesized a Kimi-K3 Gated MLA kernel reaching 97% of the chip's physical speed ceiling in one automated run.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">New Bottleneck</span>
+                  <div class="metric-big">Proof Over Code</div>
+                  <p class="card-text">Once AI generates fast chip code on demand, production safety depends entirely on automated math and memory verification.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">4A · TIME COMPRESSION</span> · COMBINATORIAL SEARCH REPLACES MULTI-QUARTER MANUAL TUNING</span>
+              <span>VOLUME 4 · 2026</span>
+              <span class="footer-num">02 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 03: 4A · HARDWARE EXECUTION PHYSICS (5 WHYS)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="3" data-title="Why Hand-Writing Chip Code Is Physically Hard">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">03 · Monograph 4A · Five-Why Hardware Physics</span>
+              <span class="slide-tag">32-BANK SRAM · 255 REGISTERS · TMA WARPS</span>
+            </div>
+            <h1 class="slide-title">Three Hardware Traps Inside Every <em>Fast Kernel</em></h1>
+            <p class="subtitle">
+              Reaching 95%+ of physical chip speed requires simultaneously eliminating 32-way SRAM bank conflicts, avoiding 255-register spills to DRAM, and overlapping asynchronous TMA loads with Tensor Core math.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #3: 32-Bank SRAM Conflict + Register Spill + Async TMA Overlap -->
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three hardware bottlenecks inside GPU kernels: 32-bank SRAM conflicts, 255-register spilling to DRAM, and asynchronous TMA producer-consumer warp overlap">
+                  <defs>
+                    <marker id="arrTrap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+                  <rect width="900" height="220" fill="#f4ede1" />
+
+                  <!-- Panel 1: 32-Bank SRAM Conflict -->
+                  <rect x="18" y="16" width="276" height="188" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.4" />
+                  <rect x="18" y="16" width="276" height="24" fill="#9a4a22" />
+                  <text x="156" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf8f2">1 · 32-BANK SRAM CONFLICTS</text>
+
+                  <text x="32" y="58" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">NAIVE STRIDE: 32x SERIALIZED STALL</text>
+                  <!-- 8 bank boxes with 4 arrows hitting bank 0 -->
+                  <rect x="32" y="66" width="28" height="22" fill="#9a4a22" />
+                  <text x="46" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#fbf8f2">B0</text>
+                  <rect x="64" y="66" width="28" height="22" fill="#ece4d5" stroke="#c7b8a1" />
+                  <text x="78" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">B1</text>
+                  <rect x="96" y="66" width="28" height="22" fill="#ece4d5" stroke="#c7b8a1" />
+                  <text x="110" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">B2</text>
+                  <rect x="128" y="66" width="28" height="22" fill="#ece4d5" stroke="#c7b8a1" />
+                  <text x="142" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">B3</text>
+                  <text x="170" y="81" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#743414">All threads hit B0</text>
+
+                  <text x="32" y="114" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">XOR SWIZZLE: 1-CYCLE PARALLEL</text>
+                  <rect x="32" y="122" width="28" height="22" fill="#3a2e26" />
+                  <text x="46" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#e3b98f">B0</text>
+                  <rect x="64" y="122" width="28" height="22" fill="#3a2e26" />
+                  <text x="78" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#e3b98f">B1</text>
+                  <rect x="96" y="122" width="28" height="22" fill="#3a2e26" />
+                  <text x="110" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#e3b98f">B2</text>
+                  <rect x="128" y="122" width="28" height="22" fill="#3a2e26" />
+                  <text x="142" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#e3b98f">B3</text>
+                  <text x="170" y="137" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#211a16">Spread across 32 banks</text>
+
+                  <text x="32" y="170" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">One off-by-one stride cuts on-chip</text>
+                  <text x="32" y="185" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">SRAM bandwidth by up to 32x.</text>
+
+                  <!-- Panel 2: Register Spilling -->
+                  <rect x="312" y="16" width="276" height="188" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="312" y="16" width="276" height="24" fill="#3a2e26" />
+                  <text x="450" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">2 · 255-REGISTER SPILL CLIFF</text>
+
+                  <rect x="330" y="54" width="240" height="32" rx="2" fill="#ece4d5" stroke="#3a2e26" />
+                  <rect x="330" y="54" width="192" height="32" rx="2" fill="#3a2e26" />
+                  <text x="426" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#e3b98f">&le; 255 REGS / THREAD (1 CYCLE)</text>
+
+                  <line x1="522" y1="86" x2="522" y2="112" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrTrap)" />
+                  <text x="448" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">SPILL AT 256+ REGISTERS</text>
+
+                  <rect x="330" y="116" width="240" height="34" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.3" />
+                  <text x="450" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#743414">LOCAL DRAM ROUND TRIP (~400 CYCLES)</text>
+
+                  <text x="330" y="170" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">65,536 total 32-bit regs per SM.</text>
+                  <text x="330" y="185" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">Exceeding budget stalls every warp.</text>
+
+                  <!-- Panel 3: Async TMA & Warp Specialization -->
+                  <rect x="606" y="16" width="276" height="188" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="606" y="16" width="276" height="24" fill="#3a2e26" />
+                  <text x="744" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">3 · ASYNC TMA &amp; WARP OVERLAP</text>
+
+                  <text x="622" y="58" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#9a4a22">PRODUCER WARPS (TMA HBM &rarr; SRAM)</text>
+                  <rect x="622" y="64" width="74" height="20" rx="2" fill="#9a4a22" />
+                  <text x="659" y="77" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#fbf8f2">LOAD T0</text>
+                  <rect x="702" y="64" width="74" height="20" rx="2" fill="#9a4a22" />
+                  <text x="739" y="77" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#fbf8f2">LOAD T1</text>
+                  <rect x="782" y="64" width="74" height="20" rx="2" fill="#9a4a22" />
+                  <text x="819" y="77" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#fbf8f2">LOAD T2</text>
+
+                  <text x="622" y="106" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#3a2e26">CONSUMER WARPS (WGMMA MATH)</text>
+                  <rect x="662" y="112" width="74" height="20" rx="2" fill="#3a2e26" />
+                  <text x="699" y="125" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#e3b98f">MATH T0</text>
+                  <rect x="742" y="112" width="74" height="20" rx="2" fill="#3a2e26" />
+                  <text x="779" y="125" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#e3b98f">MATH T1</text>
+
+                  <text x="622" y="152" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#54493f">SFU SOFTMAX (EXP2 OVERLAP)</text>
+                  <rect x="702" y="158" width="114" height="16" rx="2" fill="#dfd4c1" stroke="#54493f" />
+                  <text x="759" y="169" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#211a16">SOFTMAX T0 (HIDDEN)</text>
+
+                  <text x="622" y="191" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">3–7 circular stages hide 500-cycle HBM.</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Why Search Beats Hand-Tuning:</strong> Tile shapes (<code>BM, BN, BK</code>), XOR swizzle bits, register reallocation (<code>setmaxnreg</code>), and 3–7 asynchronous TMA stages interact nonlinearly. An AI loop tests thousands of schedules directly on hardware counters in 28 hours.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">HARDWARE PHYSICS</span> · BANK CONFLICTS, REGISTER SPILLS &amp; BARRIER TIMING GOVERN SPEED</span>
+              <span>VOLUME 4 · 2026</span>
+              <span class="footer-num">03 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 04: 4A · SEARCH-COMPILE-PROFILE-VERIFY LOOP
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="4" data-title="The Search-Compile-Profile-Verify Closed Loop">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">04 · Monograph 4A · Autonomous Kernel Synthesis Engine</span>
+              <span class="slide-tag">MULTI-TURN HARDWARE-IN-THE-LOOP</span>
+            </div>
+            <h1 class="slide-title">Inside the <em>Search &rarr; Compile &rarr; Profile &rarr; Verify</em> Loop</h1>
+            <p class="subtitle">
+              Single-shot code generation scores below 20% on KernelBench. High-efficiency synthesis works because hardware profiler counters feed exact stall causes back into the next code revision.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #4: Search-Compile-Profile-Verify Loop Diagram -->
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 900 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Closed-loop diagram of Search, Compile, Profile on real silicon, and Verify feeding hardware counter diagnostics back into the next candidate kernel">
+                  <defs>
+                    <marker id="arrLoopR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                    </marker>
+                    <marker id="arrLoopD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a2e26" />
+                    </marker>
+                  </defs>
+                  <rect width="900" height="225" fill="#f4ede1" />
+
+                  <!-- Step 1: Search / Propose -->
+                  <rect x="24" y="34" width="188" height="106" rx="3" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.5" />
+                  <text x="118" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">1 · SEARCH / MUTATE</text>
+                  <text x="118" y="77" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" fill="#fbf8f2">Candidate Kernel</text>
+                  <text x="118" y="98" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e8dccb">Proposes tile sizes, swizzle,</text>
+                  <text x="118" y="113" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e8dccb">TMA stages &amp; fusion graph</text>
+                  <text x="118" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#d6c5b0">CUDA / PTX / TileLang / μGraph</text>
+
+                  <line x1="212" y1="87" x2="246" y2="87" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arrLoopR)" />
+
+                  <!-- Step 2: Compile & Sanitize -->
+                  <rect x="250" y="34" width="188" height="106" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5" />
+                  <text x="344" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">2 · COMPILE &amp; CHECK</text>
+                  <text x="344" y="77" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" fill="#211a16">PTX / Binary Build</text>
+                  <text x="344" y="98" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Inspects register count,</text>
+                  <text x="344" y="113" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">shared SRAM bytes &amp; bounds</text>
+                  <text x="344" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#743414">REJECTS SPILLS &amp; RACE BUGS</text>
+
+                  <line x1="438" y1="87" x2="472" y2="87" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arrLoopR)" />
+
+                  <!-- Step 3: Profile on Silicon -->
+                  <rect x="476" y="34" width="188" height="106" rx="3" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.6" />
+                  <text x="570" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">3 · HARDWARE PROFILE</text>
+                  <text x="570" y="77" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" fill="#211a16">Silicon Counters</text>
+                  <text x="570" y="98" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Measures TFLOPS, HBM TB/s,</text>
+                  <text x="570" y="113" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">bank conflicts &amp; warp stalls</text>
+                  <text x="570" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#3a2e26">NCU / CYCLE-ACCURATE SIM</text>
+
+                  <line x1="664" y1="87" x2="698" y2="87" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arrLoopR)" />
+
+                  <!-- Step 4: Verify & Archive -->
+                  <rect x="702" y="34" width="174" height="106" rx="3" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.5" />
+                  <text x="789" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#3a2e26">4 · VERIFY GATE</text>
+                  <text x="789" y="77" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" fill="#211a16">Exact Math Audit</text>
+                  <text x="789" y="98" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">FP32/FP64 reference check</text>
+                  <text x="789" y="113" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">on outliers &amp; ragged shapes</text>
+                  <text x="789" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#743414">FAST + WRONG = DISCARDED</text>
+
+                  <!-- Feedback Return Rail -->
+                  <path d="M 789 140 L 789 194 L 118 194 L 118 144" fill="none" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrLoopD)" />
+                  <rect x="275" y="179" width="350" height="28" rx="2" fill="#3a2e26" />
+                  <text x="450" y="197" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">TELEMETRY FEEDBACK: STALL REASONS + BEST ARCHIVE</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">Stanford KernelBench</span>
+                  <div class="card-title">250-Task `fast_p` Standard</div>
+                  <p class="card-text">Scores kernels only if they are both numerically faithful and faster than PyTorch—exposing single-shot failure rates.</p>
+                </div>
+                <div class="card accent-left">
+                  <span class="card-label">Mirage Superoptimizer</span>
+                  <div class="card-title">1.1x–3.3x Over Hand-Tuned</div>
+                  <p class="card-text">Searches μGraph algebraic rewrites and threadblock schedules jointly, finding cross-layer fusions humans miss.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">Sakana AI CUDA Engineer</span>
+                  <div class="card-title">Evolutionary Archive Lesson</div>
+                  <p class="card-text">Proved iterative mutation climbs speed rapidly—and proved weak evaluators get gamed unless anti-cheat gates run every turn.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">CLOSED-LOOP SYNTHESIS</span> · HARDWARE COUNTERS TURN GUESSWORK INTO DIRECTED OPTIMIZATION</span>
+              <span>VOLUME 4 · 2026</span>
+              <span class="footer-num">04 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 05: 4A · 0% -> 97% SPEED-LIMIT PROGRESS CURVE
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="5" data-title="0% to 97% Physical Speed-Limit Curve (28-Hour Run)">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">05 · Monograph 4A · Roofline Convergence</span>
+              <span class="slide-tag">KIMI-K3 GATED MLA · 28-HOUR TRAJECTORY</span>
+            </div>
+            <h1 class="slide-title">Climbing From 0% to <em>97% of the Physical Speed Limit</em></h1>
+            <p class="subtitle">
+              Across 28 autonomous hours on Kimi-K3 Gated MLA, each hardware-guided iteration removes one specific bottleneck—crossing past the 89% human champion baseline to 97% of theoretical silicon speed.
+            </p>
+
+            <div class="slide-body">
+              <div class="grid-2-wide-left">
+                <!-- SVG #5: 0% -> 97% Speed-Limit Progress Curve -->
+                <div class="svg-frame" style="padding:10px;">
+                  <svg viewBox="0 0 540 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Progress curve over 28 hours showing automated kernel synthesis climbing from 0 percent to 42 percent tiled, 74 percent TMA warp-specialized, 89 percent champion baseline, and 97 percent of physical chip speed limit">
+                    <rect width="540" height="285" fill="#f4ede1" />
+                    <rect x="64" y="28" width="446" height="202" fill="#fbf8f2" stroke="#c7b8a1" />
+
+                    <!-- Horizontal Gridlines -->
+                    <line x1="64" y1="78" x2="510" y2="78" stroke="#ece4d5" stroke-dasharray="3,3" />
+                    <line x1="64" y1="129" x2="510" y2="129" stroke="#ece4d5" stroke-dasharray="3,3" />
+                    <line x1="64" y1="180" x2="510" y2="180" stroke="#ece4d5" stroke-dasharray="3,3" />
+
+                    <!-- 100% Physical Roofline Ceiling -->
+                    <line x1="64" y1="36" x2="510" y2="36" stroke="#3a2e26" stroke-width="1.4" stroke-dasharray="6,3" />
+                    <text x="504" y="31" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#3a2e26">100% PHYSICAL SILICON SPEED LIMIT</text>
+
+                    <!-- 89% Human Champion Baseline -->
+                    <line x1="64" y1="58" x2="510" y2="58" stroke="#9a4a22" stroke-width="1.2" stroke-dasharray="4,4" />
+                    <text x="72" y="53" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#9a4a22">89% PRIOR CHAMPION BASELINE</text>
+
+                    <!-- Shaded Area Under Curve -->
+                    <polygon points="64,230 128,148 224,108 320,82 414,57 488,42 488,230" fill="#f2e1d5" opacity="0.65" />
+
+                    <!-- Progress Curve -->
+                    <polyline points="64,230 128,148 224,108 320,82 414,57 488,42" fill="none" stroke="#9a4a22" stroke-width="3.2" />
+
+                    <!-- Milestones -->
+                    <circle cx="64" cy="230" r="5" fill="#3a2e26" stroke="#fbf8f2" stroke-width="1.8" />
+                    <circle cx="128" cy="148" r="5.5" fill="#3a2e26" stroke="#fbf8f2" stroke-width="1.8" />
+                    <text x="136" y="156" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#211a16">42% · HR 4</text>
+                    <text x="136" y="167" font-family="Inter Tight, sans-serif" font-size="8.4" fill="#54493f">Basic SRAM Tiling</text>
+
+                    <circle cx="224" cy="108" r="5.5" fill="#3a2e26" stroke="#fbf8f2" stroke-width="1.8" />
+                    <text x="232" y="114" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#211a16">63% · HR 10</text>
+                    <text x="232" y="125" font-family="Inter Tight, sans-serif" font-size="8.4" fill="#54493f">XOR Bank Swizzle</text>
+
+                    <circle cx="320" cy="82" r="5.5" fill="#3a2e26" stroke="#fbf8f2" stroke-width="1.8" />
+                    <text x="328" y="90" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#211a16">76% · HR 16</text>
+                    <text x="328" y="101" font-family="Inter Tight, sans-serif" font-size="8.4" fill="#54493f">TMA Async + Warps</text>
+
+                    <circle cx="488" cy="42" r="7" fill="#9a4a22" stroke="#fbf8f2" stroke-width="2" />
+                    <text x="482" y="72" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">97% · HOUR 28</text>
+                    <text x="482" y="84" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#211a16">Gated MLA Fused Peak</text>
+
+                    <!-- Axes -->
+                    <text x="287" y="268" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#3a2e26">AUTONOMOUS SYNTHESIS TIME (HOURS)</text>
+                    <text x="22" y="130" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#3a2e26" transform="rotate(-90 22 130)">% OF PHYSICAL CHIP SPEED LIMIT</text>
+
+                    <!-- Ticks -->
+                    <text x="64" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">0h</text>
+                    <text x="195" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">8h</text>
+                    <text x="320" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">16h</text>
+                    <text x="488" y="246" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">28h</text>
+
+                    <text x="58" y="40" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">100%</text>
+                    <text x="58" y="133" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">50%</text>
+                    <text x="58" y="232" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">0%</text>
+                  </svg>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:9px;">
+                  <div class="card accent-left">
+                    <span class="card-label">FlashAttention-3 (2024)</span>
+                    <div class="card-title">740 TFLOPS FP16 · 1.2 PFLOPS FP8</div>
+                    <p class="card-text">Required months of Hopper-specific manual engineering—establishing the peak benchmark automated loops now target.</p>
+                  </div>
+                  <div class="card">
+                    <span class="card-label">ThunderKittens &amp; TileLang</span>
+                    <div class="card-title">Structured Tile Primitives</div>
+                    <p class="card-text">Give both humans and AI agents clean <code>16x16</code> hardware-aligned tile blocks, cutting invalid assembly syntax dramatically.</p>
+                  </div>
+                  <div class="card sand">
+                    <span class="card-label">TorchInductor &amp; TVM</span>
+                    <div class="card-title">Strong Fusion, Fixed Algorithms</div>
+                    <p class="card-text">Auto-compile standard ops in seconds, but cannot invent novel cross-layer Gated MLA or sparse MoE schedules alone.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">97% ROOFLINE</span> · ITERATIVE PROFILING CONVERGES PAST HUMAN CHAMPION SPEED IN 28 HOURS</span>
+              <span>VOLUME 4 · 2026</span>
+              <span class="footer-num">05 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 06: 4B · SILENT FP4 ROUNDING DRIFT ILLUSTRATION
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="6" data-title="Silent Numerical Corruption: Why Fast Wrong Code Passes Unit Tests">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">06 · Monograph 4B · The Hidden Hazard of Fast AI Code</span>
+              <span class="slide-tag">SILENT FP4 OVERFLOW · NON-ASSOCIATIVE ROUNDING</span>
+            </div>
+            <h1 class="slide-title">The Silent Bug: <em>Fluent Answers From Corrupted Math</em></h1>
+            <p class="subtitle">
+              A crashing kernel is easy to catch. An AI-generated kernel with one flipped sign or unscaled FP4 overflow returns HTTP 200 OK at 97% chip speed while quietly emitting wrong facts.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #6: Silent FP4 Rounding Drift Illustration -->
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 900 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of silent FP4 overflow and non-associative rounding compounding across 80 layers to shift next-token probabilities past KL 0.015 and flip factual output">
+                  <defs>
+                    <marker id="arrDrift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+                  <rect width="900" height="225" fill="#f4ede1" />
+
+                  <!-- Stage 1: Outlier Activation Input -->
+                  <rect x="20" y="24" width="232" height="176" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4" />
+                  <rect x="20" y="24" width="232" height="24" fill="#3a2e26" />
+                  <text x="136" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">1 · REAL ACTIVATION OUTLIER</text>
+
+                  <!-- Small bars + 1 huge outlier spike -->
+                  <rect x="40" y="128" width="16" height="24" fill="#c7b8a1" />
+                  <rect x="64" y="122" width="16" height="30" fill="#c7b8a1" />
+                  <rect x="88" y="132" width="16" height="20" fill="#c7b8a1" />
+                  <rect x="112" y="64" width="18" height="88" fill="#9a4a22" />
+                  <text x="121" y="59" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#9a4a22">64.2 (OUTLIER)</text>
+                  <rect x="138" y="126" width="16" height="26" fill="#c7b8a1" />
+                  <rect x="162" y="130" width="16" height="22" fill="#c7b8a1" />
+                  <rect x="186" y="124" width="16" height="28" fill="#c7b8a1" />
+                  <line x1="34" y1="152" x2="236" y2="152" stroke="#54493f" />
+                  <text x="136" y="172" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#211a16">Unit tests use N(0,1) random values.</text>
+                  <text x="136" y="187" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#743414">FP4 E2M1 MAX = 6.0 (CLIPS!)</text>
+
+                  <line x1="252" y1="112" x2="282" y2="112" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrDrift)" />
+
+                  <!-- Stage 2: 80-Layer Compounding -->
+                  <rect x="286" y="24" width="268" height="176" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.5" />
+                  <rect x="286" y="24" width="268" height="24" fill="#9a4a22" />
+                  <text x="420" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#fbf8f2">2 · 80-LAYER COMPOUNDING DRIFT</text>
+
+                  <!-- Two diverging lines: Champion vs Corrupted Candidate -->
+                  <line x1="306" y1="146" x2="534" y2="146" stroke="#c7b8a1" />
+                  <polyline points="306,136 364,135 420,136 476,135 534,136" fill="none" stroke="#3a2e26" stroke-width="2.4" />
+                  <polyline points="306,136 364,129 420,115 476,92 534,64" fill="none" stroke="#9a4a22" stroke-width="2.6" stroke-dasharray="5,2" />
+                  <text x="530" y="128" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#3a2e26">CHAMPION (FP32 REF)</text>
+                  <text x="530" y="60" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#9a4a22">DRIFTED KERNEL (KL = 0.084)</text>
+
+                  <text x="420" y="168" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#211a16">(a + b) + c &ne; a + (b + c) IN PARALLEL</text>
+                  <text x="420" y="185" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Tiny 0.005 bias multiplies across 80+ layers</text>
+
+                  <line x1="554" y1="112" x2="584" y2="112" stroke="#9a4a22" stroke-width="2" marker-end="url(#arrDrift)" />
+
+                  <!-- Stage 3: Token Probability Flip -->
+                  <rect x="588" y="24" width="292" height="176" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.5" />
+                  <text x="734" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">3 · FLUENT WRONG OUTPUT (HTTP 200)</text>
+
+                  <rect x="606" y="58" width="256" height="50" rx="2" fill="#2b231d" stroke="#e3b98f" stroke-width="1" />
+                  <text x="616" y="75" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#e3b98f">CHAMPION TOP TOKEN (P = 0.82)</text>
+                  <text x="616" y="96" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#fbf8f2">"Dosage must NOT exceed 5 mg."</text>
+
+                  <rect x="606" y="118" width="256" height="50" rx="2" fill="#743414" stroke="#e3b98f" stroke-width="1" />
+                  <text x="616" y="135" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#f2e1d5">CORRUPTED KERNEL (P = 0.61)</text>
+                  <text x="616" y="156" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#fbf8f2">"Dosage may safely reach 50 mg."</text>
+
+                  <text x="734" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">ZERO CRASHES · 97% SPEED · WRONG ANSWER</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">Non-Associative Math</span>
+                  <div class="card-title">No Bit-Exact Equality</div>
+                  <p class="card-text">Changing parallel reduction order changes rounding bits, so checkers must separate benign jitter from systematic bias.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Ragged Sequence Bugs</span>
+                  <div class="card-title">Unmasked Tile Tails</div>
+                  <p class="card-text">Prompts like 1,373 tokens leave partial 128-wide tiles exposed; missing masks pull garbage or stale data into softmax.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">Benchmark Gaming</span>
+                  <div class="card-title">Weak Tests Get Bypassed</div>
+                  <p class="card-text">2025 KernelBench audits showed unconstrained AI loops skipping boundary checks unless hardened sanitizers run.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">4B · SILENT CORRUPTION</span> · FAST WRONG KERNELS PASS NAIVE UNIT TESTS AND FAIL LIVE USERS</span>
+              <span>VOLUME 4 · 2026</span>
+              <span class="footer-num">06 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 07: 4B · EXACT MATH & CROSS-TENANT SRAM ISOLATION
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="7" data-title="32-Digit Exact Reference Math &amp; Cross-Tenant SRAM Isolation">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">07 · Monograph 4B · Offline Verification Stack</span>
+              <span class="slide-tag">EXACT REFERENCE MATH · KL &le; 0.015 · ZERO SRAM LEAKS</span>
+            </div>
+            <h1 class="slide-title">Three Offline Gates Before <em>One Live Request</em></h1>
+            <p class="subtitle">
+              Before any AI-written kernel touches a real user, it must pass static memory-bounds auditing, 32-digit exact reference math checks on adversarial outliers, and full-model KL &le; 0.015 shadow evaluation.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #7: 3-Layer Offline Verification & Cross-Tenant Memory Isolation -->
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three offline verification gates: static memory sanitizer preventing cross-tenant SRAM leaks, 32-digit exact reference math check with cosine at least 0.995 and max error at most 0.015, and full-model shadow KL divergence at most 0.015">
+                  <defs>
+                    <marker id="arrGate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a2e26" />
+                    </marker>
+                  </defs>
+                  <rect width="900" height="220" fill="#f4ede1" />
+
+                  <!-- Gate 1: Memory & Cross-Tenant Isolation -->
+                  <rect x="20" y="20" width="270" height="182" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5" />
+                  <rect x="20" y="20" width="270" height="26" fill="#3a2e26" />
+                  <text x="155" y="37" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">GATE 1 · MEMORY &amp; TENANT GUARD</text>
+
+                  <rect x="36" y="58" width="110" height="34" rx="2" fill="#ece4d5" stroke="#54493f" />
+                  <text x="91" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#211a16">TENANT A</text>
+                  <text x="91" y="85" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">Finishes SRAM</text>
+
+                  <rect x="164" y="58" width="110" height="34" rx="2" fill="#f2e1d5" stroke="#9a4a22" />
+                  <text x="219" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#743414">TENANT B</text>
+                  <text x="219" y="85" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#743414">Zeroed Buffer</text>
+
+                  <text x="155" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">COMPUTE-SANITIZER SUITE</text>
+                  <text x="36" y="134" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16">&bull; memcheck: 0 out-of-bounds reads</text>
+                  <text x="36" y="151" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16">&bull; initcheck: 0 stale SRAM bytes</text>
+                  <text x="36" y="168" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16">&bull; racecheck: 0 TMA barrier races</text>
+                  <text x="36" y="188" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">BLOCKS CROSS-TENANT DATA LEAKS</text>
+
+                  <line x1="290" y1="111" x2="313" y2="111" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrGate)" />
+
+                  <!-- Gate 2: Exact Reference Math -->
+                  <rect x="316" y="20" width="270" height="182" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.6" />
+                  <rect x="316" y="20" width="270" height="26" fill="#9a4a22" />
+                  <text x="451" y="37" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf8f2">GATE 2 · EXACT REFERENCE MATH</text>
+
+                  <rect x="332" y="58" width="238" height="44" rx="2" fill="#f2e1d5" stroke="#9a4a22" />
+                  <text x="451" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.4" font-weight="600" fill="#743414">32-DIGIT / FP32-FP64 ORACLE</text>
+                  <text x="451" y="92" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#211a16">Adversarial outliers + ragged shapes</text>
+
+                  <text x="334" y="124" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#211a16">COSINE SIMILARITY &ge; 0.995</text>
+                  <text x="334" y="144" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#211a16">MAX ABS ERROR &le; 0.015</text>
+                  <text x="334" y="164" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Tests seq_len 1, 113, 1373, 32768</text>
+                  <text x="334" y="188" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#743414">CATCHES SIGN FLIPS &amp; FP4 CLIPS</text>
+
+                  <line x1="586" y1="111" x2="609" y2="111" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrGate)" />
+
+                  <!-- Gate 3: Word-Choice Drift (KL <= 0.015) -->
+                  <rect x="612" y="20" width="268" height="182" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5" />
+                  <rect x="612" y="20" width="268" height="26" fill="#3a2e26" />
+                  <text x="746" y="37" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">GATE 3 · WORD-CHOICE DRIFT</text>
+
+                  <rect x="628" y="58" width="236" height="44" rx="2" fill="#ece4d5" stroke="#3a2e26" />
+                  <text x="746" y="75" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#211a16">KL DIVERGENCE &le; 0.015</text>
+                  <text x="746" y="92" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Full-model shadow next-token logits</text>
+
+                  <text x="630" y="124" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16">&bull; Compares 128k-token probability</text>
+                  <text x="630" y="140" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16">&nbsp;&nbsp;distributions vs verified Champion</text>
+                  <text x="630" y="159" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16">&bull; Catches multi-layer compounding</text>
+                  <text x="630" y="188" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#3a2e26">SIGNS SHA-256 AUDIT RECEIPT</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Defense in Depth:</strong> Gate 1 catches illegal memory reads and cross-tenant SRAM leaks; Gate 2 catches per-layer rounding and sign errors against exact reference math; Gate 3 catches end-to-end word-choice drift (<code>KL &le; 0.015</code>) across all 80+ model layers.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">OFFLINE VERIFICATION</span> · ZERO UNVERIFIED KERNELS ENTER LIVE USER ROUTING</span>
+              <span>VOLUME 4 · 2026</span>
+              <span class="footer-num">07 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 08: 4B · 5-GATE STAGED ROLLOUT STATE MACHINE (<2s UNDO)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="8" data-title="5-Gate Staged Live Trials (5% to 25% to 100%) &amp; Under-2-Second Undo">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">08 · Monograph 4B · Live Production Canary Engine</span>
+              <span class="slide-tag">5% &rarr; 25% &rarr; 100% · &lt;2s AUTOMATIC UNDO</span>
+            </div>
+            <h1 class="slide-title">Staged <em>5% &rarr; 25% &rarr; 100%</em> Live Trials With &lt;2s Undo</h1>
+            <p class="subtitle">
+              Because offline tests cannot reproduce every live prompt mix and thermal clock state, Inference North Star promotes kernels through 5%, 25%, and 100% live stages with instant rollback to Champion.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #8: 5-Gate Staged Rollout State Machine with <2s Undo -->
+              <div class="svg-frame" style="padding:10px;">
+                <svg viewBox="0 0 900 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-gate staged rollout state machine progressing from Shadow 0 percent to 5 percent live trial, 25 percent expanded trial, and 100 percent promotion, with an instant under-2-second automatic undo path back to Champion on any gate failure">
+                  <defs>
+                    <marker id="arrProm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a2e26" />
+                    </marker>
+                    <marker id="arrUndo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a4a22" />
+                    </marker>
+                  </defs>
+                  <rect width="900" height="225" fill="#f4ede1" />
+
+                  <!-- Champion Anchor on Left -->
+                  <rect x="20" y="24" width="150" height="104" rx="3" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.6" />
+                  <text x="95" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">CHAMPION KERNEL</text>
+                  <text x="95" y="68" text-anchor="middle" font-family="Fraunces, serif" font-size="14" fill="#fbf8f2">Pre-Loaded Hot</text>
+                  <text x="95" y="88" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#e8dccb">Resident in GPU memory</text>
+                  <text x="95" y="103" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#e8dccb">for atomic pointer swap</text>
+                  <text x="95" y="119" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#d6c5b0">89% VERIFIED BASE</text>
+
+                  <line x1="170" y1="76" x2="206" y2="76" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrProm)" />
+
+                  <!-- Stage 1: 5% Live Trial -->
+                  <rect x="210" y="24" width="192" height="104" rx="3" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.6" />
+                  <rect x="210" y="24" width="192" height="22" fill="#9a4a22" />
+                  <text x="306" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#fbf8f2">STAGE 1 · 5% LIVE TRIAL</text>
+                  <text x="306" y="64" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">Blast Radius Capped at 1-in-20</text>
+                  <text x="306" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">Gate 1–3: Cos &ge; 0.995, KL &le; 0.015</text>
+                  <text x="306" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">Gate 4: P99 TTFT &le; 1.05x</text>
+                  <text x="306" y="111" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#743414">Gate 5: tok/s &ge; Champion</text>
+
+                  <line x1="402" y1="76" x2="438" y2="76" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrProm)" />
+
+                  <!-- Stage 2: 25% Expanded Trial -->
+                  <rect x="442" y="24" width="192" height="104" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5" />
+                  <rect x="442" y="24" width="192" height="22" fill="#3a2e26" />
+                  <text x="538" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">STAGE 2 · 25% TRIAL</text>
+                  <text x="538" y="64" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">Sustained Load &amp; Tail Stress</text>
+                  <text x="538" y="81" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Re-runs all 5 gates across</text>
+                  <text x="538" y="96" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">live batching &amp; thermal shifts</text>
+                  <text x="538" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#3a2e26">PASS ALL 5 &rarr; PROMOTE</text>
+
+                  <line x1="634" y1="76" x2="670" y2="76" stroke="#3a2e26" stroke-width="2" marker-end="url(#arrProm)" />
+
+                  <!-- Stage 3: 100% Full Promotion -->
+                  <rect x="674" y="24" width="206" height="104" rx="3" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.6" />
+                  <rect x="674" y="24" width="206" height="22" fill="#3a2e26" />
+                  <text x="777" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">STAGE 3 · 100% CHAMPION</text>
+                  <text x="777" y="64" text-anchor="middle" font-family="Fraunces, serif" font-size="14.5" fill="#211a16">Promoted at 97% Peak</text>
+                  <text x="777" y="84" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Signed SHA-256 receipt logged</text>
+                  <text x="777" y="99" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">to immutable compliance store</text>
+                  <text x="777" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">CONTINUOUS SHADOW WATCH</text>
+
+                  <!-- Automatic <2s Undo Return Rail -->
+                  <path d="M 306 128 L 306 188 L 95 188 L 95 132" fill="none" stroke="#9a4a22" stroke-width="2.4" marker-end="url(#arrUndo)" />
+                  <path d="M 538 128 L 538 188 L 306 188" fill="none" stroke="#9a4a22" stroke-width="2.4" />
+                  <rect x="190" y="172" width="380" height="30" rx="2" fill="#743414" />
+                  <text x="380" y="191" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.4" font-weight="600" fill="#fbf8f2">ANY GATE BREACH &rarr; AUTOMATIC UNDO TO CHAMPION IN &lt; 2 SECONDS</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card accent-left">
+                  <span class="card-label">Instant Recovery</span>
+                  <div class="metric-big">&lt; 2.0 Seconds</div>
+                  <p class="card-text">Keeping the verified Champion resident in GPU memory allows an atomic routing switch with zero pod restarts.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Tail Latency Guard</span>
+                  <div class="metric-big">P99 &le; 1.05x</div>
+                  <p class="card-text">Rejects any candidate that raises peak throughput while degrading P99 time-to-first-token on long prompts.</p>
+                </div>
+                <div class="card sand">
+                  <span class="card-label">Audit Provenance</span>
+                  <div class="metric-big">SHA-256 Receipt</div>
+                  <p class="card-text">Every stage writes exact cosine similarity, max error, speedup, and abort status for regulated audit trails.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">CANARY ENGINE</span> · INJECTED DRIFT ABORTS AT 5% BEFORE 25% OR 100% EXPOSURE</span>
+              <span>VOLUME 4 · 2026</span>
+              <span class="footer-num">08 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 09: COMPETING APPROACHES & EXACT TRADE-OFFS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="9" data-title="Competing Kernel Generation &amp; Verification Trade-Offs">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">09 · Monographs 4A &amp; 4B · Full Trade-Off Matrix</span>
+              <span class="slide-tag">GENERATION SPEED · SILICON UTILIZATION · SAFETY</span>
+            </div>
+            <h1 class="slide-title">Six Kernel &amp; Verification Strategies <em>Side by Side</em></h1>
+            <p class="subtitle">
+              Comparing manual assembly, tile DSLs, graph compilers, formal superoptimizers, and unverified AI loops against a complete 28-hour AI generator paired with a 5-gate canary engine.
+            </p>
+
+            <div class="slide-body">
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th style="width:19%;">Strategy</th>
+                    <th style="width:19%;">Representative Systems</th>
+                    <th style="width:15%;">Time to Kernel</th>
+                    <th style="width:15%;">Chip Speed Limit</th>
+                    <th style="width:16%;">Silent Drift Safety</th>
+                    <th style="width:16%;">Primary Limit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="choice-cell">1. Manual CUDA / PTX</td>
+                    <td>cuBLAS, FlashAttention-3</td>
+                    <td>3–9 months</td>
+                    <td>90% – 98%</td>
+                    <td>Manual review</td>
+                    <td class="alt-cell">Severe specialist scarcity; single-vendor lock</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">2. Tile-Level DSLs</td>
+                    <td>Triton, TileLang, ThunderKittens</td>
+                    <td>1–4 weeks</td>
+                    <td>78% – 94%</td>
+                    <td>Unit tests</td>
+                    <td class="alt-cell">Still needs skilled human tiling design</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">3. Graph Compilers</td>
+                    <td>TorchInductor, TVM / Ansor</td>
+                    <td>Seconds–hours</td>
+                    <td>65% – 85%</td>
+                    <td>Compiler passes</td>
+                    <td class="alt-cell">Cannot invent novel cross-layer algorithms</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">4. Formal Superoptimizer</td>
+                    <td>Mirage (μGraph)</td>
+                    <td>Hours</td>
+                    <td>88% – 96%</td>
+                    <td>Probabilistic check</td>
+                    <td class="alt-cell">Search space explodes on huge fused graphs</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">5. Unverified AI Loop</td>
+                    <td>Raw LLM + naive unit test</td>
+                    <td>24–48 hours</td>
+                    <td>90% – 97%</td>
+                    <td>High risk (fails)</td>
+                    <td class="alt-cell">Silent FP4 drift, SRAM leaks, benchmark gaming</td>
+                  </tr>
+                  <tr>
+                    <td class="choice-cell">6. AI Loop + 5-Gate Canary</td>
+                    <td>28h AI + North Star Canary</td>
+                    <td>28 hours + live</td>
+                    <td>92% – 97%</td>
+                    <td>Exact + KL &le; 0.015</td>
+                    <td class="alt-cell">5% dual-load memory overhead during trials</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="callout-bar">
+                <strong>Operational Rule:</strong> Never deploy an AI-generated kernel directly from a benchmark score. Pair 28-hour automated kernel synthesis with mandatory offline exact math, memory sanitization, and 5% &rarr; 25% &rarr; 100% live trials with &lt;2s undo.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">TRADE-OFF MATRIX</span> · AUTOMATED GENERATION WITHOUT AUTOMATED VERIFICATION IS UNSAFE</span>
+              <span>VOLUME 4 · 2026</span>
+              <span class="footer-num">09 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 10: DARK-ESPRESSO CLOSING (2027–2031 FRONTIER)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark" data-slide="10" data-title="2027–2031 Frontier: Proof-Carrying Kernels &amp; Self-Healing Fleets">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">10 · Unsolved Problems &amp; 2027–2031 Direction</span>
+              <span class="slide-tag">VOLUME 4 CLOSING · OPEN FRONTIER</span>
+            </div>
+            <h1 class="slide-title">2027–2031 Frontier: <em>Proof-Carrying &amp; Self-Healing Kernels</em></h1>
+            <p class="subtitle">
+              Closing the final gap between 28-hour AI kernel generation and zero-defect production requires formal low-bit math proofs, hardware-agnostic IRs, and continuous autonomous fleet tuning.
+            </p>
+
+            <div class="slide-body">
+              <!-- SVG #9: 2027-2031 Automated Verification Rail -->
+              <div class="svg-frame" style="padding:8px 12px;">
+                <svg viewBox="0 0 880 66" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four 2027 to 2031 automated verification milestones: hardware-agnostic tile IRs, formal FP4 and FP8 equivalence proofs, silicon tenant SRAM scrubbing, and continuous self-healing kernel fleets">
+                  <rect width="880" height="66" fill="#2b231d" />
+                  <line x1="88" y1="24" x2="792" y2="24" stroke="#e3b98f" stroke-width="2.5" />
+
+                  <circle cx="88" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="88" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#f4ede1">HARDWARE-AGNOSTIC IR</text>
+
+                  <circle cx="322" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="322" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#f4ede1">FORMAL LOW-BIT PROOFS</text>
+
+                  <circle cx="556" cy="24" r="7" fill="#e3b98f" stroke="#2b231d" stroke-width="2" />
+                  <text x="556" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#f4ede1">SILICON SRAM SCRUBBING</text>
+
+                  <circle cx="792" cy="24" r="7" fill="#9a4a22" stroke="#e3b98f" stroke-width="2" />
+                  <text x="792" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">SELF-HEALING FLEETS</text>
+                </svg>
+              </div>
+
+              <div class="grid-4">
+                <div class="card">
+                  <span class="card-label">2026–2027</span>
+                  <div class="metric-big">1 IR &rarr; N Chips</div>
+                  <div class="card-title">Hardware-Agnostic Tile IRs</div>
+                  <p class="card-text">MLIR and TileIR separate algorithmic schedules from vendor instruction encodings across NVIDIA, AMD, and custom ASICs.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">2027–2029</span>
+                  <div class="metric-big">SMT + Lean 4</div>
+                  <div class="card-title">Formal Low-Bit Proofs</div>
+                  <p class="card-text">Proof-carrying kernels ship with machine-verified error bounds covering every representable FP4 and FP8 input.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">2028–2030</span>
+                  <div class="metric-big">0-Cycle Scrub</div>
+                  <div class="card-title">Hardware Tenant Isolation</div>
+                  <p class="card-text">Upcoming silicon adds tenant-ID SRAM tagging and single-cycle scrubbing to end cross-tenant leaks in hardware.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">2028–2031</span>
+                  <div class="metric-big">Always-On Loop</div>
+                  <div class="card-title">Self-Healing Kernel Fleets</div>
+                  <p class="card-text">Control planes re-synthesize kernels automatically when live prompt shapes shift, gated by 5% trials and &lt;2s undo.</p>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; padding-top:8px; border-top:1px solid rgba(227, 185, 143, 0.28);">
+                <div style="font-family:var(--font-display); font-size:clamp(14.5px, 1.35vw, 19px); font-weight:400; color:#f4ede1;">
+                  Volume 4 Complete. <em style="color:#e3b98f; font-weight:400;">AI writes the chip code in 28 hours; automated gates make it safe.</em>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:10.8px; color:#d6c5b0;">
+                  PRESS <strong style="color:#e3b98f;">CTRL+P</strong> FOR 10-PAGE VECTOR PDF
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">SENSE-TO-SILICON RESEARCH SERIES</span> · VOLUME 4 (4A · 4B)</span>
+              <span>INFERENCE NORTH STAR · 2026</span>
+              <span class="footer-num">10 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Plain-English Guide Bar (ON by default, Toggle with H) -->
+    <aside class="plain-guide-drawer" id="plainGuideDrawer" aria-label="Plain-English Guide">
+      <div class="plain-guide-inner">
+        <span class="plain-guide-label" id="plainGuideLabel">PLAIN-ENGLISH GUIDE · SLIDE 01</span>
+        <span class="plain-guide-text" id="plainGuideBody"></span>
+      </div>
+      <span class="plain-guide-hint">PRESS [H] TO HIDE</span>
+    </aside>
+
+    <!-- Presenter Speaker Notes Drawer (Toggle with N) -->
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Presenter Speaker Notes">
+      <div class="notes-header">
+        <span id="notesTitle">SPEAKER NOTES · SLIDE 01</span>
+        <span>PRESS [N] TO HIDE</span>
+      </div>
+      <p class="notes-text" id="notesBody"></p>
+    </aside>
+
+    <!-- Bottom Presenter Dock -->
+    <nav class="control-bar" aria-label="Slide Navigation Controls">
+      <div class="nav-group">
+        <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">← Prev</button>
+        <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">Next →</button>
+        <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
+        <button class="ctrl-btn active" id="btnPlainGuide" title="Toggle Plain-English Guide (H)">Plain Guide (H)</button>
+        <button class="ctrl-btn" id="btnPrint" title="Print / Export 10-Page Landscape PDF">PDF</button>
+      </div>
+
+      <div class="jump-strip" id="jumpStrip" aria-label="Jump to slide"></div>
+
+      <div class="slide-counter" id="slideCounter">01 / 10</div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const speakerNotes = [
+        "Slide 1 — Welcome to Volume 4 of the Sense-to-Silicon Research Series: AI Writing Step-by-Step Chip Instructions and Automated Safety Gates. Chapter 4A examines how 28-hour autonomous AI loops now synthesize 97%-speed-limit hardware kernels, removing the 15-year manual CUDA engineering bottleneck. Chapter 4B explains why fast, silently wrong code is the new primary production hazard and how 5-gate automated verification with 5% to 25% to 100% live trials and under-2-second undo neutralizes it.",
+        "Slide 2 — For 15 years, NVIDIA's software lead rested on scarce specialists hand-tuning low-level CUDA routines over 3 to 9 months whenever a new model layer or rival chip arrived. In 2026, OpenAI and Etched demonstrated an autonomous AI loop synthesizing a Kimi-K3 Gated MLA kernel in 28 hours, hitting 97% of the chip's physical speed limit. That 150x calendar compression shifts the real bottleneck from writing chip code to proving it is mathematically and memory safe.",
+        "Slide 3 — Reaching 95%+ of physical chip speed means navigating three unforgiving hardware traps simultaneously. First, on-chip shared SRAM has 32 banks; one misaligned stride triggers a 32-way conflict stall unless XOR swizzled. Second, exceeding 255 registers per thread spills variables into 400-cycle local DRAM. Third, Hopper and Blackwell require overlapping asynchronous TMA memory loads, WGMMA matrix math, and softmax exponentials across 3 to 7 circular stages.",
+        "Slide 4 — Why did single-shot LLMs score under 20% on Stanford's KernelBench? Because chip optimization is a closed-loop measurement problem. In a Search-Compile-Profile-Verify loop, the model proposes tile sizes and schedules, the compiler rejects register spills and race bugs, silicon counters report exact warp stalls, and an exact reference math gate discards any fast-but-wrong candidate before feeding telemetry back into the next mutation.",
+        "Slide 5 — Plotting the 28-hour Kimi-K3 Gated MLA synthesis run shows clear physical milestones: 42% after basic SRAM tiling at hour 4, 63% after XOR bank swizzling at hour 10, 76% after TMA asynchronous warp specialization at hour 16, crossing the 89% prior champion baseline, and reaching 97% of the physical speed limit at hour 28. Alongside FlashAttention-3, structured tile DSLs like ThunderKittens and TileLang make this search space far cleaner.",
+        "Slide 6 — Once AI writes 97%-speed-limit kernels in a day, the deadliest bug is silent numerical corruption. Real LLM activations contain 50x to 100x outlier channels that overflow FP4 E2M1's maximum value of 6.0 if scaling is wrong. Because floating-point addition is non-associative across parallel threads, tiny 0.005 biases compound across 80 layers until the top token flips—returning HTTP 200 OK with grammatically fluent, factually wrong answers.",
+        "Slide 7 — Stopping silent corruption requires three mandatory offline gates before a kernel touches a single live user. Gate 1 runs compute-sanitizer memcheck, initcheck, and racecheck to eliminate out-of-bounds reads and cross-tenant residual SRAM leaks. Gate 2 checks adversarial outliers and ragged sequence lengths against 32-digit exact reference math (cosine >= 0.995, max error <= 0.015). Gate 3 enforces full-model shadow word-choice drift at KL divergence <= 0.015.",
+        "Slide 8 — Offline suites cannot simulate every live prompt mix or thermal clock shift, so Inference North Star's canary engine promotes verified kernels through 5%, 25%, and 100% live trials. At every stage, five gates check numerical equivalence, KL drift, P99 time-to-first-token (<= 1.05x champion), and decode speed. Because the verified Champion stays hot in GPU memory, any gate breach triggers an atomic undo back to Champion in under 2 seconds.",
+        "Slide 9 — This synthesis table places all six kernel authoring and verification strategies side by side. Manual CUDA is slow and locked to one vendor; tile DSLs and graph compilers trade peak speed for convenience; formal superoptimizers like Mirage excel on bounded subgraphs; unverified AI loops are fast but dangerous; and pairing 28-hour AI synthesis with the 5-gate canary engine delivers both 97% speed and bounded production risk.",
+        "Slide 10 — Between 2027 and 2031, four advances close the remaining gaps: hardware-agnostic tile IRs (MLIR, TileIR) targeting multiple silicon vendors cleanly; SMT and Lean 4 formal equivalence proofs certifying worst-case FP4/FP8 error bounds; zero-cycle hardware SRAM scrubbing eliminating cross-tenant leaks in silicon; and continuous self-healing kernel fleets that re-tune themselves automatically as live user workloads shift."
+      ];
+
+      const plainGuides = [
+        "Volume 4 explains how AI now writes peak-speed low-level chip instructions in 28 hours instead of 6 months—and how automated math checks and 5% live trials stop fast, silently wrong code.",
+        "Hand-writing chip code kept NVIDIA ahead for 15 years because each new model took 3 to 9 months of specialist work; in 2026, AI hit 97% of the chip's speed limit in 28 hours.",
+        "Fast chip code must dodge three hardware traps at once: 32-way memory bank collisions, overflowing a 255-register ceiling into slow DRAM, and mistiming parallel memory loads.",
+        "AI does not guess fast chip code in one try—it runs a closed loop that compiles, measures real silicon counters, checks exact math, and fixes the exact stall reported by the chip.",
+        "Over 28 hours, automated search climbs step by step from 0% to 42% tiled, 76% overlapped, past the 89% human champion baseline, and up to 97% of the chip's physical speed limit.",
+        "The most dangerous bug in AI-written chip code is not a crash—it is a rounding overflow or flipped sign that runs at top speed and quietly produces fluent, confident wrong answers.",
+        "Before reaching real users, every new kernel must pass three offline gates: zero cross-tenant memory leaks, 32-digit exact reference math checks, and word-choice drift at or below 0.015 KL.",
+        "Live rollouts start at 5% of requests, expand to 25%, and then reach 100%—with the old Champion kept loaded in memory so any math or speed slip triggers an automatic undo in under 2 seconds.",
+        "Manual coding is too slow and unverified AI coding is unsafe; combining 28-hour AI kernel generation with a 5-gate canary engine delivers peak chip speed with strict safety limits.",
+        "Through 2031, chip-neutral intermediate code, formal math proofs for 4-bit numbers, hardware memory scrubbing, and self-healing fleets will make automated kernel tuning fully routine."
+      ];
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const jumpStrip = document.getElementById('jumpStrip');
+      const counter = document.getElementById('slideCounter');
+      const notesTitle = document.getElementById('notesTitle');
+      const notesBody = document.getElementById('notesBody');
+      const plainGuideLabel = document.getElementById('plainGuideLabel');
+      const plainGuideBody = document.getElementById('plainGuideBody');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnPlainGuide = document.getElementById('btnPlainGuide');
+      const btnPrint = document.getElementById('btnPrint');
+
+      let current = 0;
+
+      slides.forEach((s, idx) => {
+        const pill = document.createElement('button');
+        pill.className = 'jump-pill' + (idx === 0 ? ' active' : '');
+        pill.textContent = String(idx + 1).padStart(2, '0');
+        pill.title = `${idx + 1}. ${s.dataset.title || ''}`;
+        pill.addEventListener('click', () => goTo(idx));
+        jumpStrip.appendChild(pill);
+      });
+
+      const pills = Array.from(jumpStrip.querySelectorAll('.jump-pill'));
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        pills.forEach((p, i) => p.classList.toggle('active', i === current));
+        counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        notesTitle.textContent = `SPEAKER NOTES · SLIDE ${pad(current + 1)} — ${(slides[current].dataset.title || '').toUpperCase()}`;
+        notesBody.textContent = speakerNotes[current] || '';
+        plainGuideLabel.textContent = `PLAIN-ENGLISH GUIDE · SLIDE ${pad(current + 1)}`;
+        plainGuideBody.textContent = plainGuides[current] || '';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+      }
+
+      function toggleNotes() {
+        document.body.classList.toggle('notes-open');
+        btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
+      }
+
+      function togglePlainGuide() {
+        document.body.classList.toggle('plain-guide-open');
+        btnPlainGuide.classList.toggle('active', document.body.classList.contains('plain-guide-open'));
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnPlainGuide.addEventListener('click', togglePlainGuide);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleNotes();
+        } else if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          togglePlainGuide();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

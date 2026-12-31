@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inference North Star — 6-Slide Sense-to-Silicon Deck</title>
+  <style>
+    :root {
+      --paper: #f4ede1;
+      --paper-light: #fbf8f2;
+      --paper-band: #ece3d3;
+      --hairline: #dccfba;
+      --espresso: #211a16;
+      --muted: #54493f;
+      --terracotta: #9b4019;
+      --ink-deep: #0f0b09;
+      --dark-surface: #1a1411;
+      --dark-ink: #f1e6d6;
+      --dark-muted: #cdbfad;
+      --dark-border: #3b3029;
+      --copper: #cc6a40;
+      --sand-gold: #e3b98f;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ink-deep);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      height: 100%;
+    }
+    .deck-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+    }
+    .deck-controls {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--dark-muted);
+    }
+    .deck-controls button, .deck-controls a {
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+      border: 1px solid var(--dark-border);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .deck-controls button:hover, .deck-controls a:hover {
+      border-color: var(--copper);
+      color: var(--sand-gold);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1040px;
+      min-height: 585px;
+      background: var(--paper);
+      color: var(--espresso);
+      border: 1px solid var(--hairline);
+      padding: 36px 44px 28px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide.dark {
+      background: var(--ink-deep);
+      color: var(--dark-ink);
+      border-color: var(--dark-border);
+    }
+    .dwg-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .slide.dark .dwg-block {
+      border-bottom-color: var(--dark-border);
+      color: var(--dark-muted);
+    }
+    .evidence-pill {
+      border: 1px solid var(--terracotta);
+      color: var(--terracotta);
+      padding: 2px 8px;
+      font-size: 0.72rem;
+    }
+    .slide.dark .evidence-pill {
+      border-color: var(--sand-gold);
+      color: var(--sand-gold);
+    }
+    .s-claim {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.45rem);
+      line-height: 1.15;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+    .s-subclaim {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+      border-left: 3px solid var(--terracotta);
+      padding-left: 12px;
+      max-width: 66ch;
+    }
+    .slide.dark .s-subclaim {
+      color: var(--dark-muted);
+      border-left-color: var(--copper);
+    }
+    .slide-body {
+      flex: 1 1 auto;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--paper-light);
+      border: 1px solid var(--hairline);
+      padding: 18px;
+    }
+    .slide.dark .panel {
+      background: var(--dark-surface);
+      border-color: var(--dark-border);
+      color: var(--dark-ink);
+    }
+    .panel h3 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin: 0 0 8px;
+    }
+    .slide.dark .panel h3 { color: var(--sand-gold); }
+    .panel p { margin: 0; }
+    .slide ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+    .slide svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .speaker-notes {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--paper-band);
+      border: 1px dashed var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--espresso);
+    }
+    .slide.dark .speaker-notes {
+      background: var(--dark-surface);
+      border-color: var(--dark-border);
+      color: var(--dark-muted);
+    }
+    body.show-notes .speaker-notes { display: block; }
+    .slide-foot {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .slide.dark .slide-foot {
+      border-top-color: var(--dark-border);
+      color: var(--dark-muted);
+    }
+    @page {
+      size: landscape;
+      margin: 0;
+    }
+    @media print {
+      body { background: var(--paper); }
+      .deck-controls { display: none !important; }
+      .deck-shell { padding: 0; gap: 0; }
+      .slide {
+        display: flex !important;
+        max-width: none;
+        width: 100vw;
+        height: 100vh;
+        min-height: 0;
+        border: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+    @media (max-width: 720px) {
+      .slide { padding: 22px 18px; }
+      .two-col { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <div class="deck-controls">
+      <div>
+        <a href="index.html">Landing</a>
+        <a href="whitepaper.html">Whitepaper</a>
+      </div>
+      <div id="slide-counter">SLIDE 1 / 6 · Keys: ← / → · Notes: N</div>
+      <div>
+        <button type="button" id="btn-prev" aria-label="Previous slide">← Prev</button>
+        <button type="button" id="btn-next" aria-label="Next slide">Next →</button>
+        <button type="button" id="btn-notes" aria-label="Toggle speaker notes">Notes (N)</button>
+      </div>
+    </div>
+
+    <!-- Slide 1: Dark Title -->
+    <section class="slide dark active" data-slide="1">
+      <div>
+        <div class="dwg-block">
+          <span>DWG-01 / 06 · INFERENCE-NORTH-STAR · TITLE</span>
+          <span class="evidence-pill">Illustrative</span>
+        </div>
+        <h1 class="s-claim">Serving an AI model costs far more in memory bandwidth and idle GPU time than in raw arithmetic.</h1>
+        <p class="s-subclaim">One local control server splits AI math across mixed computer chips, checks low-level chip code before rollout, and locks private customer data inside your own building.</p>
+        <div class="slide-body">
+          <div class="panel">
+            <h3>Why Now</h3>
+            <p>&gt; &gt; Running modern AI models on a single brand of expensive graphics chips wastes power and locks private data into outside clouds; splitting reading, memory, and word-by-word writing across mixed chips cuts rack power and hardware cost.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="speaker-notes">Speaker notes: Open with the physical constraint before showing numbers. State explicitly that the architecture is pre-lab (notrun).</div>
+        <div class="slide-foot">
+          <span>SENSE-TO-SILICON WARM ARCHIVAL</span>
+          <span>physical_lab_airlock = "notrun"</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Why It Exists -->
+    <section class="slide" data-slide="2">
+      <div>
+        <div class="dwg-block">
+          <span>DWG-02 / 06 · INFERENCE-NORTH-STAR · WHY IT EXISTS</span>
+          <span class="evidence-pill">Illustrative</span>
+        </div>
+        <h2 class="s-claim">Why naive serving setups burn cloud spend while users still wait on slow first tokens.</h2>
+        <p class="s-subclaim">&gt; &gt; Running modern AI models on a single brand of expensive graphics chips wastes power and locks private data into outside clouds; splitting reading, memory, and word-by-word writing across mixed chips cuts rack power and hardware cost.</p>
+        <div class="slide-body two-col">
+          <div class="panel">
+            <h3>Problem</h3>
+            <p>Unbounded complexity without explicit checks.</p>
+          </div>
+          <div class="panel">
+            <h3>Solution</h3>
+            <p>Explicit plain-word architecture and verification.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="speaker-notes">Speaker notes: Keep the framing concrete in plain words—avoid abstract buzzwords and tie directly to physical limits.</div>
+        <div class="slide-foot">
+          <span>Inference North Star</span>
+          <span>DWG-02 · Illustrative</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Physical Limits & Architecture -->
+    <section class="slide" data-slide="3">
+      <div>
+        <div class="dwg-block">
+          <span>DWG-03 / 06 · INFERENCE-NORTH-STAR · ARCHITECTURE</span>
+          <span class="evidence-pill">Planning estimate</span>
+        </div>
+        <h2 class="s-claim">Physical Limits &amp; Architecture</h2>
+        <p class="s-subclaim">Bounded by 256 MB memory, 15 W power, and 10 ms target latency.</p>
+        <div class="slide-body two-col">
+          <div class="panel">
+            <h3>Envelope Summary</h3>
+            <ul>
+              <li>Architecture class: Analytical Platform</li>
+              <li>Memory budget: 256 MB (Planning estimate)</li>
+              <li>Power ceiling: 15 W (Planning estimate)</li>
+              <li>Estimated latency: 10 ms (Planning estimate)</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <svg viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="2.5D Sense-to-Silicon architectural illustration (router) for Inference North Star" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="s2s-hatch-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#211a16" stroke-width="1.2" stroke-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <!-- Multi-Lane Request Router Switching Through One Rust Policy Gate -->
+  <polygon points="280,112 456,198 280,284 104,198" fill="url(#s2s-hatch-light)" stroke="#dccfba" stroke-width="1"/>
+  <!-- Base switching deck -->
+  <polygon points="280,82 444,162 280,242 116,162" fill="#fbf8f2" stroke="#211a16" stroke-width="1.8"/>
+  <polygon points="116,162 280,242 280,260 116,180" fill="#ece3d3" stroke="#211a16" stroke-width="1.6"/>
+  <polygon points="444,162 280,242 280,260 444,180" fill="#dccfba" stroke="#211a16" stroke-width="1.6"/>
+  <!-- Three outgoing model tier blocks -->
+  <polygon points="366,132 414,156 366,180 318,156" fill="#ece3d3" stroke="#211a16" stroke-width="1.5"/>
+  <polygon points="318,170 366,194 318,218 270,194" fill="#ece3d3" stroke="#211a16" stroke-width="1.5"/>
+  <polygon points="210,120 258,144 210,168 162,144" fill="#ece3d3" stroke="#211a16" stroke-width="1.5"/>
+  <!-- Single Rust Policy Router Core -->
+  <polygon points="266,104 328,135 266,166 204,135" fill="#9b4019" stroke="#211a16" stroke-width="1.8"/>
+  <polygon points="204,135 266,166 266,182 204,151" fill="#54493f" stroke="#211a16" stroke-width="1.5"/>
+  <polygon points="328,135 266,166 266,182 328,151" fill="#dccfba" stroke="#211a16" stroke-width="1.5"/>
+</svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="speaker-notes">Speaker notes: Emphasize that every envelope number is an analytical planning estimate, not measured bench silicon.</div>
+        <div class="slide-foot">
+          <span>Inference North Star</span>
+          <span>DWG-03 · Planning estimate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Core Strengths -->
+    <section class="slide" data-slide="4">
+      <div>
+        <div class="dwg-block">
+          <span>DWG-04 / 06 · INFERENCE-NORTH-STAR · STRENGTHS</span>
+          <span class="evidence-pill">Planning example</span>
+        </div>
+        <h2 class="s-claim">Core Strengths</h2>
+        <p class="s-subclaim">Focused engineering trade-offs that hold under tight hardware constraints.</p>
+        <div class="slide-body">
+          <div class="panel">
+            <h3>Key Differentiators</h3>
+            <ul>
+          <li>Measured local web server: handles live word-by-word streaming, per-customer access keys, per-second request caps, crash-safe local SQLite storage, and tamper-evident cryptographic SHA-256 activity logs on port 8765.</li>
+          <li>Fail-closed private data lock: routes public traffic across shared pools while blocking regulated on-site workloads and signed outage alerts from ever spilling onto the public internet.</li>
+          <li>Staged chip-code safety: checks low-level chip math programs against accuracy baselines and shifts live traffic gradually (5%, 25%, 100%) with automatic rollback if errors or slowdowns appear.</li>
+          <li>Built-in operations and economics: ships three live web screens, 25 automated tool actions, zero-dependency Python and Node.js clients, 10-control privacy and security checks, and 20-kilowatt rack power and hardware-loan calculators.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="speaker-notes">Speaker notes: Walk through each strength as a concrete engineering choice rather than a marketing promise.</div>
+        <div class="slide-foot">
+          <span>Inference North Star</span>
+          <span>DWG-04 · Planning example</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Open Engineering Limits -->
+    <section class="slide" data-slide="5">
+      <div>
+        <div class="dwg-block">
+          <span>DWG-05 / 06 · INFERENCE-NORTH-STAR · OPEN LIMITS</span>
+          <span class="evidence-pill">Planning estimate</span>
+        </div>
+        <h2 class="s-claim">Open Engineering Limits</h2>
+        <p class="s-subclaim">Not run on real hardware yet — every unverified boundary is stated upfront.</p>
+        <div class="slide-body">
+          <div class="panel">
+            <h3>Unverified Risks</h3>
+            <ul>
+          <li>Local web server behavior is measured live on a host computer, but chip speeds, 20-kilowatt rack power savings, off-peak batch discounts, and pre-manufacturing circuit checks are analytical planning models and have not run on real non-NVIDIA hardware yet.</li>
+          <li>Physical lab sign-off on real mixed-chip server nodes is required before claiming measured hardware speed, thermal safety, or production rack savings.</li>
+          <li>Connected companion memory, spillover, and pre-manufacturing hardware ledger repositories supply advisory planning models until paired with signed physical bench telemetry.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Lab Airlock Status</h3>
+            <p><code>physical_lab_airlock = "notrun"</code> · <code>eligible_for_measured = False</code></p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="speaker-notes">Speaker notes: Investors and hardware engineers trust teams that state open risks plainly before silicon bring-up.</div>
+        <div class="slide-foot">
+          <span>Inference North Star</span>
+          <span>DWG-05 · Planning estimate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Dark Closing 90-Day Plan -->
+    <section class="slide dark" data-slide="6">
+      <div>
+        <div class="dwg-block">
+          <span>DWG-06 / 06 · INFERENCE-NORTH-STAR · 90-DAY PLAN</span>
+          <span class="evidence-pill">Planning example</span>
+        </div>
+        <h2 class="s-claim">90-Day Hardware &amp; Software Plan</h2>
+        <p class="s-subclaim">Three 30-day verification gates from model to reproducible bench bring-up.</p>
+        <div class="slide-body">
+          <div class="panel"><h3>Days 1–30</h3><p>Validate engineering milestones with plain-word evidence.</p></div>
+          <div class="panel"><h3>Days 31–60</h3><p>Validate engineering milestones with plain-word evidence.</p></div>
+          <div class="panel"><h3>Days 61–90</h3><p>Validate engineering milestones with plain-word evidence.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="speaker-notes">Speaker notes: Close on the next physical milestone and repeat that no measured claim is made until bench hardware runs.</div>
+        <div class="slide-foot">
+          <span>Inference North Star · CLOSING</span>
+          <span>physical_lab_airlock = "notrun" · eligible_for_measured = False</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var counter = document.getElementById('slide-counter');
+      var idx = 0;
+      function show(next) {
+        idx = Math.max(0, Math.min(slides.length - 1, next));
+        slides.forEach(function (el, i) {
+          el.classList.toggle('active', i === idx);
+        });
+        if (counter) {
+          counter.textContent = 'SLIDE ' + (idx + 1) + ' / ' + slides.length + ' · Keys: ← / → · Notes: N';
+        }
+      }
+      function toggleNotes() {
+        document.body.classList.toggle('show-notes');
+      }
+      document.getElementById('btn-prev').addEventListener('click', function () { show(idx - 1); });
+      document.getElementById('btn-next').addEventListener('click', function () { show(idx + 1); });
+      document.getElementById('btn-notes').addEventListener('click', toggleNotes);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight') { show(idx + 1); }
+        else if (ev.key === 'ArrowLeft') { show(idx - 1); }
+        else if (ev.key === 'n' || ev.key === 'N') { toggleNotes(); }
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>
