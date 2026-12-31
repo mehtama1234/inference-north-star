@@ -1,155 +1,155 @@
-# Volume 4A: Automated 28-Hour Chip Code Generation
+# Volume 4A: How an AI Loop Writes 97%-Speed-Limit Chip Instructions in 28 Hours Instead of 6 Months
 
 **Series:** Sense-to-Silicon Research Monographs — Volume 4 (AI Writing Step-by-Step Chip Instructions & Automated Safety Gates)  
-**Scope:** Automated low-level GPU and ASIC kernel synthesis, hardware-in-the-loop search, and compiler architectures (2024–2026)  
-**Focus:** CUDA's 15-year software advantage, memory bank conflicts, register spilling, asynchronous TMA/warp scheduling, OpenAI + Etched 28-hour Kimi-K3 Gated MLA synthesis, and formal superoptimization
+**Scope:** Automated low-level GPU and custom-chip instruction generation, hardware-measured search loops, and compiler architectures (2024–2026)  
+**Focus:** NVIDIA CUDA's 15-year software lead, memory lane collisions, spilling overflow numbers to slow side memory, loading the next numbers while multiplying the current ones, OpenAI + Etched's 28-hour `Kimi-K3` Gated MLA run, and formal superoptimization.
 
 ---
 
-## In 15 Seconds (Zero Tech Background)
+## In 15 Seconds: 28 Hours of Automated Measurement Breaks a 15-Year Human Coding Bottleneck
 
-Low-level chip instructions (called **kernels**) are the exact step-by-step schedules that tell a processor's memory units and arithmetic circuits which numbers to fetch, where to place them on silicon, and when to multiply them; for 15 years, hand-writing these instructions in NVIDIA's CUDA language required rare specialists and kept competitors locked out for months whenever a new AI model launched. In 2026, AI systems began writing, testing, and tuning those chip instructions autonomously in 28 hours—reaching 97% of the chip's physical speed limit—which removes the human coding bottleneck and shifts the primary operational risk to automated safety verification.
-
----
-
-## 1. What Problem Is Being Solved
-
-A modern AI model defined in high-level Python (such as PyTorch) cannot execute directly at peak hardware speed. Between a 20-line attention equation and a 4-nanometer processor die lies a dense layer of hardware-specific machine instructions called **kernels**. Each kernel coordinates thousands of parallel execution threads, manages megabytes of fast on-chip Static Random-Access Memory (SRAM), schedules asynchronous memory copies from stacked side memory (HBM), and keeps matrix-multiply units fed on every clock cycle.
-
-For more than 15 years, **NVIDIA's CUDA software stack** maintained a decisive lead not merely because of transistor counts, but because tens of thousands of engineer-years went into hand-tuned vendor routines (such as `cuBLAS`, `cuDNN`, `CUTLASS`, and `FlashAttention`). Whenever a frontier lab invents a new layer geometry—such as **Multi-head Latent Attention (MLA)**, **Gated MLA**, **Gated DeltaNet**, or block-scaled 4-bit Mixture-of-Experts—or a hardware vendor tapes out a new accelerator, hand-writing peak-efficiency kernels takes **3 to 9 months** of senior low-level engineering.
-
-| Operational Dimension | Manual Specialist Kernel Engineering (2011–2025) | Automated AI Kernel Synthesis (2025–2026) |
-| --- | --- | --- |
-| **Time to Peak Kernel (New Layer or Chip)** | **3 to 9 months** per model/architecture pair | **28 hours** (OpenAI + Etched Kimi-K3 Gated MLA, 2026) |
-| **Achieved Hardware Speed Limit** | **85% – 96%** of physical roofline after months of tuning | **97%** of physical roofline in a single automated run |
-| **Primary Engineering Bottleneck** | Scarcity of PTX/SASS/assembly specialists (<2,000 globally) | Compute budget for compile-profile loops + numerical verification |
-| **Hypotheses Tested Per Week** | **5 to 20** manual structural rewrites per engineer | **5,000 to 25,000+** compiled & profiled candidates per day |
-| **Day-Zero Non-NVIDIA Readiness** | Multi-quarter lag behind CUDA on AMD, TPU, and custom ASICs | Automated retargeting once profiler + instruction spec exist |
-
-### Worked Hardware Budget: Why One Attention Kernel Is a Tight Packing Puzzle
-
-Consider scheduling a single fused attention kernel on one **NVIDIA H100 SXM5 Streaming Multiprocessor (SM)** (132 SMs total on die). Every candidate kernel must satisfy four simultaneous physical ceilings inside a single SM:
-
-1. **On-Chip Register File Ceiling:** Exactly **65,536 32-bit registers** (256 KB) per SM, with a hard architectural limit of **255 registers per thread**.
-2. **On-Chip Shared SRAM Ceiling:** Up to **228 KB** of configurable shared SRAM per SM, physically partitioned into **32 four-byte banks** (~128 bytes per cycle peak).
-3. **Warp-Group Execution Width:** Hopper's `WGMMA` (Warp-Group Matrix Multiply-Accumulate) instruction executes across **128 cooperative threads** (4 warps of 32 threads) issuing `64×N×16` FP16 or `64×N×32` FP8 matrix tiles directly from SRAM and registers.
-4. **HBM Latency Hiding Requirement:** Reading a weight or KV tile from stacked HBM3 takes **400 to 600 clock cycles**. To keep the matrix units running at 95%+ utilization, the kernel must keep **3 to 7 tiles in flight simultaneously** inside shared SRAM via the asynchronous **Tensor Memory Accelerator (TMA)**.
-
-If a kernel chooses a tile size just 16 elements too wide, shared SRAM overflows 228 KB, cutting active tile stages from 4 down to 2 and exposing raw 500-cycle HBM latency. If it keeps one extra intermediate matrix in registers, per-thread usage jumps from 240 to 264 registers, triggering immediate **register spilling** to slow local DRAM.
-
-### Key 2024–2026 Systems Reshaping Kernel Authoring
-
-- **FlashAttention-2 & FlashAttention-3 (Tri Dao et al., 2023–2024):** FlashAttention-2 reached only ~35% of Hopper H100 FP16 peak because it lacked Hopper-specific asynchronous instructions. FlashAttention-3 required months of deep engineering—combining `WGMMA`, `TMA` asynchronous loads, ping-pong warp-group scheduling, and FP8 incoherent processing—to push H100 FP16 utilization to **75% (740 TFLOPS)** and FP8 to **1.2 PFLOPS**.
-- **Triton (OpenAI, 2021–2026) & TileLang (2025):** Block-level domain-specific languages (DSLs) that hide thread-level indexing and automate memory coalescing, cutting manual authoring time from months to weeks while reaching **75%–90%** of hand-written assembly speed. TileLang exposes explicit memory layouts, swizzling, and software stages, beating Triton by **1.1×–1.4×** on MLA and FP8 GEMM.
-- **ThunderKittens (Stanford Hazy Research, 2024–2025):** Embedded C++ `16×16` tile primitives mapped directly to Hopper and Blackwell hardware instructions, matching or beating hand-tuned FlashAttention-3 in ~100 lines of structured C++.
-- **TorchInductor (PyTorch 2.x, 2024–2026) & TVM / Ansor:** Graph-level compilers that automatically fuse elementwise operations and search schedule parameters, excelling on standard ops while unable to invent novel cross-layer algorithmic tiling (such as online softmax or fused Gated MLA).
-- **OpenAI + Etched Autonomous Loop (2026):** Demonstrated a multi-turn AI synthesis loop that generated a complete **Kimi-K3 Gated MLA** kernel in **28 hours**, climbing iteratively from baseline functional code to **97% of the chip's physical speed limit** without human assembly edits.
-- **Stanford KernelBench (2025) & Sakana AI CUDA Engineer (2025):** Formalized AI-written kernel evaluation across 250 PyTorch workloads (`fast_p` metric) and demonstrated evolutionary search-and-profile loops—while proving that single-shot LLM generation fails (<20% `fast_1`) without real hardware profiling feedback.
+Low-level chip instructions (called **kernels**) are the exact step-by-step schedules telling a processor which numbers to fetch, where to place them in tiny on-chip memory, and when to multiply them. For 15 years, hand-writing those schedules in NVIDIA's CUDA language took scarce specialists 3 to 9 months whenever a new AI model launched. In 2026, automated AI search loops began writing, compiling, and measuring real chip speeds autonomously—reaching **97% of the chip's physical speed limit in 28 hours**, breaking the human coding bottleneck and shifting the main risk to automated safety verification (Volume 4B).
 
 ---
 
-## 2. Why It Is Physically & Economically Hard (Deep 5 Whys)
+## 1. Why Hand-Writing Chip Instructions Locked Out Competitors for 15 Years
 
-### Why 1: Why does naive compiler-generated code run 5× to 20× slower than the chip's rated speed?
-Because modern AI accelerators do not execute instructions in a single flat memory space. Every GPU and AI ASIC enforces a strict four-tier memory hierarchy:
+An AI model written in high-level Python (`PyTorch`) cannot run at full hardware speed on its own. Between a 20-line attention formula and a 4-nanometer silicon die sits a dense layer of hardware-specific machine instructions (**kernels**). Every kernel coordinates thousands of parallel worker threads, manages kilobytes of tiny on-chip fast memory (SRAM), schedules background copies from stacked side memory (HBM), and keeps matrix-multiply circuits fed on every clock tick.
 
-| Memory Tier on Modern AI Chip | Typical Capacity | Access Latency | Energy per 8-Byte Read |
-| --- | --- | --- | --- |
-| **Thread Register File** | 256 KB per SM | **~1 clock cycle** | < 1 picojoule |
-| **On-Chip Shared SRAM** | 228 KB per SM | **~20 – 30 cycles** | ~5 – 15 picojoules |
-| **On-Die L2 SRAM Cache** | 50 – 126 MB | **~200 cycles** | ~30 – 80 picojoules |
-| **Stacked Side HBM DRAM** | 80 – 192 GB | **~400 – 600 cycles** | ~320 – 1,280 picojoules |
+For over 15 years, **NVIDIA's CUDA software stack** held a decisive lead not merely from transistor counts, but from tens of thousands of engineer-years spent hand-tuning vendor routines (`cuBLAS`, `cuDNN`, `CUTLASS`, and `FlashAttention`). Whenever a frontier lab invented a new layer shape—such as **Multi-head Latent Attention (`MLA`)**, **Gated MLA**, **Gated DeltaNet**, or 4-bit Mixture-of-Experts—or a rival taped out a new chip, hand-writing peak-speed instructions took **3 to 9 months** of rare low-level engineering.
 
-Naive code materializes intermediate matrices (such as the $N \times N$ attention score matrix $Q K^T$) back to HBM between operations, exhausting copper wire transfer bandwidth while matrix-multiply units sit idle waiting for data.
+| Operational Dimension | Manual Specialist Chip Coding (2011–2025) | Automated AI Search-Compile-Measure Loop (2025–2026) |
+| :--- | --- | --- |
+| **Time to Peak Instructions (New Layer or Chip)** | **3 to 9 months** per model/chip pair | **28 hours** (OpenAI + Etched `Kimi-K3` Gated MLA, 2026) |
+| **Achieved Physical Chip Speed Limit** | **85% – 96%** after months of hand tuning | **97%** in one automated 28-hour run |
+| **Primary Engineering Bottleneck** | Fewer than **2,000** assembly-level specialists worldwide | Compute budget for compile-measure loops + automated safety checks |
+| **Designs Tested per Week** | **5 to 20** manual structural rewrites per engineer | **5,000 to 25,000+** compiled & hardware-measured candidates per day |
+| **Day-Zero Speed on Non-NVIDIA Silicon** | Multi-quarter lag behind CUDA on AMD, TPU, and custom chips | Automated retargeting once profiler counters + instruction docs exist |
 
-### Why 2: Why can't a simple SRAM tiling loop keep the multipliers fed at full speed?
-Because on-chip shared SRAM is physically divided into **32 independent memory banks** (each 4 bytes wide). When 32 parallel threads in a warp request different 4-byte addresses that map to the same physical bank on the same clock cycle, the memory controller serializes those requests into up to a **32-way bank conflict**, cutting SRAM throughput by **32×**. Eliminating bank conflicts requires exact **XOR address swizzling** (bit-xoring row and column indices before storing into SRAM) tailored to the matrix tile width, data precision (BF16 vs. FP8 vs. FP4), and tensor core matrix-fragment layout. A single off-by-one stride or unswizzled transpose collapses performance immediately.
+### Why One Attention Layer Is a Tight 4-Ceiling Packing Puzzle on Silicon
 
-### Why 3: Why can't engineers simply load larger tiles into each thread's fastest registers to avoid SRAM?
-Because every streaming multiprocessor has a hard physical ceiling of **65,536 32-bit registers** shared across all active threads, and a single thread can address at most **255 registers**. If an aggressive kernel unrolls inner loops or holds too many FP32 accumulator fragments simultaneously, the compiler exceeds the register ceiling and executes **register spilling**—silently dumping excess variables into off-chip local DRAM. Register spilling converts a 1-cycle register read into a 400-cycle HBM round trip, stalling every warp on the multiprocessor. On Hopper and Blackwell, top kernels must even dynamically transfer register budgets between warps at runtime using `setmaxnreg` (giving producer warps 40 registers and consumer math warps 232 registers).
+Picture scheduling a single fused attention kernel on one compute unit (Streaming Multiprocessor) of an **NVIDIA H100 SXM5** (which has 132 compute units on die). Every candidate instruction plan must fit inside four rigid physical ceilings at once:
 
-### Why 4: Why do modern Hopper and Blackwell chips still stall even when tiling and register counts are exact?
-Because peak utilization requires overlapping three distinct asynchronous hardware engines on every clock cycle:
-1. **TMA (Tensor Memory Accelerator):** Dedicated hardware copy engines pulling multi-dimensional tiles from HBM into shared SRAM without consuming thread ALU cycles.
-2. **Tensor Core Units (`WGMMA` / `UMMA`):** Matrix-multiply-accumulate arrays consuming SRAM tiles and updating register accumulators.
-3. **Special-Function Units (SFUs):** Scalar circuits computing `exp2` and reciprocals for online softmax—which run 16× to 32× slower per cycle than Tensor Core multiply-adds.
+1. **Fast Worker-Slot Ceiling:** Exactly **65,536 32-bit fast slots** (256 KB total) per compute unit, with a hard hardware cap of **255 fast slots per worker**.
+2. **Tiny On-Chip Memory Ceiling:** Up to **228 KB** of shared on-chip fast memory (SRAM) per compute unit, physically split into **32 four-byte memory lanes** (~128 bytes per clock cycle peak).
+3. **Cooperative Matrix-Group Width:** Hopper's hardware matrix-multiply instructions run across **128 cooperative workers** (4 groups of 32 workers) multiplying `64×N×16` 16-bit tiles or `64×N×32` 8-bit tiles directly from on-chip memory and fast worker slots.
+4. **Side-Memory Wait-Hiding Requirement:** Fetching a tile of saved numbers from stacked side memory (HBM3) takes **400 to 600 clock cycles**. To keep the matrix multipliers busy above 95%, the schedule must keep **3 to 7 tiles in flight at the same time** inside on-chip memory using dedicated hardware copy engines that load the next numbers while multiplying the current ones.
 
-Modern kernels therefore split thread blocks into **producer warps** (issuing TMA loads and managing hardware `mbarrier` arrival counters) and **consumer warp-groups** (running ping-pong `WGMMA` math overlapped with the previous tile's `exp2` softmax). Misplacing a single `mbarrier.try_wait` either deadlocks the silicon or stalls the matrix units behind raw HBM latency.
+Choose a tile just 16 numbers too wide, and on-chip memory overflows 228 KB—dropping queued tiles from 4 down to 2 and exposing the raw 500-cycle side-memory wait. Keep one extra temporary matrix in fast worker slots, and per-worker usage jumps from 240 to 264 slots—forcing the chip to **spill overflow numbers out to slow side memory**.
 
-### Why 5: Why did these hardware details create a 15-year economic barrier—and why does AI search break it?
-Because the optimization space is combinatorial, discontinuous, and silicon-specific: tile shapes (`BM`, `BN`, `BK`), XOR swizzle masks, warp-group counts, circular stage depth, `setmaxnreg` splits, and instruction interleaving interact nonlinearly. A human specialist tests perhaps **5 to 20 structural hypotheses per week** by hand, requiring 3 to 9 months per new model/chip pair. An automated **Search-Compile-Profile-Verify loop** evaluates **thousands of candidate kernels per day** directly against real hardware performance counters (`ncu` warp stall reasons, bank conflict counts, achieved TFLOPS, and HBM TB/s), compressing multi-quarter manual craftsmanship into a bounded 28-hour compute run.
+### Six Systems Reshaping Chip Instruction Authoring (2024–2026)
+
+- **`FlashAttention-2` & `FlashAttention-3` (Tri Dao et al., 2023–2024):** `FlashAttention-2` hit only ~35% of H100 16-bit speed because it did not use Hopper's background hardware copy engines. `FlashAttention-3` took months of specialist labor—combining background tile copies, alternating two math worker groups, and 8-bit rounding fixes—to reach **75% of H100 16-bit peak (740 trillion ops/s)** and **1.2 quadrillion 8-bit ops/s**.
+- **`Triton` (OpenAI, 2021–2026) & `TileLang` (2025):** Tile-level programming languages that hide individual worker math and automate memory grouping, cutting manual coding from months to weeks while reaching **75%–90%** of hand-written assembly speed. `TileLang` exposes explicit memory layouts and multi-stage loading, beating `Triton` by **1.1×–1.4×** on `MLA` and 8-bit matrix math.
+- **`ThunderKittens` (Stanford Hazy Research, 2024–2025):** Embedded C++ `16×16` hardware-aligned tile building blocks that map directly onto Hopper and Blackwell matrix circuits, matching or beating hand-tuned `FlashAttention-3` in ~100 lines of clean C++.
+- **`TorchInductor` (`PyTorch 2.x`, 2024–2026) & `TVM` / `Ansor`:** Graph compilers that automatically fuse simple element-by-element math and tune loop sizes, working well on standard layers but unable to invent new cross-layer tiling algorithms (such as online softmax or fused Gated MLA).
+- **OpenAI + Etched Autonomous Loop (2026):** Demonstrated an automated multi-turn AI loop that wrote, compiled, and measured a complete **`Kimi-K3` Gated MLA** kernel in **28 hours**, climbing from zero to **97% of the chip's physical speed limit** without human assembly edits.
+- **Stanford `KernelBench` (2025) & `Sakana AI CUDA Engineer` (2025):** Built a 250-task benchmark scoring AI-written kernels on both exact correctness and real speed (`fast_p`) and tested evolutionary search loops—proving that single-shot AI code generation fails (<20% faster than baseline) unless paired with real hardware speed measurements.
 
 ---
 
-## 3. State of the Art (2024–2026 Research & Industry)
+## 2. Five Whys: The Three Physical Traps Behind Slow Chip Code
+
+### Why 1 — Why does naive compiler-generated code run 5× to 20× slower than the chip's rated speed?
+Because AI chips do not have one flat pool of memory. Every GPU and custom AI chip enforces a strict four-tier physical memory ladder where each step outward is dramatically slower and burns far more energy:
+
+| Memory Tier on a Modern AI Chip | Typical Capacity | Wait Time (Clock Cycles) | Energy per 8-Byte Read |
+| :--- | :---: | :---: | :---: |
+| **Worker Fast Slots (Registers)** | 256 KB per compute unit | **~1 cycle** | < 1 picojoule |
+| **Tiny On-Chip Shared Memory (SRAM)** | 228 KB per compute unit | **~20 – 30 cycles** | ~5 – 15 picojoules |
+| **On-Die Shared Cache (L2)** | 50 – 126 MB | **~200 cycles** | ~30 – 80 picojoules |
+| **Stacked Side Memory (HBM)** | 80 – 192 GB | **~400 – 600 cycles** | ~320 – 1,280 picojoules |
+
+Naive code writes giant intermediate tables (such as the full $N \times N$ attention score table) all the way back to stacked side memory between steps, clogging the copper wires while the matrix multipliers sit idle.
+
+### Why 2 — Why can't a simple on-chip memory loop keep the multipliers fed at full speed?
+Because tiny on-chip shared memory is physically wired as **32 independent 4-byte memory lanes**. When 32 parallel workers ask for different numbers that happen to land in the exact same physical lane on the same clock cycle, the chip forces them to wait in single file—a **32-way memory lane collision** that cuts memory speed by **32×**. Preventing those collisions requires exact **checkerboard memory-lane reordering** (re-mapping row and column addresses before storing tiles) tuned to the exact tile width and number size (16-bit vs. 8-bit vs. 4-bit). One off-by-one address step collapses speed immediately.
+
+### Why 3 — Why can't engineers just keep bigger tiles inside each worker's 1-cycle fast slots to skip shared memory?
+Because every compute unit has a hard physical cap of **65,536 fast slots**, and any single worker can use at most **255 fast slots**. If a schedule holds too many running sums at once, the compiler silently dumps the extra numbers out to slow side memory (**spilling overflow numbers to slow memory**). That turns a **1-cycle** read into a **400-cycle** round trip, stalling every worker on the compute unit. On Hopper and Blackwell chips, top kernels even **shift fast-slot budgets dynamically at runtime**—giving data-loader workers just 40 fast slots so math workers can keep 232 fast slots.
+
+### Why 4 — Why do modern chips still stall even when tile sizes and fast-slot counts fit perfectly?
+Because hitting 95%+ speed requires running three separate hardware engines in parallel on every single clock cycle:
+1. **Dedicated Background Copy Engines:** Hardware units that pull multi-dimensional tiles from side memory into on-chip memory without stealing worker math cycles.
+2. **Matrix-Multiply Arrays:** Circuits multiplying on-chip tiles and updating running sums in fast worker slots.
+3. **Special-Function Math Units:** Scalar circuits computing exponentials and reciprocals for attention normalization—which run **16× to 32× slower per cycle** than the matrix multipliers.
+
+Top kernels split workers into **loader groups** (running background copies and updating hardware arrival checkpoints) and **two alternating math groups** (so Group B multiplies the next tile while Group A finishes exponentials on the previous tile). Misplacing a single hardware arrival checkpoint either freezes the chip or exposes raw 500-cycle side-memory waits.
+
+### Why 5 (Root Physical & Economic Cause) — Why did these physical traps create a 15-year software barrier, and why does AI search break it?
+Because tile dimensions, checkerboard lane reordering, worker-group splits, multi-stage buffer depth, fast-slot reallocation, and instruction timing interact nonlinearly with sharp performance cliffs. A human specialist can test only **5 to 20 structural rewrites per week**, requiring 3 to 9 months per new model/chip pair. An automated **Search-Compile-Measure-Verify loop** tests **thousands of candidate schedules per day** directly against real hardware stall counters, compressing 6 months of manual tuning into a repeatable 28-hour compute run.
+
+---
+
+## 3. Hour by Hour: How an AI Loop Replaces 6 Months of Manual Chip Coding in 28 Hours
 
 | System / Paper | Year | Core Technical Mechanism | Measured Outcome |
-| --- | --- | --- | --- |
-| **FlashAttention-3** (Dao et al.) | 2024 | Hand-tuned Hopper TMA async loads, ping-pong warp-group specialization, and FP8 incoherent processing | **740 TFLOPS FP16** (75% H100 peak) and **1.2 PFLOPS FP8**; months of expert labor |
-| **ThunderKittens** (Stanford) | 2024–25 | C++ `16×16` hardware-aligned tile primitives compiling directly to `WGMMA` and `TMA` | Matches FlashAttention-3 in ~100 lines of C++; beats PyTorch on Mamba-2 and linear attention |
-| **TileLang** (Microsoft / Community) | 2025 | Pythonic tile-level DSL exposing explicit memory layouts, swizzling, and software stages | **1.1×–1.4×** faster than Triton on MLA and FP8 GEMM with concise specifications |
-| **Mirage** (CMU / Stanford) | 2024–25 | Formal **μGraph superoptimizer** searching over algebraic rewrites + threadblock/kernel schedules with probabilistic equivalence checks | **1.1×–3.3×** speedup over hand-tuned TensorRT-LLM and Triton on GQA, LoRA, and RMSNorm-GEMM |
-| **KernelBench** (Stanford) | 2025 | 250-task benchmark scoring AI-generated kernels via `fast_p` (strictly correct AND faster than PyTorch) | Frontier models scored <20% `fast_1` single-shot, climbing sharply with iterative profiler feedback |
-| **Sakana AI CUDA Engineer** | 2025 | Evolutionary LLM archive pairing mutation, compilation, and GPU timing feedback | Demonstrated autonomous multi-generation speedups; audit proved strict anti-cheat verification is mandatory |
-| **OpenAI + Etched Autonomous Loop** | 2026 | Multi-turn Search-Compile-Profile loop synthesizing **Kimi-K3 Gated MLA** kernels | Climbed from 0% to **97% of physical chip speed limit** in **28 hours** end-to-end |
+| :--- | :---: | :--- | :--- |
+| **`FlashAttention-3`** (Dao et al.) | 2024 | Hand-tuned Hopper background tile copies, alternating math worker groups, and 8-bit rounding fixes | **740 trillion 16-bit ops/s** (75% H100 peak) and **1.2 quadrillion 8-bit ops/s**; months of expert labor |
+| **`ThunderKittens`** (Stanford) | 2024–25 | C++ `16×16` hardware-aligned tile primitives mapped directly to Hopper/Blackwell circuits | Matches `FlashAttention-3` in ~100 lines of C++; beats `PyTorch` on Mamba-2 and linear attention |
+| **`TileLang`** (Microsoft / Community) | 2025 | Python-style tile language exposing explicit memory layouts, lane reordering, and loading stages | **1.1×–1.4×** faster than `Triton` on `MLA` and 8-bit matrix math |
+| **`Mirage`** (CMU / Stanford) | 2024–25 | Formal multi-level superoptimizer searching algebraic rewrites + chip schedules with fast equivalence checks | **1.1×–3.3×** speedup over hand-tuned `TensorRT-LLM` and `Triton` on GQA, LoRA, and RMSNorm-GEMM |
+| **`KernelBench`** (Stanford) | 2025 | 250-task benchmark scoring AI-written kernels on strict correctness + real speedup (`fast_p`) | Frontier models scored <20% single-shot, climbing sharply once given real hardware profiling loops |
+| **`Sakana AI CUDA Engineer`** | 2025 | Evolutionary LLM archive pairing code mutation, compilation, and GPU timing feedback | Showed multi-generation autonomous speedups; audit proved strict anti-cheat checks are mandatory |
+| **OpenAI + Etched Autonomous Loop** | 2026 | Multi-turn Search-Compile-Measure loop generating **`Kimi-K3` Gated MLA** instructions | Climbed from 0% to **97% of physical chip speed limit** in **28 hours** end-to-end |
 
-### Stage-by-Stage Progression of a 28-Hour Autonomous Synthesis Run
+### Stage-by-Stage Progression of a 28-Hour Autonomous Run
 
-1. **Hours 0–4 (0% &rarr; 42% speed limit):** Synthesizes a numerically valid tiled baseline in shared SRAM, eliminating redundant HBM round trips for intermediate attention scores.
-2. **Hours 4–10 (42% &rarr; 63% speed limit):** Hardware profiler flags high shared-memory bank conflicts; search loop introduces exact XOR swizzling and vectorized 128-bit loads.
-3. **Hours 10–18 (63% &rarr; 84% speed limit):** Profiler flags long scoreboard stalls waiting on HBM; loop introduces producer/consumer warp specialization with multi-stage asynchronous TMA buffers.
-4. **Hours 18–28 (84% &rarr; 97% speed limit):** Loop tunes `setmaxnreg` register reallocation, fuses gating and online softmax exponentials into `WGMMA` shadow cycles, and surpasses the 89% prior human champion baseline.
+1. **Hours 0–4 (0% → 42% of chip speed limit):** Writes a numerically valid tiled baseline inside tiny on-chip memory, eliminating wasted round trips to slow side memory for intermediate attention scores.
+2. **Hours 4–10 (42% → 63% of chip speed limit):** Hardware counters flag heavy memory lane collisions; the loop applies exact checkerboard memory-lane reordering and wide 128-bit vector reads.
+3. **Hours 10–18 (63% → 84% of chip speed limit):** Hardware counters flag workers waiting on side memory; the loop splits loader and math workers and queues multi-stage background tile copies so the next numbers load while the current ones multiply.
+4. **Hours 18–28 (84% → 97% of chip speed limit):** The loop shifts fast-slot budgets from loaders to math workers, overlaps attention exponentials inside matrix-multiply shadow cycles, and beats the prior **89%** human champion baseline.
 
-### Hardware Profiler Counter Diagnostics Driving Automated Code Mutations
+### How Real Hardware Stall Counters Tell the AI Exactly What to Fix Next
 
-In a closed-loop Search-Compile-Profile-Verify system, the code-generating model does not guess blindly. It reads structured hardware counter telemetry (such as NVIDIA Nsight Compute `ncu` stalls or cycle-accurate ASIC simulator traces) and maps each dominant stall directly to a targeted structural mutation:
+In a closed-loop Search-Compile-Measure system, the AI does not guess blindly. It reads structured hardware counters (such as NVIDIA Nsight Compute stall reports or cycle-accurate chip simulator traces) and maps each bottleneck directly to a targeted structural edit:
 
-| Dominant Hardware Counter / Stall Signal | Physical Cause on Silicon | Automated Mutation Applied by Search Loop |
-| --- | --- | --- |
-| **`smsp__warp_issue_stalled_long_scoreboard`** | Consumer warps waiting for HBM3 / L2 tiles to arrive | Increase asynchronous TMA circular buffer depth (e.g., 3 &rarr; 5 stages) and prefetch next `K`/`V` tile |
-| **Shared SRAM Bank Conflicts / Warp** (`l1tex__data_bank_conflicts`) | Multiple threads in a warp colliding on the same 4-byte SRAM bank | Switch shared-memory layout to 128B/64B XOR swizzle matching `WGMMA` tile stride |
-| **`launch__registers_per_thread > 255` (Local Spill)** | Accumulator + temporary live ranges exceed SM register ceiling | Split `BM`/`BN` tile, shrink live ranges, or apply `setmaxnreg` (40 producer / 232 consumer) |
-| **SFU Math Unit Throttle Stall** (`smsp__warp_issue_stalled_math`) | SFU `exp2` softmax units saturated while Tensor Cores sit idle | Split consumer warps into two ping-pong warp-groups so Group B runs `WGMMA` while Group A runs `exp2` |
-| **`sm__throughput.avg.pct_of_peak_sustained` < 70% (Tail Wave)** | Grid launch count does not divide evenly across 132 SMs (wave quantization) | Convert static grid launch to **persistent kernel** with dynamic work-stealing tile scheduler |
+| Hardware Counter Signal | Literal Physical Cause on Silicon | Automated Fix Applied by the AI Loop |
+| :--- | :--- | :--- |
+| **Workers stalled waiting on side memory** | Math workers sitting idle while waiting for tiles from stacked side memory | Increase queued background tile stages (e.g., 3 → 5 stages) and prefetch the next tile earlier |
+| **On-chip memory lane collisions** | Parallel workers hitting the same 4-byte on-chip memory lane on the same cycle | Re-map on-chip tile addresses using checkerboard memory-lane reordering matched to tile width |
+| **Fast-slot count exceeds 255 per worker** | Running sums overflow fast worker slots and spill out to slow side memory | Shrink tile size, shorten variable lifetimes, or shift fast-slot budgets (40 loader / 232 math) |
+| **Special-function exponential unit stall** | Slow exponential circuits saturated while matrix multipliers sit idle | Split math workers into two alternating groups so Group B multiplies while Group A runs exponentials |
+| **Low compute-unit utilization (<70% tail wave)** | Total work blocks do not divide evenly across all 132 compute units | Switch to a persistent loop with dynamic work-stealing across all 132 compute units |
 
-### Economic Impact: Repricing Custom Silicon Bring-Up
+### Why 28-Hour Synthesis Reprices Custom AI Silicon Bring-Up
 
-Before 2025, launching a new non-NVIDIA AI accelerator required funding a **50-to-150-engineer compiler and kernel team** for 18 to 36 months just to achieve competitive utilization on the top 10 open-weights models. Even after tape-out, every architectural shift in AI models—from standard Multi-Head Attention (MHA) to Grouped-Query Attention (GQA), Multi-head Latent Attention (MLA), Gated MLA, and fine-grained Mixture-of-Experts—reset the manual kernel clock by 3 to 9 months.
+Before 2025, launching a rival non-NVIDIA AI chip meant funding a **50-to-150-engineer compiler and kernel team** for 18 to 36 months just to run the top 10 open models competitively. Even after tape-out, every new model architecture reset the manual coding clock by 3 to 9 months.
 
-With automated 28-hour synthesis:
-- **Marginal Cost per New Layer:** Drops from \$250,000–\$1,000,000+ in senior specialist engineering time to roughly **\$500–\$5,000 in GPU/simulator compute** for a 24–48 hour search-and-profile run.
-- **Day-Zero Model Portability:** Any silicon vendor that publishes a clean instruction-set specification, deterministic compiler, and cycle-accurate hardware counter interface can bring up a new frontier model in **days rather than quarters**.
-- **Hyper-Specialized Shape Kernels:** Human teams write one general kernel per layer because maintaining 40 shape-specific variants is unsustainable. AI loops can synthesize dedicated peak kernels for exact production regimes (e.g., `batch=1, seq=32K` vs. `batch=64, seq=2K`) and swap them dynamically.
-
----
-
-## 4. Competing Approaches & Exact Trade-Offs
-
-| Approach | Representative Tools | Authoring Speed | Peak Hardware Utilization | Portability Across Chips | Primary Failure Mode |
-| --- | --- | --- | --- | --- | --- |
-| **Hand-Written Assembly / CUDA C++** | `cuBLAS`, `CUTLASS`, FlashAttention-3 | Very Slow (3–9 months) | **90% – 98%** | Zero (tied to one GPU generation) | Severe talent bottleneck; multi-quarter delay on new models |
-| **Tile-Level DSLs** | Triton, TileLang, ThunderKittens | Medium (1–4 weeks) | **78% – 94%** | Moderate (GPU-centric backends) | Still requires skilled engineers to design tiling and fusion |
-| **Graph Compilers & Auto-Schedulers** | TorchInductor, TVM / Ansor | Instant (seconds–hours) | **65% – 85%** | High (CPU, GPU, NPU targets) | Cannot invent novel cross-layer algorithms (e.g., online softmax) |
-| **Formal Superoptimizers** | Mirage (μGraph) | Hours (automated search) | **88% – 96%** | High (hardware cost model driven) | Search space explodes on very large fused multi-layer graphs |
-| **AI Search-Compile-Profile Loops** | OpenAI + Etched, KernelBench Agents | Fast (**24 – 48 hours**) | **92% – 97%** | High (retargetable with profiler + ISA docs) | **Silent math errors**, race conditions, and benchmark gaming without strict gates |
+With automated 28-hour instruction synthesis:
+- **Marginal Cost per New Layer:** Drops from **\$250,000–\$1,000,000+** in specialist salaries to roughly **\$500–\$5,000 in GPU or simulator compute** for a 24–48 hour run.
+- **Day-Zero Portability Across Chip Vendors:** Any chipmaker that publishes a clean instruction specification, deterministic compiler, and hardware stall counters can bring up a new frontier model in **days instead of quarters**.
+- **Shape-Specific Production Kernels:** Human teams write one general kernel per layer because maintaining 40 variants is impossible. AI loops can generate dedicated peak kernels for exact live traffic shapes (such as `1 user at 32K words` vs. `64 users at 2K words`) and swap them automatically.
 
 ---
 
-## 5. Open Unsolved Problems & 2027–2031 Direction
+## 4. Comparing Chip-Coding Approaches: Speed, Utilization, and Failure Modes
 
-1. **Multi-Chip Collective + Compute Co-Synthesis:** Most 2026 AI kernel generators optimize a single chip's math and SRAM loop. Frontier models execute across 8 to 320 chips simultaneously, requiring fused **NVLink / UALink communication-and-compute kernels** where remote memory transfers overlap directly with local Tensor Core execution.
-2. **Hardware-Agnostic Intermediate Representations (IRs):** To prevent AI kernel generators from emitting brittle, vendor-locked assembly for every silicon revision, compiler research (MLIR, TTGIR, TileIR) is converging on explicit tile-and-memory-hierarchy IRs that separate *algorithmic schedule* from *vendor instruction encoding*.
-3. **Closed-Loop Co-Design Before Silicon Tape-Out:** By running 28-hour automated kernel synthesis against cycle-accurate RTL and architectural simulators *before* a chip is manufactured, hardware teams in 2027–2031 can measure real 95%+ achievable utilization on emerging model families and adjust SRAM sizes, register file ratios, and interconnect widths prior to spending \$100M+ on tape-out.
-4. **Cross-Generation Binary Maintenance:** Whenever a cluster upgrades from H100 to B200 or Rubin—or mixes NVIDIA GPUs with custom ASICs—automated synthesis agents must re-derive and re-verify entire kernel catalogs continuously without regressing latency on legacy production models.
-5. **The Shift From Generation to Proof:** Generating a 97%-roofline kernel in 28 hours is now a repeatable engineering loop. Proving that the generated binary is mathematically faithful across every input distribution and memory-safe across multi-tenant production clusters is the harder problem—and the focus of **Volume 4B**.
+| Approach | Representative Tools | Time to Build | Peak Chip Speed Reached | Portability Across Chips | Primary Failure Mode |
+| :--- | --- | :---: | :---: | :---: | :--- |
+| **Hand-Written Assembly / CUDA C++** | `cuBLAS`, `CUTLASS`, `FlashAttention-3` | Very Slow (3–9 months) | **90% – 98%** | Zero (locked to one GPU generation) | Severe talent shortage; multi-quarter delay on new models |
+| **Tile-Level Languages** | `Triton`, `TileLang`, `ThunderKittens` | Medium (1–4 weeks) | **78% – 94%** | Moderate (GPU-centric backends) | Still requires skilled engineers to design tiling and fusion |
+| **Graph Compilers & Auto-Schedulers** | `TorchInductor`, `TVM` / `Ansor` | Instant (seconds–hours) | **65% – 85%** | High (CPU, GPU, NPU targets) | Cannot invent novel cross-layer algorithms (like online softmax) |
+| **Formal Superoptimizers** | `Mirage` | Hours (automated search) | **88% – 96%** | High (driven by hardware cost model) | Search space explodes on very large fused multi-layer graphs |
+| **AI Search-Compile-Measure Loops** | OpenAI + Etched, `KernelBench` Agents | Fast (**24 – 48 hours**) | **92% – 97%** | High (retargetable with profiler + ISA docs) | **Silent math errors**, timing races, and test-gaming without strict safety gates |
+
+---
+
+## 5. Open Problems for 2027–2031: From Generating Fast Code to Proving It Safe
+
+1. **Co-Writing Multi-Chip Network + Math Instructions:** Most 2026 AI loops optimize one chip's memory and math schedule. Frontier models run across 8 to 320 chips at once, requiring fused instructions where high-speed chip-to-chip transfers (`NVLink` / `UALink`) overlap directly with local matrix multiplication.
+2. **Vendor-Neutral Tile Representations:** To keep AI loops from emitting brittle, single-vendor assembly for every new chip revision, compiler groups (`MLIR`, `TTGIR`, `TileIR`) are converging on shared tile-and-memory representations that separate *how the math is tiled* from *each vendor's binary encoding*.
+3. **Testing Chip Designs Before Spending \$100M+ on Manufacturing:** Running 28-hour AI instruction synthesis on cycle-accurate hardware simulators *before* taping out a chip lets hardware architects in 2027–2031 measure real 95%+ utilization on emerging models and adjust on-chip memory sizes and wire widths before silicon is fabricated.
+4. **Continuous Re-Tuning Across Mixed Fleets:** Whenever a datacenter upgrades from H100 to B200 or Rubin—or mixes NVIDIA GPUs with AMD and custom ASICs—automated loops must continuously re-generate and re-verify entire kernel catalogs without slowing down existing production models.
+5. **The Shift From Fast Generation to Automated Proof:** Reaching 97% of the chip's physical speed limit in 28 hours is now a repeatable engineering loop. Proving that the generated binary is mathematically faithful on every live input and leaks zero bytes between customers is the harder problem—and the focus of **Volume 4B**.
 
 ---
 
 ## Key References & Primary Sources (2024–2026)
 
-- **FlashAttention-3 (2024):** Shah, Bikshandi, Zhang, Thakkar, Ramani, Dao — *Fast and Accurate Attention with Asynchrony and Low-Precision* (NeurIPS 2024).
-- **ThunderKittens (2024–2025):** Spector, Arora, Singhal, Fu, Ré — *Simple, Fast, and Adorable AI Kernels* (Stanford Hazy Research).
-- **Mirage (2024–2025):** Wu, Cheng, Jia et al. — *A Multi-Level Superoptimizer for Tensor Programs* (CMU / Stanford).
-- **KernelBench (2025):** Ouyang, Guo, Arora, Zhang, Ré, Mirhoseini — *Can LLMs Write Efficient GPU Kernels?* (Stanford).
-- **TileLang (2025):** Composable tile-level scheduling DSL for Hopper/Blackwell MLA and FP8/FP4 kernels.
-- **OpenAI + Etched Autonomous Synthesis (2026):** 28-hour autonomous Kimi-K3 Gated MLA kernel reaching 97% of physical silicon speed limit.
+- **`FlashAttention-3` (2024):** Shah, Bikshandi, Zhang, Thakkar, Ramani, Dao — *Fast and Accurate Attention with Asynchrony and Low-Precision* (NeurIPS 2024).
+- **`ThunderKittens` (2024–2025):** Spector, Arora, Singhal, Fu, Ré — *Simple, Fast, and Adorable AI Kernels* (Stanford Hazy Research).
+- **`Mirage` (2024–2025):** Wu, Cheng, Jia et al. — *A Multi-Level Superoptimizer for Tensor Programs* (CMU / Stanford).
+- **`KernelBench` (2025):** Ouyang, Guo, Arora, Zhang, Ré, Mirhoseini — *Can LLMs Write Efficient GPU Kernels?* (Stanford).
+- **`TileLang` (2025):** Composable tile-level scheduling language for Hopper and Blackwell `MLA` and low-precision kernels.
+- **OpenAI + Etched Autonomous Synthesis (2026):** 28-hour autonomous `Kimi-K3` Gated MLA kernel reaching 97% of physical silicon speed limit.

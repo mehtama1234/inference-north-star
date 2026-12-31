@@ -1,159 +1,154 @@
-# Volume 1B: Splitting Reading From Writing Across Mixed Chips
+# Volume 1B: Splitting Reading From Writing Across Mixed Chips Doubles Speed and Cuts Wasted Silicon
 
 **Series:** Sense-to-Silicon Research Monographs — Volume 1 (Moving Numbers Across Copper Wires & Splitting Chips by Job)  
-**Scope:** Prefill-Decode disaggregation, Attention-FFN splitting, and heterogeneous multi-chip serving (2024–2026)  
-**Focus:** Compute-bound vs. wire-bound phase separation, KV cache link physics, Attention-FFN disaggregation, and large-scale MoE expert parallelism
+**Scope:** Separating prompt reading from answer writing, splitting attention from feed-forward math across mixed vendors, and large-scale sparse-expert clusters (2024–2026)  
+**Focus:** Math-limited vs. wire-limited phase separation, network transfer physics for saved chat notes, mixed-vendor sub-layer splitting, and 320-chip expert clusters
 
 ---
 
-## In 15 Seconds (Zero Tech Background)
+## Reading a Prompt and Writing a Reply Are Physically Opposite Jobs—Putting Them on One Chip Wrecks Both
 
-Reading a user's prompt and writing an AI reply are physically opposite hardware jobs: reading saturates every multiplier on the chip at once, while writing leaves 99% of multipliers idle waiting on memory wires. Splitting those two jobs—and even splitting sub-layers inside a single answer—onto separate, specialized chips doubles serving speed and cuts wasted silicon cost.
+Reading a user's prompt and writing an AI reply push a chip in opposite physical directions: reading puts **over 90% of the math circuits to work at once**, while writing leaves **99% of those same math circuits idle** waiting on copper memory wires. Forcing one uniform pool of chips to do both jobs causes incoming long prompts to freeze every active user's streaming reply. Splitting reading from writing—and even splitting sub-layers inside a single answer across two different chip types—doubles generation speed and cuts wasted hardware cost.
 
 ---
 
-## 1. What Problem Is Being Solved
+## Why Reading Saturates Math Circuits at 2,000 Steps/Byte While Writing Starves Them at 1 Step/Byte
 
-Every time a user submits a prompt to a large language model, the serving cluster executes two sequential phases with opposite electrical and memory behavior:
+Every time a user sends a prompt to a language model, the server executes two sequential stages with opposite electrical behavior:
 
-1. **Reading (Prefill Phase):** The processor ingests all input prompt tokens (for example, 4,000 tokens of a document or code file) **in parallel** during a single forward pass. Because every weight loaded from memory is multiplied across 4,000 tokens simultaneously, arithmetic intensity exceeds **2,000 operations per byte**—far above the 295:1 balance point of an NVIDIA H100. Reading is strictly **compute-bound**: it saturates the chip's multiply-add units (>90% active) and finishes faster with more TFLOPS.
-2. **Writing (Decode Phase):** After emitting the first output token, the processor generates every subsequent token **one at a time**, reloading all model weights plus the growing conversation history (**key-value cache, KV cache**) for each single step. Arithmetic intensity drops near **1 operation per byte** at batch size 1 (or 10–60 under moderate batching). Writing is strictly **memory-bandwidth-bound**: it saturates copper memory wires (>90% active) while leaving multipliers below 5%–15% active.
+1. **Reading the Prompt (Prefill):** The chip ingests all input word-pieces (for example, 4,000 word-pieces of a contract or code file) **in parallel** in one sweep. Because every model number loaded from stacked side memory is multiplied across 4,000 word-pieces at once, math intensity exceeds **2,000 math steps per byte**—far above the 295:1 balance point of an NVIDIA H100. Reading is strictly **math-limited**: it keeps >90% of multipliers busy and runs faster on chips with high raw math speed.
+2. **Writing the Reply (Decode):** Once the first output word-piece appears, the chip writes every remaining word-piece **one at a time**, reloading all model numbers plus the growing saved chat notes for every single step. Math intensity plunges to **~1 math step per byte** for one user (or 10–60 under moderate user grouping). Writing is strictly **wire-limited**: it fills >90% of copper memory wire capacity while leaving math circuits below 5%–15% active.
 
-When a traditional serving engine runs both Reading and Writing on the same GPU pool (**colocated serving**), severe **prefill-decode interference** degrades service quality:
-- One arriving 8,000-token prompt consumes 200–500 milliseconds of continuous matrix math to read, freezing every active user on that GPU who is waiting for their next streamed word (spiking **time-per-output-token, TPOT**).
-- Conversely, slicing prompt reads into tiny chunks to protect active writers stretches **time-to-first-token (TTFT)**, leaving new users staring at an empty screen.
+Running both Reading and Writing on the same shared pool of chips creates severe **cross-job interference**:
+- One arriving 8,000-word prompt grabs 200–500 milliseconds of continuous matrix math, freezing every active user on that chip who is waiting for their next streamed word.
+- Slicing incoming prompt reads into tiny pieces to protect active writers stretches **first-word wait time**, leaving new users staring at a blank screen.
 
-### Splitting One Level Deeper: Attention vs. Feed-Forward (AFD)
+### Even Inside One Writing Step, Two Back-to-Back Sub-Layers Need Completely Different Memory
 
-Even inside a single transformer layer during the Writing phase, the calculation splits into **two physically distinct sub-operations**:
-- **Attention:** Compares the new token against every prior token's stored KV cache vector. Attention demands **large memory capacity** (growing linearly with prompt length and concurrent user count) and performs small matrix-vector products with very low reuse of KV bytes.
-- **Feed-Forward Network (FFN) / Mixture-of-Experts (MoE):** Multiplies the token vector against large fixed weight matrices. When batched across many users, FFN has much higher weight reuse and responds directly to **high local SRAM/HBM bandwidth** and dense matrix arithmetic.
+Inside every single layer of a language model during Writing, the math splits into **two physically distinct halves**:
+- **Attention (Looking Back at Saved Chat Notes):** Compares the new word-piece against every prior word-piece's saved notes. Attention demands **large memory capacity** (growing with conversation length and concurrent users) and does tiny calculations with almost zero reuse of fetched bytes.
+- **Feed-Forward / Sparse Experts (Applying Stored Knowledge):** Multiplies the word-piece against large fixed model weight tables. When grouped across many users, this step reuses weights heavily and speeds up directly with **ultra-fast local on-chip memory** and dense matrix math.
 
-Real 2024–2026 research and production systems proved that splitting these jobs across dedicated or mixed chips delivers major speed and cost gains:
+Four real 2024–2026 systems proved that splitting these opposite jobs across dedicated or mixed chips delivers large speed and cost gains:
 
-| System / Architecture | Split Boundary | Measured Hardware Configuration | Published Result |
+| Production System or Paper | Where the Job Is Split | Exact Hardware Setup | Published Measured Result |
 | --- | --- | --- | --- |
-| **DistServe (OSDI 2024)** | Separate Prefill & Decode GPU pools | Homogeneous NVIDIA A100/H100 clusters | **Up to 4.48×–7.4× higher request rate** meeting strict TTFT + TPOT latency targets |
-| **Splitwise (ISCA 2024)** | Compute-heavy Prefill GPUs + Bandwidth/Cost-optimized Decode GPUs | Mixed NVIDIA H100 (Prefill) + A100/H100 (Decode) | **1.4× higher throughput at 20% lower cost** (or **2.35× throughput** at equal power/cost) |
-| **d-Matrix AFD (2026)** | Attention on GPU + FFN/MoE on SRAM-rich digital in-memory cards | **2 NVIDIA H100 GPUs + 24 d-Matrix Corsair cards** | **2× generation speed** scaling from **20B to 120B** models with lower rack power |
-| **DeepSeek-V3 Production (2025)** | Separate Prefill (EP32) & Decode (**EP144–EP320**) MoE clusters | 40 nodes × 8 NVIDIA H800 GPUs (320 GPUs for decode) | **14.8k–73.7k tokens/sec per node** with **93% KV cache reduction** via Multi-head Latent Attention (MLA) |
+| **DistServe (OSDI 2024)** | Separate Reading and Writing chip pools | Uniform NVIDIA A100 / H100 clusters | **Up to 4.48×–7.4× higher user request rate** meeting strict wait-time targets |
+| **Splitwise (ISCA 2024)** | Math-heavy Reading chips + Wire/Cost-optimized Writing chips | Mixed NVIDIA H100 (Reading) + A100/H100 (Writing) | **1.4× higher throughput at 20% lower cost** (or **2.35× throughput** at equal power/cost) |
+| **d-Matrix Mixed-Chip Split (2026)** | Attention on GPU + Feed-Forward on fast on-chip memory cards | **2 NVIDIA H100 GPUs + 24 d-Matrix Corsair cards** | **2× faster word writing** scaling from **20B to 120B** models with lower rack watts |
+| **DeepSeek-V3 Production (2025)** | Separate Reading (32-chip) & Writing (**144 to 320-chip**) sparse-expert pools | 40 servers × 8 NVIDIA H800 chips (320 chips for writing) | **14,800–73,700 word-pieces/sec per server** with **93% smaller saved chat notes** |
 
 ---
 
-## 2. Why It Is Physically & Economically Hard (Deep 5 Whys)
+## Five Physical and Operational Walls That Make Splitting Jobs Across Chips Hard
 
-### Why 1: Why can't one homogeneous chip design handle both Reading and Writing at peak efficiency?
-Because silicon floor space is a fixed budget inside the 858 mm² lithography reticle. Every square millimeter allocated to tensor multiply-add circuits accelerates Reading but sits electrically idle during Writing; every millimeter allocated to memory controllers, shoreline copper pins, or 6-transistor SRAM accelerates Writing but leaves Reading compute-starved. No single fixed compute-to-bandwidth ratio can match both a 2,000:1 Reading pass and a 10:1 Writing pass simultaneously.
+### Why 1: A Fixed 858 mm² Chip Area Cannot Match Both 2,000:1 Reading and 10:1 Writing Simultaneously
 
-### Why 2: Why does moving Reading and Writing onto separate chips create a brand-new physical bottleneck?
-Once the Reading chip finishes processing a user's prompt, it has computed the **KV cache**—tens to hundreds of megabytes of intermediate numerical vectors representing every token in that prompt. For a standard 70B grouped-query-attention model (~320 KB per token at 16-bit), a 4,000-token prompt produces **~1.28 GB of KV cache** (and a 32,000-token prompt produces **~10.2 GB**). The Writing chip cannot generate word #2 without physically receiving that entire KV cache over the inter-chip network.
+Because chip lithography caps silicon area at `858 mm²`, every square millimeter spent on extra multiply-add circuits speeds up Reading but sits electrically idle during Writing. Every square millimeter spent on memory controllers, copper edge pins, or fast 6-switch on-chip memory speeds up Writing but starves Reading. No single fixed chip layout can hit peak efficiency on both phases at once.
 
-### Why 3: Why is copying the KV cache across network cables so much slower than reading local memory?
-Compare the literal physical byte rates of local stacked memory against data-center interconnects:
+### Why 2: Splitting Reading and Writing Forces Gigabytes of Saved Chat Notes Across Network Cables
 
-| Physical Link Type | Unidirectional Bandwidth | Time to Copy 1.28 GB KV Cache | Slowdown vs. Local HBM3 |
+Once a Reading chip finishes ingesting a user's prompt, it holds the freshly built **saved chat notes**—tens to thousands of megabytes of intermediate numbers describing every word in that prompt. On a standard 70-billion-number model (~320 kilobytes per word-piece at 2 bytes per number), a 4,000-word prompt creates **~1.28 GB of saved notes** (and a 32,000-word prompt creates **~10.2 GB**). The separate Writing chip cannot write word #2 until that entire block of saved notes physically crosses the network.
+
+### Why 3: Standard Data-Center Network Cables Are 33× to 67× Slower Than Local Stacked Side Memory
+
+Compare the literal byte speeds of local stacked side memory against inter-chip and server network cables:
+
+| Physical Wire or Cable | One-Way Transfer Speed | Time to Copy 1.28 GB of Saved Notes | Slowdown vs. Local Side Memory |
 | --- | --- | --- | --- |
-| **Local HBM3 (inside H100 package)** | **3,350 GB/s** | **0.38 ms** | **1× (baseline)** |
-| **NVIDIA NVLink 5 (Blackwell NVL72)** | **900 GB/s** (1,800 GB/s bidir.) | **1.42 ms** | **3.7× slower** |
-| **800 Gbps InfiniBand / RoCE Ethernet** | **100 GB/s** | **12.8 ms** | **33.5× slower** |
-| **400 Gbps InfiniBand / RoCE Ethernet** | **50 GB/s** | **25.6 ms** | **67.0× slower** |
+| **Local Stacked Side Memory (inside NVIDIA H100)** | **3,350 GB/s** | **0.38 milliseconds** | **1× (baseline)** |
+| **NVIDIA NVLink 5 Copper Backplane (Blackwell NVL72)** | **900 GB/s** (`1,800 GB/s` two-way) | **1.42 milliseconds** | **3.7× slower** |
+| **800-Gigabit Data-Center Cable** | **100 GB/s** | **12.8 milliseconds** | **33.5× slower** |
+| **400-Gigabit Data-Center Cable** | **50 GB/s** | **25.6 milliseconds** | **67.0× slower** |
 
-Before accounting for switch serialization, packet headers, or network queueing, a 400 Gbps cable is **67× slower** than local HBM3. Without layer-by-layer streaming over Remote Direct Memory Access (RDMA) or NVLink, KV transfer delay can erase the latency savings of disaggregation.
+Even before counting switch delays or network queues, a 400-gigabit cable is **67× slower** than local stacked side memory. Unless the software streams saved notes layer-by-layer using **direct memory-to-memory network copy** (bypassing the host processor) or NVLink, network copy time can wipe out the speed gain of splitting chips.
 
-### Why 4: Why is Attention-FFN Disaggregation (AFD) across mixed chips even harder than Prefill-Decode splitting?
-Prefill-Decode splitting transfers the KV cache **once per user request** (at the boundary between Reading and Writing). By contrast, a 70B to 671B language model contains **60 to 80 sequential transformer layers**, each alternating between an Attention block and an FFN/MoE block.
+### Why 4: Splitting Attention and Feed-Forward Inside Each Layer Triggers 120 to 160 Network Hops Per Word
 
-Splitting Attention onto 2 NVIDIA H100 chips and FFN onto 24 d-Matrix Corsair cards requires shipping hidden-state activation vectors across the inter-chip network **twice per layer—120 to 160 network hops for every single generated token**:
-$$\text{80 layers} \times 2\text{ hops/layer} \times 15\text{ }\mu\text{s/hop} = \mathbf{2.4\text{ milliseconds of pure link delay per token}}$$
-Unless micro-batch execution overlaps network transit for batch A with matrix arithmetic for batch B, inter-chip hop latency becomes the dominant wall.
+Splitting Reading from Writing copies saved chat notes **once per user prompt**. By contrast, a 70-billion to 671-billion-number model contains **60 to 80 stacked layers**, each alternating between an Attention block and a Feed-Forward block.
 
-### Why 5: Why do mixed-chip disaggregated clusters remain operationally hard for enterprises to deploy?
-Heterogeneous serving introduces four compounding operational costs:
-1. **Dynamic Ratio Drift:** At 9:00 AM, users may submit long document-analysis prompts (heavy Reading, light Writing), saturating the Prefill pool while Decode chips sit idle; at 2:00 PM, coding agents may generate multi-file outputs (light Reading, heavy Writing), inverting the bottleneck. Static hardware ratios waste capacity unless pools rebalance dynamically.
-2. **Cross-Silicon Numeric Parity:** Different chip vendors implement FP8, BF16, and INT8 rounding and accumulation order slightly differently, risking subtle probability drift unless every deployment is audited against 32-bit reference math checks.
-3. **Fault Blast Radius:** When one active request spans 2 Attention GPUs and 24 FFN cards (or 320 Expert-Parallel GPUs in DeepSeek-V3), a single card fault stalls the synchronized step unless sub-second circuit breakers and hot-standby replicas are wired into the control plane.
-4. **Driver & Firmware Fragmentation:** Operating two or more vendor software stacks doubles kernel validation, security patching, and spare-parts inventory.
+Placing Attention on 2 NVIDIA H100 chips and Feed-Forward on 24 d-Matrix Corsair cards means shipping intermediate numbers across the inter-chip link **twice per layer—120 to 160 network hops for every single generated word**:
 
----
+`80 layers × 2 hops per layer × 15 microseconds per hop = 2.4 milliseconds of pure wire transit per word`
 
-## 3. State of the Art (2024–2026 Research & Industry)
+Unless the serving engine runs two small user batches back-to-back—overlapping network transit for Group A with math execution for Group B—pure hop delay dominates total writing time.
 
-- **DistServe (Zhong et al., OSDI 2024):** Formulated the mathematical placement solver that assigns independent tensor-parallelism degrees to Prefill and Decode clusters—showing that higher tensor parallelism lowers Prefill TTFT while lower tensor parallelism with more replicas maximizes Decode throughput per dollar.
-- **Splitwise (Patel et al., ISCA 2024, Microsoft Research & University of Washington):** Demonstrated heterogeneous hardware pairing—running compute-bound prompts on NVIDIA H100 nodes and bandwidth-bound generation on lower-cost A100/H100 pools while streaming KV caches layer-by-layer over InfiniBand RDMA so transfer overlaps with remaining prefill layers.
-- **Mooncake (Qin et al., FAST 2025, Moonshot AI):** Extended disaggregation into a **KVCache-centric serving design** that pools distributed CPU DRAM and NVMe SSD across the cluster as a shared prefix store, reusing previously computed system prompts and documents across users instead of recomputing them.
-- **DeepSeek-V3 / R1 Serving Architecture (DeepSeek-AI, 2025):** Attacked both the KV transfer wall and the MoE memory wall simultaneously:
-  - **Multi-head Latent Attention (MLA)** projects keys and values into a compact low-rank latent vector, shrinking KV memory and network bytes by **~93%** compared to standard multi-head attention.
-  - **Large-Scale Expert Parallelism (EP32 Prefill / EP144–EP320 Decode)** spreads 256 routed experts across 144 to 320 H800 GPUs (just 1–2 experts per GPU), multiplying aggregate HBM bandwidth across 40 nodes while hiding InfiniBand all-to-all dispatch latency behind **dual micro-batch overlap** and custom DeepEP RDMA kernels.
-- **d-Matrix Attention-FFN Disaggregation (2026):** Demonstrated heterogeneous mixed-vendor AFD pairing **2 NVIDIA H100 GPUs** (high-capacity HBM3 for Attention and long KV caches) with **24 d-Matrix Corsair cards** (digital in-memory compute chiplets with high local SRAM bandwidth for FFN/MoE weights), scaling across 20B to 120B parameter models at **2× generation speed** over GPU-only baselines while lowering total watts per token.
-- **NVIDIA Blackwell NVL72 + Dynamo (2025–2026):** Links 72 Blackwell GPUs inside one liquid-cooled rack over NVLink copper backplanes delivering **1.8 TB/s bidirectional per GPU (130 TB/s aggregate)**, turning an entire 72-GPU rack into a single low-latency domain for disaggregated Prefill, Decode, and large-scale EP without hitting 400G Ethernet bottlenecks.
+### Why 5: Mixed-Chip Fleets Suffer Ratio Drift, Rounding Drift, Bigger Fault Blast Radius, and Double Driver Work
+
+Running specialized Reading, Writing, Attention, and Feed-Forward pools adds four real-world operational costs:
+
+1. **Shifting Daytime Ratios:** At 9:00 AM, users upload long documents (heavy Reading, light Writing), saturating Reading chips while Writing chips sit idle; at 2:00 PM, coding agents generate long multi-file outputs (light Reading, heavy Writing), flipping the choke point. Static hardware splits waste money unless roles rebalance dynamically.
+2. **Cross-Vendor Rounding Differences:** Different chipmakers round 8-bit and 16-bit numbers in slightly different accumulation orders, risking subtle answer drift unless every deployment passes automated 32-bit reference math checks.
+3. **Wider Hardware Fault Blast Radius:** When one active user request spans 2 Attention GPUs and 24 Feed-Forward cards (or 320 sparse-expert GPUs in DeepSeek-V3), one failing card stalls the entire synchronized step unless sub-second circuit breakers and hot-standby spares are wired in.
+4. **Double Software Maintenance:** Operating two or more chip vendors doubles driver qualification, security patching, and spare-parts inventory.
 
 ---
 
-## 4. Competing Approaches & Exact Trade-Offs Table
+## Six Production Systems (2024–2026) That Proved Split-Chip Serving Works at Scale
 
-| Strategy | Hardware Setup | Key Advantage | Primary Bottleneck / Risk | Best Fit |
+- **DistServe (Zhong et al., OSDI 2024):** Built the mathematical placement solver that assigns different chip-splitting layouts to Reading and Writing pools—proving that splitting one prompt across many chips cuts first-word wait time during Reading, while running more independent copies maximizes Writing throughput per dollar.
+- **Splitwise (Patel et al., ISCA 2024, Microsoft Research & University of Washington):** Paired math-heavy NVIDIA H100 servers for Reading with lower-cost A100/H100 pools for Writing, streaming saved chat notes layer-by-layer over direct memory-to-memory network links so transfer finishes before Reading even ends.
+- **Mooncake (Qin et al., FAST 2025, Moonshot AI):** Turned disaggregated serving into a cluster-wide saved-notes pool across server main memory and flash drives so repeated instructions and documents are reused across users instead of re-read.
+- **DeepSeek-V3 & R1 Serving Architecture (DeepSeek-AI, 2025):** Attacked both the saved-notes network wall and the model-weight wire wall at once:
+  - **Compact Latent Saved Notes (MLA)** shrinks saved chat notes and network copy bytes by **~93%** compared to standard attention.
+  - **Large-Scale Sparse-Expert Splitting (32 Reading chips / 144–320 Writing chips)** spreads 256 routed sub-networks across 144 to 320 NVIDIA H800 chips (just 1–2 sub-networks per chip), multiplying total stacked side-memory wire speed across 40 servers while hiding network transit behind **dual micro-batch overlap**.
+- **d-Matrix Mixed-Chip Attention / Feed-Forward Split (2026):** Paired **2 NVIDIA H100 GPUs** (holding large Attention saved chat notes in stacked side memory) with **24 d-Matrix Corsair cards** (digital in-memory compute chiplets holding Feed-Forward weights in ultra-fast local memory), delivering **2× faster word writing** across 20B to 120B models at lower rack electricity than GPU-only racks.
+- **NVIDIA Blackwell NVL72 + Dynamo (2025–2026):** Links 72 Blackwell chips inside one liquid-cooled rack over copper NVLink backplanes delivering **1,800 GB/s two-way per chip (`130 TB/s` total)**, turning an entire 72-chip rack into one low-latency domain for split Reading, Writing, and sparse-expert routing without hitting 400-gigabit Ethernet slowdowns.
+
+---
+
+## Five Cluster Layouts Compared Side-by-Side on Speed, Cost, and Operational Risk
+
+| Cluster Layout | Physical Hardware Setup | Primary Gain | Main Limit or Risk | Best Production Fit |
 | --- | --- | --- | --- | --- |
-| **Colocated Continuous Batching (vLLM / SGLang)** | Single uniform GPU pool | Zero KV network transfer; simplest operations and scheduling | Severe TTFT vs. TPOT interference when long prompts arrive | Small deployments (<8 GPUs) or unpredictable bursty user load |
-| **Homogeneous Prefill-Decode Split (DistServe / NVL72)** | Dedicated Prefill GPUs + Decode GPUs of same vendor | Eliminates interference; independent parallelism tuning per phase | Still pays full GPU price for idle multipliers on Decode pool | Large-scale uniform GPU clusters with strict latency SLAs |
-| **Heterogeneous Prefill-Decode Split (Splitwise)** | High-FLOPS GPUs (Prefill) + High-BW/Lower-Cost chips (Decode) | 20%–40% lower hardware cost per token at matched latency | Static pool ratio can mismatch shifting prompt-to-output request mixes | High-volume SaaS workloads with predictable prompt/reply ratios |
-| **Attention-FFN Disaggregation (d-Matrix 2 H100 + 24 Corsair)** | High-capacity HBM GPUs (Attention) + SRAM-rich cards (FFN/MoE) | Matches each sub-layer to optimal memory type; 2× speed on 20B–120B | 120–160 inter-chip hops per token require microsecond deterministic links | Long-context enterprise serving and MoE inference at rack scale |
-| **Large-Scale MoE Expert Parallelism (DeepSeek-V3 EP144–320)** | 144–320 GPUs holding 1–2 experts each + MLA KV compression | High aggregate HBM bandwidth and 14.8k–73.7k tok/s per node | Requires large minimum cluster size (18–40 nodes) and tight expert load balance | Frontier-scale public API providers serving millions of concurrent users |
+| **Shared Uniform Pool (vLLM / SGLang)** | One uniform GPU pool doing both jobs | Zero saved-notes network copy; simplest operations | Long prompts freeze active writers' streaming words | Small clusters (`<8` chips) or unpredictable bursts |
+| **Same-Vendor Reading / Writing Split (DistServe / NVL72)** | Dedicated Reading chips + Writing chips from one vendor | Zero cross-phase stalls; independent parallelism tuning | Still pays full flagship chip price for idle Writing multipliers | Large uniform clusters with strict user wait-time targets |
+| **Mixed-Tier Reading / Writing Split (Splitwise)** | High-math chips (Reading) + Wire/cost-optimized chips (Writing) | **20%–40% lower hardware cost** per word at matched speed | Static pool ratio can mismatch shifting prompt/reply mixes | High-volume business apps with steady prompt/reply ratios |
+| **Mixed-Vendor Sub-Layer Split (2 H100 + 24 d-Matrix Corsair)** | High-capacity side-memory GPUs (Attention) + fast on-chip memory cards (Feed-Forward) | Matches each sub-layer to its ideal memory; **2× speed** on 20B–120B | 120–160 inter-chip hops/word demand microsecond links | Long-context enterprise serving and rack-scale sparse models |
+| **320-Chip Sparse-Expert Split (DeepSeek-V3)** | 144–320 chips holding 1–2 experts each + 93% smaller saved notes | Huge combined side-memory wire speed; **14.8k–73.7k word-pieces/sec per server** | Needs large minimum cluster (18–40 servers) and tight load balance | Frontier public services serving millions of active users |
 
 ---
 
-## 5. Open Unsolved Problems & 2027–2031 Direction
+## What Happens to a 4,000-Word Prompt Burst Under Four Real Serving Layouts
 
-1. **Vendor-Neutral High-Speed Chip-to-Chip Links:** Inside an NVIDIA NVL72 rack, GPUs exchange KV caches and activations at 1,800 GB/s over proprietary NVLink. Across mixed vendors (for example, NVIDIA Attention GPUs talking to d-Matrix, AMD, or custom FFN cards), link speed drops down to PCIe Gen5/Gen6 (~64–128 GB/s) or 400G–800G Ethernet (~50–100 GB/s). **2027–2031 direction:** Open standards (**UALink 1.0/2.0** targeting 200G/lane scale-up links and **Ultra Ethernet Consortium**) aim to deliver sub-microsecond, coherent memory-level transfers across mixed vendors.
-2. **Co-Packaged Glass Light Links (Optical Interconnects):** Copper twinax cables suffer severe electrical attenuation past ~2 meters at 224 Gbps per lane, physically confining NVL72-style scale-up domains to a single rack. Moving laser transceivers directly onto the chip package allows disaggregated Prefill, Decode, Attention, and FFN pools to span **multi-rack rows** at uniform microsecond latency without copper distance limits.
-3. **Elastic Role-Switching Without Weight Reload Delays:** Today, converting a Prefill node into a Decode node (or reallocating Attention vs. FFN capacity during midday shifts in request mix) requires draining active KV caches and reloading weights. Shared disaggregated KV storage tiers and zero-copy RDMA migration are required so mixed-chip fleets adapt in seconds rather than hours.
-4. **Automated Chip-Neutral Control Planes:** As enterprises combine H100/B200 GPUs with specialized FFN or Decode cards, hand-tuned static routing percentages go stale whenever latency or cloud pricing shifts. Production clusters increasingly depend on chip-neutral telemetry routers that score each pool live on wait time, error rate, and dollar cost per million tokens while verifying numeric parity across silicon types.
+Consider a live cluster serving a 70-billion-number (1-byte weight) model under two strict user experience targets:
+- **First-Word Wait Time:** `≤ 500 milliseconds` on a 4,000-word prompt.
+- **Gap Between Streamed Words:** `≤ 40 milliseconds` per word-piece (`≥ 25 word-pieces/sec`).
 
----
-
-## 6. Worked Latency Budget: Colocated vs. Disaggregated Serving
-
-Consider a production cluster serving a 70B FP8 model under two strict user-facing service targets:
-- **Time-to-First-Token (TTFT):** $\le 500\text{ ms}$ on a 4,000-token prompt.
-- **Time-Per-Output-Token (TPOT):** $\le 40\text{ ms}$ per streamed token ($\ge 25\text{ tokens/sec}$).
-
-| Serving Layout | What Happens When a 4,000-Token Prompt Arrives | Typical TTFT | Typical TPOT (During Burst) | Hardware Utilization Profile |
+| Serving Layout | Physical Behavior When a 4,000-Word Prompt Arrives | Typical First-Word Wait | Typical Word-to-Word Gap During Burst | What the Hardware Is Doing |
 | --- | --- | --- | --- | --- |
-| **Colocated GPU Pool** | Prompt prefill preempts active writers for ~240 ms | ~260 ms | Spikes to **240–280 ms** (violates SLA) | Compute & wire phases fight on same silicon |
-| **Homogeneous P/D Split (DistServe)** | Prefill GPU reads prompt; streams 1.28 GB KV over 800G RDMA (~13 ms) | ~275 ms | Steady **22–30 ms** (meets SLA) | Independent tensor parallelism per pool |
-| **Heterogeneous AFD (2 H100 + 24 Corsair)** | H100 holds Attention/KV; 24 SRAM cards stream FFN weights locally | ~250 ms | **2× faster decode** (20B–120B) | Each sub-layer matched to ideal memory type |
-| **DeepSeek-V3 EP144–320** | 32-GPU prefill + 144–320 GPU decode with 93% MLA KV compression | <300 ms | **<20 ms** at high batch | Aggregate HBM bandwidth scaled across 40 nodes |
+| **Shared Uniform Pool** | Prompt reading stalls active writers for ~240 ms | ~260 ms | Spikes to **240–280 ms** (fails target) | Math-heavy and wire-heavy jobs fight on one chip |
+| **Same-Vendor Reading / Writing Split (DistServe)** | Reading chip processes prompt; streams 1.28 GB notes over 800G direct link (~13 ms) | ~275 ms | Steady **22–30 ms** (passes target) | Independent parallelism tuned per phase |
+| **Mixed-Vendor Sub-Layer Split (2 H100 + 24 Corsair)** | H100 holds Attention/notes; 24 fast-memory cards stream Feed-Forward locally | ~250 ms | **2× faster writing** (20B–120B) | Each sub-layer sits on its ideal memory medium |
+| **DeepSeek-V3 144–320 Chip Split** | 32-chip Reading + 144–320 chip Writing with 93% smaller saved notes | `<300 ms` | **`<20 ms`** at high user count | Combined side-memory wire speed across 40 servers |
 
 ---
 
-## 7. Reference Physical Glossary (Plain English)
+## Four Unsolved Interconnect and Control Problems Driving 2027–2031 Clusters
 
-- **Prefill (Reading Phase):** Parallel processing of all tokens in the user's input prompt to build the initial KV cache and emit the first output token. Strictly compute-bound.
-- **Decode (Writing Phase):** Sequential generation of each subsequent output token, reloading model weights and KV cache on every step. Strictly memory-bandwidth-bound.
-- **Time-to-First-Token (TTFT):** Milliseconds elapsed from when the user presses send until the first word-piece appears on screen.
-- **Time-Per-Output-Token (TPOT):** Average milliseconds between consecutive streamed word-pieces after the first token appears.
-- **Attention-FFN Disaggregation (AFD):** Splitting each transformer layer across two different chip pools—high-capacity HBM chips for Attention/KV history and high-bandwidth SRAM chips for Feed-Forward / MoE weights.
-- **Expert Parallelism (EP):** Placing different sparse Mixture-of-Experts sub-networks onto separate GPUs (e.g., EP144 or EP320) so each GPU stores only 1–2 experts in local HBM.
-- **Multi-head Latent Attention (MLA):** Architectural compression introduced by DeepSeek that projects attention keys and values into a compact shared vector, cutting KV cache bytes by ~93%.
-- **RDMA (Remote Direct Memory Access):** High-speed network transfer allowing one server's memory card to read/write another server's memory directly without waking the host CPU.
+1. **Open High-Speed Links Between Different Chip Vendors:** Inside an NVIDIA NVL72 rack, chips trade saved notes at `1,800 GB/s` over proprietary NVLink. Across mixed vendors (for example, NVIDIA Attention GPUs talking to d-Matrix, AMD, or custom Feed-Forward cards), link speed drops to `64–128 GB/s` over server mainboard slots or `50–100 GB/s` over Ethernet. **2027–2031 direction:** Open standards (**UALink 1.0/2.0** and **Ultra Ethernet Consortium**) aim to deliver sub-microsecond direct memory transfers across mixed vendors.
+2. **Glass Light Links Breaking the Single-Rack Copper Distance Limit:** Copper backplane cables lose electrical signal integrity past ~2 meters at 224 gigabits per second per lane, trapping NVL72-style domains inside one cabinet. Moving laser transceivers onto the chip package allows split Reading, Writing, Attention, and Feed-Forward pools to span **multi-rack rows** at uniform microsecond speed.
+3. **Switching a Chip's Role in Seconds Instead of Hours:** Today, turning a Reading server into a Writing server when midday traffic shifts requires draining active conversations and reloading gigabytes of weights. Shared cluster memory tiers and zero-copy direct network migration are needed so fleets rebalance in seconds.
+4. **Chip-Neutral Traffic Routers With Live Parity Checks:** As enterprises mix flagship GPUs with specialized Writing or Feed-Forward cards, hand-coded routing percentages go stale whenever cloud prices or latency shift. Modern clusters increasingly rely on vendor-neutral routers that score each pool live on wait time, error rate, and dollar cost per million words while verifying 32-bit math parity across silicon types.
 
 ---
 
-## 8. Practical Takeaways for Infrastructure & Architecture Teams
+## Three Practical Rules Before Splitting Any Production Cluster
 
-1. **Disaggregate Only Once Cluster Scale Justifies Link Overhead:**
-   - Below 8 GPUs or without 400G–800G RDMA / NVLink, colocated chunked prefill remains simpler and avoids KV transfer penalties.
-   - Above 16–32 GPUs under strict TTFT + TPOT SLAs, Prefill-Decode disaggregation pays back immediately by eliminating cross-phase stalls.
-2. **Compress KV Cache Before Buying Faster Cables:**
-   - Models with grouped-query attention or DeepSeek-style MLA cut KV transfer bytes by 8× to 14×, turning a 25 ms Ethernet copy into a <2 ms background transfer.
-3. **Design for Heterogeneous Pools Without Vendor Lock-In:**
-   - Pairing HBM-rich GPUs (Attention/Prefill) with high-bandwidth SRAM cards (FFN/Decode) aligns silicon cost with physical physics—provided a neutral control plane enforces 32-bit numeric parity and sub-second failover across mixed hardware.
+1. **Do Not Split Below 8 Chips or Without Fast Direct Memory Links:**  
+   - Below 8 chips, or on slow 100-gigabit Ethernet without direct memory-to-memory network copy, keeping both jobs on one pool with chunked prompt reading avoids network transfer penalties.  
+   - Above 16–32 chips under strict user wait-time targets, splitting Reading from Writing pays back immediately by eliminating cross-phase freezes.
+2. **Shrink Saved Chat Notes Before Buying Pricier Network Switches:**  
+   - Models using grouped attention or DeepSeek-style compact latent notes cut saved-notes bytes by **8× to 14×**, turning a 25-millisecond network copy into a `<2 millisecond` background transfer.
+3. **Keep Vendor-Neutral Control Over Mixed-Chip Pools:**  
+   - Pairing large-memory GPUs (Attention/Reading) with fast on-chip memory cards (Feed-Forward/Writing) matches dollars to physics—provided a neutral control layer enforces 32-bit math parity and sub-second failover.
 
 ---
 
-## 9. Primary Sources & Citations
+## Primary Evidence Behind Every Number in This Monograph
 
-- **Zhong et al., "DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized Large Language Model Serving" (USENIX OSDI, 2024):** Formalized prefill-decode interference and independent parallelism placement (up to 4.48×–7.4× higher request rate under strict SLAs).
-- **Patel et al., "Splitwise: Efficient Generative LLM Inference Using Phase Splitting" (ACM/IEEE ISCA, 2024):** Microsoft Research & University of Washington heterogeneous phase splitting (1.4× throughput at 20% lower cost / 2.35× at equal budget).
-- **Qin et al., "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving" (USENIX FAST, 2025):** Distributed DRAM/SSD KV prefix caching for long-context serving.
-- **DeepSeek-AI, "DeepSeek-V3 Technical Report & Inference System Overview" (2024–2025):** MLA 93% KV compression, EP32 prefill / EP144–EP320 decode across 40 H800 nodes, dual micro-batch all-to-all overlap.
-- **d-Matrix Heterogeneous Attention-FFN Disaggregation Architecture Brief (2026):** 2 NVIDIA H100 GPUs paired with 24 d-Matrix Corsair digital in-memory cards achieving 2× decode speed scaling from 20B to 120B parameters.
+- **Zhong et al., "DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized Large Language Model Serving" (USENIX OSDI, 2024):** Formalized reading-writing interference and independent parallelism placement (up to 4.48×–7.4× higher request rate under strict wait-time targets).
+- **Patel et al., "Splitwise: Efficient Generative LLM Inference Using Phase Splitting" (ACM/IEEE ISCA, 2024):** Microsoft Research & University of Washington mixed-chip phase splitting (1.4× throughput at 20% lower cost / 2.35× at equal budget).
+- **Qin et al., "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving" (USENIX FAST, 2025):** Cluster-wide server memory and flash pooling for long-context serving.
+- **DeepSeek-AI, "DeepSeek-V3 Technical Report & Inference System Overview" (2024–2025):** 93% saved-notes shrinkage, 32-chip Reading / 144–320 chip Writing across 40 NVIDIA H800 servers, dual micro-batch overlap.
+- **d-Matrix Mixed-Chip Attention-FFN Split Architecture Brief (2026):** 2 NVIDIA H100 GPUs paired with 24 d-Matrix Corsair digital in-memory cards achieving 2× writing speed scaling from 20B to 120B parameters.

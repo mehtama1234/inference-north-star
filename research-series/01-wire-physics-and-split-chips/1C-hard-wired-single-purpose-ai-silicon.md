@@ -1,153 +1,144 @@
-# Volume 1C: Hard-Wired, Single-Purpose AI Silicon
+# Volume 1C: Stripping General-Purpose Control Logic Makes Single-Purpose AI Chips 5×–20× Faster—Until Model Designs Change
 
 **Series:** Sense-to-Silicon Research Monographs — Volume 1 (Moving Numbers Across Copper Wires & Splitting Chips by Job)  
-**Scope:** Transformer-specific ASICs, wafer-scale SRAM silicon, reconfigurable dataflow, and architectural lock-in physics (2024–2026)  
-**Focus:** Eliminating general-purpose GPU control overhead, wafer-scale yield physics, 20× SRAM capacity economics, and 18–30 month tape-out risk
+**Scope:** Hard-wired transformer chips, whole-wafer on-chip memory processors, spatial dataflow silicon, and 18–30 month hardware lock-in risk (2024–2026)  
+**Focus:** Reclaiming 20%–40% GPU control overhead, whole-wafer defect bypass physics, 20× on-chip memory area economics, and $100M–$500M upfront chip-design risk
 
 ---
 
-## In 15 Seconds (Zero Tech Background)
+## General AI Chips Spend 20%–40% of Their Silicon on Flexibility That Language Models Never Use
 
-General-purpose AI chips spend a large share of their silicon area and electricity on flexible control circuits so they can run any program. By stripping away that general control logic and etching fixed neural-network math—or entire wafer-sized pools of fast on-chip memory—directly into silicon, specialized chips run 5× to 20× faster per watt, at the risk of becoming obsolete if AI model designs change.
-
----
-
-## 1. What Problem Is Being Solved
-
-A general-purpose GPU (such as an NVIDIA H100 or B200) is engineered to run arbitrary parallel software: 3D rendering, fluid physics, database queries, convolutional vision models, and transformers. To preserve that universal flexibility, roughly **20% to 40% of the 814 mm² silicon die and power budget** is spent on **programmability overhead**:
-- Instruction fetch, decode, and branch-divergence control logic.
-- Dynamic warp schedulers that swap threads every clock cycle to hide memory wait delays.
-- Large multi-ported register files and hardware cache-coherency directories.
-- Flexible crossbar networks letting arbitrary thread blocks reach arbitrary memory addresses.
-
-In a modern transformer language model, however, **over 90% of all calculations follow one rigid, predictable pattern**: dense matrix multiplications paired with fixed element-wise operations (RMSNorm, SwiGLU, softmax, and rotary position embeddings). Pushing a fixed computation graph through a general-purpose instruction scheduler burns silicon area and watts on flexibility the model never uses during inference.
-
-Between 2024 and 2026, six distinct hardware designs emerged to reclaim GPU overhead and attack the copper wire wall directly in silicon:
-
-1. **Etched (Sohu — Hard-Wired Transformer ASIC):** Etches the transformer computation graph directly into fixed circuits on TSMC 4nm silicon. By removing general-purpose instruction scheduling and dynamic thread control, Etched allocates over **90% of the chip's silicon area** to transformer matrix math and fixed dataflow. Etched projects an 8-chip Sohu server running Llama 3 70B at **>500,000 tokens per second**—an order of magnitude above an 8-GPU H100 server on the same fixed transformer architecture.
-2. **Cerebras (WSE-3 — Wafer-Scale On-Chip SRAM):** Instead of dicing a 300 mm silicon wafer into ~60 separate 814 mm² chips and wiring them back together across slow circuit boards, Cerebras keeps the entire wafer intact as **one 46,225 mm² processor** (56× the silicon area of an H100). The WSE-3 integrates **4 trillion transistors**, **900,000 AI cores**, and **44 gigabytes of 6-transistor on-chip SRAM** directly beside the compute cores, delivering **21 petabytes per second (21,000 TB/s)** of internal memory bandwidth—roughly **6,200× the off-chip HBM3 bandwidth of one H100**. This drives single-user Llama 70B generation past **1,800–2,500 tokens per second**.
-3. **SambaNova (SN40L — Three-Tier Reconfigurable Dataflow Unit):** Replaces GPU instruction-by-instruction execution with a **spatial dataflow graph** mapped across reconfigurable compute and memory blocks, backed by a **three-tier memory hierarchy** per chip: **520 MB of on-chip SRAM** (fast local working memory), **64 GB of HBM** (active layer weights), and **up to 1.5 TB of DDR DRAM** (hosting dozens of full models concurrently). Fusing consecutive layers spatially keeps intermediate activations on-chip instead of writing them back to HBM, while the 1.5 TB DDR tier allows a single 16-chip rack to hold trillion-parameter models or switch among 100+ fine-tuned models in milliseconds.
-4. **Positron (Atlas — Memory-Bandwidth-First Inference Hardware):** Targets **>90% real-world HBM bandwidth utilization** (versus typical 40%–65% on general GPUs) using custom FPGA-to-ASIC execution paths tailored specifically to autoregressive decoding at substantially lower wall power per token.
-5. **MatX:** Founded by former Google TPU architects, building a systolic-array-centric, SRAM-rich LLM chip that strips away legacy GPU graphics and warp-scheduling machinery while retaining enough matrix programmability for both frontier training and high-throughput inference.
-6. **Tenstorrent (Wormhole & Blackhole — Open RISC-V Tile Mesh + Native Ethernet):** Constructs processors from grids of compact RISC-V-controlled matrix/vector tiles linked by a 2D on-chip mesh and **native 400G–800G Ethernet ports built directly into the processor die**, eliminating the capital tax of external proprietary switches.
+General-purpose AI chips (like NVIDIA H100 and B200) spend a huge slice of their `814 mm²` silicon area and 700-watt power budget on flexible control circuits so they can run any program ever written. By stripping away that general control logic and etching fixed language-model math—or an entire 300-millimeter wafer of fast on-chip memory—directly into silicon, specialized chips run **5× to 20× faster per watt**. The catch is brutal: a chip takes **18 to 30 months** and **$100M to $500M+** to build, so if AI model math changes after the blueprint is frozen, hard-wired silicon risks becoming stranded overnight.
 
 ---
 
-## 2. Why It Is Physically & Economically Hard (Deep 5 Whys)
+## Six Specialized Chip Architectures Attacking GPU Control Overhead and Copper Wires Directly in Silicon
 
-### Why 1: Why do general-purpose GPUs still command over 85% of AI data-center spending if specialized silicon can be 5×–20× faster per watt?
-Because designing, verifying, and manufacturing a leading-edge 3-nanometer or 4-nanometer Application-Specific Integrated Circuit (**ASIC**) requires **\$100 million to \$500 million+ in non-recurring engineering (NRE)**—including \$30M–\$50M for extreme-ultraviolet photomask sets alone—and takes **18 to 30 months** from architectural freeze to volume rack delivery.
+A general-purpose graphics processor is engineered to run arbitrary parallel software: 3D games, fluid physics, database queries, image networks, and language models. Keeping that universal flexibility consumes roughly **20% to 40% of the chip's silicon area and electricity**:
+- Circuits that fetch, decode, and branch arbitrary software instructions.
+- Dynamic thread schedulers swapping thousands of tiny tasks every clock tick to hide memory waits.
+- Large multi-ported temporary registers and hardware memory-coherency trackers.
+- Flexible internal switching networks letting any thread reach any memory address.
 
-| Cost / Time Component (Leading-Edge 3nm–4nm AI ASIC) | Typical Industry Range | Physical / Commercial Driver |
+In a modern transformer language model, however, **over 90% of all math follows one rigid, predictable sequence**: dense matrix multiplications paired with fixed normalization and attention steps. Running a fixed math recipe through a general-purpose instruction scheduler burns silicon area and watts on flexibility the model never touches during text generation.
+
+Between 2024 and 2026, six distinct hardware designs moved into production or late bring-up to reclaim that wasted silicon and bypass off-chip copper wires:
+
+1. **Etched (Sohu — Hard-Wired Transformer Chip):** Etches the transformer math sequence permanently into fixed circuits on TSMC 4-nanometer silicon. By deleting general-purpose instruction schedulers and dynamic thread control, Etched puts **over 90% of the chip's silicon area** into transformer matrix math and fixed data paths. Etched projects an 8-chip Sohu server running Llama 3 70B at **>500,000 word-pieces per second**—an order of magnitude above an 8-GPU NVIDIA H100 server on the same fixed transformer design.
+2. **Cerebras (WSE-3 — Whole-Wafer Fast On-Chip Memory):** Instead of slicing a circular 300-millimeter silicon wafer into ~60 separate `814 mm²` chips and wiring them back together across slow circuit boards, Cerebras leaves the entire wafer intact as **one `46,225 mm²` processor** (**56× the silicon area** of an NVIDIA H100). The WSE-3 packs **4 trillion electrical switches**, **900,000 AI cores**, and **44 gigabytes of fast 6-switch on-chip memory** directly beside the math cores, delivering **21,000 trillion bytes per second (`21 PB/s`)** of internal wire speed—roughly **6,200× the stacked side-memory wire speed of one H100**. That pushes single-user Llama 70B writing past **1,800 to 2,500 word-pieces per second**.
+3. **SambaNova (SN40L — Three-Tier Spatial Dataflow Chip):** Replaces instruction-by-instruction GPU execution with a **spatial dataflow map** where consecutive model layers sit side by side on the chip so intermediate numbers stream directly from Layer `N` to Layer `N+1` without returning to side memory. Each chip pairs **520 megabytes of fast on-chip memory**, **64 gigabytes of stacked side memory**, and **up to 1.5 terabytes of server main memory**—letting one 16-chip rack hold trillion-number models or switch among 100+ fine-tuned models in milliseconds.
+4. **Positron (Atlas — Wire-Efficiency-First Hardware):** Targets **>90% real-world stacked side-memory wire utilization** (versus typical 40%–65% on general GPUs) using custom hardware paths tailored specifically to one-word-at-a-time writing at substantially lower wall electricity per word.
+5. **MatX:** Founded by former Google TPU architects, building a tight grid of simple multiply-add cells paired with rich on-chip memory—stripping away legacy graphics and thread-scheduling circuits while keeping enough matrix programmability for both frontier training and high-speed serving.
+6. **Tenstorrent (Wormhole & Blackhole — Open RISC-V Tile Grid + Built-In Ethernet):** Builds chips from grids of compact open-instruction matrix/vector tiles connected by an internal 2D mesh and **native 400-gigabit to 800-gigabit Ethernet ports built directly into the processor silicon**, cutting out the capital cost of external proprietary network switches.
+
+---
+
+## Five Economic and Physical Traps That Keep General GPUs Above 85% Market Share
+
+### Why 1: Building One Leading-Edge Custom Chip Costs $100M–$500M+ and Takes 18–30 Months Before Dollar One
+
+Even when a custom chip is 5×–20× faster per watt, designing, mathematically verifying, and printing a 3-nanometer or 4-nanometer single-purpose chip requires massive upfront cash paid years before the first server ships:
+
+| Upfront Cost or Schedule Item (3nm–4nm Custom AI Chip) | Typical Industry Range | Literal Physical / Commercial Driver |
 | --- | --- | --- |
-| **Architecture, RTL Design & Formal Verification** | \$40M – \$150M | 150–400 senior silicon engineers over 18+ months |
-| **EDA Software Licenses & IP Blocks (HBM/SerDes)** | \$25M – \$80M | High-speed 224G SerDes, HBM3e/HBM4 PHY, PCIe Gen6 IP |
-| **EUV Photomask Set & Initial Wafer Tape-Out** | \$30M – \$60M | 80+ lithography mask layers + CoWoS interposer masks |
-| **Bring-Up, Compiler Stack & System Qualification** | \$50M – \$200M+ | Board design, liquid cooling, PyTorch/XLA compiler kernels |
-| **Total Time Before First Revenue Rack** | **18 – 30 months** | Hard physical floor of foundry manufacturing & qualification |
+| **Circuit Design & Formal Verification** | **$40M – $150M** | 150–400 senior chip engineers working 18+ months |
+| **Chip-Design Software & High-Speed Wire Blocks** | **$25M – $80M** | 224-gigabit/lane wire drivers, side-memory controllers, server-slot interfaces |
+| **Extreme-Ultraviolet Lithography Mask Set & First Wafers** | **$30M – $60M** | 80+ precision glass photomasks plus base wire bridge masks |
+| **Board Bring-Up, Compiler Stack & Rack Testing** | **$50M – $200M+** | Server boards, liquid cooling plates, PyTorch compiler software |
+| **Total Time Before First Revenue Rack** | **18 – 30 months** | Fixed physical floor of semiconductor factory production |
 
-### Why 2: Why is an 18-to-30-month hardware freeze uniquely dangerous for hard-wired AI chips?
-Because neural network architectures evolve 3× faster than silicon lithography cycles. A chip whose dataflow is hard-wired in 2024 for dense standard transformers (such as Llama 2/3) faces acute **architectural lock-in risk** when frontier models shift in 2025–2027 toward:
-- Sparse **Mixture-of-Experts (MoE)** routing with dynamic all-to-all token dispatch (DeepSeek-V3, Qwen3).
-- **Multi-head Latent Attention (MLA)** and compressed low-rank KV projections.
-- **Linear-time state-space hybrids** (Mamba-2, Jamba, hybrid attention-recurrence layers) or **diffusion language models**.
-- Variable **test-time reasoning loops** and dynamic token pruning.
+### Why 2: AI Model Designs Mutate 3× Faster Than Chip Factories Can Print New Silicon
 
-If a hard-wired ASIC cannot execute a new attention or routing operator in fixed silicon, it either cannot run the new model at all or falls back to an attached host CPU at 100× slower speed.
+Freezing a chip's circuits for 18 to 30 months creates severe **architectural lock-in risk** because AI model math evolves much faster than lithography cycles. A chip hard-wired in 2024 strictly for dense standard transformers (like Llama 2/3) faces immediate obsolescence as frontier models shift in 2025–2027 toward:
+- **Sparse Mixture-of-Experts routing** sending different words to different sub-networks dynamically (DeepSeek-V3, Qwen3).
+- **Compact latent attention (MLA)** replacing full saved keys and values with compressed low-rank summaries.
+- **Linear-time state-space hybrids** (Mamba-2, Jamba) or **diffusion language models**.
+- **Variable test-time reasoning loops** and dynamic word-pruning steps.
 
-### Why 3: Why can't every vendor simply build giant wafer-scale SRAM chips like Cerebras WSE-3 to bypass off-chip memory walls?
-Because keeping an entire 300 mm silicon wafer alive defies standard semiconductor **yield physics**:
-- Every 300 mm wafer contains dozens of random microscopic crystalline defects. On normal reticle-sized chips, defective dies are discarded after dicing the wafer. On a wafer-scale chip, **one unmitigated defect kills the entire 46,225 mm² wafer**.
-- Overcoming this requires dedicating spare redundant cores across the wafer, engineering self-routing 2D fault-bypass circuits around dead silicon, building custom mechanical connectors that absorb thermal expansion across a 21.5 cm × 21.5 cm silicon plate without cracking solder joints, and delivering **~23 kilowatts of electricity and liquid cooling** uniformly across one flat surface.
+If a hard-wired chip cannot run a newly invented attention or routing step in fixed circuits, it either refuses to run the model or falls back to a host processor at **100× slower speed**.
 
-### Why 4: Why do SRAM-only chips face a steep economic wall on very large models (100B–1T parameters)?
-Returning to transistor area physics from Volume 1A: **6-transistor SRAM requires ~20× more silicon area per bit than 1-transistor + 1-capacitor HBM DRAM**.
+### Why 3: One Microscopic Wafer Flaw Kills an Entire Whole-Wafer Chip Without Spare Self-Routing Circuits
 
-| Model Size (FP8, 1 Byte/Weight) | Total Weight Footprint | Cerebras WSE-3 Wafers Needed (44 GB/wafer) | Groq 14nm LPU Chips Needed (~230 MB/chip) | NVIDIA B200 GPUs Needed (192 GB/GPU) |
+Not every chipmaker can copy Cerebras WSE-3's whole-wafer design because keeping a full 300-millimeter silicon wafer working defies ordinary factory defect math:
+- Every 300 mm wafer contains dozens of random microscopic crystal flaws. Normal chipmakers slice the wafer into ~60 pieces and throw away the few bad dies. On a whole-wafer chip, **one unbypassed flaw destroys the entire `46,225 mm²` processor**.
+- Surviving those flaws requires printing spare redundant cores across the wafer, wiring self-routing 2D bypass paths around dead silicon, building custom mechanical connectors that flex as a `21.5 cm × 21.5 cm` silicon plate expands under heat without cracking solder joints, and pulling **~23 kilowatts of heat** evenly off one flat surface with liquid cooling.
+
+### Why 4: Fast On-Chip Memory's 20× Area Penalty Multiplies Hardware Count on 70B–405B Models
+
+Because fast 6-switch on-chip memory takes **~20× more silicon floor space per bit** than stacked side memory (Volume 1A), chips that store all model weights strictly in on-chip memory need far more silicon area as models grow:
+
+| Model Size (1 Byte Per Weight) | Total Weight Size | Cerebras WSE-3 Wafers Needed (`44 GB`/wafer) | Groq 14nm Chips Needed (`~230 MB`/chip) | NVIDIA B200 GPUs Needed (`192 GB`/GPU) |
 | --- | --- | --- | --- | --- |
-| **70B Model (FP8)** | ~70 GB (+ KV) | **2 wafers** | **~350–400 chips** | **1 GPU** |
-| **405B Model (FP8)** | ~405 GB (+ KV) | **10–12 wafers** | **~2,000+ chips** | **3 GPUs** |
+| **70B Model (8-Bit)** | ~70 GB (+ chat notes) | **2 wafers** | **~350–400 chips** | **1 GPU** |
+| **405B Model (8-Bit)** | ~405 GB (+ chat notes) | **10–12 wafers** | **~2,000+ chips** | **3 GPUs** |
 
-Consequently, SRAM-only systems excel at **single-user speed** (1,000–2,500 tokens/sec) and deterministic sub-millisecond latency, but carry a much higher **capital cost per gigabyte of model weight capacity** than HBM-based or 3-tier DDR/HBM systems.
+Pure on-chip memory systems win decisively on **single-user speed** (1,000–2,500 word-pieces/sec) and rock-steady sub-millisecond timing, but carry a much higher **capital cost per gigabyte of model weight capacity** than stacked side-memory GPUs or three-tier memory systems.
 
-### Why 5: Why do technically superior custom chips still lose customer deployments to slower GPUs?
-Because hardware silicon is only half the product; the other half is **compiler and kernel velocity**. General-purpose GPUs benefit from two decades of CUDA libraries, fused attention kernels (FlashAttention-3), and day-zero PyTorch support. When a new open-weights model releases on Monday, GPU clusters serve it by Tuesday. If a custom ASIC requires 6 to 12 weeks of manual compiler engineering to support a new activation function or quantization format, commercial buyers refuse to lock their operations onto it.
+### Why 5: Faster Silicon Loses Sales When New Models Take 6–12 Weeks to Port to Its Compiler
 
----
-
-## 3. State of the Art (2024–2026 Research & Industry)
-
-- **Etched Sohu (2024–2026):** The purest commercial test of hard-wired transformer silicon—betting that the core transformer block (matrix multiply + attention + normalization) will remain the dominant AI workhorse long enough to amortize 4nm ASIC development and deliver >10× throughput-per-dollar over general GPUs.
-- **Cerebras WSE-3 / CS-3 (2024–2026):** Deployed 5nm wafer-scale inference clouds delivering >1,800 tokens/sec on Llama 3.1 70B and >450 tokens/sec on 405B models—proving that eliminating off-chip HBM wires collapses per-token latency by an order of magnitude for agentic coding and real-time voice loops.
-- **SambaNova SN40L (2024–2026):** Validated the 3-tier memory architecture (520 MB SRAM + 64 GB HBM + 1.5 TB DDR) in production cloud inference, demonstrating rapid multi-model serving and >1,000 tokens/sec on 8B–70B models on a compact 16-socket rack.
-- **Groq LPU (Language Processing Unit):** Demonstrated deterministic, compiler-scheduled SRAM-only execution without hardware caches or dynamic branch predictors, delivering predictable microsecond-level per-token latency across multi-rack copper and optical meshes.
-- **Google TPU v6e (Trillium) & v7 (Ironwood, 2025–2026):** The longest-running production proof of domain-specific AI silicon—combining large systolic matrix arrays, high-bandwidth HBM, and optical circuit switches (OCS) while retaining enough XLA compiler programmability to run dense transformers, MoE, diffusion, and scientific models.
-- **Positron Atlas, MatX, & Tenstorrent Blackhole (2025–2026):** Represent the second wave of specialized inference challengers—targeting either near-100% HBM bandwidth utilization (Positron), TPU-grade systolic efficiency (MatX), or open RISC-V + native Ethernet scale-out without proprietary switch lock-in (Tenstorrent).
+Silicon is only half the product; the other half is **how fast a newly released AI model runs on it**. General GPUs ride two decades of mature CUDA libraries, fused attention kernels (FlashAttention-3), and day-zero PyTorch support. When a major open-weight model drops on Monday, GPU clusters serve it by Tuesday. If a custom chip needs 6 to 12 weeks of hand-written compiler work for a new activation step or 4-bit number format, commercial buyers hesitate to bet live operations on it.
 
 ---
 
-## 4. Competing Approaches & Exact Trade-Offs Table
+## Six Commercial Proofs Testing Where Specialized Silicon Wins (2024–2026)
 
-| Silicon Architecture | Representative Chips | Core Physical Advantage | Primary Physical or Economic Limit | Optimal Workload |
+- **Etched Sohu (2024–2026):** The purest commercial bet on hard-wired transformer silicon—wagering that the core transformer block will dominate AI serving long enough to repay 4-nanometer design costs and deliver >10× throughput per dollar over general GPUs.
+- **Cerebras WSE-3 / CS-3 (2024–2026):** Live 5-nanometer whole-wafer cloud inference delivering **>1,800 word-pieces/sec** on Llama 3.1 70B and **>450 word-pieces/sec** on 405B models—proving that deleting off-chip copper memory wires cuts per-word wait time by an order of magnitude for coding agents and live voice loops.
+- **SambaNova SN40L (2024–2026):** Proved three-tier spatial dataflow (`520 MB` fast on-chip memory + `64 GB` stacked side memory + `1.5 TB` server main memory per chip) in live cloud serving, reaching **>1,000 word-pieces/sec** on 8B–70B models while hosting dozens of models on one 16-chip rack.
+- **Groq Language Processing Unit (LPU):** Proved deterministic, compiler-timed on-chip memory execution (`~230 MB` fast memory and `80 TB/s` internal wire speed per 14nm chip) with zero hardware caches or branch guesses, delivering steady microsecond per-word timing across multi-rack meshes.
+- **Google TPU v6e (Trillium) & v7 (Ironwood, 2025–2026):** The longest-running production proof of domain-specific AI silicon—combining dense multiply-add grids, stacked side memory, and optical circuit switches while keeping enough compiler programmability to run dense transformers, sparse experts, diffusion, and scientific models.
+- **Positron Atlas, MatX & Tenstorrent Blackhole (2025–2026):** The second wave of inference challengers—targeting near-100% stacked memory wire usage (Positron), TPU-grade matrix grids (MatX), or open RISC-V tiles with built-in chip-level Ethernet avoiding proprietary switch fees (Tenstorrent).
+
+---
+
+## Six Silicon Families Compared on Speed, Area Cost, and Model-Change Survival
+
+| Silicon Family | Representative Chips | Core Physical Advantage | Hard Physical or Economic Limit | Optimal Workload |
 | --- | --- | --- | --- | --- |
-| **General-Purpose GPU** | NVIDIA H100 / B200, AMD MI325X / MI355X | Runs any model architecture day-zero; mature software and high resale liquidity | 20%–40% die overhead on general control; memory-wall idle time at low batch | Rapidly changing research, mixed workloads, multi-tenant clouds |
-| **Hard-Wired Transformer ASIC** | Etched Sohu | >90% silicon dedicated to transformer math; highest theoretical tokens/watt | Severe architectural lock-in if post-transformer models dominate | High-volume fixed-architecture API serving (standard transformers) |
-| **Wafer-Scale On-Chip SRAM** | Cerebras WSE-3 | 21 PB/s internal bandwidth; zero off-chip HBM wire delay; 1,800+ tok/s | 20× SRAM area cost per GB; complex wafer yield & 23 kW cooling | Ultra-fast agentic reasoning, real-time code generation, voice AI |
-| **SRAM-Only Reticle Chip** | Groq LPU | Deterministic compiler timing; 80 TB/s on-chip SRAM bandwidth per chip | Hundreds of chips needed to hold a single 70B–405B model in SRAM | Ultra-low-latency streaming where predictable response time is paramount |
-| **3-Tier Reconfigurable Dataflow** | SambaNova SN40L | Spatial operator fusion + 1.5 TB DDR per chip for instant model switching | Complex spatial graph compiler; lower peak TFLOPS than pure systolic arrays | Multi-model enterprise hosting (100+ fine-tuned models on one rack) |
-| **Bandwidth-First / Open-Mesh Challengers** | Positron Atlas, MatX, Tenstorrent Blackhole | Near-100% HBM utilization or native chip-level Ethernet avoiding switch tax | Smaller software communities and earlier production maturity than CUDA | Cost-sensitive dedicated inference fleets and sovereign open-stack clusters |
+| **General-Purpose GPU** | NVIDIA H100 / B200, AMD MI325X / MI355X | Runs any model day-zero; mature software and strong resale market | 20%–40% silicon spent on general control; wire-idle time at low user count | Fast-changing research, mixed jobs, multi-tenant clouds |
+| **Hard-Wired Transformer Chip** | Etched Sohu | >90% silicon dedicated to transformer math; peak words per watt | Severe lock-in risk if post-transformer designs take over | High-volume fixed-architecture API serving |
+| **Whole-Wafer On-Chip Memory** | Cerebras WSE-3 | `21 PB/s` internal wire speed; zero off-chip memory wait; `1,800+` word-pieces/sec | 20× on-chip memory area cost per GB; wafer defect bypass & 23 kW cooling | Ultra-fast agentic reasoning, live coding, real-time voice |
+| **Reticle-Sized On-Chip Memory** | Groq LPU | Deterministic compiler timing; `80 TB/s` internal wire speed per chip | Hundreds of chips required to hold one 70B–405B model | Ultra-low-latency streaming where steady timing matters most |
+| **Three-Tier Spatial Dataflow** | SambaNova SN40L | Layer-to-layer on-chip streaming + `1.5 TB` main memory per chip | Complex spatial compiler; lower peak dense math than pure grids | Multi-model enterprise hosting (100+ fine-tuned models per rack) |
+| **Wire-First / Open-Mesh Challengers** | Positron Atlas, MatX, Tenstorrent Blackhole | Near-100% side-memory wire use or built-in chip Ethernet avoiding switch cost | Smaller software communities and earlier field maturity than CUDA | Cost-focused dedicated inference fleets and open-stack clusters |
 
 ---
 
-## 5. Open Unsolved Problems & 2027–2031 Direction
+## Four Survival Tests Every Buyer Must Run Before Committing to Specialized Silicon
 
-1. **"Semi-Rigid" Reconfigurable Silicon (Escaping Lock-In Without GPU Tax):** The core architectural puzzle for 2027–2031 is finding the exact middle ground between a programmable GPU and a fixed transformer ASIC—hardware blocks that hard-wire dense/sparse matrix math, low-bit decompression, and attention reductions while leaving routing and element-wise nonlinearities programmable in microcode so state-space hybrids and future post-transformer layers still run at high efficiency.
-2. **3D Vertical SRAM-on-Logic & High-Bandwidth Flash:** Stacking dense SRAM or upcoming non-volatile memory directly vertically atop systolic arrays can cut the 20× planar silicon area penalty substantially, allowing single reticle-sized chips to hold multi-gigabyte active working sets without wafer-scale mechanical complexity.
-3. **AI-Automated Kernel & Compiler Generation:** Emerging automated coding and verification loops (generating, benchmarking, and mathematically auditing custom chip kernels in hours rather than months) threaten to erode the historical software advantage of general-purpose GPUs—provided every AI-generated kernel passes automated 32-bit numeric parity and memory-isolation verification before touching live user requests.
-4. **Co-Packaged Optical Meshes for SRAM-Only Fleets:** Today, multi-chip SRAM clusters (like Groq or wafer-scale clusters) burn substantial board area and power moving activations across copper cables between dozens of chips. Replacing inter-chip copper with direct glass light links allows large distributed SRAM pools to behave like a single unified low-latency memory space across an entire data-center row.
-
----
-
-## 6. Architectural Lock-In Risk Assessment Matrix
-
-Before committing capital to single-purpose or wafer-scale silicon, engineering leaders evaluate four concrete survival tests:
-
-| Survival Test | General GPU (H100 / B200) | Reconfigurable Dataflow / Systolic (SN40L / TPU / MatX) | Wafer-Scale SRAM (Cerebras WSE-3) | Hard-Wired Transformer ASIC (Etched Sohu) |
+| Model-Change Survival Test | General GPU (H100 / B200) | Spatial Dataflow / Matrix Grid (SN40L / TPU / MatX) | Whole-Wafer On-Chip Memory (Cerebras WSE-3) | Hard-Wired Transformer Chip (Etched Sohu) |
 | --- | --- | --- | --- | --- |
-| **New Attention Variant (e.g., MLA, Linear Attn)** | Runs day-zero via PyTorch/Triton | Supported via compiler graph update (weeks) | Supported via wafer kernel update (weeks) | High risk if circuit graph cannot express operator |
-| **Sparse MoE Routing (256+ Experts)** | Native CUDA/NVLink all-to-all | Strong on 3-tier DDR/HBM or OCS pods | Requires multi-wafer link routing | Dependent on whether MoE dispatch was etched in |
-| **Sub-4-Bit / Custom Quantization** | Software-decompressed on the fly | Supported if LUT/dequant units exist | Supported via programmable core logic | Fixed to numeric formats etched into multipliers |
-| **Secondary Resale & Collateral Value** | High liquid secondary market | Moderate (enterprise niche) | Specialized cloud/vertical market | Tightly coupled to transformer longevity |
+| **New Attention Math (e.g., Compact Latent or Linear)** | Runs day-zero via PyTorch/Triton | Supported via compiler update (weeks) | Supported via wafer software update (weeks) | High risk if fixed circuit cannot express operator |
+| **Sparse Experts Routing (256+ Sub-Networks)** | Native CUDA/NVLink dispatch | Strong on 3-tier memory or optical pods | Needs multi-wafer link routing | Depends on whether sparse dispatch was etched in |
+| **Sub-4-Bit or Custom Number Formats** | Unpacked in software on the fly | Supported if lookup/unpack units exist | Supported via programmable core logic | Fixed to number formats etched into multipliers |
+| **Secondary Resale & Loan Collateral Value** | High liquid resale market | Moderate (enterprise niche) | Specialized cloud/vertical market | Tightly tied to transformer longevity |
 
 ---
 
-## 7. Reference Physical Glossary (Plain English)
+## Four 2027–2031 Shifts Resolving the Speed-Versus-Flexibility Trade-Off
 
-- **ASIC (Application-Specific Integrated Circuit):** A computer chip whose transistors are permanently wired at the foundry for one specific mathematical workload rather than general-purpose software.
-- **Programmability Overhead:** The 20%–40% of a general GPU's silicon area and power spent on instruction decoders, thread warp schedulers, and cache coherency rather than raw matrix multiplication.
-- **Tape-Out:** The final design freeze when completed digital circuit blueprints are sent to a semiconductor foundry (such as TSMC) to manufacture extreme-ultraviolet photomasks.
-- **Non-Recurring Engineering (NRE):** Upfront fixed design, verification, EDA license, and photomask costs (\$100M–\$500M+ on 3nm–4nm nodes) paid before a single chip is sold.
-- **Wafer-Scale Integration:** Manufacturing an entire 300 mm circular silicon wafer as one continuous 46,225 mm² processor instead of slicing it into ~60 smaller dies.
-- **Spatial Dataflow Execution:** Mapping consecutive neural network layers onto neighboring physical compute units on the chip so data streams directly from layer $N$ to layer $N+1$ without returning to off-chip memory.
-- **Systolic Array:** A tightly packed 2D grid of simple multiply-add cells that pass numbers rhythmically to immediate neighbors, minimizing control logic and register file reads.
+1. **"Semi-Rigid" Silicon (Cutting GPU Overhead Without Hard-Wired Lock-In):** The key design goal for 2027–2031 is hard-wiring the stable math cores (dense/sparse matrix multiply, low-bit number unpacking, attention reductions) while leaving routing and element-wise steps programmable in tiny microcode—so state-space hybrids and future post-transformer layers still run near peak efficiency.
+2. **Vertical 3D Memory Stacked Directly Above Math Grids:** Stacking dense fast memory vertically on top of multiply-add grids shrinks the 20× flat-area penalty dramatically, letting single standard-sized chips hold multi-gigabyte active working sets without whole-wafer mechanical complexity.
+3. **AI-Written and Mathematically Audited Chip Kernels:** Automated coding and verification loops that write, benchmark, and audit custom chip kernels in hours rather than months threaten to close the GPU software gap—provided every generated kernel passes automated 32-bit math parity and memory-isolation checks before touching live traffic.
+4. **Glass Light Links Unifying Multi-Chip On-Chip Memory Fleets:** Replacing copper cables between dozens of on-chip memory chips (like Groq or multi-wafer clusters) with direct laser light links attached to the chip package lets distributed on-chip memory act like one unified low-latency memory pool across a full data-center row.
 
 ---
 
-## 8. Practical Takeaways for Hardware & Capital Allocators
+## Three Capital-Allocation Rules for Hardware Buyers and Finance Teams
 
-1. **Match Silicon Commitment Horizon to Model Half-Life:**
-   - Never lock multi-year capital into hard-wired single-purpose silicon unless your target workload (such as high-volume standard transformer serving) is guaranteed to generate payback within 12–24 months.
-2. **Use SRAM-Only Silicon Where Human or Agent Latency Dominates Economics:**
-   - Real-time voice assistants, interactive multi-step coding agents, and automated reasoning loops that chain 10–50 sequential model calls derive direct business value from 1,800+ tokens/sec generation—justifying SRAM's higher capital cost per gigabyte.
-3. **Audit Compiler Maturity Before Signing Hardware Contracts:**
-   - Require live demonstration of a recently released open-weights model (such as a newly quantized MoE or reasoning checkpoint) running end-to-end with verified 32-bit numeric parity before sizing production fleets.
+1. **Match Chip Payback Window to Model Half-Life:**  
+   - Never lock multi-year capital into hard-wired single-purpose silicon unless your target fixed-architecture workload pays back the hardware within 12–24 months.
+2. **Deploy On-Chip Memory Silicon Where Human or Agent Wait Time Drives Revenue:**  
+   - Live voice assistants, interactive coding tools, and multi-step reasoning agents chaining 10–50 model calls capture direct business value from `1,800+` word-pieces/sec—justifying fast on-chip memory's higher capital cost per gigabyte.
+3. **Demand a Live Recent-Model Proof Before Signing Hardware Contracts:**  
+   - Require an end-to-end live run of a newly released open-weight model (such as a recent sparse-expert or reasoning checkpoint) with verified 32-bit math parity before sizing a production fleet.
 
 ---
 
-## 9. Primary Sources & Citations
+## Primary Evidence Behind Every Number in This Monograph
 
-- **Etched Architecture Disclosures (2024–2026):** Sohu TSMC 4nm transformer-specific ASIC (>90% silicon area dedicated to transformer math, >500,000 tokens/sec projected on 8-chip Llama 70B server).
-- **Cerebras Systems WSE-3 Technical Specifications (2024–2026):** 5nm 46,225 mm² wafer-scale chip, 4 trillion transistors, 900,000 AI cores, 44 GB on-chip SRAM, 21 PB/s internal bandwidth, ~23 kW CS-3 system, >1,800–2,500 tok/s Llama 70B inference.
-- **SambaNova Systems SN40L Architecture Whitepaper (2024–2025):** Reconfigurable Dataflow Unit (RDU) with 3-tier memory (520 MB on-chip SRAM + 64 GB HBM + up to 1.5 TB DDR DRAM per chip).
-- **Groq LPU Architecture & ISCA Papers (Abts et al., 2020–2024):** Deterministic compiler-scheduled SRAM-only execution (~230 MB SRAM per 14nm chip, 80 TB/s on-chip bandwidth).
-- **Positron Atlas, MatX, and Tenstorrent Blackhole Public Technical Briefs (2024–2026):** Bandwidth-first decode efficiency, systolic LLM arrays, and open RISC-V + native Ethernet tile meshes.
+- **Etched Architecture Disclosures (2024–2026):** Sohu TSMC 4nm hard-wired transformer chip (>90% silicon area dedicated to transformer math, >500,000 word-pieces/sec projected on 8-chip Llama 70B server).
+- **Cerebras Systems WSE-3 Technical Specifications (2024–2026):** 5nm `46,225 mm²` whole-wafer chip, 4 trillion switches, 900,000 AI cores, 44 GB fast on-chip memory, `21 PB/s` internal wire speed, ~23 kW CS-3 system, >1,800–2,500 word-pieces/sec Llama 70B inference.
+- **SambaNova Systems SN40L Architecture Whitepaper (2024–2025):** Three-tier spatial dataflow chip (`520 MB` fast on-chip memory + `64 GB` stacked side memory + up to `1.5 TB` server main memory per chip).
+- **Groq LPU Architecture & ISCA Papers (Abts et al., 2020–2024):** Deterministic compiler-scheduled on-chip memory execution (`~230 MB` fast memory per 14nm chip, `80 TB/s` internal wire speed).
+- **Positron Atlas, MatX & Tenstorrent Blackhole Public Briefs (2024–2026):** Wire-utilization-first decode hardware, matrix-grid LLM chips, and open RISC-V + native chip-level Ethernet tile meshes.

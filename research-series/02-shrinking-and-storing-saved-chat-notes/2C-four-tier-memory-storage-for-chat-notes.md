@@ -1,119 +1,121 @@
-# Volume 2C: Four-Tier Memory Storage for Saved Chat Notes
+# Volume 2C: Four-Tier Memory Storage Beats $40/GB Chip Memory Whenever Copying Is Faster Than Recalculating
 
 **Series:** Inference North Star — Research Series · Volume 2 (Shrinking & Storing Saved Chat Notes)  
-**Scope:** Disaggregated KV-Cache Pools, Mooncake (FAST 2025), LMCache, NVIDIA Dynamo, Four-Tier Cost/Bandwidth Physics, and the Copy-vs.-Recalculate Break-Even Rule  
+**Scope:** Disaggregated Saved-Notes Pools, Mooncake (FAST 2025), LMCache, NVIDIA Dynamo, Four-Tier Cost-vs.-Speed Physics, and the Copy-vs.-Recalculate Break-Even Rule  
 **Status:** Publication Monograph (2024–2026 State of the Art + 2027–2031 Outlook)
 
 ---
 
-## In 15 Seconds (Zero Tech Background)
+## Storing Idle Chat Notes on $0.10/GB Flash Drives Costs 400× Less Than $40/GB Side Memory—and Beats Recalculating by Up to 144×
 
-Even after shrinking saved chat notes and reusing shared prompt beginnings, an active company serving thousands of users generates terabytes of saved notes—far more than expensive chip memory can hold. Modern AI clusters therefore store those notes across four nested storage layers—from $350/GB on-chip memory down to $0.10/GB flash drives—and follow one strict arithmetic rule: copy saved notes back to the chip whenever copying is faster than recalculating them from scratch.
+Even after shrinking saved chat notes by 93%–96% (Volume 2A) and reusing shared prompt beginnings (Volume 2B), an enterprise serving thousands of users builds terabytes of saved notes—far more than expensive stacked side memory can hold. Modern AI clusters therefore spread saved chat notes across **four nested storage tiers**—from **$350+/GB** fast on-chip memory down to **$0.10/GB** flash drives—governed by one exact arithmetic rule: **copy saved notes back onto the chip whenever copying takes less time than recalculating them from raw text**.
 
 ---
 
-## 1. What Problem Is Being Solved
+## Why Four Nested Storage Tiers Multiply Cluster Chat-Note Capacity by More Than 100×
 
-GPU High-Bandwidth Memory (HBM) is the scarcest and costliest memory medium in an AI data center. A full 8-GPU NVIDIA H100/H200 server provides `640 GB to 1.1 TB` of aggregate HBM, and fixed model weights immediately occupy roughly half of it—leaving only `300–550 GB` for live saved chat notes. When thousands of enterprise users pause 30–120 seconds between chat turns or run multi-hour coding agents, keeping dormant chat notes pinned in `$40/GB` HBM starves active users; evicting them forces expensive `O(N^2)` prefill recomputation on the next turn.
+Stacked side memory is the scarcest, priciest memory in an AI data center. An entire 8-GPU NVIDIA H100/H200 server holds `640 GB to 1.1 TB` of total stacked side memory, and fixed model weights immediately consume roughly half—leaving only `300–550 GB` for live saved chat notes. When thousands of employees pause 30–120 seconds between chat turns or run multi-hour coding agents, parking idle notes in `$40/GB` stacked side memory starves active users; throwing them away forces expensive `O(N^2)` re-reading on the next turn.
 
-The production architecture—pioneered by **Moonshot AI's Mooncake** (serving Kimi, USENIX FAST 2025 Best Paper), **LMCache**, and **NVIDIA Dynamo**—treats the entire cluster's underutilized host RAM and flash drives as a **four-tier disaggregated KV-cache pool**.
+Production systems—led by **Moonshot AI's Mooncake** (serving Kimi, USENIX FAST 2025 Best Paper), **LMCache**, and **NVIDIA Dynamo**—pool idle server main memory and flash drives across the cluster into one **four-tier saved-notes store**.
 
-### 1.1 Four-Tier Storage Economics & Bandwidth Physics
+### Four-Tier Storage Economics Show a 3,500× Price Spread From On-Chip Memory to Flash Drives
 
-| Memory Tier | Physical Medium | Capital Cost / GB | Typical Capacity | Effective Bandwidth to Compute | Role for Saved Chat Notes |
+| Storage Tier | Literal Physical Medium | Cost Per GB | Typical Capacity | Effective Speed to Math Circuits | Job for Saved Chat Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1 · On-Chip** | GPU SRAM (L1/L2 / Registers) | **~$350+ / GB** (die area) | 50 MB – 256 MB / chip | 20,000 – 80,000 GB/s | Active FlashAttention / FlashMLA tile execution |
-| **Tier 2 · Side Memory** | Stacked HBM3 / HBM3e | **~$40 / GB** | 80 – 288 GB / chip | 3,350 – 8,000 GB/s | Live active-turn KV blocks & hottest shared prefixes |
-| **Tier 3 · Server RAM** | Host DDR5 DRAM (PCIe Gen5) | **~$4 / GB** | 1 – 4 TB / server | **~55 GB/s** (PCIe Gen5 x16 DMA) | Warm multi-turn sessions (seconds to minutes idle) |
-| **Tier 4 · Flash Drives** | Local NVMe Gen5 SSD / Cluster Flash | **~$0.10 / GB** | 30 – 120 TB / server | **~10 GB/s** (per Gen5 NVMe drive) | Cold org-wide documents, codebases, hourly agent state |
+| **Tier 1 · On-Chip** | Fast 6-switch on-chip memory & registers | **~$350+ / GB** (chip area) | 50 MB – 256 MB / chip | 20,000 – 80,000 GB/s | Active attention tiles during live math |
+| **Tier 2 · Side Memory** | Vertical stacked side memory beside the processor | **~$40 / GB** | 80 – 288 GB / chip | 3,350 – 8,000 GB/s | Live active-turn notes & hottest shared prefixes |
+| **Tier 3 · Server RAM** | Host DDR5 server main memory (over mainboard slot) | **~$4 / GB** | 1 – 4 TB / server | **~55 GB/s** (Gen5 x16 direct transfer) | Warm multi-turn chats paused seconds to minutes |
+| **Tier 4 · Flash Drives** | Local solid-state flash drives / cluster flash | **~$0.10 / GB** | 30 – 120 TB / server | **~10 GB/s** (per Gen5 flash drive) | Cold org-wide docs, codebases, hourly agent state |
 
-- **Cost spread:** Tier 4 flash drives cost **400× less per gigabyte** than Tier 2 GPU HBM (`$0.10/GB` vs. `$40/GB`) and **3,500× less** than Tier 1 on-chip SRAM.
-- **Capacity spread:** A single 8-GPU server with `2 TB` DDR5 RAM and `64 TB` NVMe flash expands KV retention capacity by **more than 100×** relative to free GPU HBM alone.
+- **Price spread:** Tier 4 flash drives cost **400× less per gigabyte** than Tier 2 stacked side memory (`$0.10/GB` vs. `$40/GB`) and **3,500× less** than Tier 1 fast on-chip memory.
+- **Capacity spread:** One 8-GPU server with `2 TB` of server main memory and `64 TB` of flash expands saved-notes retention by **more than 100×** over free stacked side memory alone.
 
-### 1.2 The Exact Break-Even Rule: Copy Time < Recalculate Time
+### The Exact Break-Even Rule: Copy Saved Notes Whenever Copy Time Beats Recalculate Time
 
-Storing and fetching saved chat notes from Tier 3 Server RAM or Tier 4 Flash is only economically and physically superior when transfer time is strictly lower than recomputing prefill from raw text:
+Offloading and fetching saved notes from Tier 3 Server RAM or Tier 4 Flash drives pays off strictly when wire transfer finishes faster than re-reading the raw prompt text from scratch:
 
-$$\text{Copy Time} = \frac{\text{Bytes}_{\text{KV}}}{\text{BW}_{\text{tier}}} \;<\; \text{Recalculate Time} = \frac{\text{FLOPs}_{\text{prefill}}}{\text{Compute}_{\text{effective}}}$$
+$$\text{Copy Time} = \frac{\text{Saved Note Bytes}}{\text{Tier Transfer Speed}} \;<\; \text{Recalculate Time} = \frac{\text{Prompt Reading Math Steps}}{\text{Effective Chip Math Speed}}$$
 
-**Worked Production Arithmetic (70B-class model on 1× H100 at ~500 TFLOP/s effective prefill):**
-- Recomputing a **32,000-token** prompt requires roughly `2 × 70B × 32,000 + attention ≈ 4.6 × 10^15 FLOPs` → **~9.2 seconds** on 1× H100 (or **~1.15 seconds** across 8× H100 tensor-parallel).
-- **Case A — Standard 320 KB/token KV (`10.24 GB` total for 32,000 tokens):**
-  - Fetch from **Tier 3 Server RAM (`55 GB/s`)**: `10.24 GB ÷ 55 GB/s = 0.186 s` (**49× faster** than 1-GPU prefill; **6.2× faster** than 8-GPU prefill). **Clear win.**
-  - Fetch from **Tier 4 single NVMe SSD (`10 GB/s`)**: `10.24 GB ÷ 10 GB/s = 1.024 s` (**9× faster** than 1-GPU prefill; near break-even vs. 8-GPU prefill unless striped across 4–8 NVMe drives for `40–80 GB/s`).
-- **Case B — DeepSeek MLA Compressed KV (`~20 KB/token` → `0.64 GB` total for 32,000 tokens):**
-  - Fetch from **Tier 3 Server RAM (`55 GB/s`)**: `0.64 GB ÷ 55 GB/s = 0.012 s` (**12 milliseconds** — virtually instantaneous).
-  - Fetch from **Tier 4 single NVMe SSD (`10 GB/s`)**: `0.64 GB ÷ 10 GB/s = 0.064 s` (**64 milliseconds** — **18× faster** even than an 8-GPU prefill).
+**Worked Production Arithmetic (70B-class model on 1× NVIDIA H100 at ~500 trillion effective math steps/sec):**
+- Recalculating a **32,000-word** prompt takes roughly `4.6 quadrillion math steps` → **~9.2 seconds** on 1× H100 (or **~1.15 seconds** split across 8× H100s).
+- **Case A — Standard 320 KB/word notes (`10.24 GB` total for 32,000 words):**
+  - Copy from **Tier 3 Server RAM (`55 GB/s`)**: `10.24 GB ÷ 55 GB/s = 0.186 seconds` (**49× faster** than 1-GPU re-reading; **6.2× faster** than 8-GPU re-reading). **Clear win.**
+  - Copy from **Tier 4 single flash drive (`10 GB/s`)**: `10.24 GB ÷ 10 GB/s = 1.024 seconds` (**9× faster** than 1-GPU re-reading; near break-even vs. 8-GPU re-reading unless striped across 4–8 drives for `40–80 GB/s`).
+- **Case B — DeepSeek MLA Compact Notes (`~20 KB/word` → `0.64 GB` total for 32,000 words):**
+  - Copy from **Tier 3 Server RAM (`55 GB/s`)**: `0.64 GB ÷ 55 GB/s = 0.012 seconds` (**12 milliseconds**—effectively instant).
+  - Copy from **Tier 4 single flash drive (`10 GB/s`)**: `0.64 GB ÷ 10 GB/s = 0.064 seconds` (**64 milliseconds**—**144× faster** than 1-GPU re-reading and **18× faster** than 8-GPU re-reading).
 
-### 1.3 Break-Even Decision Matrix by Prompt Length & Compression
+### Break-Even Decision Table Shows MLA Compression Makes Even $0.10/GB Flash Win on Short Prompts
 
-| Prompt Length | 1× H100 Prefill | Std KV (Tier 3 RAM) | Std KV (Tier 4 SSD) | MLA KV (Tier 3 RAM) | MLA KV (Tier 4 SSD) | Scheduler Action |
+| Prompt Length | 1× H100 Re-Read | Std Notes (Tier 3 RAM) | Std Notes (Tier 4 Flash) | MLA Notes (Tier 3 RAM) | MLA Notes (Tier 4 Flash) | Scheduler Decision |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1,000 tokens** | ~280 ms | 5.8 ms | 32 ms | 0.4 ms | 2.0 ms | Copy from RAM; recompute if SSD queue > 200 ms |
-| **8,000 tokens** | ~2,300 ms | 46 ms | 256 ms | 2.9 ms | 16 ms | Copy from RAM or SSD (strong win) |
-| **32,000 tokens** | ~9,200 ms | 186 ms | 1,024 ms | 12 ms | 64 ms | Copy from RAM or SSD (up to 144× win with MLA) |
-| **128,000 tokens** | ~39,000 ms | 745 ms | 4,100 ms | 46 ms | 256 ms | Always copy; recomputing wastes >35s of GPU compute |
+| **1,000 words** | ~280 ms | 5.8 ms | 32 ms | 0.4 ms | 2.0 ms | Copy from RAM; recalculate if flash queue `>200 ms` |
+| **8,000 words** | ~2,300 ms | 46 ms | 256 ms | 2.9 ms | 16 ms | Copy from RAM or flash (strong win) |
+| **32,000 words** | ~9,200 ms | 186 ms | 1,024 ms | 12 ms | 64 ms | Copy from RAM or flash (**up to 144× win** with MLA) |
+| **128,000 words** | ~39,000 ms | 745 ms | 4,100 ms | 46 ms | 256 ms | Always copy; recalculating burns `>35s` of chip math |
 
-**Compounding Synergy (2A × 2B × 2C):** Shrinking saved chat notes by 93%–96% (Volume 2A) does not only multiply HBM capacity—it **multiplies the effective transfer speed of Server RAM and Flash drives by 15×–25×**, pushing the Copy-vs.-Recalculate crossover down to short 1,500-to-2,000-token prompts even when reading from `$0.10/GB` flash storage.
-
----
-
-## 2. Why It Is Physically & Economically Hard (The 5 Whys)
-
-**Why 1 — Why can't every GPU simply keep all active company workspaces inside Tier 2 HBM?**  
-Because HBM requires advanced 2.5D silicon interposer packaging (such as TSMC CoWoS) and stacked DRAM dies costing `~$40/GB`. Holding 10,000 enterprise users' 10 GB workspaces in HBM would require **100 TB of HBM**—more than 1,250 H100 GPUs dedicated purely to idle memory retention.
-
-**Why 2 — Why does fetching saved notes from Server RAM or Flash stall active GPUs if implemented naively?**  
-Because PCIe Gen5 x16 delivers `~55 GB/s` practical DMA throughput (`64 GB/s` theoretical minus protocol overhead), and a single Gen5 NVMe drive delivers `~10–14 GB/s`—**60× to 335× slower** than HBM3's `3,350 GB/s`. If a serving engine blocks GPU execution while synchronously loading 10 GB from disk, every other user on the chip freezes for a full second, violating Time-Between-Tokens (TBT) service guarantees.
-
-**Why 3 — Why does cross-node KV pooling saturate standard data-center networks?**  
-Because disaggregated clusters (such as Mooncake) run separate **Prefill nodes** and **Decode nodes**. Every completed prompt must ship its newly computed KV cache over the network from a Prefill GPU to a Decode GPU. Standard TCP/IP sockets copy bytes through host CPU buffers, saturating at `2–5 GB/s` and spiking CPU utilization to 100%. Production pools require **GPUDirect RDMA** (`400 Gbps` InfiniBand or RoCEv2, delivering `~45 GB/s` per NIC) and asynchronous layer-by-layer streaming.
-
-**Why 4 — Why do flash drives degrade and exhibit severe tail-latency spikes under naive KV offloading?**  
-Because writing individual 16-token KV pages creates millions of small, random 4 KB–64 KB writes. Random small writes trigger internal SSD garbage collection and 3×–5× write amplification, pushing p99 read latency from `0.1 ms` to `40+ ms` and exhausting flash endurance (DWPD) within months. Production Tier 4 stores (Mooncake Store, LMCache, DeepSeek 3FS) coalesce KV pages into sequential **2 MB–64 MB slabs** using asynchronous Direct I/O (`io_uring` or GPUDirect Storage).
-
-**Why 5 — Root Physical & Economic Cause:**  
-Hardware physics enforces a steep **bandwidth-versus-cost-per-byte frontier**: higher transfer speed demands shorter, denser, higher-power silicon interconnects (`$350+/GB` SRAM → `$40/GB` HBM → `$4/GB` DDR5 → `$0.10/GB` NAND flash). Because no single memory medium provides both 100 TB capacity and 3,350 GB/s speed, economic long-context serving requires **layer-wise asynchronous prefetching**—overlapping `55 GB/s` RAM or `10 GB/s` flash transfers for Layer `L+1` with GPU compute on Layer `L`, while strictly enforcing `Copy Time < Recalculate Time`.
+**Compounding Synergy (2A × 2B × 2C):** Shrinking saved chat notes by 93%–96% (Volume 2A) does not only multiply chip memory capacity—it **multiplies the effective delivery speed of Server RAM and Flash drives by 15× to 25×**, dropping the Copy-vs.-Recalculate crossover down to short 1,500-to-2,000-word prompts even from `$0.10/GB` flash storage.
 
 ---
 
-## 3. State of the Art (2024–2026 Research & Industry)
+## Five Physical and Economic Walls That Break Naive Multi-Tier Note Offloading
 
-| System / Paper | Year | Core Innovation | Verified Production Metric |
+### Why 1: Holding 10,000 Company Workspaces in $40/GB Side Memory Would Waste 1,250 Flagship GPUs
+
+Stacked side memory requires expensive base wire bridge packaging (such as TSMC CoWoS) and vertical memory stacks costing `~$40/GB`. Keeping 10,000 enterprise users' 10 GB workspaces parked inside side memory would consume **100 terabytes of stacked memory**—over **1,250 NVIDIA H100 chips** burning power purely to hold idle text history.
+
+### Why 2: Synchronous Loading Over 55 GB/s Mainboard Slots Freezes Every Live User on the Chip
+
+A server mainboard Gen5 x16 slot moves `~55 GB/s` in real direct memory transfers (`64 GB/s` raw minus protocol overhead), and a single Gen5 flash drive moves `~10–14 GB/s`—**60× to 335× slower** than stacked side memory's `3,350 GB/s`. If serving software pauses the GPU while synchronously loading 10 GB from flash, every other active user on that chip stalls for a full second, breaking live streaming targets.
+
+### Why 3: Standard Network Sockets Cap Cross-Server Note Transfers at 2–5 GB/s and Max Out Host CPUs
+
+In split Reading/Writing clusters (like Mooncake), every finished prompt ships its saved notes over the network from a Reading chip to a Writing chip. Ordinary TCP/IP networking copies bytes through host processor buffers, topping out at `2–5 GB/s` while driving CPU load to 100%. Production pools require **400-gigabit direct memory-to-memory network copy** (`~45 GB/s` per network card) combined with asynchronous layer-by-layer streaming.
+
+### Why 4: Writing Tiny 16-Word Pages Directly to Flash Triggers 40 ms Tail Spikes and Early Drive Wear
+
+Dumping individual 16-word saved-note blocks onto solid-state flash drives creates millions of tiny random 4 KB–64 KB writes. Small random writes force internal flash garbage collection and **3×–5× write amplification**, spiking worst-case read latency from `0.1 ms` to `40+ ms` and wearing out flash cells within months. Production Tier 4 stores (**Mooncake Store**, **LMCache**, **DeepSeek 3FS**) pack pages into sequential **2 MB–64 MB slabs** using asynchronous direct disk I/O (`io_uring` or GPUDirect Storage).
+
+### Why 5: Physics Enforces a Steep Speed-Versus-Dollar Frontier Requiring Layer-by-Layer Background Prefetching
+
+Hardware physics forces a rigid **speed-versus-cost-per-byte ladder**: higher wire speed demands shorter, denser, hotter silicon paths (`$350+/GB` on-chip memory → `$40/GB` side memory → `$4/GB` server RAM → `$0.10/GB` flash). Because no single medium offers both 100 TB capacity and 3,350 GB/s speed, economical long-context serving depends on **layer-by-layer asynchronous prefetching**—pulling Layer `L+1` from `55 GB/s` RAM or `10 GB/s` flash in the background while the chip finishes math on Layer `L`, while strictly enforcing `Copy Time < Recalculate Time`.
+
+---
+
+## Six Production Tiered Storage Systems Proving 3×–10× Faster Long-Context Serving (2024–2026)
+
+| System or Paper | Year | Core Innovation | Verified Production Metric |
 | :--- | :--- | :--- | :--- |
-| **Mooncake** (Qin et al., Moonshot AI / Kimi, USENIX FAST 2025 Best Paper) | 2024–2025 | KV-cache-centric disaggregated architecture pooling idle CPU DRAM & SSDs across the cluster via RDMA | **525% higher throughput** on long-context workloads; **75% more requests served** under strict TTFT/TBT SLOs |
-| **LMCache** (UChicago / Tensormesh, vLLM & SGLang integration) | 2024–2026 | Modular multi-tier KV store (HBM → CPU RAM → Local NVMe → distributed store) with layer-wise overlapped loading | **3×–10× lower TTFT** on multi-turn & RAG workloads; open-source drop-in storage connector |
-| **NVIDIA Dynamo + NIXL** (NVIDIA GTC 2025–2026) | 2025–2026 | Disaggregated serving control plane + NVIDIA Inference Xfer runtime (`NIXL`) unifying NVLink, RDMA, PCIe, and GDS | Zero-copy asynchronous KV transfers across HBM, Grace-Hopper NVLink-C2C (`900 GB/s`), DDR5, and NVMe flash |
-| **SGLang HiCache (Hierarchical Radix Cache)** | 2025–2026 | Extends RadixAttention tree cleanly from Tier 2 HBM into Tier 3 Host DRAM and Tier 4 Storage | Expands effective prefix cache capacity **10×–30×** per node with asynchronous write-through & prefetch |
-| **DeepSeek 3FS (Fire-Flyer File System)** | Feb 2025 | Open-source high-throughput distributed NVMe SSD file system using RDMA + `io_uring` for KV caches & checkpoints | **6.6 TiB/s aggregate read throughput** across 180 storage nodes; makes flash clusters viable Tier 4 KV pools |
-| **CachedAttention / InfiniGen** (USENIX ATC / OSDI 2024) | 2024 | Layer-by-layer asynchronous KV prefetching overlapping PCIe transfer with previous layer math | Hides >80% of Tier 3 RAM transfer latency during multi-turn conversation resume |
+| **Mooncake** (Qin et al., Moonshot AI / Kimi, USENIX FAST 2025 Best Paper) | 2024–2025 | Saved-notes-first split cluster pooling idle server RAM & flash across machines via direct memory links | **525% higher throughput** on long-context workloads; **75% more requests served** under strict wait targets |
+| **LMCache** (UChicago / Tensormesh, vLLM & SGLang) | 2024–2026 | Modular multi-tier store (Side Memory → Server RAM → Local Flash → Cluster Store) with layer-overlapped loading | **3×–10× lower first-word wait** on multi-turn & search workloads; drop-in open connector |
+| **NVIDIA Dynamo + NIXL** (NVIDIA GTC 2025–2026) | 2025–2026 | Split-serving control plane + unified transfer runtime spanning NVLink, direct network copy, mainboard slots, and flash | Zero-copy background transfers across side memory, Grace-Hopper chip-to-chip links (`900 GB/s`), server RAM, and flash |
+| **SGLang HiCache (Hierarchical Prefix Tree)** | 2025–2026 | Extends the RadixAttention prefix tree directly from Tier 2 side memory into Tier 3 Server RAM and Tier 4 Flash | Expands usable prefix capacity **10×–30×** per server via background write-through & prefetch |
+| **DeepSeek 3FS (Fire-Flyer File System)** | Feb 2025 | Open-source distributed flash file system built on direct memory networking + `io_uring` for saved notes & checkpoints | **6.6 terabytes/sec aggregate read speed** across 180 storage servers; makes flash racks practical Tier 4 pools |
+| **CachedAttention / InfiniGen** (USENIX ATC / OSDI 2024) | 2024 | Layer-by-layer asynchronous prefetching overlapping mainboard slot transfer with prior layer math | Hides **>80%** of Tier 3 Server RAM copy delay on resumed multi-turn chats |
 
-### Production Deployment Checklist for Four-Tier KV Pools
-- **Use pinned host memory (`cudaHostAlloc`)** for Tier 3 DDR5 pools so PCIe Gen5 DMA runs asynchronously without CPU page-fault stalls.
-- **Coalesce Tier 4 SSD writes into 2–64 MB sequential slabs** via `io_uring` or GPUDirect Storage to eliminate random-write SSD garbage-collection spikes.
-- **Enforce dynamic admission control:** Reject offloading to Tier 4 when `Bytes_KV / Live_SSD_BW >= Estimated_Prefill_Time` so busy disks never degrade user TTFT.
+### Three Non-Negotiable Engineering Rules for Four-Tier Saved-Notes Pools
+
+- **Lock Tier 3 Server RAM in pinned host memory (`cudaHostAlloc`):** Lets mainboard direct transfers stream asynchronously without CPU page-fault pauses.
+- **Batch Tier 4 flash writes into 2 MB–64 MB sequential slabs:** Eliminates random-write flash garbage collection and preserves drive lifespan.
+- **Enforce live admission gates:** Skip Tier 4 fetching whenever `Saved Note Bytes ÷ Live Flash Speed ≥ Estimated Re-Read Time` so busy drives never hurt user wait time.
 
 ---
 
-## 4. Competing Approaches & Exact Trade-Offs
+## Five Storage Architectures Compared on Cost Per GB, Break-Even Length, and Complexity
 
-| Storage Architecture | Cost per GB | Effective Bandwidth | Capacity per 8-GPU Node | Break-Even Prompt Length (MLA vs. Standard KV) | Operational Complexity |
+| Storage Setup | Cost Per GB | Effective Transfer Speed | Capacity Per 8-GPU Server | Break-Even Prompt Length (MLA vs. Std Notes) | Operational Complexity |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tier 2 Only (HBM-Only Serving)** | ~$40 / GB | 3,350 – 8,000 GB/s | 300 – 550 GB free | Immediate (0 ms copy) | Low; wastes heavy prefill compute whenever prefixes evict |
-| **Tier 2 + Tier 3 (HBM + Host DDR5 RAM)** | ~$4 / GB | ~55 GB/s (PCIe 5) / ~450 GB/s (NVLink-C2C) | 1 – 4 TB | >512 tokens (MLA) / >4,000 tokens (Standard) | Medium; requires pinned host buffers & async DMA streams |
-| **Tier 2 + 3 + 4 (Local NVMe Flash Tier)** | ~$0.10 / GB | 10 GB/s (1 drive) – 80 GB/s (8-drive RAID) | 30 – 120 TB | >1,500 tokens (MLA) / >16,000 tokens (Standard) | Medium-High; requires sequential slab layout + `io_uring`/GDS |
-| **Cluster-Wide Disaggregated Pool (Mooncake / 3FS)** | $0.10 – $4 / GB | 50 – 400 GB/s aggregate (RDMA) | Petabyte-scale | >2,000 tokens across entire fleet | High; requires RDMA switches, global metadata index & KV router |
-| **Always Recompute (Stateless Prefill)** | $0 storage | N/A | Unlimited | Never copies; pays full `O(N^2)` prefill every turn | Low; 3×–10× worse TTFT and GPU cost on multi-turn agent loads |
+| **Tier 2 Only (Side Memory Only)** | ~$40 / GB | 3,350 – 8,000 GB/s | 300 – 550 GB free | Immediate (0 ms copy) | Low; wastes heavy re-reading math whenever prefixes evict |
+| **Tier 2 + Tier 3 (Side Memory + Server RAM)** | ~$4 / GB | ~55 GB/s (Gen5 slot) / ~450 GB/s (Grace-Hopper link) | 1 – 4 TB | `>512 words` (MLA) / `>4,000 words` (Std) | Medium; requires pinned host buffers & background transfer streams |
+| **Tier 2 + 3 + 4 (Local Flash Tier)** | ~$0.10 / GB | 10 GB/s (1 drive) – 80 GB/s (8-drive stripe) | 30 – 120 TB | `>1,500 words` (MLA) / `>16,000 words` (Std) | Medium-High; needs sequential slabs + `io_uring`/GPUDirect Storage |
+| **Cluster-Wide Pool (Mooncake / 3FS)** | $0.10 – $4 / GB | 50 – 400 GB/s aggregate (direct network) | Petabyte-scale | `>2,000 words` across entire fleet | High; requires direct-memory switches, global index & prefix router |
+| **Always Recalculate (Stateless)** | $0 storage | N/A | Unlimited | Never copies; pays full `O(N^2)` re-read every turn | Low; **3×–10× worse** first-word wait & chip cost on agent loops |
 
 ---
 
-## 5. Open Unsolved Problems & 2027–2031 Direction
+## Four Unsolved Tiered-Memory Problems Shaping 2027–2031 AI Clusters
 
-1. **Cost-Aware Tier Placement & Eviction Prediction:**  
-   Current tiered stores rely on simple LRU eviction to demote blocks from HBM to RAM and Flash. Real agentic workloads exhibit cyclical reuse (for example, a coding agent re-reading a repository every 4 minutes while running unit tests). Learned eviction policies that score each block by `(recompute_cost / byte_size) × predicted_reuse_probability` are still maturing in production schedulers.
-2. **Encrypted Per-Customer Tiered Memory Pools:**  
-   Offloading saved chat notes from volatile GPU HBM onto shared host DDR5 and persistent NVMe SSDs widens the compliance audit scope for healthcare (HIPAA), banking, and defense tenants. Between 2027 and 2029, enterprise KV stores will standardize on **per-tenant AES-GCM-256 hardware-accelerated encryption at rest and in transit**, paired with ephemeral session keys shredded automatically on TTL expiry so plaintext customer KV tensors never touch shared RAM or flash.
-3. **CXL 3.x Pooled Memory Blades (2027–2029):**  
-   Compute Express Link (CXL 3.0/3.1) enables racks of AI accelerators to attach directly to shared, cache-coherent DDR5 memory blades (`64–128 GB/s` per x16 link, sub-microsecond access) without burning host CPU sockets or network serialization—creating a rack-scale **Tier 2.5** at `~$5–$8/GB`.
-4. **Co-Packaged Optical Memory Pooling (2028–2031):**  
-   Because copper PCIe and InfiniBand cables hit signal-integrity and power limits beyond 2 meters, **co-packaged optics (CPO)** will link compute trays directly to disaggregated memory blades at `1.6–3.2 Tbps` per optical module with ~5× lower energy per bit—turning an entire data-center row's RAM into one flat, low-latency KV-cache pool for 10-million-token enterprise agents.
+1. **Predicting Which Saved Notes Will Return (Beyond Simple Least-Recently-Used Eviction):** Today's tiered stores demote blocks strictly by last-used timestamp. Real coding agents work in loops—re-reading the same repository every 4 minutes while running test suites. Learned eviction schedulers scoring each block by `(recalculate_cost ÷ byte_size) × predicted_return_probability` are still maturing in live clusters.
+2. **Hardware-Encrypted Per-Customer Tiered Pools:** Moving saved chat notes off volatile GPU side memory onto shared server RAM and persistent flash drives widens compliance risk for healthcare, banking, and defense tenants. Between 2027 and 2029, enterprise pools will standardize on **per-customer 256-bit hardware encryption in transit and at rest**, paired with short-lived session keys shredded automatically on expiration so unencrypted customer notes never touch shared RAM or flash.
+3. **Rack-Scale Shared Memory Blades (Tier 2.5 at ~$5–$8/GB, 2027–2029):** Next-generation cache-coherent **shared memory bridge cables** (Compute Express Link 3.0/3.1) let racks of AI chips plug straight into shared DDR5 memory blades (`64–128 GB/s` per link, sub-microsecond access) without burning host CPU sockets or network packet overhead—filling the wide gap between `$40/GB` side memory and `$4/GB` host RAM.
+4. **Glass Light Links Turning an Entire Data-Center Row Into One Flat Memory Pool (2028–2031):** Because copper mainboard and network cables hit signal-loss and heat limits past 2 meters, **co-packaged laser glass links** will wire compute trays directly to shared memory blades at `1.6–3.2 terabits/sec` per optical module with ~5× lower electricity per bit—creating one flat, low-latency saved-notes pool for 10-million-word enterprise agents.

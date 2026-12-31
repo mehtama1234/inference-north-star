@@ -1,140 +1,139 @@
-# Volume 2A: Shrinking Saved Chat Notes by 93% to 96%
+# Volume 2A: Shrinking Saved Chat Notes by 93% to 96% Turns One-User Chips Into 20-User Workhorses
 
 **Series:** Inference North Star — Research Series · Volume 2 (Shrinking & Storing Saved Chat Notes)  
-**Scope:** Multi-Head Attention (MHA), Grouped-Query Attention (GQA), Multi-Head Latent Attention (MLA), Weight Absorption, and Low-Bit Cache Compression  
+**Scope:** Standard Multi-Head Attention, Grouped-Query Attention, DeepSeek Multi-Head Latent Attention (MLA), Weight Absorption, and 8-Bit/4-Bit Saved-Notes Compression  
 **Status:** Publication Monograph (2024–2026 State of the Art + 2027–2031 Outlook)
 
 ---
 
-## In 15 Seconds (Zero Tech Background)
+## One 128,000-Word Chat Eats 41.9 GB of Saved Notes—Until Compact Latent Math Shrinks It to 1.8 GB
 
-Every time an AI reads a word in your chat, it writes down a long list of math notes—called keys and values—so it does not have to re-read the entire conversation before writing the next word. On standard AI designs, those saved chat notes grow to 41 gigabytes for a single 128,000-word conversation, filling an expensive chip's memory after just one or two active users until modern compression shrinks those notes by 93% to 96% down to roughly 2 gigabytes.
+Every time an AI reads a word-piece in your conversation, it saves two long lists of math notes—called **Keys** and **Values**—so it does not have to re-read the entire chat before writing the next word. On standard AI designs, those saved chat notes balloon to **41.9 gigabytes** for a single 128,000-word conversation, filling an 80 GB NVIDIA H100 after just one active user. By replacing separate per-head note lists with a **512-number compact summary plus a 64-number word-order tag**, modern compression shrinks those saved notes by **93% to 96% down to ~1.8–2.7 gigabytes**, fitting **14 to 22 simultaneous long-context users** on the exact same chip.
 
 ---
 
-## 1. What Problem Is Being Solved
+## Why Standard Saved Chat Notes Overflow an 80 GB AI Chip on User #1
 
-During autoregressive text generation, a transformer computes two vectors—a **Key (`K`)** and a **Value (`V`)**—for every input and output token at every layer of the neural network. Storing these vectors in memory (the **KV cache**) prevents the chip from recomputing the entire conversation history before generating each new word. Without saved chat notes, producing a 1,000-word reply would force the server to repeat full prompt processing 1,000 separate times.
+While writing text one word-piece at a time, a transformer calculates a **Key** vector and a **Value** vector for every input and output word-piece across every layer of the model. Keeping those saved chat notes in stacked side memory stops the chip from re-reading the whole conversation before every new word—without saved notes, writing a 1,000-word reply would force the server to re-process the full prompt 1,000 separate times.
 
-The physical engineering constraint is the raw byte volume of those saved notes as context lengths climb from 4,000 tokens in 2023 to 128,000–1,000,000 tokens in 2025–2026.
+The physical wall is raw byte volume as conversation lengths jump from 4,000 word-pieces in 2023 to 128,000–1,000,000 word-pieces in 2025–2026.
 
-### 1.1 Exact Byte Math: Why Standard Attention Overflows Chip Memory
+### Exact Byte Math Shows Why 320 Kilobytes Per Word-Piece Collapses Concurrent User Capacity
 
-For any transformer layer, the KV cache size per token is governed by one exact formula:
+For any transformer model, the size of saved chat notes per word-piece obeys one exact multiplication:
 
-$$\text{Bytes per Token} = 2 \times L \times n_{\text{kv}} \times d_h \times b$$
+$$\text{Bytes per Word-Piece} = 2 \times L \times n_{\text{kv}} \times d_h \times b$$
 
-Where:
-- `2` accounts for both Key and Value vectors.
-- `L` is the number of transformer layers.
-- `n_kv` is the number of Key/Value heads per layer.
-- `d_h` is the dimension of each attention head.
-- `b` is bytes per stored number (`2` bytes for `BF16`/`FP16`, `1` byte for `FP8`, `0.5` bytes for `INT4`).
+- `2` counts both the Key list and the Value list.
+- `L` is the number of stacked model layers.
+- `n_kv` is the number of saved Key/Value note groups (heads) per layer.
+- `d_h` is the count of numbers in each head.
+- `b` is bytes per stored number (`2` bytes for 16-bit numbers, `1` byte for 8-bit numbers, `0.5` bytes for 4-bit numbers).
 
-**Production Baseline (320 KiB/Token → 41.9 GB per User):**
-- **40-layer MHA model** (`32` heads, `64` head dim, `BF16`):  
-  `2 × 40 × 32 × 64 × 2 bytes = 327,680 bytes = 320 KiB per token`.
-- **80-layer 70B model with 8-way GQA** (Llama-3-70B: `8` KV heads, `128` head dim, `BF16`):  
-  `2 × 80 × 8 × 128 × 2 bytes = 327,680 bytes = 320 KiB per token`.  
-  *(Without GQA, full 64-head MHA on that 80-layer 70B model consumes `2.5 MiB/token`, or `320 GiB` for a single 128,000-token session.)*
-- **Single 128,000-token conversation** (a medium codebase or 250-page legal contract):  
-  `327,680 bytes × 128,000 tokens = 41,943,040,000 bytes ≈ 41.9 GB` (`40.0 GiB`).
-- **GPU HBM collapse:** On an 80 GB NVIDIA H100 where model weights already occupy `35–70 GB` (in FP4/FP8/BF16), **one single 128,000-token user overflows all remaining High-Bandwidth Memory (HBM)**. Concurrent batch size drops to `1`, leaving tensor math circuits nearly idle.
+**Production Baseline (320 Kilobytes/Word-Piece → 41.9 GB Per User):**
+- **40-layer standard multi-head model** (`32` heads, `64` numbers per head, 2-byte numbers):  
+  `2 × 40 × 32 × 64 × 2 bytes = 327,680 bytes` (**320 kilobytes per word-piece**).
+- **80-layer 70B model with 8-way grouped heads** (Llama-3-70B: `8` saved heads, `128` numbers per head, 2-byte numbers):  
+  `2 × 80 × 8 × 128 × 2 bytes = 327,680 bytes` (**320 kilobytes per word-piece**).  
+  *(Without grouped heads, full 64-head storage on that 80-layer 70B model eats `2.62 megabytes/word-piece`, or `335 GB` for one single 128,000-word chat.)*
+- **One 128,000-word conversation** (a medium software repository or 250-page contract):  
+  `327,680 bytes × 128,000 word-pieces = 41,943,040,000 bytes ≈ 41.9 GB`.
+- **Chip Memory Collapse:** On an 80 GB NVIDIA H100 where model weights already take `35–70 GB`, **one single 128,000-word user overflows all remaining stacked side memory**. Active user count drops to `1`, leaving the chip's math circuits >99% idle.
 
-### 1.2 Step 1 — Grouped-Query Attention (GQA): ~75% Reduction
+### Sharing Heads Across Groups Cuts Saved Notes by 75% to 87.5%—Then Hits a Quality Ceiling
 
-Introduced by Ainslie et al. (2023) and adopted across Llama-2-70B, Llama-3, Mistral, Gemma-2, and Qwen2.5, **Grouped-Query Attention (GQA)** shares one Key head and one Value head across a group of `G` Query heads (commonly 4:1 or 8:1).
+Introduced by Ainslie et al. (2023) and deployed in Llama-2-70B, Llama-3, Mistral, Gemma-2, and Qwen2.5, **Grouped-Query Attention** lets 4 or 8 reading heads share a single saved Key and Value head:
 
-- Moving from 32-head MHA to 4:1 GQA (8 KV heads) cuts KV memory by **75%**—shrinking a `41 GB` 128,000-token session down to **`~10.2 GB`**.
-- Moving to 8:1 GQA cuts KV memory by **87.5%** (`~5.1 GB`).
-- **The quality ceiling:** Pushing head-sharing all the way to Multi-Query Attention (MQA, 1 KV head) saves 96.8% of memory but measurably degrades multi-step reasoning and long-document retrieval accuracy. GQA hits a diminishing-returns wall around 4–8 KV heads.
+- Moving from 32 separate saved heads to 8 shared heads (4:1 sharing) cuts saved notes by **75%**—shrinking a `41.9 GB` 128,000-word chat down to **`~10.2 GB`**.
+- Moving to 8:1 head sharing cuts saved notes by **87.5%** (`~5.1 GB`).
+- **The Quality Ceiling:** Collapsing all the way down to 1 single shared head (Multi-Query Attention) saves 96.8% of memory, but measurably hurts multi-step reasoning and exact long-document lookup. Head sharing stalls out around 4–8 saved heads.
 
-### 1.3 Step 2 — DeepSeek Multi-Head Latent Attention (MLA): 93% to 96% Reduction
+### DeepSeek's 512-Number Compact Summary + 64-Number Word-Order Tag Cuts Notes by 93% to 96%
 
-Introduced in **DeepSeek-V2** (May 2024) and scaled to 671B total parameters (37B active) in **DeepSeek-V3** (December 2024) and **DeepSeek-R1** (January 2025), **Multi-Head Latent Attention (MLA)** replaces head-by-head caching with **low-rank joint compression**:
+Introduced in **DeepSeek-V2** (May 2024) and scaled to 671B total parameters (37B active) in **DeepSeek-V3** (December 2024) and **DeepSeek-R1** (January 2025), **Multi-Head Latent Attention (MLA)** replaces separate per-head note lists with **joint low-rank compression**:
 
-1. **Single Compact Summary Vector (`c_t^KV`):** Instead of storing separate `K` and `V` vectors for every head, MLA projects the token's hidden state `h_t` down into one shared latent vector `c_t^KV` of dimension `d_c = 512` per layer (`c_t^KV = W^DKV h_t`), plus one small decoupled Rotary Position Embedding (RoPE) key `k_t^R` of dimension `d_R = 64`.
-2. **Exact Compression Ratio:** Cached numbers per token per layer drop from `2 × n_h × d_h` (e.g., `2 × 128 × 128 = 32,768` in DeepSeek-V2's MHA equivalent, or `4,096` in a 32-head baseline) to just **`512 + 64 = 576` numbers**.
-   - In DeepSeek-V2 (60 layers, `BF16`), cached KV size per token is `60 × 576 × 2 = 69,120 bytes` (~67.5 KiB) vs. `1.0+ MB/token` in equivalent MHA—a verified **93.3% reduction** while *outperforming* MHA on standard language and reasoning benchmarks.
-   - Normalized against our `41 GB` 128,000-token baseline, a **93%–95% reduction** shrinks per-user memory to **`~2.0–2.7 GB`**.
-   - Pairing MLA with **FP8 (1-byte) latent storage** pushes total shrinkage to **~96%** (`~1.6–1.8 GB` per 128,000-token user), allowing **15× to 25× more concurrent users** on the exact same GPU.
-3. **The Matrix Absorption Trick:** Naively decompressing `c_t^KV` back into full `K = W^UK c_t^KV` and `V = W^UV c_t^KV` during decoding would re-create the HBM memory bottleneck. MLA eliminates off-chip decompression using linear algebra:
-   - Because matrix multiplication is associative, the key up-projection `W^UK` is **absorbed into the Query weight matrix `W^Q`**:  
-     `q_t · (W^UK c_s^KV) = (q_t W^UK) · c_s^KV`.
-   - Similarly, the value up-projection `W^UV` is **absorbed into the Output weight matrix `W^O`**.
-   - During word-by-word decoding, the GPU reads *only* the compact 576-element latent vector from HBM into fast on-chip SRAM and computes attention directly in latent space—never materializing full-size `K` or `V` tensors in HBM.
+1. **One Compact Summary Plus One Tiny Word-Order Tag:** Instead of saving separate Key and Value lists for every head, MLA compresses each word's layer state into one **512-number compact summary** (`c_t^KV`), plus one tiny **64-number word-order tag** (`k_t^R`) that tracks exact word position in the document.
+2. **Exact Shrinkage Ratio:** Stored numbers per word-piece per layer fall from `2 × 128 × 128 = 32,768` (in DeepSeek-V2's uncompressed equivalent, or `4,096` in a 32-head model) down to just **`512 + 64 = 576` numbers**.
+   - In DeepSeek-V2 (60 layers, 2-byte numbers), saved notes drop to `60 × 576 × 2 = 69,120 bytes` (~67.5 kilobytes) vs. `>1 megabyte/word-piece` in standard attention—a verified **93.3% reduction** while *beating* standard attention on reasoning benchmarks.
+   - Normalized against our `41.9 GB` 128,000-word baseline, a **93%–95% cut** shrinks one user's saved notes to **`~2.0–2.7 GB`**.
+   - Storing that compact summary in **1-byte (8-bit) numbers** pushes total shrinkage to **~96%** (`~1.6–1.8 GB` per 128,000-word user), fitting **15× to 25× more concurrent users** on the same chip.
+3. **Absorbing the Unpacking Math Into Saved Weights Eliminates Off-Chip Expansion:** Unpacking the 512-number summary back into full-size Keys and Values in stacked side memory before doing attention would recreate the wire wait. MLA avoids expanding the notes using associative matrix algebra:
+   - The key-unpacking matrix (`W^UK`) is multiplied ahead of time into the Query weight matrix (`W^Q`), and the value-unpacking matrix (`W^UV`) is multiplied into the Output weight matrix (`W^O`).
+   - During word-by-word writing, the chip pulls *only* the tiny 576-number compact summary across the copper wires into fast on-chip memory and computes attention directly—never writing full-size Key or Value tables back to stacked side memory.
 
-### 1.4 Concurrency Impact on a Single 80 GB NVIDIA H100
+### How 93%–96% Shrinkage Multiplies Live Users on One 80 GB NVIDIA H100 From 0 to 22
 
-Assume `40 GB` of HBM is occupied by quantized model weights and activation buffers, leaving **`40 GB`** of free HBM strictly for KV cache:
+Assume `40 GB` of stacked side memory holds model weights and working buffers, leaving **`40 GB`** strictly for saved chat notes:
 
-| Attention Architecture | Bytes / Token | 128K-Token User Footprint | Max Concurrent 128K Users (40 GB Free) | Effective HBM Read per Decode Step (1 User, 128K) |
+| Saved-Notes Design | Bytes / Word-Piece | 128K-Word User Footprint | Max Live 128K Users (40 GB Free) | Side-Memory Read Per New Word (1 User, 128K) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Standard MHA (40L)** | 320 KiB | 41.9 GB | **0** (Overflows single GPU) | 41.9 GB → 12.5 ms/token (80 tok/s max) |
-| **GQA (4:1)** | 80 KiB | 10.2 GB | **3 users** | 10.2 GB → 3.0 ms/token |
-| **DeepSeek MLA (BF16)** | ~21 KiB eq. | 2.7 GB | **14 users** | 2.7 GB → 0.8 ms/token |
-| **DeepSeek MLA + FP8** | ~14 KiB eq. | 1.8 GB | **22 users** | 1.8 GB → 0.54 ms/token |
+| **Standard Multi-Head (40 Layers, 16-Bit)** | 320 KB | 41.9 GB | **0** (Overflows single chip) | 41.9 GB → 12.5 ms/word (80 words/s max) |
+| **Grouped Heads (4:1 Sharing, 16-Bit)** | 80 KB | 10.2 GB | **3 users** | 10.2 GB → 3.0 ms/word |
+| **DeepSeek MLA (16-Bit Compact Summary)** | ~21 KB eq. | 2.7 GB | **14 users** | 2.7 GB → 0.8 ms/word |
+| **DeepSeek MLA + 8-Bit Compact Summary** | ~14 KB eq. | 1.8 GB | **22 users** | 1.8 GB → 0.54 ms/word |
 
 ---
 
-## 2. Why It Is Physically & Economically Hard (The 5 Whys)
+## Five Physical and Mathematical Causes Behind the Saved-Notes Memory Crisis
 
-**Why 1 — Why do long-context chats collapse server throughput and multiply cost per user?**  
-Because every concurrent user requires dedicated HBM capacity for saved chat notes. When one 128,000-token session consumes 41 GB on an 80 GB chip, the server can batch only 1 to 2 users instead of 20 to 64. Because GPU fixed costs (depreciation, electricity, host server, cooling) are amortized across active batch size, cutting concurrency by 20× raises cost per output token by roughly 15×–20×.
+### Why 1: Filling Side Memory With One Long Chat Multiplies Serving Cost Per Word by 15×–20×
 
-**Why 2 — Why must the chip re-read every saved note from off-chip memory on every single generated word?**  
-Because causal self-attention is a global all-to-one lookup: to predict token `N+1`, the current query vector must compute a dot product against *all* `N` prior Key vectors and take a weighted sum over *all* `N` prior Value vectors. While prompt prefill scales quadratically (`O(N^2)` FLOPs), every single decode step must stream `O(N)` bytes of saved notes across the HBM pins—repeating the full scan once per output word.
+Every concurrent user needs dedicated stacked side memory for their saved chat notes. When one 128,000-word session eats 41.9 GB on an 80 GB chip, the server can group only 1 or 2 users instead of 20 to 64. Because fixed chip costs (hardware depreciation, electricity, server chassis, cooling) divide across active users, cutting concurrency by 20× raises cost per generated word by roughly **15× to 20×**.
 
-**Why 3 — Why does streaming saved notes starve the chip's math circuits?**  
-Because decode attention has an arithmetic intensity of roughly **1 to 2 FLOPs per byte loaded** in `BF16` (one multiply and one add per 2-byte cached element). An NVIDIA H100 has a hardware compute-to-bandwidth balance point of **295 FLOPs/byte** (`989 TFLOP/s ÷ 3.35 TB/s`). Streaming uncompressed KV notes leaves **over 99% of the chip's tensor cores idle** waiting on HBM wires, and every bit moved across off-chip copper pins consumes 20×–100× more electrical energy than multiplying it inside a register.
+### Why 2: Writing Each New Word Forces the Chip to Re-Scan Every Single Prior Note Across Copper Wires
 
-**Why 4 — Why can't we simply shrink the KV cache by dropping to 1 head (MQA) or rounding every number to 2 bits?**  
-Because attention heads specialize in distinct syntactic, positional, and entity-tracking roles. Collapsing all heads to 1 (MQA) degrades multi-hop retrieval ("needle-in-a-haystack" recall drops). Meanwhile, aggressive low-bit quantization of Key vectors fails on **channel outliers**: a handful of fixed feature channels in `K` carry magnitudes 10×–50× larger than neighboring channels, so naive per-token rounding distorts dot products and corrupts softmax probabilities across 128,000 positions.
+To choose word `N+1`, causal self-attention must compare the new word against *every single one* of the `N` prior Key notes and take a weighted sum across all `N` prior Value notes. While reading the initial prompt scales quadratically in math (`O(N^2)`), writing every single output word must drag `O(N)` bytes of saved notes across stacked side-memory wires—repeating that entire scan for every word written.
 
-**Why 5 — Root Physical & Mathematical Cause:**  
-Standard multi-head attention stores `K` and `V` in an over-parameterized, head-separated basis that entangles **position-dependent rotation (RoPE)** into every key dimension. Because the RoPE rotation matrix `R_m` depends on absolute token position `m`, `R_m` sits algebraically between `W^Q` and `W^UK` (`(q_t R_t) · (R_s W^UK c_s)`), making matrix absorption impossible and forcing hardware to store full, unmerged `K` and `V` tensors in HBM. DeepSeek's MLA broke this exact mathematical deadlock by **decoupling RoPE** into a tiny 64-dimension side channel, leaving the 512-dimension content vector position-independent so `W^UK` and `W^UV` absorb cleanly into saved weights.
+### Why 3: Streaming Uncompressed Notes Gives the Chip 1–2 Math Steps Per Byte When It Needs 295
+
+Reading saved chat notes during writing performs roughly **1 to 2 math steps per byte loaded** at 16-bit precision. An NVIDIA H100's math-to-wire balance point is **295 math steps per byte** (`989 trillion steps/s ÷ 3.35 TB/s`). Streaming uncompressed notes leaves **over 99% of the chip's math circuits sitting idle** waiting on copper wires, and moving each bit across off-chip wires burns **100× to 1,000× more electricity** than multiplying it inside local registers.
+
+### Why 4: Collapsing to 1 Head or Naive 2-Bit Rounding Breaks Long-Document Recall
+
+Attention heads specialize in distinct grammar, entity-tracking, and position jobs. Collapsing all heads into 1 shared head drops exact needle-in-a-haystack retrieval across long files. Meanwhile, naive 2-bit or 4-bit rounding fails because **fixed Key feature channels carry outlier values 10× to 50× larger** than neighboring channels—rounding across whole words distorts dot products and corrupts word probabilities over 128,000 positions.
+
+### Why 5: Position-Rotation Math Entangled Inside Standard Keys Blocked Weight Absorption Until MLA Separated It
+
+Standard multi-head attention mixes **position-dependent rotation angles** directly into every single Key dimension. Because that rotation depends on exact word position `m`, it sits algebraically right between the Query weights and any compression matrix—making weight absorption mathematically impossible and forcing chips to store full, unmerged Key and Value lists in stacked side memory. DeepSeek's MLA broke that exact algebraic deadlock by **separating the 64-number word-order tag** into its own tiny side channel, leaving the 512-number content summary position-independent so unpacking matrices absorb cleanly into fixed weights.
 
 ---
 
-## 3. State of the Art (2024–2026 Research & Industry)
+## Six Production Systems (2023–2026) That Shrunk Saved Chat Notes Without Losing Accuracy
 
-| System / Paper | Year | Key Mechanism | Verified Impact |
+| System or Paper | Year | Core Physical Mechanism | Verified Production Impact |
 | :--- | :--- | :--- | :--- |
-| **vLLM / PagedAttention** (Kwon et al., SOSP) | 2023 | Non-contiguous virtual memory paging of KV blocks (16–32 tokens/block) | Eliminates 60%–80% contiguous pre-allocation memory fragmentation; universal engine baseline |
-| **Grouped-Query Attention (GQA)** (Ainslie et al.; Llama-3, Qwen2.5) | 2023–2024 | Shares 1 KV head per 4–8 Query heads | 75%–87.5% KV reduction vs. MHA; standard across dense open-weight models |
-| **DeepSeek-V2 MLA** (DeepSeek-AI) | May 2024 | Low-rank joint KV compression (`d_c=512`) + decoupled RoPE (`d_R=64`) + matrix absorption | **93.3% KV cache reduction** vs. MHA with stronger benchmark accuracy; 5.76× max decode throughput |
-| **DeepSeek-V3 & R1 MLA + FP8** (DeepSeek-AI) | Dec 2024 – Jan 2025 | Scales MLA to 671B MoE (37B active) with native FP8 training and custom Hopper kernels | **~95%–96% KV reduction**; serves 128K context in ~2 GB/user; sets industry long-context cost floor |
-| **FlashMLA** (DeepSeek Open Source, Feb 2025) | 2025–2026 | Warp-specialized Hopper/Blackwell decoding kernel fusing absorbed paged MLA in SRAM | Achieves **>3,000 GB/s** effective HBM bandwidth and **>580 TFLOPS** on H800/H100 GPUs |
-| **KIVI / QServe / FP8 KV Quant** (Liu et al., ICML 2024; vLLM, TRT-LLM) | 2024–2026 | Per-channel Key quantization + per-token Value quantization (FP8/INT4) | Orthogonal 2×–4× memory reduction on top of GQA or MLA with <0.5% perplexity drift |
+| **vLLM PagedAttention** (Kwon et al., SOSP) | 2023 | Splits saved chat notes into non-contiguous 16–32 word virtual memory pages | Cuts **60%–80%** wasted pre-allocated memory fragmentation; universal serving baseline |
+| **Grouped-Query Attention** (Ainslie et al.; Llama-3, Qwen2.5) | 2023–2024 | Shares 1 saved Key/Value head across 4–8 Query heads | **75%–87.5%** smaller saved notes vs. standard multi-head; dense model standard |
+| **DeepSeek-V2 MLA** (DeepSeek-AI) | May 2024 | 512-number compact summary + 64-number word-order tag + weight absorption | **93.3% smaller saved notes** with stronger reasoning scores; **5.76×** max writing throughput |
+| **DeepSeek-V3 & R1 MLA + 8-Bit** (DeepSeek-AI) | Dec 2024 – Jan 2025 | Scales MLA to 671B sparse-expert model (37B active) with native 8-bit math | **~95%–96% shrinkage**; fits 128K chat in `~1.8–2.0 GB`/user |
+| **FlashMLA** (DeepSeek Open Source, Feb 2025) | 2025–2026 | Custom Hopper/Blackwell decoding kernel running absorbed paged MLA inside fast on-chip memory | Sustains **>3,000 GB/s** side-memory wire speed and **>580 trillion math steps/s** on H800/H100 |
+| **KIVI / QServe / 8-Bit Note Rounding** (Liu et al., ICML 2024; vLLM, TRT-LLM) | 2024–2026 | Per-channel Key rounding + per-word Value rounding (8-bit or 4-bit) | Extra **2×–4×** memory cut on top of grouped heads or MLA with `<0.5%` quality drift |
 
-### Production Engineering Checklist for Deploying MLA & Quantized KV
-- **Separate prefill and decode kernels:** Execute unabsorbed standard FlashAttention-3 during prompt prefill (compute-bound) and absorbed FlashMLA during token-by-token decode (wire-bound).
-- **Calibrate FP8 scales per-channel for Keys:** Never apply naive per-tensor scaling to Key vectors; outlier channels degrade retrieval accuracy past 64K tokens.
-- **Verify numerical parity:** Assert maximum absolute error against an `FP32` reference across 128K-token needle-in-a-haystack prompts before promoting any custom MLA kernel to production.
+### Three Engineering Guardrails Before Deploying Compact or Low-Bit Saved Notes
+
+- **Use separate Reading and Writing kernels:** Run unabsorbed FlashAttention-3 during prompt reading (math-limited) and absorbed FlashMLA during word-by-word writing (wire-limited).
+- **Scale Key numbers per feature channel, never per whole word:** Ignoring outlier channels destroys exact retrieval past 64,000 words.
+- **Verify 32-bit math parity on 128,000-word needle tests:** Check maximum absolute error against a 32-bit reference run before shipping any custom attention kernel to live users.
 
 ---
 
-## 4. Competing Approaches & Exact Trade-Offs
+## Seven Saved-Notes Compression Methods Compared on Footprint, Quality, and Retraining Cost
 
-| Approach | Memory per 128K Session (70B-Class) | Size Cut vs. Standard MHA | Accuracy Impact | Requires Retraining? | Primary Hardware Benefit |
+| Compression Method | Memory Per 128K Chat (70B-Class) | Shrinkage vs. Standard | Answer Quality Impact | Needs Model Retraining? | Main Hardware Payoff |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Standard MHA (BF16)** | ~41 GB (40L) to 320 GB (80L) | 0% (Baseline) | Reference quality | No | None; collapses at batch size 1–2 |
-| **Grouped-Query Attention (GQA 4:1)** | ~10.2 GB (40L) / 41 GB (80L 8:1) | 75% – 87.5% | Minimal (<0.3% drop) | Yes (or short uptraining) | 4×–8× larger concurrent user batch |
-| **Multi-Query Attention (MQA)** | ~1.3 GB (40L) | ~96.8% | Noticeable drop on long-context recall | Yes | Tiny cache, but weaker quality on complex tasks |
-| **DeepSeek MLA (BF16 Latent)** | **~2.7 GB** (vs. 41 GB) | **93.3%** | **Matches or beats MHA** | Yes (architecture change) | 15× more concurrent users; matrix absorption avoids HBM bloat |
-| **MLA + FP8 Latent + Paging** | **~1.6 – 2.0 GB** | **~95% – 96%** | <0.2% drift vs. BF16 MLA | No (post-training FP8) | 20×–25× more users; cuts decode HBM memory reads by ~20× |
-| **Post-Training KV Quant (INT4 KIVI)** | ~2.6 GB (on 10.2 GB GQA) | 75% on top of GQA | Small drift on needle recall if <4-bit | No (drop-in runtime) | Immediate 2×–4× capacity gain on existing GQA checkpoints |
-| **Hybrid Attention + SSM (Jamba, MiniMax-01)** | Fixed O(1) for SSM layers | 80%–95% | Weaker on exact verbatim copy over 100K tokens | Yes | Constant memory footprint on SSM layers, weaker exact recall |
+| **Standard Multi-Head (16-Bit)** | ~41.9 GB (40L) to 335 GB (80L) | 0% (Baseline) | Reference quality | No | None; stalls at 1–2 live users |
+| **Grouped Heads (4:1 / 8:1)** | ~10.2 GB (40L) / 41.9 GB (80L 8:1) | **75% – 87.5%** | Minimal (`<0.3%` drop) | Yes (or short uptraining) | 4×–8× more concurrent users |
+| **Single Shared Head (MQA)** | ~1.3 GB (40L) | ~96.8% | Noticeable drop on long-doc recall | Yes | Tiny footprint, weaker complex lookup |
+| **DeepSeek MLA (16-Bit Summary)** | **~2.7 GB** (vs. 41.9 GB) | **93.3%** | **Matches or beats standard** | Yes (architecture change) | 15× more live users; no off-chip unpacking |
+| **MLA + 8-Bit Summary + Paging** | **~1.6 – 2.0 GB** | **~95% – 96%** | `<0.2%` drift vs. 16-bit MLA | No (post-training 8-bit) | 20×–25× more users; ~20× fewer wire reads |
+| **Post-Training 4-Bit Rounding (KIVI)** | ~2.6 GB (on 10.2 GB grouped) | 75% on top of grouped | Small drift on needle recall if `<4-bit` | No (drop-in runtime) | Instant 2×–4× capacity lift on existing models |
+| **Hybrid Attention + State-Space (Jamba, MiniMax-01)** | Fixed `O(1)` on state layers | 80%–95% | Weaker on verbatim copy over 100K words | Yes | Flat memory on state layers, softer exact recall |
 
 ---
 
-## 5. Open Unsolved Problems & 2027–2031 Direction
+## Four Unsolved Long-Context Compression Problems for 2027–2031
 
-1. **Dual-Path Kernel Scheduling Across Mixed Silicon:**  
-   Matrix absorption cuts memory reads during word-by-word decoding, where HBM bandwidth is the sole limit. During long-prompt prefill, however, absorbed matrix multiplications require *more* FLOPs than standard materialized attention. Production engines in 2025–2026 must maintain two distinct kernel paths—unabsorbed for prefill and absorbed for decode—complicating compiler verification across non-NVIDIA chips (AMD Instinct, d-Matrix, Etched, Tenstorrent).
-2. **Lossless GQA-to-MLA Conversion (TransMLA):**  
-   Pretraining every frontier model from scratch to adopt MLA costs tens of millions of dollars. Ongoing research uses orthogonal SVD decomposition of existing GQA weights followed by 5B–20B tokens of continued training to retrofit MLA onto Llama and Qwen checkpoints, though preserving 100% of long-context needle retrieval after conversion remains an open engineering problem.
-3. **Native Sparse Long-Context Selection (2027–2031):**  
-   Even at `2 GB` per 128,000-token session, a **10-million-token** enterprise agent workspace still requires `~156 GB` of MLA notes per user. The 2027–2031 direction pairs MLA latent compression with **hardware-aligned native sparse attention** (such as DeepSeek's Native Sparse Attention / NSA and Moonshot's MoBA), where the model learns block-level compression, coarse selection, and sliding-window focus during pretraining—loading only the top 5%–10% most relevant memory blocks per decode step and cutting HBM reads by another 10×.
-4. **Encrypted Latent Memory & Near-Memory Decompression (2028–2031):**  
-   Because MLA stores a single unified latent vector per token, future hardware memory controllers can apply per-tenant AES-GCM encryption or 2-to-4-bit micro-scaled packing directly to `c_t^KV` inside 3D-stacked memory dies, unpacking numbers inside local chip registers so raw KV bytes consume minimal off-chip pin energy.
+1. **Dual-Path Kernel Maintenance Across Mixed Chip Vendors:** Weight absorption slashes wire reads during Writing, where copper wires are the sole limit. During long-prompt Reading, however, absorbed matrix multiplications require *more* raw math than standard expanded attention. Engines in 2025–2026 must maintain two distinct kernel paths—unabsorbed for Reading and absorbed for Writing—complicating compiler verification across non-NVIDIA silicon (AMD Instinct, d-Matrix, Etched, Tenstorrent).
+2. **Retrofitting MLA Onto Existing Grouped-Head Models (TransMLA):** Training every frontier model from scratch to adopt MLA costs tens of millions of dollars. Active research applies mathematical matrix factoring to existing grouped-head weights followed by 5B–20B words of continued training to retrofit MLA onto Llama and Qwen models, though keeping 100% of long-document needle recall after conversion remains unsolved.
+3. **Reading Only the Top 5%–10% of Saved Blocks on 10-Million-Word Workspaces (2027–2031):** Even at `2 GB` per 128,000-word chat, a **10-million-word** corporate agent workspace still needs `~156 GB` of MLA notes per person. The 2027–2031 direction pairs MLA compact summaries with **learned block-sparse attention** (DeepSeek Native Sparse Attention and Moonshot MoBA), scanning only the top 5%–10% most relevant memory blocks per word and cutting copper wire reads by another **10×**.
+4. **Encrypted and Micro-Packed Latent Notes Inside Stacked Memory (2028–2031):** Because MLA packs every word's saved state into one unified compact summary, future memory controllers can apply per-customer hardware encryption or 2-to-4-bit packing directly inside stacked memory dies—unpacking numbers inside local chip registers so raw chat notes spend minimal electricity crossing copper pins.

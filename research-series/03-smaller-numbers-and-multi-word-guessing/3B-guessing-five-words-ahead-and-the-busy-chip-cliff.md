@@ -1,128 +1,125 @@
-# Volume 3B: Guessing Five Words Ahead & The Busy-Chip Cliff
+# Volume 3B: Why Checking 5 Guessed Words Is Free for 1–8 Users—and Slows Everyone Down at 32–64 Users
 
 **Series:** Inference North Star — Volume 3 (Trend 3: Moving Fewer Bytes & Checking Multiple Words at Once)  
-**Scope:** Speculative decoding roofline physics, parallel verification arithmetic, mathematically lossless rejection sampling, the 32–64 user Busy-Chip Cliff, EAGLE-3 and DeepSeek MTP architectures, and dynamic load-aware controllers.
+**Scope:** Why verifying 5 guessed words takes the same ~42 ms copper wire read as writing 1 word, mathematically exact rejection checks, why 32–64 simultaneous users trigger the Busy-Chip Cliff, built-in multi-word guessers (`EAGLE-3` and `DeepSeek MTP`), and dynamic load-aware controllers.
 
 ---
 
-## In 15 Seconds (Zero Tech Background)
+## In 15 Seconds: Idle Math Circuits Check 5 Words During One Wire Read
 
-Every time an AI writes a single word, the chip must read tens of billions of saved numbers across copper wires while its math circuits sit nearly idle. Guessing 5 words ahead lets the chip check all 5 guessed words during that exact same single wire read—just as storing numbers with fewer digits shrinks the bytes moved across those same copper wires.
+Every time an AI writes a single word, the chip must pull tens of billions of saved numbers across copper wires while more than 99% of its math circuits sit idle. Guessing 5 words ahead lets the chip check all 5 guessed words during that exact same single wire read—producing mathematically identical answers 2.5× to 3.1× faster for 1–8 users, as long as an automatic controller switches guessing off when 32–64 busy users fill up the math circuits.
 
 ---
 
-## 1. What Problem Is Being Solved
+## 1. Why Checking 5 Guessed Words Takes the Exact Same ~42 ms as Writing 1 Word
 
-Standard autoregressive text generation produces **one token per forward pass**. On an NVIDIA H100 SXM5 (**989 TFLOPS** BF16 compute, **3.35 TB/s** HBM3 memory bandwidth), generating 1 word from a dense 70B BF16 model transfers **140 GB** of fixed weights across memory wires (requiring ~41.8 ms at peak bandwidth) while executing only ~140 GFLOPs of arithmetic. That produces an arithmetic intensity of **~1 FLOP/byte** against the chip's compute-to-bandwidth ridge point of **295 FLOPs/byte** (`989,000 / 3,350`). More than 99% of the chip's math circuits sit idle during every single generated word.
+In standard text generation, a model produces **one token per pass**. On an NVIDIA H100 SXM5 (**989 trillion 16-bit math operations/s**, **3.35 TB/s** side-memory bandwidth), generating 1 word from a dense 70B 16-bit model pulls **140 GB** of fixed saved numbers across copper memory wires (~41.8 ms at peak wire speed) while running only ~140 billion math operations. That equals **~1 math operation per byte moved**, far below the chip's **295 operations per byte** ceiling (`989,000 / 3,350`). Over 99% of the chip's math circuits sit idle during every word.
 
-### Why Checking 5 Guessed Words Takes Nearly the Same 42 ms as Writing 1 Word
+**Speculative decoding** puts those 99% idle math circuits to work without changing a single probability in the model's answer:
 
-Speculative decoding converts that 99% idle compute headroom directly into faster user latency without changing the model's output quality:
+1. **Fast 5-Word Guess (~2–4 ms):** A lightweight guesser (either a tiny companion model or a built-in multi-word prediction head like **EAGLE-3** or **DeepSeek MTP**) rapidly drafts $k = 5$ sequential candidate words $x_1, x_2, x_3, x_4, x_5$ along with its own confidence scores $q(x_t)$.
+2. **One Shared Wire Read to Check All 5 Words (~42 ms):** The full 70B model checks all 5 guessed words—plus 1 bonus next word—in **one single batched pass**. Because all 6 word positions multiply against the exact same 70 billion saved numbers as they stream across the copper wires once, total wire traffic stays **140 GB (~42 ms)**. Math work rises from ~1 to ~6 operations per byte moved—still nearly 50× below H100's 295 operations-per-byte ceiling—so checking 5 words takes virtually the exact same clock time as writing 1 word.
+3. **Mathematically Exact Acceptance Check:** Using modified rejection sampling (Leviathan et al.; Chen et al.), the full 70B model checks each guessed word $x_t$ in order against its own exact probability $p(x_t)$:
+   - If the full model agrees or likes the word even more ($p(x_t) \ge q(x_t)$), **keep $x_t$ immediately**.
+   - If the full model likes the word less ($p(x_t) < q(x_t)$), **keep $x_t$ with probability $p(x_t) / q(x_t)$**.
+   - At the first rejected word, **throw away all remaining guesses** and draw one corrected word from the exact leftover probability $\text{norm}\big(\max(0, p - q)\big)$.
+   - If all 5 guessed words pass, **also emit the 6th bonus word** the full model already computed for free.
 
-1. **Fast Draft Step (~2–4 ms):** A lightweight predictor (either a tiny companion draft model or native multi-token heads such as **EAGLE-3** or **DeepSeek MTP**) rapidly generates $k = 5$ sequential candidate words $x_1, x_2, x_3, x_4, x_5$ along with their draft probabilities $q(x_t)$.
-2. **Single-Pass Parallel Verification (~42 ms):** The large 70B target model evaluates all 5 guessed words plus the 1 next-position bonus word in **one batched forward pass**. Because all 6 token positions multiply against the exact same 70 billion weights as they stream across the HBM wires once, total wire transfer remains **140 GB (~42 ms)**. Arithmetic intensity rises from ~1 FLOP/byte to ~6 FLOPs/byte—still nearly 50× below H100's 295 FLOP/byte compute ceiling—so verifying 5 words takes virtually the exact same wall-clock time as writing 1 word.
-3. **Mathematically Lossless Rejection Sampling:** Using modified rejection sampling (Leviathan et al.; Chen et al.), the verifier checks each candidate word $x_t$ sequentially against the large model's exact probability $p(x_t)$:
-   - If $p(x_t) \ge q(x_t)$, accept $x_t$ immediately.
-   - If $p(x_t) < q(x_t)$, accept $x_t$ with probability $p(x_t) / q(x_t)$.
-   - At the first rejected position, discard remaining guesses and sample one corrected word from the normalized residual distribution $\text{norm}\big(\max(0, p - q)\big)$.
-   - If all 5 guesses are accepted, also emit the 6th bonus word already computed by the verifier.
+This rule guarantees mathematically that every emitted word follows the **exact probability distribution $p(x)$** of the full 70B model—zero quality loss and statistically identical answers to 1-word decoding.
 
-This procedure guarantees mathematically that every emitted word follows the **exact probability distribution $p(x)$** of the large model—zero quality loss, identical statistical behavior to 1-word decoding.
+### Worked 5-Word Check: How One 45 ms Pass Produces 4 Exact Words (3.7× Faster)
 
-### Worked Step-by-Step Verification Trace
+Watch a 5-word guess from an `EAGLE-3` head (`k = 5`) checked in one 42 ms pass by a 70B model:
 
-Consider a 5-word draft sequence proposed by an EAGLE-3 head (`k = 5`), checked in a single 42 ms forward pass by the 70B verifier:
-
-| Position | Draft Word ($x_t$) | Draft Prob $q(x_t)$ | Verifier Prob $p(x_t)$ | Ratio $p / q$ | Decision | Committed Output |
+| Word Slot | Guessed Word ($x_t$) | Guesser Score $q(x_t)$ | Full 70B Score $p(x_t)$ | Ratio $p / q$ | Exact Check Decision | Final Emitted Word |
 | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
-| **1** | `"copper"` | 0.88 | 0.91 | 1.03 ≥ 1.0 | **Accept** | `"copper"` |
-| **2** | `"wires"` | 0.84 | 0.86 | 1.02 ≥ 1.0 | **Accept** | `"wires"` |
-| **3** | `"limit"` | 0.79 | 0.80 | 1.01 ≥ 1.0 | **Accept** | `"limit"` |
-| **4** | `"clock"` | 0.51 | 0.22 | 0.43 < 1.0 | **Reject** (draw $u = 0.61 > 0.43$) | Resample from $\text{norm}(\max(0, p - q))$ → `"decode"` |
-| **5** | `"speed"` | 0.45 | *(discarded)* | — | **Discard** | *(none — halted at pos 4)* |
+| **1** | `"copper"` | 0.88 | 0.91 | 1.03 ≥ 1.0 | **Keep** | `"copper"` |
+| **2** | `"wires"` | 0.84 | 0.86 | 1.02 ≥ 1.0 | **Keep** | `"wires"` |
+| **3** | `"limit"` | 0.79 | 0.80 | 1.01 ≥ 1.0 | **Keep** | `"limit"` |
+| **4** | `"clock"` | 0.51 | 0.22 | 0.43 < 1.0 | **Reject** (random draw `0.61 > 0.43`) | Draw corrected word from $\text{norm}(\max(0, p - q))$ → `"decode"` |
+| **5** | `"speed"` | 0.45 | *(not kept)* | — | **Discard** | *(stopped at slot 4)* |
 
-In ~45 ms total (3 ms draft + 42 ms single wire read), the system commits **4 mathematically exact words** (`"copper wires limit decode"`). Without speculative decoding, writing those exact 4 words would require 4 separate 140 GB wire reads totaling **168 ms**—a **3.7× speedup** on this pass.
+In **45 ms total** (3 ms to guess + 42 ms for one wire read), the chip emits **4 mathematically exact words** (`"copper wires limit decode"`). Writing those exact 4 words one by one would require 4 separate 140 GB wire reads totaling **168 ms**—a **3.7× speedup** on that pass.
 
-### Expected Accepted Words & Low-Batch Speedup (1–8 Users)
+### How Guess Accuracy Turns Into 2.5×–3.1× Real Speedup for 1–8 Users
 
-With per-word acceptance probability $\alpha$ and draft depth $k$, the expected number of committed words per verification pass follows the truncated geometric series:
+If each guessed word has acceptance probability $\alpha$ and the guesser proposes $k$ words ahead, the average number of exact words emitted per wire read follows:
 
 $$E[\text{words}] = \frac{1 - \alpha^{k+1}}{1 - \alpha}$$
 
-- At $\alpha = 0.72$, $k = 5$: $E[\text{words}] = \frac{1 - 0.72^6}{1 - 0.72} = \mathbf{3.07}$ words per pass.
-- At $\alpha = 0.75$, $k = 5$: $E[\text{words}] = \frac{1 - 0.75^6}{1 - 0.75} = \mathbf{3.29}$ words per pass.
-- At $\alpha = 0.80$, $k = 5$: $E[\text{words}] = \frac{1 - 0.80^6}{1 - 0.80} = \mathbf{3.69}$ words per pass.
+- At $\alpha = 0.72$, $k = 5$: $E[\text{words}] = \frac{1 - 0.72^6}{1 - 0.72} = \mathbf{3.07}$ words per wire read.
+- At $\alpha = 0.75$, $k = 5$: $E[\text{words}] = \frac{1 - 0.75^6}{1 - 0.75} = \mathbf{3.29}$ words per wire read.
+- At $\alpha = 0.80$, $k = 5$: $E[\text{words}] = \frac{1 - 0.80^6}{1 - 0.80} = \mathbf{3.69}$ words per wire read.
 
-After subtracting ~8–12% draft-head execution overhead, single-user and low-concurrency serving (**1 to 8 simultaneous users**) achieves a **2.5× to 3.1× real wall-clock speedup** with mathematically identical answers.
+After paying ~8%–12% overhead to run the lightweight guesser, serving **1 to 8 simultaneous users** runs **2.5× to 3.1× faster** in wall-clock time with mathematically identical output.
 
-### The Busy-Chip Cliff (32–64 Simultaneous Users)
+### Why 32–64 Simultaneous Users Trigger the Busy-Chip Cliff (0.70×–0.82× Slower)
 
-That 2.5×–3.1× gain exists solely because the chip's tensor math circuits have spare idle capacity. As active concurrent users $B$ grow, the verifier must evaluate $B \times (k + 1)$ candidate positions in every step:
+That 2.5×–3.1× gain only holds while the chip's math circuits have spare idle capacity. As simultaneous users $B$ increase, the full model must check $B \times (k + 1)$ candidate word slots on every step:
 
-| Concurrent Users ($B$) | Draft Words ($B \times 5$) | Total Verified Positions ($B \times 6$) | Compute Saturation Regime | Net Speedup vs. No Guessing | Load-Aware Controller Action |
+| Simultaneous Users ($B$) | Guessed Words ($B \times 5$) | Total Checked Slots ($B \times 6$) | Chip Math Load | Net Speed vs. No Guessing | Automatic Controller Action |
 | :---: | :---: | :---: | :--- | :---: | :--- |
-| **1 user** | 5 words | 6 positions | Heavily wire-bound (~2% compute) | **2.7× – 3.1×** | Full speculation ($k = 5$) |
-| **8 users** | 40 words | 48 positions | Wire-bound (~16% compute) | **2.4× – 2.7×** | Full speculation ($k = 5$) |
-| **16 users** | 80 words | 96 positions | Transitional (~33% compute) | **1.6× – 2.0×** | Trim draft depth ($k = 3$) |
-| **24 users** | 120 words | 144 positions | Approaching compute ceiling | **1.1× – 1.3×** | Trim draft depth ($k = 2$) |
-| **32 users** | **160 words** | 192 positions | Compute-bound cliff crossed | **0.82× (SLOWER)** | **Switch guessing OFF ($k = 0$)** |
-| **64 users** | **320 words** | 384 positions | Fully compute-saturated | **0.70× (SLOWER)** | **Keep guessing OFF ($k = 0$)** |
+| **1 user** | 5 words | 6 slots | Heavily wire-bound (~2% math load) | **2.7× – 3.1× faster** | Keep 5-word guessing ON ($k = 5$) |
+| **8 users** | 40 words | 48 slots | Wire-bound (~16% math load) | **2.4× – 2.7× faster** | Keep 5-word guessing ON ($k = 5$) |
+| **16 users** | 80 words | 96 slots | Approaching busy zone (~33% math load) | **1.6× – 2.0× faster** | Trim guess depth ($k = 3$) |
+| **24 users** | 120 words | 144 slots | Near math ceiling | **1.1× – 1.3× faster** | Trim guess depth ($k = 2$) |
+| **32 users** | **160 words** | 192 slots | Math circuits full — cliff crossed | **0.82× (SLOWER)** | **Switch guessing OFF ($k = 0$)** |
+| **64 users** | **320 words** | 384 slots | Completely math-saturated | **0.70× (SLOWER)** | **Keep guessing OFF ($k = 0$)** |
 
-Once 32 to 64 users run concurrently (`32 × 5 = 160` draft words; `64 × 5 = 320` draft words), the chip crosses from wire-bound to **compute-bound** (especially under FP8/NVFP4 where effective tensor compute and KV-attention overhead tighten the saturation point). Now verification latency scales linearly with total candidate tokens, and every rejected draft word steals scarce math cycles from real users. Leaving speculation enabled at 32–64 users slows everyone down to **0.70×–0.82×**—the **Busy-Chip Cliff**.
-
----
-
-## 2. Why It Is Physically & Economically Hard (Deep 5 Whys)
-
-- **Why 1 — Why does multi-word guessing turn from a 3× speedup into a 0.70×–0.82× slowdown at 32–64 concurrent users?**  
-  Because parallel verification is only "free" while the chip's math units are starved by off-chip HBM wires. Once 160–320 draft words saturate the tensor cores and KV-attention bandwidth, rejected draft words consume real FLOPs instead of idle cycles—directly delaying every active user in the batch.
-
-- **Why 2 — Why does draft acceptance rate ($\alpha$) collapse on hard coding, math, and multi-step reasoning prompts?**  
-  Predictable prose, JSON schemas, and boilerplate code have low next-token entropy ($\alpha \approx 0.82\text{--}0.90$), so a tiny draft head predicts 4–5 words accurately. Hard algorithmic code, novel symbol names, and dense mathematical proofs have high entropy and sharp probability branches; acceptance rate falls to **0.35–0.50**, committing only 1.5–1.9 words per pass while still paying full draft and verification cost.
-
-- **Why 3 — Why can't serving teams simply deploy a larger, smarter draft model to hold $\alpha > 0.85$ on hard prompts?**  
-  Because the draft model itself must run autoregressively $k$ times sequentially before the verifier starts. A 7B or 8B draft model consumes significant HBM wire bandwidth of its own; if drafting 5 words takes 18–25 ms, the draft phase eats half of the 42 ms verification budget, eliminating net latency gains even when acceptance stays high.
-
-- **Why 4 — Why do tree-based speculation schemes (verifying 16–64 branching word paths at once) complicate GPU kernels and memory?**  
-  Tree verification requires custom non-causal sparse attention masks so each candidate branch attends strictly to its own ancestors without seeing sibling branches. Implementing custom tree masks inside FlashAttention / PagedAttention increases on-chip SRAM pressure, fragments KV-cache rollback writes, and multiplies candidate tokens per user—pulling the Busy-Chip Cliff down to even smaller batch sizes (8–16 users).
-
-- **Why 5 (Root Physical & Economic Cause) — Why is static speculative decoding fundamentally fragile in production datacenters?**  
-  Because real serving load swings second-by-second between 1 user (latency-critical, wire-bound) and 64+ users (throughput-critical, compute-bound), while prompt entropy varies widely across tasks. Speculative decoding trades spare compute for memory bandwidth; without a **dynamic load-aware controller** that adjusts draft depth $k$ in real time by batch size and live acceptance rate, a static setting either sacrifices 65% of low-batch speed or loses 20–30% of peak-hour cluster throughput.
+Once 32 to 64 users run at once (`32 × 5 = 160` guessed words; `64 × 5 = 320` guessed words), the chip crosses from waiting on copper wires to **running out of math circuits** (especially under 8-bit or 4-bit weights where saved-chat-note attention overhead pulls the saturation point even lower). Now every rejected guess steals real math cycles from paying users. Leaving guessing turned on at 32–64 users slows the entire cluster down to **0.70×–0.82×**—the **Busy-Chip Cliff**.
 
 ---
 
-## 3. State of the Art (2024–2026 Research & Industry)
+## 2. Five Whys: Why Static Multi-Word Guessing Breaks Under Live Traffic
 
-1. **Lossless Speculative Decoding (Leviathan et al., Google; Chen et al., DeepMind):** Formulated modified rejection sampling, proving that parallel verification of draft tokens produces the exact mathematical output distribution of the target model.
-2. **Medusa (Cai et al., 2024):** Removed the separate companion draft model by attaching multiple lightweight decoding heads directly to the target model's final hidden state to predict positions $t+2, t+3, t+4$ in parallel, verified with tree attention. Easy to integrate, though independent parallel heads cannot condition on each other's guesses, limiting acceptance on complex reasoning.
-3. **DeepSeek Multi-Token Prediction — MTP (DeepSeek-V3 & R1, 2024–2025):** Integrates lightweight sequential next-token prediction modules directly into the model's pre-training objective. During training, MTP densifies gradient supervision and improves base model quality; during serving, the trained MTP modules operate as native speculative draft heads with minimal memory overhead (~8% draft latency, $\alpha \approx 0.68\text{--}0.85$).
-4. **EAGLE / EAGLE-2 / EAGLE-3 (Li et al., 2024–2026):** Rather than drafting from raw token IDs alone, EAGLE extrapolates the target model's internal hidden-state features with a single lightweight transformer layer. **EAGLE-3 (2025–2026)** removes feature-prediction loss bottlenecks and fuses multi-layer internal features (low, middle, and high transformer layers) directly into the draft head, achieving **2.8×–4.5×** low-batch speedups on Llama-3 and reasoning models at ~10–12% draft overhead.
-5. **Dynamic Load-Aware Controllers (vLLM, SGLang, TensorRT-LLM, 2025–2026):** Production serving engines now pair EAGLE-3 or MTP with real-time batch-size cutoffs (typically switching speculation off around **24–32 concurrent requests** on Hopper/Blackwell) and rolling acceptance-rate telemetry so clusters capture low-batch speedups without falling off the Busy-Chip Cliff at peak load.
+- **Why 1 — Why does 5-word guessing flip from a 3× speedup into a 0.70×–0.82× slowdown at 32–64 users?**  
+  Because checking extra guessed words is only free while the chip's math units are sitting idle waiting on copper memory wires. Once 160–320 guessed words fill up the math circuits and saved-chat-note bandwidth, every wrong guess burns real math cycles instead of idle ones—directly delaying every user in the batch.
+
+- **Why 2 — Why does guess accuracy ($\alpha$) drop sharply on hard coding, math, and multi-step reasoning prompts?**  
+  Predictable prose, JSON formatting, and boilerplate code have very few plausible next words ($\alpha \approx 0.82\text{--}0.90$), so a small guesser nails 4–5 words in a row. Novel variable names, tricky algorithms, and dense math proofs have many sharp branches; acceptance drops to **0.35–0.50**, yielding only 1.5–1.9 kept words per pass while still paying the full guessing and checking cost.
+
+- **Why 3 — Why can't teams simply attach a bigger, smarter 7B or 8B guesser to keep accuracy above 85% on hard prompts?**  
+  Because the guesser itself has to write $k$ words one by one *before* the full 70B model can check them. A 7B or 8B guesser pulls tens of gigabytes across its own memory wires; if guessing 5 words takes 18–25 ms, the guessing step eats half of the 42 ms checking budget and erases the net latency win even when acceptance stays high.
+
+- **Why 4 — Why do branching tree guessers (checking 16–64 possible word paths at once) strain GPU memory and lower the cliff?**  
+  Checking a tree of competing word branches requires custom sparse attention masks so each candidate branch only sees its own parent words and ignores sibling branches. Those custom masks consume extra fast on-chip memory, fragment saved-chat-note rollback writes, and multiply total checked slots per user—pulling the Busy-Chip Cliff down to as few as 8–16 simultaneous users.
+
+- **Why 5 (Root Physical & Economic Cause) — Why is a fixed guessing setting fundamentally fragile in production datacenters?**  
+  Because real serving traffic swings second by second between 1 user (latency-critical, wire-bound) and 64+ users (throughput-critical, math-bound), while prompt predictability swings wildly across tasks. Speculative decoding trades spare math cycles for copper wire bandwidth; without a **dynamic load-aware controller** that changes guess depth $k$ in real time by batch size and live acceptance rate, a fixed setting either throws away 65% of low-traffic speed or loses 20%–30% of peak-hour cluster throughput.
 
 ---
 
-## 4. Competing Approaches & Exact Trade-Offs
+## 3. Proven Research & Production Systems (2024–2026)
 
-| Method | Extra Memory Footprint | Low-Batch Speedup (1–8 Users) | High-Batch Behavior (32–64 Users) | Output Equivalence | Primary Operational Trade-Off |
+1. **Lossless Speculative Decoding (Leviathan et al., Google; Chen et al., DeepMind):** Defined the exact rejection-sampling check proving that parallel verification of guessed words produces the exact same mathematical probability distribution as 1-word decoding.
+2. **`Medusa` (Cai et al., 2024):** Eliminated the separate companion draft model by bolting lightweight parallel prediction heads directly onto the target model's final layer to guess slots $t+2, t+3, t+4$ at once. Easy to adopt, though parallel heads cannot see each other's guesses, lowering acceptance on complex reasoning.
+3. **DeepSeek Multi-Token Prediction — `MTP` (`DeepSeek-V3` & `R1`, 2024–2025):** Trains lightweight sequential next-word prediction heads right inside the main model's pre-training run. During training, `MTP` improves base model quality; during live serving, those built-in heads act as native guessers with minimal memory overhead (~8% draft time, $\alpha \approx 0.68\text{--}0.85$).
+4. **`EAGLE` / `EAGLE-2` / `EAGLE-3` (Li et al., 2024–2026):** Instead of guessing from plain word IDs alone, `EAGLE` predicts directly from the full model's internal hidden features using one tiny transformer layer. **`EAGLE-3` (2025–2026)** fuses low-, middle-, and high-layer internal features directly into the guesser, reaching **2.8×–4.5×** low-user speedups on Llama-3 and reasoning models at ~10%–12% draft overhead.
+5. **Dynamic Load-Aware Controllers (`vLLM`, `SGLang`, `TensorRT-LLM`, 2025–2026):** Production serving engines now pair `EAGLE-3` or `MTP` with live batch-size cutoffs (typically switching guessing off around **24–32 simultaneous requests** on Hopper/Blackwell) and rolling acceptance-rate tracking so clusters keep low-traffic speed without falling off the Busy-Chip Cliff at peak hours.
+
+---
+
+## 4. Comparing Multi-Word Guessing Designs: Memory, Speed, and Peak-Hour Behavior
+
+| Method | Extra Memory Needed | Low-Traffic Speedup (1–8 Users) | Busy-Hour Behavior (32–64 Users) | Answer Equivalence | Main Operational Trade-Off |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Standard 1-Word Decoding** | 0% | 1.0× (Baseline) | 1.0× (Peak throughput) | Exact | Leaves math circuits 99% idle at low concurrency |
-| **Separate Small Draft Model** | +5% to +15% | 1.8× – 2.5× | 0.65× – 0.80× (if left ON) | Mathematically lossless | Requires hosting, batching, and matching vocabularies of two models |
-| **Medusa (Parallel Heads)** | +2% to +5% | 1.9× – 2.4× | 0.70× – 0.82× (if left ON) | Lossless (with rejection) | Parallel heads ignore each other's drafts, lowering $\alpha$ on code/math |
-| **DeepSeek Native MTP** | +3% to +6% | 2.2× – 2.9× | 0.75× – 0.85× (if left ON) | Mathematically lossless | Cleanest native integration, but must be built into pre-training |
-| **EAGLE-3 (Multi-Layer Feature Draft)** | +3% to +6% | **2.8× – 4.5×** | 0.70× – 0.82× (if left ON) | Mathematically lossless | Highest low-batch speedup; requires target-specific head training |
-| **Adaptive Load-Aware EAGLE-3 / MTP** | +3% to +6% | **2.5× – 3.8×** | **1.0× (Auto-OFF above 24–32 users)** | Mathematically lossless | Captures full low-batch speed while eliminating the Busy-Chip Cliff |
+| **Standard 1-Word Decoding** | 0% | 1.0× (Baseline) | 1.0× (Peak throughput) | Exact | Leaves math circuits 99% idle at low user counts |
+| **Separate Small Draft Model** | +5% to +15% | 1.8× – 2.5× | 0.65× – 0.80× (if left ON) | Mathematically exact | Must host, batch, and match vocabularies of two separate models |
+| **`Medusa` (Parallel Heads)** | +2% to +5% | 1.9× – 2.4× | 0.70× – 0.82× (if left ON) | Exact (with rejection) | Parallel heads cannot condition on each other, lowering $\alpha$ on code/math |
+| **DeepSeek Native `MTP`** | +3% to +6% | 2.2× – 2.9× | 0.75× – 0.85× (if left ON) | Mathematically exact | Cleanest native fit, but must be trained into the model from scratch |
+| **`EAGLE-3` (Multi-Layer Feature Guesser)** | +3% to +6% | **2.8× – 4.5×** | 0.70× – 0.82× (if left ON) | Mathematically exact | Highest low-user speedup; requires training a target-specific head |
+| **Adaptive Load-Aware `EAGLE-3` / `MTP`** | +3% to +6% | **2.5× – 3.8×** | **1.0× (Auto-OFF above 24–32 users)** | Mathematically exact | Captures full low-traffic speed while eliminating the Busy-Chip Cliff |
 
 ---
 
-## 5. Open Unsolved Problems & 2027–2031 Direction
+## 5. Open Problems for 2027–2031 & Production Controller Rules
 
-1. **Self-Tuning Per-Request Tree-Drafting Controllers:** Today's production engines rely on coarse batch-level thresholds (e.g., disable speculation when `batch_size > 24`). Next-generation 2027–2029 schedulers will tune draft depth $k_i \in \{0..8\}$ and tree width **per individual user request** every 10 ms—assigning $k = 6$ to predictable code-completion streams while setting $k = 0$ for high-entropy math proofs inside the exact same batch.
-2. **Compounding 4-Bit/1.58-Bit Weights with Speculation:** Combining Volume 3A (`NVFP4` cutting wire reads ~3.6×) with Volume 3B (`EAGLE-3` verifying 5 words per read for ~2.8×) compounds single-user 70B decode speed to **~10×** over BF16 baseline (dropping ideal wire time from 41.8 ms toward ~4.2 ms/word). However, because native FP4 tensor cores also shift compute-to-bandwidth ratios, the Busy-Chip Cliff moves dynamically with precision and context length, requiring joint precision-and-speculation planners.
-3. **Hardware-Assisted Verification & On-Die Draft Sub-Arrays:** Future 2028–2031 inference chips are exploring native hardware support for sparse tree-attention masks and dedicated on-chip SRAM draft blocks that run concurrently with HBM weight prefetches, cutting draft latency overhead from ~10% toward <2%.
-4. **Production Load-Aware Controller Specification:**
-   - **Live Batch Gate:** Continuously inspect active decode batch size $B$ on every scheduler tick. Keep full speculation ($k = 4\text{--}5$) for $B \le 8$, step down to $k = 2\text{--}3$ for $9 \le B \le 24$, and switch speculation **OFF ($k = 0$)** for $B > 24\text{--}32$ (tuned per chip SKU and precision format).
-   - **Rolling Acceptance-Rate Guardrail:** Track exponential moving average $\hat{\alpha}$ per request or tenant class. If $\hat{\alpha} < 0.45$ over the last 16 steps (typical of dense math proofs or high-temperature creative sampling), automatically bypass drafting for that request so it does not waste draft latency.
-   - **KV-Cache Rollback Accounting:** Ensure PagedAttention / FlashAttention block allocators immediately reclaim KV-cache slots written by rejected draft positions so long-running high-concurrency servers do not suffer memory fragmentation.
-   - **Precision-Aware Recalibration:** Whenever migrating a cluster from BF16 to FP8 or NVFP4, re-sweep the batch cutoff curve (`B = 1..64`) because native FP4 changes both wire read time and Tensor Core saturation thresholds.
-
-5. **Measurement Boundary:** The 2.5×–3.1× low-batch speedups, 0.70×–0.82× high-batch regressions, and 24–32 user cutoff thresholds in this monograph reflect analytical roofline modeling and published EAGLE-3 / DeepSeek MTP / vLLM benchmarks. Exact cliff points depend on model architecture, KV-cache length, and chip compute-to-bandwidth ratio, and must be profiled directly on target production silicon.
+1. **Per-User Self-Tuning Guess Depth Every 10 ms:** Today's servers use one coarse cutoff for the whole batch (turning guessing off when total users exceed 24). Next-generation 2027–2029 schedulers will tune guess depth $k_i \in \{0..8\}$ and branch width **per individual user** every 10 ms—giving $k = 6$ to predictable code-completion streams while setting $k = 0$ for dense math proofs inside the exact same batch.
+2. **Stacking 4-Bit Numbers + 5-Word Guessing for ~10× Faster Single-User Replies:** Combining Volume 3A (`NVFP4` shrinking wire reads ~3.6×) with Volume 3B (`EAGLE-3` checking 5 words per read for ~2.8×) compounds single-user 70B decode speed to **~10×** over 16-bit baseline (cutting best-case wire time from 41.8 ms down toward ~4.2 ms/word). Because native 4-bit math also shifts the chip's math-to-wire balance, the Busy-Chip Cliff moves with precision and conversation length, requiring joint precision-and-guessing planners.
+3. **On-Die Hardware Guessers Running During Memory Fetches:** Upcoming 2028–2031 inference chips are exploring built-in hardware support for sparse tree-attention masks and tiny on-chip fast-memory guesser blocks that run in parallel with side-memory weight fetches, cutting draft overhead from ~10% down toward <2%.
+4. **Four Mandatory Production Controller Rules:**
+   - **Live Batch-Size Cutoff:** Check active user count $B$ on every scheduler tick. Run full guessing ($k = 4\text{--}5$) for $B \le 8$, step down to $k = 2\text{--}3$ for $9 \le B \le 24$, and switch guessing **OFF ($k = 0$)** for $B > 24\text{--}32$ (calibrated per chip model and number precision).
+   - **Per-Request Acceptance Guardrail:** Track rolling acceptance rate $\hat{\alpha}$ per request or workload class. If $\hat{\alpha} < 0.45$ over the last 16 steps (common in hard math proofs or high-randomness creative writing), automatically turn guessing off for that request so it stops wasting draft time.
+   - **Immediate Saved-Note Cleanup:** Ensure memory allocators (`PagedAttention` / `FlashAttention`) immediately reclaim saved-chat-note slots written by rejected guesses so busy servers never fragment memory.
+   - **Re-Measure the Cliff After Any Precision Change:** Whenever a cluster moves from 16-bit to 8-bit or `NVFP4`, re-sweep the user curve (`B = 1..64`) because native 4-bit changes both wire time and math saturation thresholds.
+5. **Measurement Boundary:** The 2.5×–3.1× low-traffic speedups, 0.70×–0.82× peak-hour slowdowns, and 24–32 user cutoffs in this monograph come from analytical hardware modeling and published `EAGLE-3`, `DeepSeek MTP`, and `vLLM` benchmarks. Exact cliff points depend on model geometry, conversation length, and chip math-to-wire balance, and must be measured on live target silicon.

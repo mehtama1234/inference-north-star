@@ -1,180 +1,175 @@
-# Volume 5B: Self-Tuning Multi-Chip Routers, Privacy Locks & Circuit-Breaker Failover
+# Volume 5B: 100,000 Live Settings Break Human Tuning—How Self-Tuning Routers, Hard Privacy Locks, and 280 ms Failover Run Mixed Fleets
 
 **Series:** Sense-to-Silicon Research Monographs — Volume 5 (Chipmaker Buyouts & The Neutral Multi-Chip Control Layer)  
-**Scope:** Autonomous inference control planes, online bandit routing, fail-closed data sovereignty, and sub-second hardware fault recovery (2024–2026)  
-**Focus:** Inferact/vLLM autonomous tuning, combinatorial fleet complexity, Thompson-Sampling cost/latency routing, `pii_guard.py` + `air_gapped` locks, and 280 ms circuit-breaker failover
+**Scope:** Automatic multi-chip routing, strict local-only privacy enforcement, and sub-second hardware fault recovery (2024–2026)  
+**Focus:** Inferact/vLLM \$150M seed round (\$800M valuation), 100,000+ live serving states, self-tuning Thompson-Sampling routing, `pii_guard.py` + `air_gapped` privacy locks, and 280 ms card-drop recovery
 
 ---
 
-## In 15 Seconds (Zero Tech Background)
+## The 15-Second Takeaway: Software Must Tune, Protect, and Heal Mixed Chip Fleets Faster Than Any Human Can
 
-Human engineers can no longer manually tune batch sizes, memory splits, and routing rules across ten AI models and four competing chip brands whose workload patterns change every second. Modern neutral control planes replace static spreadsheets with self-tuning mathematical routers that shift requests to the fastest, cheapest verified chip in real time while locking regulated personal data strictly inside private servers.
+Human engineers can no longer hand-tune batch sizes, memory splits, and routing rules across ten AI models and four competing chip brands whose traffic patterns shift every second. Modern neutral control layers replace static config files with self-tuning mathematical routers that send every question to the fastest, cheapest verified chip in real time, lock personal data strictly onto private local servers before a network connection ever opens, and route around failed hardware in 280 milliseconds.
 
 ---
 
-## 1. What Problem Is Being Solved
+## 1. Why Hand-Tuned Config Files Collapse Across 10 Models and 4 Chip Brands
 
-Once an enterprise adopts a vendor-neutral multi-chip fleet (Volume 5A), it immediately collides with an operational wall: **manual inference tuning collapses at scale**. In early 2026, **Inferact** raised a **\$150 million seed round at an \$800 million valuation** around the **vLLM Autonomous Inference System** precisely because hand-tuning serving flags across rapidly evolving models and silicon has become unmanageable for human engineering teams.
+The moment a company builds a multi-chip fleet (Volume 5A), it hits an immediate operational wall: **human engineers cannot manually keep serving settings optimal**. In early 2026, **Inferact** raised a **\$150 million seed round at an \$800 million valuation** around the **vLLM Autonomous Inference System** specifically because hand-tuning server flags across fast-changing models and chips has outgrown human engineering teams.
 
-### The Combinatorial Configuration Explosion
+### Six Moving Variables Multiply Into Over 100,000 Live Operating States
 
-Consider a typical mid-to-large enterprise running **10+ production AI models** across **4+ distinct chip brands** (for example, NVIDIA H100/B200, AMD MI325X/MI355X, d-Matrix Corsair SRAM cards, and Etched Sohu ASICs). Every incoming request sits inside a six-dimensional configuration space:
+Consider a typical mid-to-large company running **10+ live AI models** across **4+ chip brands** (such as NVIDIA H100/B200, AMD MI325X/MI355X, d-Matrix Corsair fast-memory cards, and Etched Sohu chips). Every incoming request lands inside six shifting dimensions:
 
-| Control Dimension | Typical Production Choices | Dynamic Variability |
+| Shifting Control Axis | Typical Live Choices | Why Static Rules Go Stale |
 | --- | --- | --- |
-| **Model Roster** | 10+ models (8B, 32B, 70B, 120B, MoE reasoning, vision-language) | New open-weight checkpoints release every 4–8 weeks |
-| **Silicon Pools** | 4+ chip families (HBM GPUs, AFD SRAM cards, transformer ASICs, cloud APIs) | Spot pricing, thermal throttling, and node health shift continuously |
-| **Batch Size & Queueing** | Continuous batch sizes from 1 to 256 concurrent requests | Varies 10× between morning peak, batch nights, and bursty agent loops |
-| **Parallelism Topology** | Tensor (TP), Layer-Stage (PP), Expert (EP), Prefill/Decode or Attention/FFN split | Optimal split changes with prompt length (500 tokens vs. 128k tokens) |
-| **Numerical Precision** | BF16, FP8, INT4, MXFP4 + FP8 KV-cache quantization | Accuracy-sensitive coding/legal prompts require stricter precision than chat |
-| **Residency & Privacy Tier** | `global` (cloud spillover permitted) vs. `air_gapped` (strict on-premises lock) | Determined dynamically per prompt payload before routing |
+| **Model Roster** | 10+ models (8B, 32B, 70B, 120B, sparse expert models, vision models) | Stronger open-weight models arrive every 4–8 weeks |
+| **Chip Pools** | 4+ hardware families (graphics chips, fast-memory cards, custom chips, cloud APIs) | Spot prices, chip heat throttling, and server health shift minute by minute |
+| **Batch Size & Queue** | 1 to 256 concurrent users batched together | Traffic swings 10× between morning peaks, night batches, and automated agent loops |
+| **Split Layout** | Splitting layers, experts, or prompt reading vs. word writing across chips | Best layout flips when prompts grow from 500 words to 128,000 words |
+| **Number Precision** | 16-bit, 8-bit, 4-bit weights + shrunk 8-bit saved-conversation memory | Coding and legal tasks need tighter number accuracy than casual chat |
+| **Privacy & Data Location** | `global` (cloud backup allowed) vs. `air_gapped` (locked strictly to private local servers) | Decided live per prompt before any network socket opens |
 
-Multiplying these axes yields **over 100,000 live operating states**. Static YAML configuration files written by engineers during quarterly load tests decay within days, leaving 35%–60% of cluster capacity stranded or violating p99 latency targets during burst load.
+Multiplying these six moving axes creates **over 100,000 live operating states**. Static config files tuned by engineers during quarterly load tests go stale within days, leaving **35%–60% of cluster capacity wasted** or causing sudden wait-time spikes during traffic bursts.
 
-### Three Core Mechanisms of a Neutral Self-Tuning Control Plane
+### Three Automatic Loops Inside a Neutral Self-Tuning Control Layer
 
-To operate mixed fleets autonomously without leaking data or dropping sessions, production control planes (exemplified by **Inference North Star**) enforce three deterministic runtime loops:
+To run mixed chip fleets automatically without leaking private data or dropping live users, neutral control layers (modeled in **Inference North Star**) run three strict loops on every request:
 
-1. **Thompson-Sampling Live Cost/Latency Routing (`telemetry_bandit.py`):**
-   - Each verified silicon pool is modeled as an arm in an online **Thompson-Sampling contextual bandit** maintaining Beta posterior parameters ($\alpha, \beta$) alongside exponentially weighted moving averages (EWMA) for live **tokens/second** and **USD per 1M tokens**.
-   - On every `"model": "auto"` request, the router samples from each pool's posterior reward distribution, naturally directing the majority of load to the highest-reward verified silicon pool while continuously probing alternate pools to detect price drops, queue relief, or new hardware speedups.
-   - Hard per-tenant FinOps dollar caps (`TenantBudgetExceededError`) halt runaway agent loops before monthly cloud or cluster budgets are breached.
-2. **Fail-Closed Pre-Socket Privacy Locks (`pii_guard.py` + `air_gapped`):**
-   - Before any routing decision executes or any external TCP/TLS socket opens, a zero-dependency deterministic scanner inspects the prompt payload for regulated entities: **Social Security Numbers (SSN)**, **Luhn-validated credit card numbers**, **clinical Medical Record Numbers (MRN)**, **email addresses**, **international/NANP phone numbers**, and **cloud API keys** (`sk-`, `AKIA`).
-   - Detecting any regulated entity automatically escalates the request's sovereignty tier to **`air_gapped`**, stripping all public cloud endpoints from the candidate pool. If an on-premises network partition occurs, `air_gapped` requests **fail closed with HTTP 503** rather than ever spilling regulated data off-premises.
-3. **Circuit-Breaker 280 ms Fault Failover (`chaos_failover.py`):**
-   - Mixed-silicon racks experience real hardware faults: single SRAM card drops, HBM ECC memory errors, and PCIe interconnect partitions.
-   - When 1 of 24 Corsair SRAM decode cards drops (`sram_card_drop`), the control plane trips the card's circuit breaker and re-shards Mixture-of-Experts weights across the **23 surviving cards in 280 ms MTTR**, preserving 95.8% throughput and **zero `air_gapped` leaks**.
-   - When 1 of 2 H100 Attention GPUs suffers an ECC fault (`h100_ecc_fault`), HBM KV capacity halves; within **490 ms MTTR**, global non-sensitive load spills over to cloud endpoints while `air_gapped` sessions remain strictly pinned to the surviving on-premises H100.
+1. **Self-Tuning Speed-and-Cost Routing (`telemetry_bandit.py`):**
+   - Each verified chip pool is tracked as a candidate choice inside a **Thompson-Sampling router** that keeps a running probability score ($\alpha, \beta$) alongside a **recent-speed average** (weighting the latest milliseconds far more heavily than old readings) for live **words per second** and **dollars per 1 million words**.
+   - On every `"model": "auto"` request, the router draws a score from each pool's live range—sending most traffic to the fastest, cheapest verified chip pool while quietly testing alternate pools to spot price drops, shorter queues, or faster new hardware.
+   - Hard per-team monthly dollar caps (`TenantBudgetExceededError`) stop runaway automated agent loops before they blow through the company budget.
+2. **Pre-Network Local Privacy Locks (`pii_guard.py` + `air_gapped`):**
+   - Before any routing choice runs and before any external internet connection opens, a fast local scanner checks the prompt text for regulated personal data: **Social Security Numbers**, **checksum-verified credit card numbers**, **hospital Medical Record Numbers**, **email addresses**, **phone numbers**, and **cloud secret keys** (`sk-`, `AKIA`).
+   - Finding any regulated item immediately locks the request to **`air_gapped`** mode, removing all public cloud endpoints from the candidate list. If the private local cluster loses connectivity, `air_gapped` requests **stop safely with an HTTP 503 error** rather than ever sending sensitive data to a public cloud.
+3. **280-Millisecond Hardware Fault Circuit Breakers (`chaos_failover.py`):**
+   - Mixed-chip racks experience real physical failures: a single fast-memory card drops offline, a graphics chip hits an uncorrectable memory error, or a cable link isolates a cabinet.
+   - When 1 of 24 Corsair fast-memory decode cards drops (`sram_card_drop`), the control layer trips that card's circuit breaker and spreads the model's expert weights across the **23 surviving cards in 280 milliseconds**, keeping **95.8% of original speed** with **zero private data leaks**.
+   - When 1 of 2 H100 prompt-reading chips hits a memory error (`h100_ecc_fault`), local saved-conversation memory cuts in half; within **490 milliseconds**, non-sensitive `global` traffic overflows cleanly to cloud endpoints while `air_gapped` private sessions stay strictly pinned to the surviving local H100.
 
-### Worked Runtime Trace: One Enterprise Request Through the Neutral Control Layer
+### Step-by-Step Trace: How One Sensitive Enterprise Prompt Moves Through the Control Layer
 
-Trace a single `/v1/chat/completions` request carrying `"model": "auto"` and a customer support prompt containing an unflagged clinical Medical Record Number (`MRN-8492014`):
+Follow one incoming `/v1/chat/completions` request set to `"model": "auto"` carrying a customer support note that accidentally includes a hospital Medical Record Number (`MRN-8492014`):
 
-1. **Step 1 — Pre-Socket Privacy Inspection (<0.4 ms on local CPU):**
-   - `pii_guard.py` executes compiled regular expressions and Luhn checksum validation before any DNS lookup or TCP/TLS socket opens.
-   - It flags `ENTITY_MRN`, records a SHA-256 audit hash (never logging raw PHI), and escalates `sovereignty_tier` from `global` to `air_gapped`.
-   - All external public cloud arms are stripped from the eligible routing set immediately.
-2. **Step 2 — FinOps Cap Enforcement (<0.1 ms in memory):**
-   - `telemetry_bandit.py` verifies `tenant.total_cost_usd < tenant.budget_cap_usd`. If exceeded, it raises `TenantBudgetExceededError` (HTTP 402/429) immediately without burning GPU cycles.
-3. **Step 3 — Thompson-Sampling Silicon Selection (<0.2 ms):**
-   - Among remaining on-premises verified arms (for example, `afd-2xh100-24corsair` vs. `amd-mi355x-local` vs. `h200-local`), each arm draws a sample $\theta_i \sim \text{Beta}(\alpha_i, \beta_i)$ weighted by EWMA throughput (`ewma_tok_s`) and marginal cost (`ewma_cost_per_1m`).
-   - The arm with the highest sampled utility receives the request. Upon completion, if measured p99 TTFT and decode speed satisfy the SLA, $\alpha_i$ increments proportionally to normalized reward; otherwise $\beta_i$ increments, shifting subsequent requests away from degraded silicon.
-4. **Step 4 — Hardware Fault Circuit-Breaker Behavior (`chaos_failover.py`):**
+1. **Step 1 — Local Privacy Scan Before Any Network Call (Under 0.4 ms on Local CPU):**
+   - `pii_guard.py` runs pattern checks and credit-card checksum math before any internet lookup or network socket opens.
+   - It detects `ENTITY_MRN`, saves a one-way SHA-256 audit fingerprint (never writing raw patient data to logs), and upgrades the request from `global` to `air_gapped`.
+   - Every external cloud endpoint is immediately removed from the eligible routing list.
+2. **Step 2 — Team Budget Cap Check (Under 0.1 ms in Memory):**
+   - `telemetry_bandit.py` checks `tenant.total_cost_usd < tenant.budget_cap_usd`. If the team has hit its monthly spending cap, the request stops immediately (`TenantBudgetExceededError`, HTTP 402/429) without wasting chip cycles.
+3. **Step 3 — Live Probability Routing Across Remaining Local Chips (Under 0.2 ms):**
+   - Among the remaining verified private chip pools (for example, `afd-2xh100-24corsair` vs. `amd-mi355x-local` vs. `h200-local`), each pool draws a live score $\theta_i \sim \text{Beta}(\alpha_i, \beta_i)$ weighted by its recent-speed average (`ewma_tok_s`) and live cost (`ewma_cost_per_1m`).
+   - The highest-scoring verified local pool serves the request. If measured first-word wait time and generation speed meet the target, that pool's win score $\alpha_i$ rises; if it slows down, its miss score $\beta_i$ rises so future requests automatically shift away.
+4. **Step 4 — Automatic Recovery During Hardware Failures (`chaos_failover.py`):**
 
-| Injected Hardware Fault | Immediate Physical Impact | Automated Circuit-Breaker Action | Measured MTTR | Global Request Outcome | `air_gapped` Request Outcome | Regulated Leaks |
+| Injected Hardware Failure | Immediate Physical Impact | Automatic Circuit-Breaker Response | Recovery Time | Non-Sensitive (`global`) Outcome | Private (`air_gapped`) Outcome | Private Data Leaks |
 | --- | --- | --- | --- | --- | --- | --- |
-| **`sram_card_drop`** | 1 of 24 Corsair SRAM cards drops offline | Re-shard MoE experts across 23 surviving cards | **280 ms** | Served locally (95.8% speed) | Served locally (95.8% speed) | **0** |
-| **`h100_ecc_fault`** | 1 of 2 H100 Attention GPUs faults; HBM KV utilization hits 96.5% | Trip faulted GPU; activate cloud spillover for clean load only | **490 ms** | Spills over to cloud endpoints | Pinned strictly to surviving local H100 | **0** |
-| **`interconnect_partition`** | PCIe link isolates local mixed-silicon rack | Open rack circuit breaker; emit SHA-256 incident receipt | **<300 ms** | Fails over cleanly to cloud | **Fails closed (HTTP 503)** | **0** |
+| **`sram_card_drop`** | 1 of 24 Corsair fast-memory cards goes offline | Re-spread expert weights across 23 surviving cards | **280 ms** | Served locally (95.8% speed) | Served locally (95.8% speed) | **0** |
+| **`h100_ecc_fault`** | 1 of 2 H100 chips faults; local memory hits 96.5% full | Isolate faulted chip; send clean traffic to cloud backup | **490 ms** | Overflows cleanly to cloud | Pinned strictly to surviving local H100 | **0** |
+| **`interconnect_partition`** | Cable link disconnects the local mixed-chip rack | Trip rack circuit breaker; write SHA-256 incident receipt | **<300 ms** | Fails over cleanly to cloud | **Stops safely (HTTP 503)** | **0** |
 
-### Pre-Socket PII/PHI Entity Detection Matrix (`pii_guard.py`)
+### Six Regulated Data Types Caught Locally Before Any Network Connection Opens (`pii_guard.py`)
 
-| Regulated Entity Class | Detection Mechanism (Zero External Dependencies) | Compliance Scope | Automatic Action |
+| Regulated Data Type | Local Detection Method (Zero External Libraries) | Legal Rule Covered | Automatic Action |
 | --- | --- | --- | --- |
-| **`SSN`** | Strict `###-##-####` pattern with boundary guards | US PII / GLBA / State Breach Laws | Escalate to `air_gapped`; optional SHA-256 redaction |
-| **`CREDIT_CARD`** | 13–19 digit candidate match + deterministic **Luhn checksum** | PCI-DSS Cardholder Data | Escalate to `air_gapped`; block all external sockets |
-| **`MRN`** | Case-insensitive clinical `MRN` prefix + 6–10 digit identifier | HIPAA Protected Health Info (PHI) | Escalate to `air_gapped`; pin to local private racks |
-| **`EMAIL`** | RFC-aligned local-part and domain-label regex | GDPR Personal Data | Escalate to `air_gapped` under regulated tenant policy |
-| **`PHONE`** | US/NANP and international `+<country>` phone patterns | GDPR / CCPA Contact PII | Escalate to `air_gapped` under regulated tenant policy |
-| **`API_KEY`** | High-entropy secret prefixes (`sk-...`, `AKIA...`) | Enterprise Secret Hygiene | Escalate to `air_gapped`; prevent credential leakage |
+| **`SSN`** | Strict `###-##-####` pattern with word-boundary checks | US personal identity & state breach laws | Lock to `air_gapped`; optional SHA-256 masking |
+| **`CREDIT_CARD`** | 13–19 digit match + exact **Luhn checksum verification** | Payment card security rules (PCI-DSS) | Lock to `air_gapped`; block all external sockets |
+| **`MRN`** | Case-insensitive hospital `MRN` prefix + 6–10 digits | Medical privacy law (HIPAA) | Lock to `air_gapped`; pin to private local racks |
+| **`EMAIL`** | Standard email address format matching | European privacy law (GDPR) | Lock to `air_gapped` under regulated team policy |
+| **`PHONE`** | US/North American and international `+<country>` numbers | GDPR / California privacy rules | Lock to `air_gapped` under regulated team policy |
+| **`API_KEY`** | High-randomness secret prefixes (`sk-...`, `AKIA...`) | Corporate credential protection | Lock to `air_gapped`; block secret leakage |
 
-### Bounded Bandit Reward Formula & Safety Invariants
+### Keeping Self-Tuning Routers Safe: The Reward Formula and Three Hard Rules
 
-To prevent unconstrained exploration from violating production SLAs, the Thompson-Sampling router computes a normalized per-request reward $r \in [0, 1]$ combining throughput efficiency and unit cost:
+To stop automatic testing from breaking customer speed guarantees, the router scores every completed request with a bounded reward $r \in [0, 1]$ combining speed and low cost:
 
-$$r_i = w_{\text{speed}} \cdot \min\!\left(1,\; \frac{\text{tok/s}_i}{\text{SLA}_{\text{tok/s}}}\right) + w_{\text{cost}} \cdot \max\!\left(0,\; 1 - \frac{\text{cost}_i}{\text{cost}_{\max}}\right)$$
+$$r_i = w_{\text{speed}} \cdot \min\!\left(1,\; \frac{\text{words/s}_i}{\text{target words/s}}\right) + w_{\text{cost}} \cdot \max\!\left(0,\; 1 - \frac{\text{cost}_i}{\text{max cost}}\right)$$
 
-Subject to three non-negotiable runtime invariants:
-1. **Qualification Gate:** Unverified silicon pools or quantization profiles are excluded from sampling until passing deterministic accuracy and latency gates.
-2. **Sovereignty Filter Before Sampling:** Any request escalated to `air_gapped` filters the arm set strictly to private on-premises pools *before* drawing $\theta_i \sim \text{Beta}(\alpha_i, \beta_i)$.
-3. **Hard Budget Ceiling:** Per-tenant dollar caps (`TenantBudgetExceededError`) evaluate atomically before dispatch so autonomous retries cannot overrun monthly FinOps limits.
-
----
-
-## 2. Why It Is Physically & Economically Hard (Deep 5 Whys)
-
-### Why 1: Why do static routing rules and human-tuned server flags fail across mixed-chip fleets?
-Because AI serving bottlenecks shift continuously with input prompt length, output length, and KV-cache occupancy. A static rule sending all 70B requests to one GPU pool works at batch size 8 with 2k-token prompts, but collapses into 800 ms time-to-first-token (TTFT) stalls the moment ten users submit 32k-token documents that saturate HBM bandwidth and trigger KV-cache eviction.
-
-### Why 2: Why can't a standard round-robin load balancer or static price table route across competing chip brands?
-Because physical inference cost is **stateful**, not stateless. Two identical chips have radically different marginal costs depending on whether the system prompt's KV cache is already warm in local HBM (prefix-cache hit) and whether the current batch is below or above the chip's arithmetic balance point. Routing purely by list price per hour ignores live queue depth, prefix locality, and thermal throttling, often raising both latency and total spend.
-
-### Why 3: Why does unconstrained online learning (naive bandit routing) risk breaking enterprise SLAs?
-Standard reinforcement learning and multi-armed bandits explore suboptimal arms to reduce uncertainty. In enterprise AI serving, blindly sending 10% of production requests to an overloaded cluster or an unverified FP4 quantization profile causes immediate p99 latency violations or silent accuracy regressions. Production bandits must operate strictly inside **qualification-gated, SLA-bounded safety envelopes** with automatic rollback triggers.
-
-### Why 4: Why do "best-effort" cloud privacy agreements fail GDPR, HIPAA, and banking audits?
-Regulated enterprises cannot rely on engineers remembering to tag every microservice call as confidential, nor can they tolerate "fail-open" fallback policies that reroute bursts to public cloud APIs when local GPUs fill up. Under GDPR Article 44 and HIPAA Security Rules, a single unencrypted clinical MRN or customer SSN transmitted across an unauthorized external socket constitutes a reportable data breach. Privacy enforcement must therefore be **deterministic, content-aware, and fail-closed before socket creation**.
-
-### Why 5: Why is sub-second failover across mixed AI silicon harder than traditional web-server failover?
-Stateless web servers hold kilobytes of request state and can reroute in under 10 milliseconds. AI inference nodes hold **tens to hundreds of gigabytes of model weights and active KV caches** partitioned across HBM and SRAM. Recovering from a dropped SRAM card or GPU ECC fault within 280–490 ms requires pre-staged standby shards, continuous health telemetry, instant circuit-breaker isolation, and policy-aware spillover logic that separates `global` from `air_gapped` sessions without dropping active streams.
+Every decision obeys three non-negotiable safety rules:
+1. **Verified Chips Only:** Unproven chip pools or newly shrunk 4-bit model files are barred from live routing until they pass automated accuracy and speed checks.
+2. **Privacy Filter Runs Before Scoring:** Any request locked to `air_gapped` removes all public cloud pools *before* the router draws probability scores.
+3. **Hard Monthly Budget Stop:** Per-team spending limits (`TenantBudgetExceededError`) check atomically before dispatch so automated retries can never overrun monthly budgets.
 
 ---
 
-## 3. State of the Art (2024–2026 Research & Industry)
+## 2. Why Autonomous Mixed-Chip Control Is Hard (Deep 5 Whys)
 
-| System / Project | Primary Innovation (2024–2026) | Hardware Scope | Autonomous Tuning & Privacy Posture |
+### Why 1: Why do static routing rules and human-tuned server flags break on mixed-chip fleets?
+Because AI serving bottlenecks change every second with prompt length, answer length, and how full saved-conversation memory is. A fixed rule sending all 70-billion-parameter chats to one GPU pool runs smoothly with 8 users sending 2,000-word prompts, then stalls into 800-millisecond delays the instant ten users paste 32,000-word documents that fill up chip memory and force repeated recomputation.
+
+### Why 2: Why does a simple round-robin load balancer or static price list waste money across chip brands?
+Because real AI serving cost depends on **what is already sitting in each chip's memory right now**. Two identical chips have completely different real costs depending on whether a shared system prompt is already cached in local memory and whether the current user batch is large enough to keep the chip's math units busy. Routing by list hourly rental price ignores live queue depth, warm memory caches, and heat slowdowns—often raising both wait times and total monthly spend.
+
+### Why 3: Why can't you plug in a standard reinforcement-learning router without safety limits?
+Standard trial-and-error learning algorithms deliberately send traffic to unproven choices to gather data. In live corporate AI serving, sending even 10% of production requests to an overloaded cluster or an untested 4-bit model causes immediate wait-time breaches or silent wrong answers. Production self-tuning routers must stay inside **pre-tested, speed-bounded safety gates** with instant rollback.
+
+### Why 4: Why do "best-effort" cloud privacy promises fail hospital, banking, and European audits?
+Regulated companies cannot depend on application developers remembering to tag every request as confidential, nor can they accept "fail-open" backups that silently send traffic spikes to public cloud APIs when local servers fill up. Under European privacy law (GDPR Article 44) and US medical privacy rules (HIPAA), a single patient ID or Social Security Number crossing an unauthorized external socket is a reportable data breach. Privacy enforcement must be **automatic, content-aware, and fail-closed before any network socket opens**.
+
+### Why 5: Why is 280-millisecond failover across mixed AI chips far harder than normal web-server failover?
+Normal web servers hold a few kilobytes of session state and can switch servers in under 10 milliseconds. AI serving nodes hold **tens to hundreds of gigabytes of model weights and active conversation caches** spread across graphics-chip memory and fast on-chip memory. Recovering from a dead card or memory error in 280–490 milliseconds requires pre-staged backup slices, continuous chip health checks, instant circuit breakers, and strict separation between `global` and `air_gapped` sessions so private streams never spill to the cloud.
+
+---
+
+## 3. Who Leads Autonomous Routing and Privacy Control Today (2024–2026)
+
+| System / Project | Main 2024–2026 Contribution | Hardware Reach | Tuning & Privacy Strength |
 | --- | --- | --- | --- |
-| **Inferact (vLLM Autonomous Inference System)** | \$150M seed (\$800M valuation); automates batching, parallelism, and kernel selection inside vLLM | Multi-GPU (NVIDIA, AMD, accelerators via vLLM plugins) | Strong engine-level self-tuning; pairs with fleet-level privacy & FinOps routers |
-| **SGLang (LMSYS)** | RadixAttention automatic KV-cache prefix tree reuse and cache-aware request routing | Multi-GPU clusters | Maximizes prefix-cache hit rates; requires upper control plane for cross-vendor FinOps |
-| **NVIDIA Dynamo** | Disaggregated Prefill/Decode planner with KV-aware routing and dynamic GPU worker scaling | NVIDIA Hopper / Blackwell / Rubin | Deep NVIDIA NVLink telemetry; structurally bound to NVIDIA silicon |
-| **LiteLLM / RouteLLM / Martian** | Unified OpenAI-compatible proxy and prompt-difficulty routing between cheap/frontier models | Hosted cloud APIs & self-hosted endpoints | Cuts API spend 30%–60% via model tiering; limited physical hardware fault awareness |
-| **OpenRouter** | Multi-provider inference marketplace routing across dozens of cloud hosts by live price/uptime | External hosted APIs | Transparent live provider comparison; cannot manage private air-gapped on-prem silicon |
-| **Portkey (Palo Alto Networks)** | Enterprise AI gateway with fallback chains, semantic caching, and compliance guardrails | Multi-API & enterprise endpoints | Strong enterprise governance; now aligned with Palo Alto Networks security suite |
-| **Inference North Star** | Neutral multi-chip control plane combining Thompson-Sampling bandit, `pii_guard.py`, and chaos failover | Mixed fleets (NVIDIA, AMD, d-Matrix, Etched, cloud) | Live cost/latency optimization, fail-closed `air_gapped` lock, 280 ms SRAM card failover |
+| **Inferact (vLLM Autonomous System)** | \$150M seed (\$800M valuation); automates batching, splitting, and math code inside vLLM | Multi-GPU (NVIDIA, AMD, accelerators via vLLM) | Strong single-engine self-tuning; pairs with fleet-level privacy & budget routers |
+| **SGLang (LMSYS)** | RadixAttention automatic reuse of shared prompt trees and cache-aware routing | Multi-GPU clusters | High prompt-cache hit rates; needs an upper layer for multi-brand spending caps |
+| **NVIDIA Dynamo** | Splits prompt reading and word writing with cache-aware routing and auto-scaling | NVIDIA Hopper / Blackwell / Rubin | Deep NVIDIA link telemetry; locked to NVIDIA chips |
+| **LiteLLM / RouteLLM / Martian** | Unified chat proxy and question-difficulty routing between cheap and large models | Hosted cloud APIs & self-hosted endpoints | Cuts API spend 30%–60% via model sizing; blind to physical chip faults |
+| **OpenRouter** | Multi-host marketplace routing across cloud providers by live price and uptime | External hosted APIs | Clear live price comparison; cannot run private air-gapped local chips |
+| **Portkey (Palo Alto Networks)** | Corporate AI gateway with fallback lists, response caching, and safety rules | Multi-API & enterprise endpoints | Strong governance; now tied to Palo Alto Networks' security suite |
+| **Inference North Star** | Neutral multi-chip control layer uniting Thompson-Sampling routing, `pii_guard.py`, and fault failover | Mixed fleets (NVIDIA, AMD, d-Matrix, Etched, cloud) | Live cost/speed routing, fail-closed `air_gapped` lock, 280 ms card-drop recovery |
 
 ---
 
-## 4. Competing Approaches & Exact Trade-Offs Table
+## 4. Comparing Five Routing Strategies and Their Exact Trade-Offs
 
-| Routing & Control Strategy | Core Mechanism | Measured Benefit | Operational Limit or Risk | Best Production Fit |
+| Routing Strategy | How It Works | Proven Benefit | Real Limit or Risk | Best Production Fit |
 | --- | --- | --- | --- | --- |
-| **Static Human Config (YAML + Round Robin)** | Fixed batch size, manual model-to-chip pinning | Simple initial setup; predictable static topology | 35%–60% stranded capacity; p99 latency spikes during prompt bursts | Small single-model labs with steady load |
-| **Prompt-Difficulty Model Routing (RouteLLM / Martian)** | Classifier routes easy prompts to small models, hard prompts to large models | 30%–60% API cost reduction at comparable quality | Classifier misrouting can hurt edge-case accuracy; hardware-blind | SaaS products calling external hosted model APIs |
-| **Prefix-Aware Engine Routing (SGLang / Dynamo)** | Hashes prompt prefixes to route users to nodes holding warm KV cache | 2×–5× lower time-to-first-token on long shared system prompts | Scoped to homogeneous engine clusters; vendor-bound in Dynamo | High-concurrency agent loops with long shared context |
-| **Thompson-Sampling Multi-Chip Bandit** | Online Beta/EWMA posterior sampling across verified mixed-silicon pools | Automatically shifts load to cheapest SLA-compliant chip brand in real time | Requires strict SLA guardrails and warm-start priors to avoid cold exploration | Multi-vendor enterprise fleets optimizing cost/token |
-| **Fail-Closed Pre-Socket Privacy + Circuit Breaker** | Deterministic PII/PHI scan escalating to `air_gapped` + 280 ms fault isolation | Zero off-prem regulated leaks; 95.8% throughput retained on SRAM card drop | Returns HTTP 503 during total local partition rather than leaking to cloud | Healthcare, finance, defense, and EU GDPR production AI |
+| **Static Human Config + Round Robin** | Fixed batch sizes and manual model-to-chip assignments | Simple initial setup; fixed layout | 35%–60% wasted capacity; slow wait spikes during bursts | Small single-model labs with flat traffic |
+| **Difficulty-Based Model Routing (RouteLLM / Martian)** | Small classifier sends easy questions to small models, hard ones to big models | 30%–60% lower API bill at matching quality | Misrouted edge cases can lower answer quality; blind to hardware | Web apps calling external hosted APIs |
+| **Prompt-Cache Engine Routing (SGLang / Dynamo)** | Hashes prompt beginnings so users land on servers with warm saved memory | 2×–5× faster first-word response on shared prompts | Limited to one engine cluster; vendor-locked inside Dynamo | High-concurrency agent loops sharing long instructions |
+| **Self-Tuning Multi-Chip Probability Router** | Live probability scoring + recent-speed averages across verified mixed chips | Shifts traffic automatically to the cheapest fast chip brand | Needs pre-tested safety gates and warm starting scores | Multi-brand enterprise fleets cutting cost per word |
+| **Pre-Network Privacy Lock + Circuit Breaker** | Local personal-data scan forcing `air_gapped` + 280 ms hardware isolation | Zero private cloud leaks; 95.8% speed kept on card drop | Returns HTTP 503 during total local outage rather than leaking | Healthcare, banking, defense, and European privacy workloads |
 
 ---
 
-## 5. Open Unsolved Problems & 2027–2031 Direction
+## 5. Four Unsolved Control Problems for 2027–2031
 
-1. **Joint Prefix-Locality + Multi-Chip Bandit Optimization:** Combining KV-cache prefix affinity (which favors sticking to the *same* node) with Thompson-Sampling cost/latency exploration (which favors testing *alternate* cheaper chip pools) remains an active mathematical control problem—especially when migrating a 32k-token session across heterogeneous silicon requires transferring or recomputing KV state.
-2. **Sub-Millisecond Semantic Privacy Verification Without False Positives:** Deterministic regex and checksum scanners (`pii_guard.py`) achieve microsecond latency and zero external dependencies, but cannot catch unstructured sensitive narratives (such as unformatted merger negotiations or clinical prose without an MRN). Running ultra-compact local 100M-parameter NER classifiers inline under a 3 ms latency budget is the next frontier.
-3. **Cross-Vendor Confidential Attestation & Spot Marketplaces:** By 2027–2031, autonomous neutral routers will verify cryptographic hardware attestation quotes from remote spot clusters before dispatching encrypted workloads—enabling regulated enterprises to burst onto verified third-party NVIDIA, AMD, or ASIC capacity without sacrificing sovereignty.
-4. **Formal Verification of Autonomous Control Loops:** As self-tuning systems (Inferact/vLLM, autonomous bandits) gain authority to adjust quantization, parallelism, and routing live, formal safety invariants—proving mathematically that an autonomous loop can never breach a tenant dollar cap, leak an `air_gapped` payload, or trigger cascading failover oscillation—will become mandatory audit artifacts.
-
----
-
-## 6. Reference Glossary (Plain English)
-
-- **Thompson Sampling (Contextual Bandit):** A mathematical decision algorithm that tracks each chip pool's measured speed and cost as a probability distribution, automatically sending most requests to the best-performing pool while reserving a small fraction to test whether another pool has become faster or cheaper.
-- **EWMA (Exponentially Weighted Moving Average):** A running average that weights recent milliseconds of latency and token speed far more heavily than older measurements, allowing routers to react immediately to hardware slowdowns.
-- **Fail-Closed Privacy Lock (`air_gapped`):** A strict security rule guaranteeing that if private on-premises servers are unreachable, regulated requests stop and return an error (HTTP 503) rather than ever falling back to a public cloud API.
-- **Circuit Breaker:** An automated fault-isolation switch that detects a failing chip or card within milliseconds and stops sending new requests to it while remaining hardware absorbs the load.
-- **MTTR (Mean Time To Recovery):** The average elapsed time (for example, 280 milliseconds for an SRAM card drop) between a hardware failure occurring and automated rerouting restoring normal service.
+1. **Balancing Sticky Prompt Caches Against Cheaper Rival Chips:** Keeping a user on the *same* server preserves warm saved-conversation memory, while testing *other* chip pools finds lower prices. Solving both together—especially when moving a 32,000-word session between different chip brands requires copying or rebuilding saved memory—remains an open control challenge.
+2. **Catching Unformatted Private Text in Under 3 Milliseconds:** Pattern and checksum checks (`pii_guard.py`) run in microseconds with zero external dependencies, but cannot spot plain-English merger talks or unmarked clinical notes. Running tiny 100-million-parameter local text detectors inside a 3-millisecond budget is the next frontier.
+3. **Cryptographic Hardware Verification for Remote Burst Capacity:** Between 2027 and 2031, neutral routers will check signed hardware encryption proofs from remote spare clusters before sending encrypted prompts—letting regulated companies burst onto verified third-party NVIDIA, AMD, or custom chips safely.
+4. **Mathematical Safety Proofs for Self-Tuning Loops:** As autonomous controllers gain authority to change number precision, chip splits, and traffic routes live, formal proofs guaranteeing that a loop can never break a budget cap, leak an `air_gapped` prompt, or flap endlessly during faults will become standard audit requirements.
 
 ---
 
-## 7. Practical Takeaways for Infrastructure & Finance Teams
+## 6. Plain-English Reference Terms
 
-1. **Replace Static Quarterly Tuning With Continuous Telemetry-Driven Routing:**
-   - Deploy live per-pool tracking of tokens/second, p99 TTFT, and USD per 1M tokens, paired with hard per-tenant budget caps so autonomous agents cannot trigger surprise bills.
-2. **Enforce Privacy Deterministically Before the Network Layer:**
-   - Run pre-socket PII/PHI scanning (SSN, Luhn credit cards, MRNs, API keys) inside the local gateway so `air_gapped` escalation happens automatically regardless of application developer discipline.
-3. **Run Scheduled Hardware Chaos Drills With Signed Audit Receipts:**
-   - Continuously test single-card drops, GPU ECC faults, and interconnect partitions in staging and production to verify both sub-second MTTR (280–490 ms) and zero off-premises leaks under failure.
-4. **Gate Online Bandit Exploration Behind Automated Qualification Suites:**
-   - Require every new chip pool or quantized model checkpoint (FP8/MXFP4) to pass deterministic accuracy and p99 latency checks before entering the Thompson-Sampling candidate set.
-5. **Expose Standardized FinOps & Reliability Telemetry to Finance and SRE Teams:**
-   - Export per-tenant token spend, air-gapped escalation counts, bandit arm reward ratios, and failover MTTR via Prometheus (`/metrics`) so engineering and finance operate from one shared ledger.
+- **Thompson-Sampling Router:** A mathematical selector that tracks each chip pool's recent speed and price as a live score range, sending most requests to the proven winner while using a small fraction to check if another chip pool has become faster or cheaper.
+- **Recent-Speed Average:** A running average that weighs the most recent milliseconds of speed and wait time far more heavily than older readings so the router reacts immediately when a chip slows down.
+- **Fail-Closed Privacy Lock (`air_gapped`):** A hard rule guaranteeing that if private local servers become unreachable, sensitive requests stop and return an error (HTTP 503) rather than ever falling back to a public cloud.
+- **Circuit Breaker:** An automatic fault switch that detects a failing chip or card within milliseconds and stops sending new work to it while surviving hardware absorbs the traffic.
+- **Recovery Time:** The elapsed time (for example, 280 milliseconds for a dropped fast-memory card) between a hardware fault and automatic rerouting restoring steady service.
+
+---
+
+## 7. Five Practical Steps for Engineering and Finance Teams
+
+1. **Replace Quarterly Manual Tuning With Live Speed-and-Cost Routing:** Track live words per second, worst-case wait times, and dollars per million words per chip pool, paired with hard per-team monthly dollar caps.
+2. **Run Local Privacy Checks Before Any Network Socket Opens:** Scan prompts for Social Security Numbers, checksum-verified credit cards, medical IDs, and secret keys inside the local gateway so `air_gapped` locking happens automatically.
+3. **Run Scheduled Hardware Fault Drills With Signed Receipts:** Regularly test single-card drops, chip memory faults, and rack disconnects to verify 280–490 ms recovery and zero private data leaks.
+4. **Gate Self-Tuning Behind Automated Accuracy Checks:** Require every new chip pool or 8-bit/4-bit model version to pass fixed accuracy and speed tests before entering live routing.
+5. **Share One Live Ledger Between Engineering and Finance:** Export per-team token spend, `air_gapped` lock counts, chip-pool win shares, and fault recovery times in open Prometheus format (`/metrics`).
 
 ---
 
 ## 8. Primary Sources & Citations
 
-- **Inferact Seed Funding & vLLM Autonomous Inference System Disclosures (2026):** \$150M seed round at \$800M valuation automating serving configuration across heterogeneous models and hardware.
-- **Ong et al., "RouteLLM: Learning to Route LLMs with Preference Data" (LMSYS / UC Berkeley, 2024):** Empirical cost/quality trade-offs for dynamic prompt routing across strong and weak models.
-- **Zheng et al., "SGLang: Efficient Execution of Structured Language Model Programs" (NeurIPS 2024):** RadixAttention prefix-cache reuse and cache-aware routing.
-- **NVIDIA Dynamo Technical Architecture (2025–2026):** Disaggregated serving planner and KV-cache-aware routing for NVIDIA clusters.
-- **Inference North Star Source Modules (`telemetry_bandit.py`, `pii_guard.py`, `chaos_failover.py`, 2026):** Reference implementations of online Beta/EWMA Thompson-Sampling silicon routing, zero-dependency pre-socket PII/PHI `air_gapped` escalation, and deterministic 280 ms SRAM card / 490 ms H100 ECC failover drills.
+- **Inferact Seed Round & vLLM Autonomous System Disclosures (2026):** \$150M seed round at an \$800M valuation automating serving setup across mixed models and hardware.
+- **Ong et al., "RouteLLM: Learning to Route LLMs with Preference Data" (LMSYS / UC Berkeley, 2024):** Empirical cost-versus-quality routing between strong and smaller models.
+- **Zheng et al., "SGLang: Efficient Execution of Structured Language Model Programs" (NeurIPS 2024):** RadixAttention shared prompt reuse and cache-aware routing.
+- **NVIDIA Dynamo Architecture Briefs (2025–2026):** Split prompt-reading/word-writing planner and cache-aware routing for NVIDIA clusters.
+- **Inference North Star Reference Modules (`telemetry_bandit.py`, `pii_guard.py`, `chaos_failover.py`, 2026):** Reference code for live probability routing, zero-dependency local privacy escalation, and deterministic 280 ms card-drop / 490 ms GPU-fault failover drills (`measured_on_silicon: false` for modeled multi-chip cluster benchmarks until verified on live physical racks).
