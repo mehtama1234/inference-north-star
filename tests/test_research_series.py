@@ -70,17 +70,20 @@ def test_all_6_trend_keynote_decks_are_10_slides_zero_green_and_custom_svgs() ->
 
 def test_volume_7_startup_landscape_monograph_and_12_slide_deck() -> None:
     vol7 = SERIES_DIR / "07-full-startup-landscape-and-lean-canvas"
-    md = vol7 / "7A-50-Startup-Lean-Canvas-And-Collinear-Labs-Deep-Dive.md"
+    md_7a = vol7 / "7A-50-Startup-Lean-Canvas-And-Collinear-Labs-Deep-Dive.md"
+    md_7b = vol7 / "7B-Inference-North-Star-Deep-Dive-Lean-Canvas-Architecture-And-GTM.md"
     deck = vol7 / "Startup-Landscape-Lean-Canvas-Keynote-Deck.html"
     pdf = SERIES_DIR / "pdfs" / "Startup-Landscape-Lean-Canvas-Keynote.pdf"
-    assert md.exists() and len(md.read_text(encoding="utf-8")) > 10_000
-    assert BANNED.search(md.read_text(encoding="utf-8")) is None
-    assert "Collinear AI" in md.read_text(encoding="utf-8")
+    for md in (md_7a, md_7b):
+        assert md.exists() and len(md.read_text(encoding="utf-8")) > 10_000
+        assert BANNED.search(md.read_text(encoding="utf-8")) is None
+    assert "Collinear AI" in md_7a.read_text(encoding="utf-8")
+    assert "Why 5" in md_7b.read_text(encoding="utf-8")
     assert deck.exists() and pdf.exists() and pdf.stat().st_size > 200_000
     html = deck.read_text(encoding="utf-8")
-    for s in range(1, 13):
+    for s in range(1, 16):
         assert f'data-slide="{s}"' in html
-    assert html.count("<svg") >= 10
+    assert html.count("<svg") >= 15
     css = _extract_css(html)
     assert re.search(r"\bgreen\b", css, re.IGNORECASE) is None
     assert BANNED.search(html) is None
