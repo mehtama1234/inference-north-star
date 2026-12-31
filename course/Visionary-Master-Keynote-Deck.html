@@ -880,9 +880,9 @@
 
                 <div class="ground-zero-dark">
                   <div class="gz-head">Ground-Zero Key · Three Everyday Terms Used in This Deck</div>
-                  <div class="gz-line"><strong>1. Saved numbers:</strong> The 70+ billion fixed decimals an AI reads from memory before choosing each next word.</div>
-                  <div class="gz-line"><strong>2. Copper wire travel:</strong> Moving those saved numbers from chip memory into the math circuits—where 99% of time is spent.</div>
-                  <div class="gz-line"><strong>3. Neutral control software:</strong> Independent software that runs any mix of chip brands with built-in math and privacy locks.</div>
+                  <div class="gz-line"><strong>1. Saved numbers:</strong> The 70+ billion fixed decimals (taking ~140 GB — about 35 HD movies of data) an AI reads before picking each next word.</div>
+                  <div class="gz-line"><strong>2. Copper wire travel:</strong> Moving those saved numbers from chip memory into the math circuits—where 99% of time is spent waiting.</div>
+                  <div class="gz-line"><strong>3. Neutral control software:</strong> Independent software that runs any mix of chip brands with built-in safety and privacy locks.</div>
                 </div>
               </div>
 
@@ -911,9 +911,9 @@
               <span class="kicker">01 · THE CORE PROBLEM</span>
               <span class="slide-tag">MEMORY WIRE PHYSICS</span>
             </div>
-            <h1 class="slide-title">One Next Word Takes <em>41.8 ms of Copper Wire Travel</em> for 0.14 ms of Math</h1>
+            <h1 class="slide-title">Writing One Word Takes <em>1/7th of an Eye Blink on Wires</em> vs 0.14 ms of Math</h1>
             <p class="subtitle">
-              To write a single reply word, a standard $40,000 AI chip must pull all 140 gigabytes of its saved numbers across copper wires into its math circuits. The math finishes almost instantly; the chip then waits.
+              A human eye blink takes 300 milliseconds. To write one reply word, a $40,000 chip spends 41.8 ms pulling 140 GB (~35 HD movies) of saved numbers across wires, then finishes the math in 0.14 ms.
             </p>
 
             <div class="slide-body">
@@ -923,21 +923,21 @@
                   <div class="plate-caption">Scale Cutaway · Off-Chip Memory Wires Feeding Idle Math Circuits</div>
                 </div>
 
-                <div style="display:flex; flex-direction:column; gap:9px;">
+                <div style="display:flex; flex-direction:column; gap:6px;">
                   <div class="card accent">
-                    <span class="card-label">Time Split Per Output Word</span>
-                    <div class="metric-big">41.8 ms vs 0.14 ms</div>
-                    <div class="card-text">On a 70-billion-number AI, moving saved numbers across wires takes 295× longer than the math itself—leaving math circuits 99.7% idle for one user.</div>
+                    <span class="card-label">Time Split Per Word (1 Eye Blink = 300 ms)</span>
+                    <div class="metric-big" style="font-size:clamp(16px,1.65vw,23px);">41.8 ms Wait · 0.14 ms Math</div>
+                    <div class="card-text">Moving saved numbers takes 295× longer than the math—so a 25-word sentence spends 1 full second waiting while math circuits sit 99.7% idle.</div>
                   </div>
                   <div class="card sand">
-                    <span class="card-label">Electricity Cost of Moving Data</span>
-                    <div class="metric-dark">100×–1,000×</div>
-                    <div class="card-text">Pulling one number across off-chip wires burns 100× to 1,000× more electrical energy than multiplying that number inside the chip.</div>
+                    <span class="card-label">Electricity Spent Moving vs Multiplying</span>
+                    <div class="metric-dark" style="font-size:clamp(16px,1.55vw,22px);">100×–1,000× More Power</div>
+                    <div class="card-text">Over 99% of chip electricity goes to pushing numbers across copper wires rather than multiplying inside the chip.</div>
                   </div>
                   <div class="card">
-                    <span class="card-label">Gap Widening Every Two Years</span>
-                    <div class="metric-dark">3.0× vs 1.6×</div>
-                    <div class="card-text">Chip math speed triples every two years while memory wire speed grows only 1.6×—making the wait worse on every new chip generation.</div>
+                    <span class="card-label">Why Every New Chip Makes This Worse</span>
+                    <div class="metric-dark" style="font-size:clamp(16px,1.55vw,22px);">Math 3.0× · Wires 1.6×</div>
+                    <div class="card-text">Every two years, math speed triples (3×) while wire speed grows only 1.6×—doubling the waiting gap each generation.</div>
                   </div>
                 </div>
               </div>
@@ -983,17 +983,17 @@
                     <rect width="206" height="206" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1.1" />
                     <rect width="206" height="5" fill="#9a4a22" />
                     <text x="14" y="24" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#9a4a22" letter-spacing="1.3">WALL 01 · WIRE GAP</text>
-                    <text x="14" y="52" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600" fill="#211a16">295 : 1</text>
+                    <text x="14" y="52" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#211a16">295× Wait Gap</text>
                     <!-- Visual bar -->
                     <rect x="14" y="68" width="178" height="16" rx="1.5" fill="#3a2e26" />
-                    <text x="20" y="79.5" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#fbf8f2">989T math ops/s</text>
+                    <text x="20" y="79.5" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#fbf8f2">Math: 989 trillion steps/sec</text>
                     <rect x="14" y="90" width="178" height="16" rx="1.5" fill="#ece4d5" stroke="#c7b8a1" />
                     <rect x="14" y="90" width="16" height="16" rx="1.5" fill="#9a4a22" />
-                    <text x="36" y="101.5" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#9a4a22">3.35T bytes/s wires</text>
-                    <text x="14" y="128" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Math outruns wire delivery</text>
-                    <text x="14" y="145" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">Chip needs 295 math steps per</text>
-                    <text x="14" y="159" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">byte moved; single-user chat</text>
-                    <text x="14" y="173" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">gives only ~1 step per byte.</text>
+                    <text x="36" y="101.5" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#9a4a22">Wires: 3.35 trillion bytes/sec</text>
+                    <text x="14" y="128" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Math finishes 295× faster</text>
+                    <text x="14" y="145" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">The chip can do 295 math steps</text>
+                    <text x="14" y="159" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">per byte delivered, but 1 user</text>
+                    <text x="14" y="173" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">chat only needs ~1 step.</text>
                     <rect x="14" y="184" width="178" height="14" rx="1.5" fill="#f2e1d5" />
                     <text x="103" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#743414">RESULT: 99% IDLE MATH</text>
                   </g>
@@ -1003,16 +1003,16 @@
                     <rect width="206" height="206" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1.1" />
                     <rect width="206" height="5" fill="#3a2e26" />
                     <text x="14" y="24" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#9a4a22" letter-spacing="1.3">WALL 02 · CHIP AREA</text>
-                    <text x="14" y="52" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600" fill="#211a16">20× Area</text>
+                    <text x="14" y="52" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#211a16">20× Larger</text>
                     <!-- Area visual -->
                     <rect x="14" y="68" width="124" height="38" rx="1.5" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1.2" />
-                    <text x="76" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#9a4a22">Fast On-Chip (20×)</text>
+                    <text x="76" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.3" font-weight="600" fill="#9a4a22">Fast On-Chip (20×)</text>
                     <rect x="148" y="86" width="44" height="20" rx="1.5" fill="#3a2e26" />
                     <text x="170" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#fbf8f2">1×</text>
                     <text x="14" y="128" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Fast memory is physically huge</text>
-                    <text x="14" y="145" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">Fast on-chip memory uses 20×</text>
-                    <text x="14" y="159" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">more silicon space per bit, so</text>
-                    <text x="14" y="173" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">one chip holds only megabytes.</text>
+                    <text x="14" y="145" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">Fast on-chip memory takes 20×</text>
+                    <text x="14" y="159" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">more silicon space—so 1 chip</text>
+                    <text x="14" y="173" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">fits under 1% of a 140 GB AI.</text>
                     <rect x="14" y="184" width="178" height="14" rx="1.5" fill="#ece4d5" />
                     <text x="103" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#3a2e26">RESULT: CANNOT FIT ALL DATA</text>
                   </g>
@@ -1022,17 +1022,17 @@
                     <rect width="206" height="206" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1.1" />
                     <rect width="206" height="5" fill="#9a4a22" />
                     <text x="14" y="24" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#9a4a22" letter-spacing="1.3">WALL 03 · CHAT NOTES</text>
-                    <text x="14" y="52" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600" fill="#211a16">41 GB / User</text>
+                    <text x="14" y="52" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#211a16">41 GB / User</text>
                     <!-- Growing blocks -->
                     <rect x="14" y="92" width="32" height="14" rx="1" fill="#c7b8a1" />
                     <rect x="52" y="84" width="38" height="22" rx="1" fill="#54493f" />
                     <rect x="96" y="76" width="44" height="30" rx="1" fill="#3a2e26" />
                     <rect x="146" y="68" width="46" height="38" rx="1" fill="#9a4a22" />
-                    <text x="169" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#fbf8f2">100k w</text>
+                    <text x="169" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#fbf8f2">1 book</text>
                     <text x="14" y="128" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Every user adds growing notes</text>
-                    <text x="14" y="145" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">Saving earlier chat words takes</text>
-                    <text x="14" y="159" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">~41 GB per 100k-word session,</text>
-                    <text x="14" y="173" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">crowding out simultaneous users.</text>
+                    <text x="14" y="145" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">A 100k-word chat (~1 full 300-</text>
+                    <text x="14" y="159" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">page book) uses ~41 GB (~10 HD</text>
+                    <text x="14" y="173" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">movies) of memory per person.</text>
                     <rect x="14" y="184" width="178" height="14" rx="1.5" fill="#f2e1d5" />
                     <text x="103" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#743414">RESULT: MEMORY OVERFLOW</text>
                   </g>
@@ -1042,16 +1042,16 @@
                     <rect width="208" height="206" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1.1" />
                     <rect width="208" height="5" fill="#3a2e26" />
                     <text x="14" y="24" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#9a4a22" letter-spacing="1.3">WALL 04 · RACK HEAT</text>
-                    <text x="14" y="52" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600" fill="#211a16">120,000 W</text>
+                    <text x="14" y="52" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#211a16">~100 Homes</text>
                     <!-- Power bars -->
                     <rect x="14" y="68" width="180" height="16" rx="1.5" fill="#9a4a22" />
-                    <text x="20" y="79.5" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#fbf8f2">120 kW liquid-cooled rack</text>
+                    <text x="20" y="79.5" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#fbf8f2">120 kW (100 homes in 1 rack)</text>
                     <rect x="14" y="90" width="28" height="16" rx="1.5" fill="#3a2e26" />
-                    <text x="48" y="101.5" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#54493f">15–20 kW air-cooled room</text>
+                    <text x="48" y="101.5" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">15–20 kW (~15 homes · air)</text>
                     <text x="14" y="128" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Too hot for normal buildings</text>
-                    <text x="14" y="145" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">Packing big-memory chips into</text>
-                    <text x="14" y="159" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">one rack forces chilled-water</text>
-                    <text x="14" y="173" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">plumbing and new grid lines.</text>
+                    <text x="14" y="145" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">Packing 100 homes of power</text>
+                    <text x="14" y="159" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">into 1 cabinet forces water</text>
+                    <text x="14" y="173" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">pipes and new utility lines.</text>
                     <rect x="14" y="184" width="180" height="14" rx="1.5" fill="#ece4d5" />
                     <text x="104" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#3a2e26">RESULT: 3–7 YR GRID WAIT</text>
                   </g>
@@ -1087,7 +1087,7 @@
 
             <div class="slide-body">
               <div class="grid-2-wide-right">
-                <div style="display:flex; flex-direction:column; gap:9px;">
+                <div style="display:flex; flex-direction:column; gap:7px;">
                   <div class="card">
                     <span class="card-label">Job 1 · Reading &amp; Earlier Chat Notes</span>
                     <div class="card-title">2 Big-Memory Chips (NVIDIA H100)</div>
@@ -1096,18 +1096,18 @@
                   <div class="card accent">
                     <span class="card-label">Job 2 · Writing Word by Word</span>
                     <div class="card-title">24 Fast-Memory Cards (d-Matrix Corsair)</div>
-                    <p class="card-text">Keep the AI's fixed saved numbers inside fast on-chip memory right next to the math circuits—eliminating the 41.8 ms off-chip wire wait.</p>
+                    <p class="card-text">Keep the AI's fixed saved numbers inside fast on-chip memory right next to the math circuits—eliminating the 41.8 ms (1/7th blink) wire wait.</p>
                   </div>
-                  <div class="grid-2" style="gap:9px;">
+                  <div class="grid-2" style="gap:7px;">
                     <div class="card sand">
-                      <span class="card-label">Modeled Speed</span>
-                      <div class="metric-big">2.0×</div>
-                      <div class="metric-caption">Faster vs 8 Big Chips</div>
+                      <span class="card-label">Modeled Reply Speed</span>
+                      <div class="metric-big" style="font-size:clamp(16px,1.65vw,23px);">2.0× Faster</div>
+                      <div class="metric-caption">Vs an 8-Chip ($320k) Box</div>
                     </div>
                     <div class="card sand">
-                      <span class="card-label">Big-Chip Count</span>
-                      <div class="metric-dark">−75%</div>
-                      <div class="metric-caption">8 Big Chips Down to 2</div>
+                      <span class="card-label">Expensive Chips Cut</span>
+                      <div class="metric-dark" style="font-size:clamp(16px,1.65vw,23px);">8 Down to 2</div>
+                      <div class="metric-caption">75% Fewer $40k Chips</div>
                     </div>
                   </div>
                 </div>
@@ -1136,17 +1136,17 @@
               <span class="kicker">04 · WHAT NEEDS TO BE SOLVED · PART 2</span>
               <span class="slide-tag">WIRE WAIT REDUCTION</span>
             </div>
-            <h1 class="slide-title">Three Data-Shrinking Moves Cut Wire Wait <em>From 41.8 ms Down to 4.2 ms</em></h1>
+            <h1 class="slide-title">Three Data-Shrinking Moves Speed Replies <em>10×: From 24 Words/Sec to 238 Words/Sec</em></h1>
             <p class="subtitle">
-              When wire speed is the bottleneck, sending fewer bytes per word cuts waiting time directly. Three proven math techniques stack together without lowering answer quality.
+              When wire speed is the bottleneck, sending fewer bytes per word cuts waiting time from 41.8 ms (1/7th of a blink) down to 4.2 ms—writing a full 250-word page in ~1 second without losing accuracy.
             </p>
 
             <div class="slide-body">
               <div class="svg-frame">
                 <!-- SVG 2: 3-Lever Latency Waterfall Chart -->
-                <svg viewBox="0 0 920 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Waterfall chart showing wire wait dropping from 41.8 ms baseline down to 4.2 ms across three data-shrinking moves">
+                <svg viewBox="0 0 920 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Waterfall chart showing wire wait dropping from 41.8 ms (24 words per second) down to 4.2 ms (238 words per second) across three data-shrinking moves">
                   <rect width="920" height="198" fill="#f4ede1" />
-                  <text x="20" y="20" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#3a2e26" letter-spacing="1.2">EFFECTIVE WIRE WAIT PER OUTPUT WORD (MILLISECONDS · LOWER IS FASTER)</text>
+                  <text x="20" y="20" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#3a2e26" letter-spacing="1.2">WIRE WAIT PER WORD (LOWER = FASTER · HUMAN BLINK = 300 ms)</text>
                   <!-- Horizontal gridlines -->
                   <g stroke="#dfd4c1" stroke-width="1" stroke-dasharray="4 3">
                     <line x1="20" y1="36" x2="900" y2="36" />
@@ -1157,9 +1157,9 @@
                   <!-- Step 0: Baseline 41.8 ms -->
                   <rect x="34" y="36" width="136" height="120" rx="2" fill="#3a2e26" />
                   <text x="102" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#e3b98f">41.8 ms</text>
-                  <text x="102" y="75" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#f4ede1">16-bit full weights</text>
-                  <text x="102" y="89" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#d6c5b0">+ uncompressed notes</text>
-                  <text x="102" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Baseline</text>
+                  <text x="102" y="75" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#f4ede1">~24 words/sec</text>
+                  <text x="102" y="89" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#d6c5b0">Full 140 GB (~35 movies)</text>
+                  <text x="102" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Starting Baseline</text>
 
                   <!-- Connector 1 -->
                   <line x1="170" y1="68" x2="212" y2="68" stroke="#9a4a22" stroke-width="1.4" stroke-dasharray="3 2" />
@@ -1167,9 +1167,9 @@
                   <!-- Step 1: Compress Chat Notes -->
                   <rect x="212" y="68" width="136" height="88" rx="2" fill="#54493f" />
                   <text x="280" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#fbf8f2">31.4 ms</text>
-                  <text x="280" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#e8dccb">−93% to −96% smaller</text>
-                  <text x="280" y="121" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#e8dccb">saved chat notes</text>
-                  <text x="280" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Move 1: Compress Notes</text>
+                  <text x="280" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#e8dccb">~32 words/sec</text>
+                  <text x="280" y="121" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#e8dccb">Chat notes 95% smaller</text>
+                  <text x="280" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Move 1: Shrink Notes</text>
 
                   <!-- Connector 2 -->
                   <line x1="348" y1="120" x2="390" y2="120" stroke="#9a4a22" stroke-width="1.4" stroke-dasharray="3 2" />
@@ -1177,8 +1177,8 @@
                   <!-- Step 2: Half-Byte Numbers -->
                   <rect x="390" y="120" width="146" height="36" rx="2" fill="#9a4a22" />
                   <text x="463" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#fbf8f2">10.5 ms</text>
-                  <text x="463" y="150" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#f2e1d5">4× smaller (140 GB → 35 GB)</text>
-                  <text x="463" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#9a4a22">Move 2: Half-Byte Numbers</text>
+                  <text x="463" y="150" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#f2e1d5">~95 words/s (140→35 GB)</text>
+                  <text x="463" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#9a4a22">Move 2: Quarter-Size Math</text>
 
                   <!-- Connector 3 -->
                   <line x1="536" y1="142" x2="578" y2="142" stroke="#9a4a22" stroke-width="1.4" stroke-dasharray="3 2" />
@@ -1186,16 +1186,16 @@
                   <!-- Step 3: 5-Word Parallel Check -->
                   <rect x="578" y="140" width="146" height="16" rx="2" fill="#743414" />
                   <text x="651" y="133" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#9a4a22">4.2 ms</text>
-                  <text x="651" y="116" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">2.5× from 5-word check</text>
+                  <text x="651" y="116" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">~238 words/sec (1 page/s)</text>
                   <text x="651" y="174" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#9a4a22">Move 3: 5-Word Check</text>
 
                   <!-- Right Summary Callout Box inside SVG -->
                   <rect x="748" y="42" width="152" height="114" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.4" />
                   <rect x="748" y="42" width="152" height="5" fill="#9a4a22" />
-                  <text x="824" y="66" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#9a4a22" letter-spacing="1.2">TOTAL REDUCTION</text>
+                  <text x="824" y="66" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#9a4a22" letter-spacing="1.2">TOTAL SPEEDUP</text>
                   <text x="824" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="26" font-weight="600" fill="#211a16">10.0×</text>
-                  <text x="824" y="120" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">Less wire waiting</text>
-                  <text x="824" y="136" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#743414">41.8 ms → 4.2 ms</text>
+                  <text x="824" y="120" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" fill="#54493f">1 full page in ~1 sec</text>
+                  <text x="824" y="136" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#743414">24 → 238 words/sec</text>
 
                   <!-- Baseline axis -->
                   <line x1="20" y1="156" x2="900" y2="156" stroke="#211a16" stroke-width="1.2" />
@@ -1205,18 +1205,18 @@
               <div class="grid-3">
                 <div class="card">
                   <span class="card-label">Move 1 · Compress Saved Chat Notes</span>
-                  <div class="card-title">93%–96% smaller history</div>
-                  <p class="card-text">Packs long conversation notes into one compact list per word (~41 GB down to ~2 GB), fitting 15–25× more active users on the same memory.</p>
+                  <div class="card-title">93%–96% smaller chat memory</div>
+                  <p class="card-text">Packs a book-length chat from ~41 GB (~10 HD movies) down to ~2 GB (~half a movie), fitting 15–25× more active users on the same chip.</p>
                 </div>
                 <div class="card accent">
-                  <span class="card-label">Move 2 · Half-Byte Numbers</span>
-                  <div class="card-title">4× less data + 16-number rulers</div>
-                  <p class="card-text">Stores each saved number in 4 binary digits instead of 16, giving every 16 numbers its own scale ruler so accuracy stays within 1%.</p>
+                  <span class="card-label">Move 2 · Quarter-Size Numbers</span>
+                  <div class="card-title">4× less data with 16-number scales</div>
+                  <p class="card-text">Stores each number in 4 ones-and-zeros instead of 16, giving every 16 numbers a shared scale so answer quality stays within 1% of full size.</p>
                 </div>
                 <div class="card sand">
                   <span class="card-label">Move 3 · 5-Word Parallel Checking</span>
-                  <div class="card-title">Auto-off at 32+ simultaneous users</div>
-                  <p class="card-text">A small helper guesses 5 next words and the main AI checks all 5 in one wire read—then software switches it off at 32+ users when math circuits fill up.</p>
+                  <div class="card-title">Auto-off when 32+ users ask at once</div>
+                  <p class="card-text">A small helper guesses 5 next words and the main AI checks all 5 in one wire trip—then software switches it off once 32+ people chat at once.</p>
                 </div>
               </div>
             </div>
@@ -1304,8 +1304,8 @@
                 <div style="display:flex; flex-direction:column; gap:7px;">
                   <div class="card accent">
                     <span class="card-label">Safety Check 01 · Exact Math Proof</span>
-                    <div class="card-title">Compare every output against 32-digit math</div>
-                    <p class="card-text">One flipped minus sign inside AI-written chip code can silently corrupt answers. Every new instruction set is checked against a 32-digit reference first.</p>
+                    <div class="card-title">Compare every answer to a gold-standard check</div>
+                    <p class="card-text">One tiny sign error inside AI-written chip code can silently ruin answers. Every new chip program is checked against full-precision reference math first.</p>
                   </div>
                   <div class="card">
                     <span class="card-label">Safety Check 02 · Customer Privacy Lock</span>
@@ -1314,8 +1314,8 @@
                   </div>
                   <div class="card sand">
                     <span class="card-label">Safety Check 03 · Gradual Live Rollout</span>
-                    <div class="card-title">5% live trial with 2-second automatic undo</div>
-                    <p class="card-text">New chip code serves 5% of requests first and rolls back automatically in under 2 seconds if any math error or slowdown appears.</p>
+                    <div class="card-title">Starts on 1 in 20 chats with 2-second undo</div>
+                    <p class="card-text">New chip code serves only 5% (1 in 20) of live requests first and rolls back automatically in under 2 seconds if any math error or slowdown appears.</p>
                   </div>
                 </div>
               </div>
@@ -1353,39 +1353,39 @@
                   <text x="32" y="36" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#3a2e26" letter-spacing="1.2">A. RACK ELECTRICITY &amp; DEPLOYMENT SPEED</text>
                   <line x1="32" y1="44" x2="436" y2="44" stroke="#dfd4c1" />
 
-                  <text x="32" y="68" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">All-NVIDIA Liquid-Cooled Rack</text>
-                  <text x="436" y="68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22">120.0 kW</text>
+                  <text x="32" y="68" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">All-NVIDIA Liquid-Cooled Cabinet</text>
+                  <text x="436" y="68" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#9a4a22">120 kW (~100 homes)</text>
                   <rect x="32" y="76" width="404" height="28" rx="2" fill="#3a2e26" />
                   <text x="44" y="94" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e3b98f">Needs chilled water + 3–7 yr utility substation wait</text>
 
-                  <text x="32" y="132" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">Mixed-Chip Air-Cooled Rack (Modeled)</text>
-                  <text x="436" y="132" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22">16.72 kW</text>
+                  <text x="32" y="132" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">Mixed-Chip Air-Cooled Cabinet (Modeled)</text>
+                  <text x="436" y="132" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#9a4a22">16.72 kW (~14 homes)</text>
                   <rect x="32" y="140" width="404" height="28" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
                   <rect x="32" y="140" width="58" height="28" rx="2" fill="#9a4a22" />
-                  <text x="98" y="158" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">86% less rack heat · fits normal air-cooled rooms today</text>
+                  <text x="98" y="158" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">86% less heat · fits normal air-cooled rooms today</text>
 
                   <rect x="32" y="180" width="404" height="22" rx="1.5" fill="#f2e1d5" />
                   <text x="234" y="194.5" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#743414">No waiting 3–7 years for new high-voltage power lines</text>
 
                   <!-- Right Panel: Loan Cushion under -50%/yr price drop -->
                   <rect x="468" y="14" width="436" height="200" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
-                  <text x="484" y="36" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#3a2e26" letter-spacing="1.2">B. LOAN REPAYMENT CUSHION (−50% YEARLY PRICE DROP)</text>
+                  <text x="484" y="36" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#3a2e26" letter-spacing="1">B. CASH EARNED PER $1 OWED TO BANK (−50%/YR PRICE DROP)</text>
                   <line x1="484" y1="44" x2="888" y2="44" stroke="#dfd4c1" />
 
                   <!-- Danger threshold line at 1.25x -->
                   <line x1="598" y1="54" x2="598" y2="174" stroke="#9a4a22" stroke-width="1.3" stroke-dasharray="4 3" />
-                  <text x="604" y="64" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">1.25× LOAN DEFAULT LINE</text>
+                  <text x="604" y="64" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#9a4a22">$1.25 EARNED PER $1 OWED (BANK MINIMUM)</text>
 
                   <text x="484" y="88" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">All-NVIDIA Financed Cluster</text>
                   <rect x="484" y="96" width="116" height="26" rx="2" fill="#3a2e26" />
-                  <text x="608" y="113" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9a4a22">1.26× (Near Default)</text>
+                  <text x="608" y="113" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a4a22">$1.26 per $1 (1¢ above default)</text>
 
                   <text x="484" y="142" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">Mixed-Chip Air-Cooled Cluster (Modeled)</text>
                   <rect x="484" y="150" width="362" height="26" rx="2" fill="#9a4a22" />
-                  <text x="498" y="167" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#fbf8f2">3.92× Safe Repayment Cushion</text>
+                  <text x="498" y="167" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2">$3.92 earned per $1 owed (Nearly 4× bank payment)</text>
 
                   <rect x="484" y="184" width="404" height="20" rx="1.5" fill="#ece4d5" />
-                  <text x="686" y="197.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#3a2e26">$3.68M UPFRONT HARDWARE SAVED PER CLUSTER (MODELED)</text>
+                  <text x="686" y="197.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#3a2e26">$3.68M LESS BORROWED UPFRONT PER 64-CHIP ROOM (MODELED)</text>
                 </svg>
               </div>
 
@@ -1393,12 +1393,12 @@
                 <div class="card accent">
                   <span class="card-label">Why Hardware Loans Break</span>
                   <div class="card-title">Fixed monthly debt meets −50% yearly AI price drops</div>
-                  <p class="card-text">Over $30 billion in chip-backed loans assume steady rental income. When token prices fall by half each year, a high-cost liquid-cooled cluster drops to 1.26× coverage—barely above default.</p>
+                  <p class="card-text">Over $30 billion in chip-backed loans assume steady rental income. When AI prices fall by half each year, a costly liquid-cooled room earns just $1.26 per $1 owed—1 cent above bank default.</p>
                 </div>
                 <div class="card sand">
                   <span class="card-label">Why Mixed Air-Cooled Racks Survive</span>
-                  <div class="card-title">Lower upfront purchase + instant room deployment</div>
-                  <p class="card-text">Cutting upfront hardware spend by $3.68M per cluster and running in standard 16.72 kW air-cooled rooms lifts modeled repayment coverage to a resilient 3.92×.</p>
+                  <div class="card-title">Lower upfront loan + instant room deployment</div>
+                  <p class="card-text">Borrowing $3.68M less per 64-chip room and running at ~14 homes of power per cabinet (16.72 kW) keeps earnings at $3.92 per $1 owed even after prices drop in half.</p>
                 </div>
               </div>
             </div>
@@ -1467,8 +1467,8 @@
                     <rect width="438" height="5" fill="#54493f" />
                     <text x="14" y="23" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#9a4a22" letter-spacing="1.2">03 · BIG-MEMORY DIRECT RIVALS</text>
                     <g font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">
-                      <rect x="14" y="34" width="186" height="26" rx="2" fill="#3a2e26" /><text x="107" y="51" text-anchor="middle" fill="#fbf8f2">AMD (MI355X / ROCm)</text>
-                      <rect x="212" y="34" width="212" height="26" rx="2" fill="#54493f" /><text x="318" y="51" text-anchor="middle" fill="#fbf8f2">Intel (Gaudi / Xeon)</text>
+                      <rect x="14" y="34" width="186" height="26" rx="2" fill="#3a2e26" /><text x="107" y="51" text-anchor="middle" fill="#fbf8f2">AMD (MI355X Chips)</text>
+                      <rect x="212" y="34" width="212" height="26" rx="2" fill="#54493f" /><text x="318" y="51" text-anchor="middle" fill="#fbf8f2">Intel (Gaudi AI Chips)</text>
                     </g>
                     <text x="14" y="79" font-family="Inter Tight, sans-serif" font-size="10.4" font-weight="600" fill="#211a16">Strength: Large off-chip memory pools and familiar server slots.</text>
                     <text x="14" y="96" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#54493f">Trade-off: Still hit the same off-chip wire limit and high rack heat.</text>
@@ -1511,7 +1511,7 @@
             </div>
             <h1 class="slide-title">Chipmakers Spent <em>$45 Billion Buying Independent Software</em>—Leaving Buyers Locked to One Brand</h1>
             <p class="subtitle">
-              As chip hardware diversifies, chipmakers raced to buy the independent scheduling and translation tools—leaving an open lane for strictly neutral control software.
+              Chipmakers spent over $45 billion (more than NASA's entire yearly budget) buying independent scheduling and translation tools—leaving an open lane for strictly neutral control software.
             </p>
 
             <div class="slide-body">
@@ -1546,7 +1546,7 @@
                   <text x="101" y="153" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e3b98f">$3.9B Deal</text>
                   <line x1="184" y1="142" x2="212" y2="142" stroke="#54493f" stroke-width="1.5" />
                   <rect x="212" y="124" width="388" height="36" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
-                  <text x="224" y="140" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">Modular (MAX / Mojo)</text>
+                  <text x="224" y="140" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">Modular (cross-chip software)</text>
                   <text x="224" y="153" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Took the largest independent cross-chip compiler under one chip brand</text>
 
                   <!-- Row 4: Red Hat & Palo Alto -->
@@ -1631,7 +1631,7 @@
                     <text x="10" y="76" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">regulated data from</text>
                     <text x="10" y="90" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">leaving building</text>
                     <rect x="10" y="104" width="114" height="18" rx="1.5" fill="#f2e1d5" />
-                    <text x="67" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#743414">12 ms · 0 LEAKS</text>
+                    <text x="67" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" font-weight="600" fill="#743414">12 ms (1/25 BLINK) · 0 LEAKS</text>
                   </g>
                   <polygon points="305,96 315,101 305,106" fill="#9a4a22" />
 
@@ -1673,7 +1673,7 @@
                     <text x="10" y="76" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">servers and moves</text>
                     <text x="10" y="90" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">requests instantly</text>
                     <rect x="10" y="104" width="114" height="18" rx="1.5" fill="#ece4d5" />
-                    <text x="67" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#3a2e26">0.28s RECOVERY</text>
+                    <text x="67" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" font-weight="600" fill="#3a2e26">0.28s (&lt;1 BLINK) SWITCH</text>
                   </g>
                   <polygon points="758,96 768,101 758,106" fill="#9a4a22" />
 
@@ -1683,9 +1683,9 @@
                     <rect width="133" height="5" fill="#e3b98f" />
                     <text x="10" y="22" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">STAGE 06</text>
                     <text x="10" y="40" font-family="Fraunces, Georgia, serif" font-size="13.5" fill="#f4ede1">Tamper-Proof</text>
-                    <text x="10" y="62" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">Cryptographic</text>
-                    <text x="10" y="76" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">SHA-256 chain</text>
-                    <text x="10" y="90" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">proves every log</text>
+                    <text x="10" y="62" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">Digital seal on</text>
+                    <text x="10" y="76" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">every entry proves</text>
+                    <text x="10" y="90" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">zero altered logs</text>
                     <rect x="10" y="104" width="113" height="18" rx="1.5" fill="#9a4a22" />
                     <text x="66.5" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#fbf8f2">10-RULE AUDIT</text>
                   </g>
@@ -1696,7 +1696,7 @@
                 <div class="card">
                   <span class="card-label">Spending &amp; Rate Caps</span>
                   <div class="card-title">Per-customer budgets &amp; access keys</div>
-                  <p class="card-text">Enforces strict per-second request caps, Bearer keys, and crash-safe local SQLite ledgers so no runaway script spikes the bill.</p>
+                  <p class="card-text">Enforces strict per-second request caps, private access keys, and crash-safe local records so no runaway script can spike the bill.</p>
                 </div>
                 <div class="card accent">
                   <span class="card-label">Off-Peak Batch Queue</span>
@@ -1737,19 +1737,19 @@
               <div class="grid-2-wide-right">
                 <div class="plate-float">
                   <img src="../assets/bespoke_air_cooled_datacenter.jpg" alt="2.5D architectural cutaway of an air-cooled private server room running mixed-chip AI cabinets" />
-                  <div class="plate-caption">Scale Cutaway · Air-Cooled Private Enterprise Server Room (16.72 kW)</div>
+                  <div class="plate-caption">Scale Cutaway · Air-Cooled Room (16.72 kW · ~14 Homes/Rack, No Water Pipes)</div>
                 </div>
 
                 <div class="grid-2" style="gap:10px;">
                   <div class="card accent">
                     <span class="card-label">Pillar 01 · Core + Scale</span>
-                    <div class="card-title">Zero-Dependency Core + Enterprise Scale Pack</div>
-                    <p class="card-text">Runs on one laptop using built-in Python 3.12 with zero extra installs, and ships with Docker Compose, TLS reverse proxy, and multi-worker ASGI for production rooms.</p>
+                    <div class="card-title">Zero-Install Core + Enterprise Scale Pack</div>
+                    <p class="card-text">Runs on one laptop using built-in Python with zero extra installs, and ships with ready-to-run containers, encrypted web routing, and multi-server scaling for production rooms.</p>
                   </div>
                   <div class="card">
                     <span class="card-label">Pillar 02 · Live Screens</span>
                     <div class="card-title">Live Web Consoles + 1-Click Streaming Demo</div>
-                    <p class="card-text">Includes the 4-Step Executive Explorer, Live Operations Console, Interactive API Playground, and Python &amp; Node.js client libraries.</p>
+                    <p class="card-text">Includes the 4-Step Executive Explorer, Live Operations Console, Interactive Test Page, and ready-to-use Python &amp; JavaScript client packages.</p>
                   </div>
                   <div class="card sand">
                     <span class="card-label">Pillar 03 · Knowledge</span>
@@ -1801,78 +1801,78 @@
                   <!-- 6 Live Metric Tiles (2x3) -->
                   <g transform="translate(26, 50)">
                     <rect width="130" height="72" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
-                    <text x="10" y="28" font-family="IBM Plex Mono, monospace" font-size="19" font-weight="600" fill="#211a16">408 / 408</text>
-                    <text x="10" y="45" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Passing Tests</text>
-                    <text x="10" y="60" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Full automated suite</text>
+                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">409 / 409</text>
+                    <text x="10" y="44" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Checks Passing</text>
+                    <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">0 failures before release</text>
                   </g>
                   <g transform="translate(168, 50)">
                     <rect width="130" height="72" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
-                    <text x="10" y="28" font-family="IBM Plex Mono, monospace" font-size="19" font-weight="600" fill="#211a16">12 ms</text>
-                    <text x="10" y="45" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">On-Site Lock</text>
-                    <text x="10" y="60" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Live privacy check</text>
+                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">12 ms</text>
+                    <text x="10" y="44" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Privacy Check</text>
+                    <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">1/25th of an eye blink</text>
                   </g>
                   <g transform="translate(310, 50)">
                     <rect width="130" height="72" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
-                    <text x="10" y="28" font-family="IBM Plex Mono, monospace" font-size="19" font-weight="600" fill="#211a16">0.28 s</text>
-                    <text x="10" y="45" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Fault Recovery</text>
-                    <text x="10" y="60" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Auto backup switch</text>
+                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">0.28 s</text>
+                    <text x="10" y="44" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Backup Switch</text>
+                    <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">Under 1 eye blink (0.3s)</text>
                   </g>
 
                   <g transform="translate(26, 134)">
                     <rect width="130" height="76" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
-                    <text x="10" y="28" font-family="IBM Plex Mono, monospace" font-size="19" font-weight="600" fill="#9a4a22">0 Leaks</text>
-                    <text x="10" y="45" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Private Isolation</text>
-                    <text x="10" y="60" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Blocked off-site spill</text>
+                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#9a4a22">0 Leaks</text>
+                    <text x="10" y="44" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Data Isolation</text>
+                    <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">0 files sent off-site</text>
                   </g>
                   <g transform="translate(168, 134)">
                     <rect width="130" height="76" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
-                    <text x="10" y="28" font-family="IBM Plex Mono, monospace" font-size="19" font-weight="600" fill="#211a16">25 Tools</text>
-                    <text x="10" y="45" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Automation API</text>
-                    <text x="10" y="60" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Live server &amp; CLI</text>
+                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">25 Tools</text>
+                    <text x="10" y="44" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Built-In Actions</text>
+                    <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">For ops teams &amp; agents</text>
                   </g>
                   <g transform="translate(310, 134)">
                     <rect width="130" height="76" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
-                    <text x="10" y="28" font-family="IBM Plex Mono, monospace" font-size="19" font-weight="600" fill="#211a16">15 + 6</text>
-                    <text x="10" y="45" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Monographs &amp; Decks</text>
-                    <text x="10" y="60" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Published suite</text>
+                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">15 + 6</text>
+                    <text x="10" y="44" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Reports &amp; Decks</text>
+                    <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">Plain-English collection</text>
                   </g>
 
                   <!-- RIGHT PANEL: DATASHEET ESTIMATES -->
                   <rect x="466" y="12" width="440" height="212" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.4" />
                   <rect x="466" y="12" width="440" height="28" rx="2" fill="#9a4a22" />
-                  <text x="480" y="30" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#fbf8f2" letter-spacing="1.1">DATASHEET ESTIMATES · measured_on_silicon: false</text>
+                  <text x="480" y="30" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#fbf8f2" letter-spacing="1">PROJECTED FROM CHIP SPECS · NOT YET ON LIVE RACKS</text>
 
                   <!-- 4 Modeled Metric Tiles (2x2) -->
                   <g transform="translate(480, 52)">
                     <rect width="198" height="72" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1" />
-                    <text x="12" y="30" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#9a4a22">−41.8%</text>
-                    <text x="12" y="48" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Cost Per User Answer</text>
-                    <text x="12" y="62" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Mixed-chip datasheet model</text>
+                    <text x="12" y="29" font-family="IBM Plex Mono, monospace" font-size="21" font-weight="600" fill="#9a4a22">−41.8%</text>
+                    <text x="12" y="46" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Lower Cost Per Answer</text>
+                    <text x="12" y="61" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Cuts a $10M AI bill by ~$4.2M/yr</text>
                   </g>
                   <g transform="translate(692, 52)">
                     <rect width="198" height="72" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1" />
-                    <text x="12" y="30" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#9a4a22">16.72 kW</text>
-                    <text x="12" y="48" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Air-Cooled Rack Power</text>
-                    <text x="12" y="62" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">vs 120 kW liquid-cooled rack</text>
+                    <text x="12" y="29" font-family="IBM Plex Mono, monospace" font-size="21" font-weight="600" fill="#9a4a22">16.72 kW</text>
+                    <text x="12" y="46" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Air-Cooled Rack Power</text>
+                    <text x="12" y="61" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">~14 homes vs ~100 homes (120 kW)</text>
                   </g>
 
                   <g transform="translate(480, 136)">
                     <rect width="198" height="74" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
-                    <text x="12" y="30" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#211a16">$3.68M</text>
-                    <text x="12" y="48" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Upfront Spend Saved</text>
-                    <text x="12" y="62" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Per cluster hardware estimate</text>
+                    <text x="12" y="29" font-family="IBM Plex Mono, monospace" font-size="21" font-weight="600" fill="#211a16">$3.68M</text>
+                    <text x="12" y="46" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Less Borrowed Upfront</text>
+                    <text x="12" y="61" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Saved per 64-chip server room</text>
                   </g>
                   <g transform="translate(692, 136)">
                     <rect width="198" height="74" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
-                    <text x="12" y="30" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#211a16">3.92×</text>
-                    <text x="12" y="48" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Loan Repayment Cushion</text>
-                    <text x="12" y="62" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Under −50%/yr price stress</text>
+                    <text x="12" y="29" font-family="IBM Plex Mono, monospace" font-size="21" font-weight="600" fill="#211a16">$3.92 / $1</text>
+                    <text x="12" y="46" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Safe Loan Cushion (3.92×)</text>
+                    <text x="12" y="61" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Earned per $1 owed (vs $1.26)</text>
                   </g>
                 </svg>
               </div>
 
               <div class="callout-bar">
-                <strong>Why This Separation Matters:</strong> Every software lock, failover timer, and audit chain is verified live today; physical wall-plug power and rack speed remain clearly marked <code>measured_on_silicon: false</code> until lab bench sign-off.
+                <strong>Why This Separation Matters:</strong> Every software lock, backup switch, and audit seal is verified live today; physical wall-plug watts and rack speeds remain strictly labeled as pre-hardware estimates until our lab bench sign-off.
               </div>
             </div>
 
@@ -1912,65 +1912,65 @@
                     <rect x="14" y="38" width="6" height="46" fill="#9a4a22" />
                     <text x="28" y="55" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">1. Glass Light Links Replace Copper</text>
                     <text x="421" y="55" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">2027–2029</text>
-                    <text x="28" y="73" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">~5× less electricity moving data past 2 meters between racks.</text>
+                    <text x="28" y="73" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Light beams use ~5× less power than copper past 6 feet.</text>
 
                     <!-- Track 2 -->
                     <rect x="14" y="92" width="417" height="46" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
                     <rect x="14" y="92" width="6" height="46" fill="#3a2e26" />
                     <text x="28" y="109" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">2. 3D Stacked Memory Above Math</text>
                     <text x="421" y="109" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">2028–2030</text>
-                    <text x="28" y="127" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">Shrinks wire travel from millimeters down to micrometers.</text>
+                    <text x="28" y="127" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Cuts wire distance ~1,000× by stacking memory on top.</text>
 
                     <!-- Track 3 -->
                     <rect x="14" y="146" width="417" height="46" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
                     <rect x="14" y="146" width="6" height="46" fill="#9a4a22" />
-                    <text x="28" y="163" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">3. Native 1-to-2-Bit AI Numbers</text>
+                    <text x="28" y="163" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">3. Tiny 1-to-2-Bit AI Numbers</text>
                     <text x="421" y="163" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">2028–2031</text>
-                    <text x="28" y="181" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">8× fewer bytes moved vs 16-bit; turns multiplications into additions.</text>
+                    <text x="28" y="181" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">8× smaller data moved; swaps heavy multiplying for adding.</text>
 
                     <!-- Track 4 -->
                     <rect x="14" y="200" width="417" height="46" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
                     <rect x="14" y="200" width="6" height="46" fill="#3a2e26" />
                     <text x="28" y="217" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">4. Air-Cooled Distributed Rooms</text>
                     <text x="421" y="217" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">2026–2031</text>
-                    <text x="28" y="235" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">Deploys 20 kW mixed rooms today, bypassing 3–7 yr utility waits.</text>
+                    <text x="28" y="235" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Fits ~15-home air rooms today, skipping 3–7 yr utility waits.</text>
                   </svg>
                 </div>
 
                 <!-- SVG 10: Five Durable Businesses Margin Chart -->
                 <div class="svg-frame">
-                  <svg viewBox="0 0 445 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of five durable AI businesses with gross margins from 45 percent to 88 percent">
+                  <svg viewBox="0 0 445 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of five durable AI businesses showing cents kept per dollar of sales from 45 cents to 88 cents">
                     <rect width="445" height="256" fill="#f4ede1" />
-                    <text x="14" y="20" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#3a2e26" letter-spacing="1.2">FIVE DURABLE BUSINESSES (GROSS MARGIN %)</text>
+                    <text x="14" y="20" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#3a2e26" letter-spacing="1">FIVE BUSINESSES (CENTS KEPT PER $1 OF SALES)</text>
                     <line x1="14" y1="28" x2="431" y2="28" stroke="#c7b8a1" />
 
                     <!-- Bar 1: Cross-Chip Spot Routing -->
                     <text x="14" y="48" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#211a16">1. Cross-Chip Spot Routing</text>
-                    <text x="431" y="48" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">80%–88%</text>
+                    <text x="431" y="48" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">80¢–88¢ / $1</text>
                     <rect x="14" y="54" width="417" height="18" rx="2" fill="#ece4d5" />
                     <rect x="14" y="54" width="367" height="18" rx="2" fill="#9a4a22" />
 
                     <!-- Bar 2: Neutral Multi-Chip Control -->
                     <text x="14" y="92" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#211a16">2. Neutral Control Software</text>
-                    <text x="431" y="92" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">75%–85%</text>
+                    <text x="431" y="92" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">75¢–85¢ / $1</text>
                     <rect x="14" y="98" width="417" height="18" rx="2" fill="#ece4d5" />
                     <rect x="14" y="98" width="348" height="18" rx="2" fill="#b85d2e" />
 
                     <!-- Bar 3: Automated Safety Auditing -->
                     <text x="14" y="136" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#211a16">3. Automated Safety Auditing</text>
-                    <text x="431" y="136" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">70%–80%</text>
+                    <text x="431" y="136" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#3a2e26">70¢–80¢ / $1</text>
                     <rect x="14" y="142" width="417" height="18" rx="2" fill="#ece4d5" />
                     <rect x="14" y="142" width="325" height="18" rx="2" fill="#3a2e26" />
 
                     <!-- Bar 4: Private On-Site Appliances -->
                     <text x="14" y="180" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#211a16">4. Private Air-Cooled Appliances</text>
-                    <text x="431" y="180" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">65%–75%</text>
+                    <text x="431" y="180" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#3a2e26">65¢–75¢ / $1</text>
                     <rect x="14" y="186" width="417" height="18" rx="2" fill="#ece4d5" />
                     <rect x="14" y="186" width="302" height="18" rx="2" fill="#54493f" />
 
                     <!-- Bar 5: Financed Mixed-Chip Racks -->
                     <text x="14" y="224" font-family="Inter Tight, sans-serif" font-size="10.5" font-weight="600" fill="#211a16">5. Financed Air-Cooled Mixed Racks</text>
-                    <text x="431" y="224" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#54493f">45% Blended</text>
+                    <text x="431" y="224" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#54493f">45¢ / $1</text>
                     <rect x="14" y="230" width="417" height="18" rx="2" fill="#ece4d5" />
                     <rect x="14" y="230" width="188" height="18" rx="2" fill="#c7b8a1" stroke="#54493f" stroke-width="1" />
                   </svg>
@@ -2012,8 +2012,8 @@
                   <!-- Milestone 1: Day 0 -->
                   <circle cx="76" cy="42" r="10" fill="#e3b98f" stroke="#2b231d" stroke-width="2.5" />
                   <text x="76" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f">DAY 0</text>
-                  <text x="76" y="72" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#f4ede1">Datasheet Math</text>
-                  <text x="76" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">408/408 live tests done</text>
+                  <text x="76" y="72" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#f4ede1">Software Proven</text>
+                  <text x="76" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">409/409 checks passing</text>
 
                   <!-- Milestone 2: Day 30 -->
                   <circle cx="332" cy="42" r="10" fill="#9a4a22" stroke="#e3b98f" stroke-width="2.2" />
@@ -2030,8 +2030,8 @@
                   <!-- Milestone 4: Day 90 -->
                   <circle cx="844" cy="42" r="11" fill="#e3b98f" stroke="#9a4a22" stroke-width="2.5" />
                   <text x="844" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f">DAY 90</text>
-                  <text x="844" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f">measured_on_silicon: true</text>
-                  <text x="844" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">Published wall-plug proof</text>
+                  <text x="844" y="72" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#e3b98f">Live Rack Verified</text>
+                  <text x="844" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">Wall-plug watts &amp; speed</text>
                 </svg>
               </div>
 
@@ -2039,7 +2039,7 @@
                 <div class="card">
                   <span class="card-label">01 · Physical Rack Proof</span>
                   <div class="card-title">Wall-plug power &amp; live word speed</div>
-                  <p class="card-text">Measure actual watts, word-per-second latency, and −41.8% unit cost on a real air-cooled 2 big-memory + 24 fast-memory bench.</p>
+                  <p class="card-text">Measure real wall-plug electricity, words-per-second speed, and the projected ~42% lower cost per answer on an air-cooled 2 big-chip + 24 fast-card bench.</p>
                 </div>
                 <div class="card">
                   <span class="card-label">02 · Independent Sign-Off</span>

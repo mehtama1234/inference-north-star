@@ -64,7 +64,7 @@ def test_zero_analogies_and_zero_cliches_across_all_course_deliverables() -> Non
         r"\b(warehouse|factory floor|supply road|highway|hallway|shelves|scratchpad|half of the brain|math desk|kitchen|library|chef|game-changer|unlocks? massive|supercharge|breakthroughs?|paradigm|inflection|drastically|seamless|next-gen|revolutionary|ecosystem|moat)\b",
         re.IGNORECASE,
     )
-    for path in (WHITEPAPER_MD, WHITEPAPER_HTML, COURSE_HTML, KEYNOTE_HTML):
+    for path in (WHITEPAPER_MD, WHITEPAPER_HTML, COURSE_HTML, KEYNOTE_HTML, COURSE_DIR / "Visionary-Master-Keynote-Deck.html"):
         text = path.read_text(encoding="utf-8")
         match = banned.search(text)
         assert match is None, f"Found banned analogy/cliche '{match.group(0)}' in {path.name}"
