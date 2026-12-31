@@ -87,3 +87,30 @@ def test_volume_7_startup_landscape_monograph_and_12_slide_deck() -> None:
     css = _extract_css(html)
     assert re.search(r"\bgreen\b", css, re.IGNORECASE) is None
     assert BANNED.search(html) is None
+
+
+def test_volumes_8_to_10_monographs_decks_and_pdfs() -> None:
+    extra_volumes = [
+        ("08-agent-practice-rooms-and-cheat-proof-verifiers", "Trend-08-Keynote-Deck.html", "Trend-08-Keynote.pdf", 3),
+        ("09-runtime-ai-defense-firewalls-and-hallucination-catching", "Trend-09-Keynote-Deck.html", "Trend-09-Keynote.pdf", 3),
+        ("10-smart-cost-routing-chat-note-fabrics-and-token-factories", "Trend-10-Keynote-Deck.html", "Trend-10-Keynote.pdf", 3),
+    ]
+    for folder, deck_name, pdf_name, expected_mds in extra_volumes:
+        vol_dir = SERIES_DIR / folder
+        mds = sorted(vol_dir.glob("*.md"))
+        assert len(mds) == expected_mds, f"Expected {expected_mds} monographs in {folder}, got {len(mds)}"
+        for md in mds:
+            text = md.read_text(encoding="utf-8")
+            assert len(text) > 5_000, f"{md.name} is too short"
+            assert "why 5" in text.lower(), f"{md.name} missing Why 5 depth"
+            assert BANNED.search(text) is None, f"Banned word in {md.name}"
+        deck = vol_dir / deck_name
+        pdf = SERIES_DIR / "pdfs" / pdf_name
+        assert deck.exists() and pdf.exists() and pdf.stat().st_size > 200_000
+        html = deck.read_text(encoding="utf-8")
+        for s in range(1, 11):
+            assert f'data-slide="{s}"' in html
+        assert html.count("<svg") >= 8
+        css = _extract_css(html)
+        assert re.search(r"\bgreen\b", css, re.IGNORECASE) is None
+        assert BANNED.search(html) is None

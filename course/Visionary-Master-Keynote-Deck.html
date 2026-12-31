@@ -798,6 +798,20 @@
       }
     }
 
+    @media (max-height: 760px) {
+      .slide { padding: 14px 24px 10px; }
+      .slide-surface { padding: 12px 20px 9px; }
+      h1.slide-title { font-size: clamp(18px, 1.85vw, 25px); margin-bottom: 5px; }
+      .subtitle { font-size: 11px; line-height: 1.3; margin-bottom: 6px; }
+      .slide-body { gap: 6px; }
+      .card { padding: 6px 10px; gap: 3px; }
+      .card-title { font-size: clamp(12px, 1.08vw, 14px); }
+      .card-text { font-size: 10.2px; line-height: 1.3; }
+      .plate-float img { max-height: 225px; }
+      .svg-frame { padding: 4px 6px; }
+      .slide-footer { margin-top: 6px; padding-top: 4px; }
+    }
+
     /* ── Print-Safe Landscape PDF Export (Zero SVG Grain) ───── */
     @media print {
       @page {
@@ -1747,14 +1761,14 @@
                     <p class="card-text">Runs on one laptop using built-in Python with zero extra installs, and ships with ready-to-run containers, encrypted web routing, and multi-server scaling for production rooms.</p>
                   </div>
                   <div class="card">
-                    <span class="card-label">Pillar 02 · Live Screens</span>
-                    <div class="card-title">Live Web Consoles + 1-Click Streaming Demo</div>
-                    <p class="card-text">Includes the 4-Step Executive Explorer, Live Operations Console, Interactive Test Page, and ready-to-use Python &amp; JavaScript client packages.</p>
+                    <span class="card-label">Pillar 02 · Live Connectors &amp; Plug-Ins</span>
+                    <div class="card-title">7 Live Model Connectors + Layer 6 Partner Plug-Ins</div>
+                    <p class="card-text">Plug-and-play links to vLLM, SGLang, Ollama, Fireworks, Together, OpenRouter, and OpenAI—plus Layer 6 safety plug-ins (Collinear AI, Patronus, Lakera) and live web consoles.</p>
                   </div>
                   <div class="card sand">
                     <span class="card-label">Pillar 03 · Knowledge</span>
-                    <div class="card-title">6-Volume Research &amp; Course Suite</div>
-                    <p class="card-text">Full plain-English whitepaper, interactive 6-module course, 15 research monographs, 6 keynote decks, and offline landscape PDFs.</p>
+                    <div class="card-title">10-Volume Research &amp; Keynote Suite</div>
+                    <p class="card-text">26 plain-English reports, 10 topic decks, a 54-startup market landscape, interactive 6-module course, whitepaper, and offline landscape PDFs.</p>
                   </div>
                   <div class="card accent">
                     <span class="card-label">Pillar 04 · Open Standard</span>
@@ -1790,7 +1804,7 @@
             <div class="slide-body">
               <div class="svg-frame">
                 <!-- SVG 8: Live-Proven vs Datasheet-Estimated Split Ledger Chart -->
-                <svg viewBox="0 0 920 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Split verification chart separating live software proof (408/408 tests, 12 ms privacy lock, 0.28s recovery, 0 leaks, 25 tools, 15 monographs plus 6 decks) from datasheet estimates (minus 41.8 percent cost, 16.72 kW air-cooled, 3.68 million saved, 3.92x loan cushion)">
+                <svg viewBox="0 0 920 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Split verification chart separating live software proof (449/449 checks passing, 12 ms privacy lock, 0.28s recovery, 0 leaks, 25 tools, 26 reports plus 10 decks) from datasheet estimates (minus 41.8 percent cost, 16.72 kW air-cooled, 3.68 million saved, 3.92x loan cushion)">
                   <rect width="920" height="236" fill="#f4ede1" />
 
                   <!-- LEFT PANEL: PROVEN LIVE TODAY -->
@@ -1801,7 +1815,7 @@
                   <!-- 6 Live Metric Tiles (2x3) -->
                   <g transform="translate(26, 50)">
                     <rect width="130" height="72" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
-                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">409 / 409</text>
+                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">449 / 449</text>
                     <text x="10" y="44" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Checks Passing</text>
                     <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">0 failures before release</text>
                   </g>
@@ -1832,9 +1846,9 @@
                   </g>
                   <g transform="translate(310, 134)">
                     <rect width="130" height="76" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
-                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">15 + 6</text>
+                    <text x="10" y="27" font-family="IBM Plex Mono, monospace" font-size="18.5" font-weight="600" fill="#211a16">26 + 10</text>
                     <text x="10" y="44" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">Reports &amp; Decks</text>
-                    <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="8.5" fill="#54493f">Plain-English collection</text>
+                    <text x="10" y="59" font-family="Inter Tight, sans-serif" font-size="7.2" fill="#54493f">10-volume plain-English collection</text>
                   </g>
 
                   <!-- RIGHT PANEL: DATASHEET ESTIMATES -->
@@ -2013,7 +2027,7 @@
                   <circle cx="76" cy="42" r="10" fill="#e3b98f" stroke="#2b231d" stroke-width="2.5" />
                   <text x="76" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f">DAY 0</text>
                   <text x="76" y="72" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#f4ede1">Software Proven</text>
-                  <text x="76" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">409/409 checks passing</text>
+                  <text x="76" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">449/449 checks passing</text>
 
                   <!-- Milestone 2: Day 30 -->
                   <circle cx="332" cy="42" r="10" fill="#9a4a22" stroke="#e3b98f" stroke-width="2.2" />
@@ -2038,8 +2052,8 @@
               <div class="grid-3">
                 <div class="card">
                   <span class="card-label">01 · Physical Rack Proof</span>
-                  <div class="card-title">Wall-plug power &amp; live word speed</div>
-                  <p class="card-text">Measure real wall-plug electricity, words-per-second speed, and the projected ~42% lower cost per answer on an air-cooled 2 big-chip + 24 fast-card bench.</p>
+                  <div class="card-title">Wall-plug watts via bench harness</div>
+                  <p class="card-text">Run ready-to-run <code>hardware_bench_harness.py</code> to log real wall-plug electricity, word speed, and ~42% lower cost on an air-cooled 2 big-chip + 24 fast-card bench.</p>
                 </div>
                 <div class="card">
                   <span class="card-label">02 · Independent Sign-Off</span>
@@ -2047,14 +2061,14 @@
                   <p class="card-text">Hardware, privacy, math accuracy, and finance reviewers sign off in the tamper-proof ledger before flipping the verification flag.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">03 · Open Neutral Standard</span>
-                  <div class="card-title">Explore the code &amp; run in 60 seconds</div>
-                  <p class="card-text">Clone the repository, run <code>python quickstart.py --dry-run</code>, and inspect every routing rule, privacy lock, and test yourself.</p>
+                  <span class="card-label">03 · $4.5M Seed Plan &amp; Open Code</span>
+                  <div class="card-title">$4.24M Yr-3 Base ARR · 36-Mo Runway</div>
+                  <p class="card-text">$4.5M Seed model targets $4.24M Year 3 Base yearly recurring sales (81¢ kept per $1) with 36-month runway. Try locally: <code>python quickstart.py --dry-run</code>.</p>
                 </div>
               </div>
 
               <div class="callout-bar" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                <span><strong>Open-Source Repository (Apache-2.0):</strong> Explore the control server, live consoles, and full 6-volume research suite.</span>
+                <span><strong>Open-Source Repository (Apache-2.0):</strong> Explore the control server, 7 live connectors, and full 10-volume research suite (26 reports + 10 decks).</span>
                 <span class="mono-pill">github.com/mehtama1234/inference-north-star</span>
               </div>
             </div>
@@ -2117,10 +2131,10 @@
         "Slide 8 — Fourteen chip challengers are attacking NVIDIA from four distinct angles: fast on-chip memory (d-Matrix, Cerebras, SambaNova, Groq), hard-wired single-purpose chips (Etched, Positron, MatX, Tenstorrent), big-memory rivals (AMD, Intel), and rent-only cloud custom chips (Google TPU, AWS Trainium, Meta, Microsoft). Each trades capacity, flexibility, or portability—making mixed-chip rooms inevitable.",
         "Slide 9 — As hardware splits into specialists, chipmakers spent forty-five billion dollars buying independent software: NVIDIA spent thirty-three point six billion across Groq, Run:ai, Lepton AI, CentML, Deci, and OctoAI; AMD spent eight point five billion; Qualcomm bought Modular for three point nine billion; Red Hat and Palo Alto acquired Neural Magic and Protect AI. That leaves a wide-open lane for a strictly neutral control layer.",
         "Slide 10 — That is what we built with Inference North Star. Existing apps point at one OpenAI-compatible local web address. Six built-in stages lock regulated private data inside company walls in twelve milliseconds, route across mixed chips by live cost, run five-gate math safety checks with automatic undo, switch to healthy backups in zero point two eight seconds, and record every reply in a tamper-proof SHA-256 chain.",
-        "Slide 11 — We built the full package end-to-end: a zero-dependency Python core that runs on one laptop in sixty seconds plus Docker and multi-worker production packs, three live web consoles, a six-volume plain-English research and course suite, and twenty-five automation tools—all open-source under Apache-2.0.",
-        "Slide 12 — Honesty about measurement boundaries is central to our engineering. On the left, proven live today: four hundred eight passing tests, twelve-millisecond on-site privacy lock, zero point two eight second fault recovery, zero leaks, twenty-five automation tools, fifteen monographs, and six keynote decks. On the right, clearly marked measured_on_silicon: false, are our pre-hardware datasheet estimates: minus forty-one point eight percent cost, 16.72 kilowatts air-cooled, 3.68 million dollars upfront saved, and a 3.92-times loan cushion.",
+        "Slide 11 — We built the full package end-to-end: a zero-dependency Python core that runs on one laptop in sixty seconds plus container and multi-worker production packs, seven plug-and-play live model connectors (vLLM, SGLang, Ollama, Fireworks, Together, OpenRouter, and OpenAI) with Layer 6 safety partner plug-ins (Collinear AI, Patronus, and Lakera), a ten-volume plain-English research and keynote suite (twenty-six reports, ten topic decks, and a fifty-four-startup landscape), and twenty-five automation tools—all open-source under Apache-2.0.",
+        "Slide 12 — Honesty about measurement boundaries is central to our engineering. On the left, proven live today: four hundred forty-nine of four hundred forty-nine checks passing with zero failures before release, twelve-millisecond on-site privacy lock, zero point two eight second fault recovery, zero leaks, twenty-five automation tools, and twenty-six plus ten reports and decks across our ten-volume plain-English collection. On the right, clearly marked measured_on_silicon: false, are our pre-hardware datasheet estimates: minus forty-one point eight percent cost, 16.72 kilowatts air-cooled, 3.68 million dollars upfront saved, and a 3.92-times loan cushion.",
         "Slide 13 — Looking from 2027 to 2031, four physical shifts reshape AI rooms: glass light links cutting cable power five times past two meters, 3D stacked memory micrometers above math circuits, native one-to-two-bit AI numbers cutting wire data eight times, and air-cooled distributed rooms. As hardware multiplies, five durable businesses earn forty-five to eighty-eight percent gross margins, led by cross-chip spot routing, neutral control software, and automated safety auditing.",
-        "Slide 14 — Over the next ninety days, we move from Day 0 datasheet math to a Day 30 air-cooled bench of two big-memory chips and twenty-four fast-memory cards, complete a Day 60 four-specialist sign-off on five percent live requests, and publish Day 90 wall-plug proof with measured_on_silicon: true. Everything is open today at github.com/mehtama1234/inference-north-star. Thank you."
+        "Slide 14 — Over the next ninety days, we move from Day 0 with 449 of 449 checks passing to a Day 30 air-cooled bench running our ready-to-run hardware_bench_harness.py script, complete a Day 60 four-specialist sign-off on five percent live requests, and publish Day 90 wall-plug proof. Our 4.5 million dollar Seed financial model targets 4.24 million dollars in Year 3 Base yearly recurring sales, eighty-one cents kept per dollar, and thirty-six months of runway. Everything is open today at github.com/mehtama1234/inference-north-star. Thank you."
       ];
 
       const plainGuides = [
@@ -2134,10 +2148,10 @@
         "Fourteen chip challengers attack NVIDIA from four angles—fast on-chip memory, hard-wired AI chips, big-memory rivals, and cloud custom silicon—each with trade-offs that push buyers toward mixed-chip rooms.",
         "Chipmakers spent $45 billion buying independent scheduling and compiler tools (NVIDIA $33.6B+, AMD $8.5B, Qualcomm $3.9B Modular), leaving an open lane for neutral, non-captive control software.",
         "Inference North Star drops in behind one web address and enforces six built-in stages: private on-site data lock, live mixed-chip cost routing, 5-gate math safety checks, 0.28-second backup switching, and tamper-proof logs.",
-        "Everything runs from one laptop with zero extra installs in 60 seconds up to air-cooled private server rooms, complete with three live web consoles, 6 research volumes, and an Apache-2.0 open-source license.",
-        "We strictly separate live software proof (408/408 tests, 12 ms privacy lock, 0.28s recovery, 0 leaks) from pre-hardware datasheet estimates (−41.8% cost, 16.72 kW, $3.68M saved, 3.92× cushion, measured_on_silicon: false).",
+        "Everything runs from one laptop with zero extra installs in 60 seconds up to air-cooled private server rooms, with 7 live model connectors, Layer 6 safety partner plug-ins (Collinear AI, Patronus, Lakera), a 10-volume research suite (26 reports + 10 decks + 54 startups), and an Apache-2.0 license.",
+        "We strictly separate live software proof (449/449 checks passing, 12 ms privacy lock, 0.28s recovery, 0 leaks, 26 + 10 reports & decks) from pre-hardware datasheet estimates (−41.8% cost, 16.72 kW, $3.68M saved, 3.92× cushion, measured_on_silicon: false).",
         "From 2027 to 2031, glass light links, 3D stacked memory, 1–2-bit AI models, and air-cooled rooms multiply chip choices—driving 45%–88% gross margins in neutral control software, safety auditing, and spot routing.",
-        "Our 90-day plan moves from Day 0 datasheet math to a Day 30 air-cooled mixed-chip bench, Day 60 four-specialist sign-off, and Day 90 published wall-plug proof (measured_on_silicon: true)."
+        "Our 90-day plan moves from 449/449 checks passing to a Day 30 air-cooled bench via hardware_bench_harness.py, Day 60 four-specialist sign-off, and Day 90 wall-plug proof—backed by a $4.5M Seed model ($4.24M Yr-3 Base ARR, 81¢ kept per $1, 36-month runway)."
       ];
 
       const slides = Array.from(document.querySelectorAll('.slide'));

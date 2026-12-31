@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volume 10 — Smart Cost Routing, Shared Chat-Note Fabrics &amp; Token-Factory Survival</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Volume 10 — Smart Cost Routing, Shared Chat-Note Fabrics &amp; Token-Factory Survival" />
+  <meta property="og:description" content="Ten-slide plain-English keynote on why cost-per-task beats cost-per-word for AI agents, where cloud routers hit the API Wall, how LMCache and Tensormesh pool 41 GB of saved chat notes, and how operators survive −50%/year price drops." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stage: #1c1714;
+      --paper: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ece4d5;
+      --sand-deep: #dfd4c1;
+      --stone: #c7b8a1;
+      --ink: #211a16;
+      --roast: #54493f;
+      --espresso: #3a2e26;
+      --espresso-deep: #2b231d;
+      --champagne: #e3b98f;
+      --rust: #9a4a22;
+      --rust-soft: #f2e1d5;
+      --rust-deep: #743414;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--stage);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ── Presentation Shell ─────────────────────────────────── */
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      background: var(--stage);
+    }
+
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px 8px;
+      min-height: 0;
+      position: relative;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(100%, calc((100vh - 118px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      box-shadow: 0 24px 56px -26px rgba(15, 11, 8, 0.55), 0 0 0 1px rgba(244, 237, 225, 0.14);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    body.notes-open .deck-stage {
+      width: min(100%, calc((100vh - 246px) * 16 / 9));
+    }
+
+    body.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 176px) * 16 / 9));
+    }
+
+    body.notes-open.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 304px) * 16 / 9));
+    }
+
+    /* ── Individual Slide ───────────────────────────────────── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--paper);
+      padding: 14px 24px 10px;
+      color: var(--ink);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-surface {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid rgba(33, 26, 22, 0.12);
+      padding: 12px 20px 8px;
+      min-height: 0;
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 20px 48px -26px rgba(28, 22, 18, 0.32);
+    }
+
+    .slide-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ── Header & Typography ────────────────────────────────── */
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-size: clamp(8.5px, 0.72vw, 10px);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.68vw, 9.5px);
+      color: var(--roast);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1.slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 1.75vw, 25px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    h1.slide-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rust);
+    }
+
+    .subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(9.5px, 0.86vw, 12.4px);
+      line-height: 1.32;
+      color: var(--roast);
+      max-width: 96ch;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      gap: 6px;
+    }
+
+    /* ── Editorial Double-Hairline Footer ───────────────────── */
+    .slide-footer {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 3px double rgba(33, 26, 22, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-body);
+      font-size: clamp(8px, 0.68vw, 9.5px);
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--roast);
+      flex-shrink: 0;
+    }
+
+    .slide-footer .footer-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--espresso);
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-footer .footer-accent {
+      color: var(--rust);
+      font-weight: 600;
+    }
+
+    /* ── Grids & Cards ──────────────────────────────────────── */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.12);
+      border-top: 3px solid var(--espresso);
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 12px 24px -20px rgba(33, 26, 22, 0.2);
+      border-radius: 2px;
+    }
+
+    .card-label {
+      font-family: var(--font-body);
+      font-size: clamp(7.8px, 0.64vw, 9px);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(10.8px, 0.96vw, 14px);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.16;
+    }
+
+    .card-text {
+      font-size: clamp(9px, 0.78vw, 11.2px);
+      line-height: 1.3;
+      color: var(--roast);
+    }
+
+    .callout-bar {
+      background: var(--sand);
+      border-left: 4px solid var(--rust);
+      padding: 5px 11px;
+      font-size: clamp(9.2px, 0.8vw, 11.6px);
+      line-height: 1.32;
+      color: var(--espresso);
+      flex-shrink: 0;
+    }
+
+    .callout-bar strong {
+      color: var(--ink);
+    }
+
+    .mono-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: clamp(8.2px, 0.7vw, 9.8px);
+      font-weight: 500;
+      background: var(--sand);
+      border: 1px solid var(--stone);
+      color: var(--espresso);
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ── SVG Containers ─────────────────────────────────────── */
+    .svg-frame {
+      flex: 1 1 auto;
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.12);
+      padding: 5px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 2px;
+      box-shadow: 0 12px 26px -20px rgba(33, 26, 22, 0.18);
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ── Dark Espresso Cover (Slide 1) & Closing (Slide 10) ─── */
+    .slide.slide-dark {
+      background: var(--espresso-deep);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .slide-surface {
+      background: var(--espresso);
+      color: var(--paper);
+      border: 1px solid rgba(227, 185, 143, 0.25);
+      border-top: 4px solid var(--champagne);
+    }
+
+    .slide.slide-dark .kicker {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-tag {
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark h1.slide-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark h1.slide-title em {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .subtitle {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .card {
+      background: var(--espresso-deep);
+      border: 1px solid #54493f;
+      border-top: 3px solid var(--champagne);
+      color: var(--paper);
+      box-shadow: 0 14px 30px -20px rgba(0, 0, 0, 0.5);
+    }
+
+    .slide.slide-dark .card-label {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .card-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .card-text {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .callout-bar {
+      background: var(--espresso-deep);
+      border-left: 4px solid var(--champagne);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .callout-bar strong {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .mono-pill {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.5);
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .svg-frame {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.26);
+    }
+
+    .slide.slide-dark .slide-footer {
+      border-top-color: rgba(227, 185, 143, 0.26);
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark .slide-footer .footer-accent,
+    .slide.slide-dark .slide-footer .footer-num {
+      color: var(--champagne);
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 16px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.15vw, 31px);
+      font-weight: 400;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      color: var(--paper);
+      margin-bottom: 8px;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      color: var(--champagne);
+    }
+
+    .cover-sub {
+      font-size: clamp(9.8px, 0.9vw, 13px);
+      line-height: 1.36;
+      color: #e8dccb;
+      margin-bottom: 9px;
+      max-width: 58ch;
+    }
+
+    .ground-zero-dark {
+      background: var(--espresso-deep);
+      border: 1px solid rgba(227, 185, 143, 0.26);
+      border-left: 4px solid var(--champagne);
+      padding: 7px 11px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ground-zero-dark .gz-head {
+      font-size: clamp(8px, 0.65vw, 9px);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .ground-zero-dark .gz-line {
+      font-size: clamp(8.8px, 0.78vw, 11px);
+      line-height: 1.3;
+      color: #e8dccb;
+    }
+
+    .ground-zero-dark .gz-line strong {
+      color: var(--paper);
+    }
+
+    .dark-svg-card {
+      background: var(--espresso-deep);
+      border: 1px solid rgba(227, 185, 143, 0.34);
+      padding: 7px;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      max-height: 100%;
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.65);
+    }
+
+    .dark-svg-card svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ── Plain-English Guide Bar & Notes Drawer ─────────────── */
+    .plain-guide-drawer {
+      display: none;
+      background: #211a16;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 6px 20px;
+      min-height: 46px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    body.plain-guide-open .plain-guide-drawer {
+      display: flex;
+    }
+
+    .plain-guide-inner {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      max-width: 130ch;
+    }
+
+    .plain-guide-label {
+      flex-shrink: 0;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .plain-guide-text {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--paper);
+    }
+
+    .plain-guide-hint {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: #c7b8a1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .notes-drawer {
+      display: none;
+      background: #26201c;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 10px 24px;
+      height: 122px;
+      overflow-y: auto;
+    }
+
+    body.notes-open .notes-drawer {
+      display: block;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .notes-text {
+      font-size: 13px;
+      line-height: 1.46;
+      color: var(--paper);
+      max-width: 112ch;
+    }
+
+    /* ── Bottom Control Bar ─────────────────────────────────── */
+    .control-bar {
+      background: #14100d;
+      border-top: 1px solid #342b25;
+      padding: 6px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--paper);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl-btn {
+      background: #2b231d;
+      color: var(--paper);
+      border: 1px solid #493d35;
+      padding: 4px 9px;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--espresso);
+      border-color: var(--rust);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .ctrl-btn.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+    }
+
+    .jump-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .jump-pill {
+      width: 26px;
+      height: 23px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      background: #26201c;
+      color: #c7b8a1;
+      border: 1px solid #3c322b;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--rust);
+      color: var(--paper);
+    }
+
+    .jump-pill.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+      font-weight: 600;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--champagne);
+      min-width: 58px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ── Print-Safe Landscape PDF Export (Zero SVG Grain) ───── */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      html, body {
+        background: var(--paper) !important;
+        overflow: visible !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .control-bar,
+      .notes-drawer,
+      .plain-guide-drawer {
+        display: none !important;
+      }
+
+      .deck-shell,
+      .stage-wrap,
+      .deck-stage {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        aspect-ratio: auto !important;
+        background: var(--paper) !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .slide-surface::before {
+        display: none !important;
+        content: none !important;
+        background-image: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="plain-guide-open">
+  <div class="deck-shell">
+    <div class="stage-wrap">
+      <main class="deck-stage" id="deckStage">
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 01: DARK-ESPRESSO COVER
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark active" data-slide="1" data-title="Volume 10 Cover">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">VOLUME 10 KEYNOTE · 2026</span>
+              <span class="slide-tag">ROUTING · CHAT-NOTE FABRICS · TOKEN-FACTORY SURVIVAL</span>
+            </div>
+
+            <div class="cover-grid">
+              <div>
+                <h1 class="cover-title">Smart Cost Routing, <em>Shared Chat-Note Fabrics</em> &amp; Token-Factory Survival</h1>
+                <p class="cover-sub">
+                  Why 10–50 step AI agents break per-word pricing, where cloud API routers hit an immovable physical wall, how shared chat-note fabrics save 41 GB (~10 HD movies) per chat, and how operators survive −50%/year price drops.
+                </p>
+
+                <div class="ground-zero-dark">
+                  <div class="gz-head">Ground-Zero Key · Three Plain Terms Used in This Deck</div>
+                  <div class="gz-line"><strong>1. Multi-step AI agent:</strong> Software that makes 10–50 back-and-forth tool calls per ticket, reading 3 to 15 full 300-page books behind the scenes.</div>
+                  <div class="gz-line"><strong>2. Saved chat notes (key-value cache):</strong> 41 GB (~10 HD movies) of memory links built while reading one 300-page book-length conversation.</div>
+                  <div class="gz-line"><strong>3. The API Wall:</strong> The internet boundary where cloud routers stop—unable to control local chips, 12 ms privacy locks, or 16.72 kW cabinet power.</div>
+                </div>
+              </div>
+
+              <div class="dark-svg-card">
+                <!-- SVG 01: Volume 10 Three-Pillar Survival Stack -->
+                <svg viewBox="0 0 430 326" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Volume 10 three-pillar overview linking cost-per-task agents, mixed-silicon local control past the API Wall, and shared chat-note fabrics for price-drop survival">
+                  <rect width="430" height="326" fill="#2b231d" />
+                  <text x="16" y="21" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f" letter-spacing="1.1">VOLUME 10 · THREE SURVIVAL PILLARS (2026–2031)</text>
+                  <line x1="16" y1="28" x2="414" y2="28" stroke="#54493f" stroke-width="1" />
+
+                  <!-- Pillar 1 -->
+                  <g transform="translate(16, 40)">
+                    <rect width="398" height="76" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.1" />
+                    <rect width="5" height="76" rx="1" fill="#e3b98f" />
+                    <text x="15" y="18" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">10A · COST-PER-TASK &amp; SUB-BLINK SPEED</text>
+                    <text x="386" y="18" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#d6c5b0">10–50 STEPS / JOB</text>
+                    <text x="15" y="37" font-family="Fraunces, serif" font-size="13" fill="#fbf8f2">Finish in fewer steps, under 1 eye blink (300 ms)</text>
+                    <text x="15" y="53" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e8dccb">Fireworks AI, Together AI, Baseten, DeepInfra, Fal compete on</text>
+                    <text x="15" y="66" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e8dccb">verified completed tasks—not cheap list prices that trigger retries.</text>
+                  </g>
+
+                  <!-- Arrow 1->2 -->
+                  <path d="M215 118 L215 130" stroke="#e3b98f" stroke-width="1.5" />
+                  <polygon points="211,128 219,128 215,134" fill="#e3b98f" />
+
+                  <!-- Pillar 2 -->
+                  <g transform="translate(16, 136)">
+                    <rect width="398" height="82" rx="2" fill="#9a4a22" stroke="#e3b98f" stroke-width="1.3" />
+                    <text x="15" y="18" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">10B · CROSSING THE API WALL</text>
+                    <text x="386" y="18" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#fbf8f2">LOCAL CONTROL</text>
+                    <text x="15" y="37" font-family="Fraunces, serif" font-size="13" fill="#fbf8f2">Mixed-silicon control beats cloud-only routers</text>
+                    <text x="15" y="53" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#f4ede1">OpenRouter, Portkey, LiteLLM, Martian, TensorZero, Unify stop</text>
+                    <text x="15" y="66" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#f4ede1">at cloud web links; Inference North Star + live_connectors.py run</text>
+                    <text x="15" y="77" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#f4ede1">local mixed chips, 12 ms privacy locks, and 0.28 s failover.</text>
+                  </g>
+
+                  <!-- Arrow 2->3 -->
+                  <path d="M215 220 L215 232" stroke="#e3b98f" stroke-width="1.5" />
+                  <polygon points="211,230 219,230 215,236" fill="#e3b98f" />
+
+                  <!-- Pillar 3 -->
+                  <g transform="translate(16, 238)">
+                    <rect width="398" height="74" rx="2" fill="#352a22" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="5" height="74" rx="1" fill="#c7b8a1" />
+                    <text x="15" y="18" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">10C · CHAT-NOTE FABRICS &amp; −50%/YR SURVIVAL</text>
+                    <text x="386" y="18" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#d6c5b0">$3.92 / $1 OWED</text>
+                    <text x="15" y="37" font-family="Fraunces, serif" font-size="13" fill="#fbf8f2">Pool 41 GB (~10 HD movies) &amp; keep 75¢–88¢/$1</text>
+                    <text x="15" y="53" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e8dccb">LMCache &amp; Tensormesh eliminate re-reading waste; air-cooled</text>
+                    <text x="15" y="66" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e8dccb">16.72 kW (~14-home) racks outlast halving word prices.</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">INFERENCE NORTH STAR</span> · VOLUME 10 RESEARCH BRIEF</span>
+              <span>PLAIN-ENGLISH EDITION · 2026</span>
+              <span class="footer-num">01 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 02: MULTI-STEP AGENT BILL EXPLOSION
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="2" data-title="Why Per-Word Pricing Breaks for Agents">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">01 · MONOGRAPH 10A · THE AGENT MULTIPLIER</span>
+              <span class="slide-tag">10–50 TOOL CALLS PER TICKET</span>
+            </div>
+            <h1 class="slide-title">Why Per-Word Budgets Explode: <em>One Agent Ticket Reads 3 to 15 Full Books</em></h1>
+            <p class="subtitle">
+              Standard AI models have no permanent memory between tool steps. Every turn re-sends the entire growing conversation—turning a 200-word final reply into 1.86 million words of hidden reading and 150 eye blinks of dead air.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 02: Growing Staircase of Agent Context Reading -->
+                <svg viewBox="0 0 920 218" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Staircase chart showing how a 30-step AI agent re-reads growing history until total input reaches 1.86 million word-pieces or nearly nineteen 300-page books">
+                  <rect width="920" height="218" fill="#f4ede1" />
+                  <text x="16" y="20" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22" letter-spacing="1.1">CUMULATIVE READING PER SINGLE WORK TICKET (IN 300-PAGE BOOKS · 1 BOOK ≈ 100K WORD-PIECES)</text>
+                  <line x1="16" y1="27" x2="904" y2="27" stroke="#c7b8a1" stroke-width="0.9" />
+
+                  <!-- Left Panel: Single Turn vs 30-Step Staircase -->
+                  <g transform="translate(18, 38)">
+                    <rect width="530" height="168" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <text x="14" y="18" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">INPUT HISTORY RE-SENT ON EVERY TOOL CALL</text>
+
+                    <!-- Y-axis grid lines -->
+                    <line x1="56" y1="138" x2="512" y2="138" stroke="#c7b8a1" stroke-width="1" />
+                    <line x1="56" y1="98" x2="512" y2="98" stroke="#dfd4c1" stroke-width="0.8" stroke-dasharray="3,3" />
+                    <line x1="56" y1="58" x2="512" y2="58" stroke="#dfd4c1" stroke-width="0.8" stroke-dasharray="3,3" />
+                    <text x="50" y="141" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">0</text>
+                    <text x="50" y="101" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">60K</text>
+                    <text x="50" y="61" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">120K</text>
+
+                    <!-- Staircase Bars -->
+                    <rect x="70" y="133" width="38" height="5" fill="#c7b8a1" />
+                    <text x="89" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">Step 1</text>
+                    <text x="89" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#54493f">4K</text>
+
+                    <rect x="132" y="123" width="38" height="15" fill="#c7b8a1" />
+                    <text x="151" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">Step 5</text>
+                    <text x="151" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#54493f">20K</text>
+
+                    <rect x="194" y="108" width="38" height="30" fill="#e3b98f" />
+                    <text x="213" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">Step 10</text>
+                    <text x="213" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#3a2e26">40K</text>
+
+                    <rect x="256" y="92" width="38" height="46" fill="#e3b98f" />
+                    <text x="275" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">Step 15</text>
+                    <text x="275" y="87" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#3a2e26">60K</text>
+
+                    <rect x="318" y="76" width="38" height="62" fill="#9a4a22" opacity="0.72" />
+                    <text x="337" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">Step 20</text>
+                    <text x="337" y="71" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#9a4a22">80K</text>
+
+                    <rect x="380" y="60" width="38" height="78" fill="#9a4a22" opacity="0.88" />
+                    <text x="399" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">Step 25</text>
+                    <text x="399" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#9a4a22">100K</text>
+
+                    <rect x="442" y="44" width="46" height="94" fill="#9a4a22" />
+                    <text x="465" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#9a4a22">Step 30</text>
+                    <text x="465" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#9a4a22">120K (1.2 books)</text>
+
+                    <!-- Cumulative Callout Pill inside chart -->
+                    <rect x="66" y="30" width="236" height="24" rx="2" fill="#3a2e26" />
+                    <text x="184" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">TOTAL READ: 1.86M WORDS ≈ 19 BOOKS</text>
+                  </g>
+
+                  <!-- Right Panel: Dead-Air Wait Time Comparison -->
+                  <g transform="translate(564, 38)">
+                    <rect width="340" height="168" rx="2" fill="#3a2e26" />
+                    <rect width="340" height="4" fill="#e3b98f" />
+                    <text x="14" y="21" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">THE SEQUENTIAL DEAD-AIR TRAP (30 STEPS)</text>
+                    <line x1="14" y1="28" x2="326" y2="28" stroke="#54493f" stroke-width="0.8" />
+
+                    <!-- Slow Host -->
+                    <text x="14" y="48" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#fbf8f2">Standard Cloud (1.5 s = 5 blinks / step)</text>
+                    <rect x="14" y="55" width="310" height="18" rx="2" fill="#2b231d" />
+                    <rect x="14" y="55" width="292" height="18" rx="2" fill="#9a4a22" />
+                    <text x="22" y="67" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#fbf8f2">45.0 SECONDS (150 EYE BLINKS) FROZEN</text>
+
+                    <!-- Fast Host -->
+                    <text x="14" y="96" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#fbf8f2">Fast Model Host (150 ms = ½ blink / step)</text>
+                    <rect x="14" y="103" width="310" height="18" rx="2" fill="#2b231d" />
+                    <rect x="14" y="103" width="34" height="18" rx="2" fill="#e3b98f" />
+                    <text x="56" y="115" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">4.5 SECONDS (15 EYE BLINKS)</text>
+
+                    <rect x="14" y="132" width="312" height="26" rx="2" fill="#2b231d" stroke="#54493f" stroke-width="0.8" />
+                    <text x="22" y="148" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#e8dccb">Result: <tspan fill="#e3b98f" font-weight="600">10× faster agent completion</tspan> before printing a single word.</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">Hidden Multiplier</span>
+                  <div class="card-title">46× higher monthly bill</div>
+                  <p class="card-text">Across 500,000 tickets/month, 30-step re-reading turns a $5,000 single-turn budget into $230,000 overnight.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Sequential Bottleneck</span>
+                  <div class="card-title">Steps cannot run in parallel</div>
+                  <p class="card-text">Step 12 waits for Step 11's tool output. Every 1.5 s delay (5 blinks) stacks linearly into a full minute of dead air.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">New Buying Metric</span>
+                  <div class="card-title">Dollars per finished ticket</div>
+                  <p class="card-text">Finance teams now measure total dollars per verified completed job—not the sticker price per 1M word-pieces.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">10A · AGENT ECONOMICS</span> · 1 EYE BLINK = 300 MS · 1 BOOK ≈ 100K WORD-PIECES</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">02 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 03: THE RETRY TAX — CHEAP VS SHARPER MODEL
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="3" data-title="The Retry Tax on Bargain Models">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">02 · MONOGRAPH 10A · THE RETRY TAX</span>
+              <span class="slide-tag">VERIFIED TASK COST VS. LIST PRICE</span>
+            </div>
+            <h1 class="slide-title">Why a "3.3× More Expensive" Model Ends Up <em>2.8× Cheaper Per Finished Job</em></h1>
+            <p class="subtitle">
+              Bargain models break tool formatting, misread code files, and fail 40% of real tickets. Paying for retries plus failed runs flips the price-sheet winner upside down.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 03: Side-by-Side 15-File Bug Fix Comparison -->
+                <svg viewBox="0 0 920 228" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of a bargain 0.15 dollar model costing 0.275 dollars per verified bug fix after 28 calls and 60 percent pass rate versus a sharper 0.50 dollar model costing 0.098 dollars after 7 calls and 92 percent pass rate">
+                  <rect width="920" height="228" fill="#f4ede1" />
+                  <text x="16" y="20" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22" letter-spacing="1.1">REAL WORKLOAD BENCHMARK · 15-FILE SOFTWARE BUG FIX (COST PER VERIFIED PASS)</text>
+                  <line x1="16" y1="27" x2="904" y2="27" stroke="#c7b8a1" stroke-width="0.9" />
+
+                  <!-- Left Box: Bargain Model -->
+                  <g transform="translate(18, 38)">
+                    <rect width="430" height="178" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.2" />
+                    <rect width="430" height="4" fill="#9a4a22" />
+                    <text x="14" y="22" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">BARGAIN MODEL · $0.15 PER 10 BOOKS (LIST PRICE)</text>
+                    <line x1="14" y1="29" x2="416" y2="29" stroke="#dfd4c1" stroke-width="0.8" />
+
+                    <text x="14" y="48" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Tool calls needed:</tspan> 28 calls (4 syntax errors + 2 bad test runs)</text>
+                    <text x="14" y="66" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Total words read:</tspan> 1.10M word-pieces (11 full 300-page books)</text>
+                    <text x="14" y="84" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">First-pass success:</tspan> 60% pass (40% need full rerun or human fix)</text>
+
+                    <!-- Visual cost bar -->
+                    <text x="14" y="109" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#54493f">RAW RUN ($0.165) + 40% FAILURE RETRY TAX ($0.110)</text>
+                    <rect x="14" y="116" width="400" height="22" rx="2" fill="#ece4d5" />
+                    <rect x="14" y="116" width="240" height="22" rx="2" fill="#c7b8a1" />
+                    <rect x="254" y="116" width="160" height="22" rx="2" fill="#9a4a22" />
+                    <text x="134" y="131" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#211a16">$0.165 RAW</text>
+                    <text x="334" y="131" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#fbf8f2">+$0.110 WASTE</text>
+
+                    <rect x="14" y="146" width="400" height="22" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="0.9" />
+                    <text x="214" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">TRUE COST PER VERIFIED FIX: $0.275</text>
+                  </g>
+
+                  <!-- Center VS badge -->
+                  <circle cx="460" cy="126" r="16" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.3" />
+                  <text x="460" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">VS</text>
+
+                  <!-- Right Box: Sharper Model -->
+                  <g transform="translate(472, 38)">
+                    <rect width="430" height="178" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.2" />
+                    <rect width="430" height="4" fill="#e3b98f" />
+                    <text x="14" y="22" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">SHARPER MODEL · $0.50 PER 10 BOOKS (3.3× LIST PRICE)</text>
+                    <line x1="14" y1="29" x2="416" y2="29" stroke="#54493f" stroke-width="0.8" />
+
+                    <text x="14" y="48" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#fbf8f2"><tspan font-weight="600" fill="#e3b98f">Tool calls needed:</tspan> 7 calls (clean JSON, zero broken retries)</text>
+                    <text x="14" y="66" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#fbf8f2"><tspan font-weight="600" fill="#e3b98f">Total words read:</tspan> 180K word-pieces (&lt; 2 full 300-page books)</text>
+                    <text x="14" y="84" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#fbf8f2"><tspan font-weight="600" fill="#e3b98f">First-pass success:</tspan> 92% pass on automated checks</text>
+
+                    <!-- Visual cost bar (scaled identically to 400px = $0.275) -->
+                    <text x="14" y="109" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#d6c5b0">RAW RUN ($0.090) + 8% RETRY TAX ($0.008) · SAME SCALE</text>
+                    <rect x="14" y="116" width="400" height="22" rx="2" fill="#2b231d" />
+                    <rect x="14" y="116" width="131" height="22" rx="2" fill="#e3b98f" />
+                    <rect x="145" y="116" width="12" height="22" rx="2" fill="#c7b8a1" />
+                    <text x="79" y="131" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#211a16">$0.090 RAW</text>
+                    <text x="166" y="131" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">2.8× CHEAPER OVERALL</text>
+
+                    <rect x="14" y="146" width="400" height="22" rx="2" fill="#2b231d" stroke="#e3b98f" stroke-width="1" />
+                    <text x="214" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">TRUE COST PER VERIFIED FIX: $0.098</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Decision Rule:</strong> Never pick an AI host from a per-word price sheet. Run 100 real multi-step tickets from your business and divide total billed dollars by tickets that pass an automated check without human cleanup.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">10A · THE RETRY TAX</span> · PRICE-PER-WORD REWARDS RAMBLING · COST-PER-TASK REWARDS PRECISION</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">03 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 04: FAST MODEL HOSTS ("TOKEN FACTORIES")
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="4" data-title="Fast Model Hosts & Sub-Blink Speed">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">03 · MONOGRAPH 10A · FAST MODEL HOSTS</span>
+              <span class="slide-tag">FIREWORKS · TOGETHER · BASETEN · DEEPINFRA · FAL</span>
+            </div>
+            <h1 class="slide-title">Five Fast Model Hosts: <em>Competing on Sub-Blink Speed &amp; Zero Tool Retries</em></h1>
+            <p class="subtitle">
+              Default server software leaves half a $40,000 chip idle. Five specialist hosts use shrunk-number math (4-bit/8-bit), multi-word guessing, and strict tool formatting to cut agent waits from 5 eye blinks down to under 1 blink.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 04: Sub-Blink First-Word Speed Ladder -->
+                <svg viewBox="0 0 920 206" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal latency ladder in milliseconds and eye blinks comparing Fireworks AI, Together AI, Baseten, DeepInfra, and Fal against un-tuned cloud hosting">
+                  <rect width="920" height="206" fill="#f4ede1" />
+                  <text x="16" y="19" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22" letter-spacing="1.1">TIME TO FIRST WORD / MEDIA BURST VS. 1 HUMAN EYE BLINK (300 MS)</text>
+                  <line x1="16" y1="26" x2="904" y2="26" stroke="#c7b8a1" stroke-width="0.9" />
+
+                  <!-- 300 ms Eye Blink Threshold Line -->
+                  <line x1="452" y1="30" x2="452" y2="196" stroke="#9a4a22" stroke-width="1.3" stroke-dasharray="4,3" />
+                  <rect x="394" y="29" width="116" height="15" rx="2" fill="#9a4a22" />
+                  <text x="452" y="39.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#fbf8f2">1 EYE BLINK (300 MS)</text>
+
+                  <!-- Row 1: Fireworks AI -->
+                  <text x="16" y="62" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Fireworks AI</text>
+                  <text x="16" y="73" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Shrunk 4/8-bit math + strict JSON tools</text>
+                  <rect x="272" y="51" width="628" height="18" rx="2" fill="#ece4d5" />
+                  <rect x="272" y="51" width="118" height="18" rx="2" fill="#9a4a22" />
+                  <text x="398" y="63" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">100–250 ms (⅓ to ⅚ blink)</text>
+
+                  <!-- Row 2: Together AI -->
+                  <text x="16" y="91" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Together AI</text>
+                  <text x="16" y="102" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Custom attention + tuned small specialists</text>
+                  <rect x="272" y="80" width="628" height="18" rx="2" fill="#ece4d5" />
+                  <rect x="272" y="80" width="142" height="18" rx="2" fill="#3a2e26" />
+                  <text x="422" y="92" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">150–280 ms (½ to 1 blink)</text>
+
+                  <!-- Row 3: Baseten -->
+                  <text x="16" y="120" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Baseten</text>
+                  <text x="16" y="131" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Dedicated production copies + fast scale-up</text>
+                  <rect x="272" y="109" width="628" height="18" rx="2" fill="#ece4d5" />
+                  <rect x="272" y="109" width="164" height="18" rx="2" fill="#3a2e26" />
+                  <text x="444" y="121" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">180–320 ms (~1 blink, steady tail)</text>
+
+                  <!-- Row 4: DeepInfra -->
+                  <text x="16" y="149" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">DeepInfra</text>
+                  <text x="16" y="160" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Low-cost batch &amp; high-volume open models</text>
+                  <rect x="272" y="138" width="628" height="18" rx="2" fill="#ece4d5" />
+                  <rect x="272" y="138" width="248" height="18" rx="2" fill="#e3b98f" stroke="#54493f" stroke-width="0.7" />
+                  <text x="528" y="150" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#3a2e26">300–500 ms (1–1.7 blinks · batch value)</text>
+
+                  <!-- Row 5: Fal (Media) vs Legacy -->
+                  <text x="16" y="178" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Fal (Live Media)</text>
+                  <text x="16" y="189" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Real-time image, audio &amp; video agents</text>
+                  <rect x="272" y="167" width="628" height="18" rx="2" fill="#ece4d5" />
+                  <rect x="272" y="167" width="320" height="18" rx="2" fill="#54493f" />
+                  <text x="600" y="179" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#3a2e26">300–800 ms (vs. 17–40 blinks legacy)</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">Multi-Word Guessing</span>
+                  <div class="card-title">Draft 4–5 words ahead</div>
+                  <p class="card-text">A tiny helper model guesses upcoming words and the main model checks them in one pass—boosting writing speed 2×–3×.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Fine-Tuned Specialists</span>
+                  <div class="card-title">Cut steps by 40%–60%</div>
+                  <p class="card-text">Training a compact open model on your exact tool calls eliminates trial-and-error turns across coding and support.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Commodity Squeeze</span>
+                  <div class="card-title">10-minute URL swap risk</div>
+                  <p class="card-text">When prices halve yearly, hosts must add note pooling, strict tool guarantees, and private-cloud deployment to survive.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">10A · FAST MODEL HOSTS</span> · SPEED + ZERO RETRIES PROTECT 55¢–70¢ MARGINS</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">04 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 05: SHOWCASE — THE API WALL: CLOUD ROUTERS VS MIXED-SILICON LOCAL CONTROL
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="5" data-title="The API Wall: Cloud Routers vs Local Control">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">04 · MONOGRAPH 10B &amp; 10C · THE ARCHITECTURE DIVIDE</span>
+              <span class="slide-tag">CLOUD API ROUTERS VS. MIXED-SILICON LOCAL CONTROL</span>
+            </div>
+            <h1 class="slide-title">The API Wall: <em>Where Cloud Routers Stop—and Mixed-Silicon Control Begins</em></h1>
+            <p class="subtitle">
+              Cloud routers save 50%–70%+ on simple internet prompts, but stop cold at the web-link boundary. Below the wall, Inference North Star + live_connectors.py + shared chat-note fabrics control the physical chips, privacy lock, and rack power.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 05: Showcase Two-Zone Architecture Diagram (Cloud Routers | API WALL | Local Mixed-Silicon + Chat-Note Fabric) -->
+                <svg viewBox="0 0 920 236" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-zone architecture diagram showing six cloud routers stopping at the vertical API Wall on the left while Inference North Star, live_connectors.py, mixed Reading and Writing chips, 12 ms local privacy, and LMCache/Tensormesh 41 GB chat-note fabric operate below the wall on the right">
+                  <rect width="920" height="236" fill="#f4ede1" />
+                  <text x="16" y="19" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22" letter-spacing="1.1">TWO SIDES OF THE API WALL · INTERNET VENDOR SWITCHING VS. PHYSICAL SILICON &amp; NOTE CONTROL</text>
+                  <line x1="16" y1="26" x2="904" y2="26" stroke="#c7b8a1" stroke-width="0.9" />
+
+                  <!-- LEFT ZONE: ABOVE THE API WALL -->
+                  <g transform="translate(16, 36)">
+                    <rect width="388" height="188" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="388" height="24" rx="1" fill="#ece4d5" />
+                    <text x="12" y="15.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">ABOVE THE WALL · CLOUD API ROUTERS (6 TOOLS)</text>
+
+                    <!-- 6 Router Pills -->
+                    <rect x="12" y="34" width="114" height="24" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="69" y="49" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">OpenRouter</text>
+
+                    <rect x="136" y="34" width="114" height="24" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="193" y="49" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">Portkey</text>
+
+                    <rect x="260" y="34" width="116" height="24" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="318" y="49" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">LiteLLM</text>
+
+                    <rect x="12" y="64" width="114" height="24" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="69" y="79" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">Martian</text>
+
+                    <rect x="136" y="64" width="114" height="24" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="193" y="79" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">TensorZero</text>
+
+                    <rect x="260" y="64" width="116" height="24" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="318" y="79" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">Unify</text>
+
+                    <!-- What they do & cannot see -->
+                    <rect x="12" y="98" width="364" height="36" rx="2" fill="#f4ede1" stroke="#dfd4c1" />
+                    <text x="20" y="112" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#3a2e26">STRENGTH: 1 WEB LINK · 100+ CLOUD MODELS</text>
+                    <text x="20" y="126" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Cuts easy prompt bills 50%–70%+ &amp; retries cloud outages (1–5 s).</text>
+
+                    <rect x="12" y="141" width="364" height="38" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="0.9" />
+                    <text x="20" y="155" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#9a4a22">BLIND SPOTS STOPPED AT THE WALL:</text>
+                    <text x="20" y="169" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#743414">No chip split · No local PII scrub · No 41 GB note placement · No watts.</text>
+                  </g>
+
+                  <!-- CENTER VERTICAL API WALL -->
+                  <g transform="translate(414, 36)">
+                    <rect width="34" height="188" rx="2" fill="#9a4a22" />
+                    <text x="17" y="94" text-anchor="middle" transform="rotate(-90 17 94)" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf8f2" letter-spacing="2">THE API WALL</text>
+                  </g>
+
+                  <!-- RIGHT ZONE: BELOW THE API WALL -->
+                  <g transform="translate(458, 36)">
+                    <rect width="446" height="188" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.2" />
+                    <rect width="446" height="24" rx="1" fill="#2b231d" />
+                    <text x="12" y="15.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">BELOW THE WALL · INFERENCE NORTH STAR + live_connectors.py</text>
+
+                    <!-- Top Row: Privacy + Failover -->
+                    <rect x="12" y="34" width="206" height="38" rx="2" fill="#2b231d" stroke="#e3b98f" stroke-width="0.9" />
+                    <text x="20" y="48" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#e3b98f">12 MS LOCAL PRIVACY LOCK</text>
+                    <text x="20" y="62" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#f4ede1">1/25th blink PII scrub before network exit</text>
+
+                    <rect x="228" y="34" width="206" height="38" rx="2" fill="#2b231d" stroke="#e3b98f" stroke-width="0.9" />
+                    <text x="236" y="48" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#e3b98f">0.28 S LOCAL FAILOVER</text>
+                    <text x="236" y="62" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#f4ede1">Under 1 blink node switch · 410/410 checks</text>
+
+                    <!-- Middle Row: Split Mixed Silicon -->
+                    <rect x="12" y="80" width="206" height="44" rx="2" fill="#9a4a22" />
+                    <text x="20" y="95" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#e3b98f">HEAVY READING CHIPS (2 BIG)</text>
+                    <text x="20" y="108" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#fbf8f2">Absorbs 300-page books in parallel</text>
+                    <text x="20" y="119" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#f4ede1">vLLM · SGLang · mixed silicon</text>
+
+                    <rect x="228" y="80" width="206" height="44" rx="2" fill="#54493f" stroke="#e3b98f" stroke-width="0.9" />
+                    <text x="236" y="95" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#e3b98f">FAST WRITING CHIPS (24 SPEED)</text>
+                    <text x="236" y="108" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#fbf8f2">Prints words at sub-blink speed</text>
+                    <text x="236" y="119" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#e8dccb">−41.8% modeled rack cost</text>
+
+                    <!-- Bottom Row: Shared Chat-Note Fabric + Rack Power -->
+                    <rect x="12" y="132" width="422" height="46" rx="2" fill="#2b231d" stroke="#c7b8a1" stroke-width="0.9" />
+                    <text x="20" y="147" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#e3b98f">SHARED CHAT-NOTE FABRIC (LMCache · Tensormesh) + AIR-COOLED RACK</text>
+                    <text x="20" y="161" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#f4ede1">Pools 41 GB (~10 HD movies) across RAM &amp; peer nodes · 16.72 kW (~14 U.S. homes)</text>
+                    <text x="20" y="173" font-family="IBM Plex Mono, monospace" font-size="7.6" fill="#d6c5b0">Loan cushion: $3.92/$1 owed · optional cloud spillover via live_connectors.py</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Clean Division of Labor:</strong> Use cloud routers above the wall for public prototypes and rare bursts; run Inference North Star + live_connectors.py + LMCache below the wall for steady agent volume, regulated privacy, and mixed-chip economics.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">10B · THE API WALL</span> · CLOUD ROUTERS PICK VENDORS · LOCAL CONTROL RUNS THE METAL</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">05 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 06: INSIDE THE 6 CLOUD API ROUTERS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="6" data-title="Inside the 6 Cloud API Routers">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">05 · MONOGRAPH 10B · CLOUD ROUTER MATRIX</span>
+              <span class="slide-tag">OPENROUTER · PORTKEY · LITELLM · MARTIAN · TENSORZERO · UNIFY</span>
+            </div>
+            <h1 class="slide-title">Six Cloud Routers Compared: <em>Strong Vendor Switching, Zero Silicon Control</em></h1>
+            <p class="subtitle">
+              No AI lab leads in both quality and price for more than 90 days. Six routers solve multi-vendor switching above the API Wall—yet none can touch chip memory, local privacy scrubbing, or cabinet watts.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 06: 6-Router Comparison Matrix -->
+                <svg viewBox="0 0 920 226" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison grid of OpenRouter, Portkey, LiteLLM, Martian, TensorZero, and Unify showing their cloud strengths and shared physical blind spots">
+                  <rect width="920" height="226" fill="#f4ede1" />
+                  <text x="16" y="19" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22" letter-spacing="1.1">CLOUD ROUTER SCORECARD · WHAT EACH SOLVES ABOVE THE API WALL</text>
+                  <line x1="16" y1="26" x2="904" y2="26" stroke="#c7b8a1" stroke-width="0.9" />
+
+                  <!-- Table Header -->
+                  <rect x="16" y="34" width="888" height="22" fill="#3a2e26" />
+                  <text x="26" y="48.5" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">ROUTER</text>
+                  <text x="148" y="48.5" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">CORE STRENGTH ABOVE THE WALL</text>
+                  <text x="530" y="48.5" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">BEST FIT</text>
+                  <text x="724" y="48.5" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">PHYSICAL CHIP CONTROL?</text>
+
+                  <!-- Row 1: OpenRouter -->
+                  <rect x="16" y="56" width="888" height="26" fill="#fbf8f2" stroke="#dfd4c1" stroke-width="0.7" />
+                  <text x="26" y="72.5" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">OpenRouter</text>
+                  <text x="148" y="72.5" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Unified marketplace &amp; single bill across 100+ hosted models</text>
+                  <text x="530" y="72.5" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#3a2e26">Rapid prototyping</text>
+                  <text x="724" y="72.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">NO · CLOUD LINK ONLY</text>
+
+                  <!-- Row 2: Portkey -->
+                  <rect x="16" y="82" width="888" height="26" fill="#f4ede1" stroke="#dfd4c1" stroke-width="0.7" />
+                  <text x="26" y="98.5" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Portkey</text>
+                  <text x="148" y="98.5" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Enterprise retries, fallback chains, spend caps &amp; audit logs</text>
+                  <text x="530" y="98.5" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#3a2e26">Multi-cloud uptime</text>
+                  <text x="724" y="98.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">NO · CLOUD LINK ONLY</text>
+
+                  <!-- Row 3: LiteLLM -->
+                  <rect x="16" y="108" width="888" height="26" fill="#fbf8f2" stroke="#dfd4c1" stroke-width="0.7" />
+                  <text x="26" y="124.5" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">LiteLLM</text>
+                  <text x="148" y="124.5" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Open-source Python translator for 100+ vendor formats</text>
+                  <text x="530" y="124.5" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#3a2e26">Internal platform teams</text>
+                  <text x="724" y="124.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">NO · CLOUD LINK ONLY</text>
+
+                  <!-- Row 4: Martian -->
+                  <rect x="16" y="134" width="888" height="26" fill="#f4ede1" stroke="#dfd4c1" stroke-width="0.7" />
+                  <text x="26" y="150.5" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Martian</text>
+                  <text x="148" y="150.5" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Predicts cheapest quality-matching model (−50% to −70% bills)</text>
+                  <text x="530" y="150.5" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#3a2e26">Mixed-difficulty chat</text>
+                  <text x="724" y="150.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">NO · CLOUD LINK ONLY</text>
+
+                  <!-- Row 5: TensorZero -->
+                  <rect x="16" y="160" width="888" height="26" fill="#fbf8f2" stroke="#dfd4c1" stroke-width="0.7" />
+                  <text x="26" y="176.5" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">TensorZero</text>
+                  <text x="148" y="176.5" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Fast gateway + live A/B feedback loops for model tuning</text>
+                  <text x="530" y="176.5" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#3a2e26">Continuous tuning</text>
+                  <text x="724" y="176.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">NO · CLOUD LINK ONLY</text>
+
+                  <!-- Row 6: Unify -->
+                  <rect x="16" y="186" width="888" height="28" fill="#f4ede1" stroke="#dfd4c1" stroke-width="0.7" />
+                  <text x="26" y="203.5" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Unify</text>
+                  <text x="148" y="203.5" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Live speed &amp; quality benchmarking across hosted endpoints</text>
+                  <text x="530" y="203.5" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#3a2e26">Latency-sensitive web</text>
+                  <text x="724" y="203.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">NO · CLOUD LINK ONLY</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Why Chipmakers Leave This Gap Open:</strong> Chipmakers spent $45B+ (more than NASA's annual budget) buying AI software startups—NVIDIA will never ship neutral software designed to swap 6 of 8 NVIDIA chips for rival silicon.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">10B · ROUTER LANDSCAPE</span> · STAY ABOVE WALL UNDER $25K/MO · CROSS BELOW AT $50K+/MO OR REGULATED DATA</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">06 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 07: SHARED CHAT-NOTE FABRICS (LMCACHE & TENSORMESH)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="7" data-title="Shared Chat-Note Fabrics (LMCache & Tensormesh)">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">06 · MONOGRAPH 10C · SHARED CHAT-NOTE FABRICS</span>
+              <span class="slide-tag">LMCACHE · TENSORMESH · 41 GB (~10 HD MOVIES) SAVED</span>
+            </div>
+            <h1 class="slide-title">Compute Once, Reuse 100×: <em>Pooling 41 GB (~10 HD Movies) Across Servers</em></h1>
+            <p class="subtitle">
+              Reading one 300-page chat builds 41 GB (~10 HD movies) of saved notes. Without a shared fabric, a 20-turn agent recomputes 820 GB (~200 HD movies) of identical math. LMCache and Tensormesh pool notes across server RAM and peer machines.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 07: 3-Tier Cross-Server Chat-Note Fabric -->
+                <svg viewBox="0 0 920 206" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-tier chat-note pooling diagram showing LMCache and Tensormesh moving 41 GB or about 10 HD movies of saved notes from chip memory to server RAM and peer flash drives so Turn 20 starts in 120 to 240 milliseconds">
+                  <rect width="920" height="206" fill="#f4ede1" />
+                  <text x="16" y="19" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22" letter-spacing="1.1">CROSS-SERVER CHAT-NOTE POOLING · TURN 1 COMPUTES ONCE, TURNS 2–20 STREAM ON DEMAND</text>
+                  <line x1="16" y1="26" x2="904" y2="26" stroke="#c7b8a1" stroke-width="0.9" />
+
+                  <!-- Tier 1 -->
+                  <g transform="translate(18, 38)">
+                    <rect width="268" height="106" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.1" />
+                    <text x="12" y="18" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">TIER 1 · ACTIVE CHIP MEMORY</text>
+                    <line x1="12" y1="25" x2="256" y2="25" stroke="#54493f" stroke-width="0.8" />
+                    <text x="12" y="44" font-family="Fraunces, serif" font-size="13" fill="#fbf8f2">80–192 GB (Scarce &amp; Costly)</text>
+                    <text x="12" y="62" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#e8dccb">140 GB (~35 HD movies) held by</text>
+                    <text x="12" y="75" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#e8dccb">fixed model rules—leaving room</text>
+                    <text x="12" y="88" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#e8dccb">for only active printing turns.</text>
+                  </g>
+
+                  <!-- Connector 1->2 -->
+                  <line x1="288" y1="91" x2="324" y2="91" stroke="#9a4a22" stroke-width="2" />
+                  <polygon points="321,86 330,91 321,96" fill="#9a4a22" />
+
+                  <!-- Tier 2 -->
+                  <g transform="translate(332, 38)">
+                    <rect width="268" height="106" rx="2" fill="#9a4a22" />
+                    <text x="12" y="18" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">TIER 2 · SHARED SERVER RAM</text>
+                    <line x1="12" y1="25" x2="256" y2="25" stroke="#e3b98f" stroke-width="0.7" opacity="0.5" />
+                    <text x="12" y="44" font-family="Fraunces, serif" font-size="13" fill="#fbf8f2">10× Cheaper Per Gigabyte</text>
+                    <text x="12" y="62" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#f4ede1">LMCache &amp; Tensormesh hold</text>
+                    <text x="12" y="75" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#f4ede1">41 GB (~10 HD movie) blocks</text>
+                    <text x="12" y="88" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#f4ede1">ready for sub-blink streaming.</text>
+                  </g>
+
+                  <!-- Connector 2->3 -->
+                  <line x1="602" y1="91" x2="638" y2="91" stroke="#9a4a22" stroke-width="2" />
+                  <polygon points="635,86 644,91 635,96" fill="#9a4a22" />
+
+                  <!-- Tier 3 -->
+                  <g transform="translate(646, 38)">
+                    <rect width="256" height="106" rx="2" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.1" />
+                    <text x="12" y="18" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">TIER 3 · FLASH &amp; PEER NODES</text>
+                    <line x1="12" y1="25" x2="244" y2="25" stroke="#dfd4c1" stroke-width="0.8" />
+                    <text x="12" y="44" font-family="Fraunces, serif" font-size="13" fill="#211a16">2×–4× Compressed Sharing</text>
+                    <text x="12" y="62" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">Shared manuals, 40-file repos,</text>
+                    <text x="12" y="75" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">and paused agents stream to</text>
+                    <text x="12" y="88" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#54493f">any server in the cluster.</text>
+                  </g>
+
+                  <!-- Bottom Impact Bar inside SVG -->
+                  <g transform="translate(18, 156)">
+                    <rect width="884" height="40" rx="2" fill="#ece4d5" stroke="#c7b8a1" />
+                    <text x="16" y="17" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#9a4a22">ISOLATED SERVERS (NO FABRIC):</text>
+                    <text x="206" y="17" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Turn 20 waits 2,400–4,500 ms (8–15 eye blinks) · 820 GB (~200 HD movies) recomputed</text>
+                    <text x="16" y="33" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#3a2e26">SHARED NOTE FABRIC (LMCache):</text>
+                    <text x="206" y="33" font-family="Inter Tight, sans-serif" font-size="9.6" font-weight="600" fill="#211a16">Turn 20 starts in 120–240 ms (&lt; 1 eye blink) · 3× to 8× more jobs per wall-plug watt</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">Support Agents</span>
+                  <div class="card-title">Read policy once daily</div>
+                  <p class="card-text">Every ticket shares the same 20-page handbook and tool rules—computed once at 8 a.m. and reused all day.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Coding Agents</span>
+                  <div class="card-title">40-file repo stays warm</div>
+                  <p class="card-text">Turns 2 through 25 never pay to re-read the codebase, even when traffic shifts from Server A to Server B.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Price-Drop Shield</span>
+                  <div class="card-title">Offsets 1–2 years of cuts</div>
+                  <p class="card-text">Tripling jobs per watt directly absorbs a −50%/year word-price drop without buying a single extra chip.</p>
+                </div>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">10C · CHAT-NOTE FABRICS</span> · LMCACHE (OPEN-SOURCE) &amp; TENSORMESH (ENTERPRISE)</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">07 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 08: THE −50%/YEAR PRICE TREADMILL & HARDWARE LOAN CLIFF
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="8" data-title="Surviving −50%/Year Price Drops & Loan Math">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">07 · MONOGRAPH 10C · THE HARDWARE LOAN CLIFF</span>
+              <span class="slide-tag">$30B+ CHIP DEBT VS. −50%/YR WORD PRICES</span>
+            </div>
+            <h1 class="slide-title">When Word Prices Halve Yearly, <em>Fixed Chip Loans Break in Year 3</em></h1>
+            <p class="subtitle">
+              Revenue per ten 300-page books drops from $1.00 to $0.50 to $0.25 in 36 months, while 11%–14% chip loans and 120 kW (~100-home) liquid-cooled electric bills never shrink. Only air-cooled mixed silicon + note pooling holds a $3.92/$1 cushion.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 08: 3-Year Loan Safety Cushion Chart ($ earned per $1 owed) -->
+                <svg viewBox="0 0 920 226" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-year loan safety cushion chart comparing liquid-cooled single-chip debt falling from 2.20 to 0.70 dollars per dollar owed below the 1.00 default line against mixed air-cooled note-pooled racks holding 3.92 dollars per dollar owed">
+                  <rect width="920" height="226" fill="#f4ede1" />
+                  <text x="16" y="19" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22" letter-spacing="1.1">LOAN SAFETY CUSHION · DOLLARS EARNED PER $1.00 OF HARDWARE DEBT OWED (YEARS 1 TO 3)</text>
+                  <line x1="16" y1="26" x2="904" y2="26" stroke="#c7b8a1" stroke-width="0.9" />
+
+                  <!-- Chart Frame -->
+                  <g transform="translate(22, 36)">
+                    <rect width="560" height="178" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+
+                    <!-- Y Axis Grid (0 to $4.50) -->
+                    <line x1="62" y1="146" x2="536" y2="146" stroke="#c7b8a1" stroke-width="1" />
+                    <line x1="62" y1="118" x2="536" y2="118" stroke="#9a4a22" stroke-width="1.3" stroke-dasharray="5,3" />
+                    <line x1="62" y1="90" x2="536" y2="90" stroke="#dfd4c1" stroke-width="0.8" />
+                    <line x1="62" y1="62" x2="536" y2="62" stroke="#dfd4c1" stroke-width="0.8" />
+                    <line x1="62" y1="34" x2="536" y2="34" stroke="#dfd4c1" stroke-width="0.8" />
+
+                    <text x="54" y="149" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">$0.00</text>
+                    <text x="54" y="121" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#9a4a22">$1.00</text>
+                    <text x="54" y="93" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">$2.00</text>
+                    <text x="54" y="65" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">$3.00</text>
+                    <text x="54" y="37" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#54493f">$4.00</text>
+
+                    <!-- Default Danger Zone Shaded -->
+                    <rect x="62" y="118" width="474" height="28" fill="#f2e1d5" opacity="0.65" />
+                    <text x="528" y="136" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#9a4a22">LOAN DEFAULT ZONE (&lt; $1.00 / $1 OWED)</text>
+
+                    <!-- X-axis Labels -->
+                    <text x="130" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#3a2e26">YEAR 1 ($1.00/10 books)</text>
+                    <text x="300" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#3a2e26">YEAR 2 ($0.50/10 books)</text>
+                    <text x="470" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#3a2e26">YEAR 3 ($0.25/10 books)</text>
+
+                    <!-- Line A: Mixed Air-Cooled + Note Fabric (Stays high) -->
+                    <polyline points="130,30 300,36 470,38" fill="none" stroke="#3a2e26" stroke-width="2.6" />
+                    <circle cx="130" cy="30" r="4.5" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.5" />
+                    <circle cx="300" cy="36" r="4.5" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.5" />
+                    <circle cx="470" cy="38" r="5" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.5" />
+                    <text x="130" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#3a2e26">$4.15</text>
+                    <text x="300" y="27" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#3a2e26">$3.98</text>
+                    <text x="470" y="29" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">$3.92 / $1</text>
+
+                    <!-- Line B: Plain Liquid-Cooled GPU Debt (Crashes) -->
+                    <polyline points="130,84 300,115 470,127" fill="none" stroke="#9a4a22" stroke-width="2.6" />
+                    <circle cx="130" cy="84" r="4.5" fill="#9a4a22" />
+                    <circle cx="300" cy="115" r="4.5" fill="#9a4a22" />
+                    <circle cx="470" cy="127" r="5" fill="#9a4a22" />
+                    <text x="130" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">$2.20</text>
+                    <text x="300" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">$1.10</text>
+                    <text x="470" y="141" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#743414">$0.70 (DEFAULT)</text>
+                  </g>
+
+                  <!-- Right Explanation Card inside SVG -->
+                  <g transform="translate(598, 36)">
+                    <rect width="304" height="178" rx="2" fill="#3a2e26" />
+                    <rect width="304" height="4" fill="#e3b98f" />
+                    <text x="14" y="22" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">WHY SCALE ALONE CANNOT SAVE DEBT</text>
+                    <line x1="14" y1="29" x2="290" y2="29" stroke="#54493f" stroke-width="0.8" />
+
+                    <text x="14" y="49" font-family="Inter Tight, sans-serif" font-size="9.8" font-weight="600" fill="#fbf8f2">1. Flagship Power Wall</text>
+                    <text x="14" y="63" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#e8dccb">120 kW liquid racks (~100 U.S. homes)</text>
+                    <text x="14" y="75" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#e8dccb">trigger 3–7 year utility waits.</text>
+
+                    <text x="14" y="98" font-family="Inter Tight, sans-serif" font-size="9.8" font-weight="600" fill="#fbf8f2">2. Normal-Room Survival</text>
+                    <text x="14" y="112" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#e8dccb">16.72 kW air-cooled mixed racks</text>
+                    <text x="14" y="124" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#e8dccb">(~14 U.S. homes) deploy today.</text>
+
+                    <rect x="14" y="138" width="276" height="28" rx="2" fill="#2b231d" stroke="#e3b98f" stroke-width="0.8" />
+                    <text x="22" y="155" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#e3b98f">CUT COST PER TASK FASTER THAN −50%/YR</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Lender &amp; CFO Warning:</strong> Buying 10,000 more $40,000 chips on 11%–14% loans multiplies bankruptcy risk unless note pooling + mixed-silicon splitting lower real cost per task faster than word prices fall.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">10C · LOAN SURVIVAL MATH</span> · PRE-HARDWARE MODELED ESTIMATES PENDING 90-DAY LAB BENCH</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">08 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 09: THE 4-LEVER SURVIVAL BLUEPRINT
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="9" data-title="Four-Lever Cost-Per-Task Blueprint">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">08 · MONOGRAPH 10A + 10B + 10C · COMBINED STACK</span>
+              <span class="slide-tag">CUTTING REAL TASK COST BY 60%–80%</span>
+            </div>
+            <h1 class="slide-title">The 4-Lever Survival Blueprint: <em>From $1.00 Raw Rental Down to $0.28 Verified Task</em></h1>
+            <p class="subtitle">
+              Stacking all four Volume 10 levers—shared chat-note pooling, split Reading/Writing silicon, task-level verification, and neutral control—cuts real cost per completed job by 72% while protecting software-grade margins.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 09: 4-Lever Waterfall Cost Reduction -->
+                <svg viewBox="0 0 920 218" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Waterfall chart showing real cost per completed agent task falling from 1.00 dollar baseline down to 0.28 dollars across four levers: chat-note pooling, mixed-silicon splitting, retry elimination, and neutral control">
+                  <rect width="920" height="218" fill="#f4ede1" />
+                  <text x="16" y="19" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22" letter-spacing="1.1">EFFECTIVE COST PER VERIFIED AGENT TASK (INDEXED TO $1.00 RAW ISOLATED GPU BASELINE)</text>
+                  <line x1="16" y1="26" x2="904" y2="26" stroke="#c7b8a1" stroke-width="0.9" />
+
+                  <!-- Baseline Axis -->
+                  <line x1="36" y1="176" x2="884" y2="176" stroke="#3a2e26" stroke-width="1.2" />
+
+                  <!-- Bar 1: Baseline $1.00 (height 124px: y=52..176) -->
+                  <rect x="52" y="52" width="128" height="124" rx="2" fill="#54493f" />
+                  <text x="116" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#211a16">$1.00</text>
+                  <text x="116" y="110" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#fbf8f2">Isolated</text>
+                  <text x="116" y="123" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#e8dccb">Raw GPU</text>
+                  <text x="116" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">BASELINE</text>
+                  <text x="116" y="204" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Re-reads 41 GB/turn</text>
+
+                  <!-- Step 2: Lever 1 (-$0.28 -> $0.72) -->
+                  <line x1="180" y1="52" x2="216" y2="52" stroke="#9a4a22" stroke-width="1" stroke-dasharray="3,2" />
+                  <rect x="216" y="52" width="128" height="35" rx="2" fill="#9a4a22" />
+                  <text x="280" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf8f2">−$0.28</text>
+                  <text x="280" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#9a4a22">LEVER 1</text>
+                  <text x="280" y="204" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#211a16">LMCache / Tensormesh</text>
+
+                  <!-- Step 3: Lever 2 (-$0.24 -> $0.48) -->
+                  <line x1="344" y1="87" x2="380" y2="87" stroke="#9a4a22" stroke-width="1" stroke-dasharray="3,2" />
+                  <rect x="380" y="87" width="128" height="30" rx="2" fill="#9a4a22" opacity="0.86" />
+                  <text x="444" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#fbf8f2">−$0.24</text>
+                  <text x="444" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#9a4a22">LEVER 2</text>
+                  <text x="444" y="204" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#211a16">Split Reading/Writing</text>
+
+                  <!-- Step 4: Lever 3 (-$0.14 -> $0.34) -->
+                  <line x1="508" y1="117" x2="544" y2="117" stroke="#9a4a22" stroke-width="1" stroke-dasharray="3,2" />
+                  <rect x="544" y="117" width="128" height="18" rx="2" fill="#e3b98f" stroke="#9a4a22" stroke-width="0.9" />
+                  <text x="608" y="129.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#211a16">−$0.14</text>
+                  <text x="608" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#3a2e26">LEVER 3</text>
+                  <text x="608" y="204" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#211a16">Zero Retries + Verifiers</text>
+
+                  <!-- Step 5: Lever 4 (-$0.06 -> $0.28) + Final Bar -->
+                  <line x1="672" y1="135" x2="708" y2="135" stroke="#3a2e26" stroke-width="1" stroke-dasharray="3,2" />
+                  <rect x="708" y="135" width="144" height="41" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.3" />
+                  <text x="780" y="127" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">$0.28 (−72%)</text>
+                  <text x="780" y="153" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#e3b98f">Verified Local Stack</text>
+                  <text x="780" y="166" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#f4ede1">12 ms PII · 0.28 s backup</text>
+                  <text x="780" y="192" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#3a2e26">FINAL COST</text>
+                  <text x="780" y="204" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#211a16">Inference North Star</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Executive Checklist:</strong> Pool 41 GB chat notes across servers · Keep Turn-20 first-word speed under 1 eye blink (300 ms) · Deploy 16.72 kW (~14-home) air-cooled mixed racks · Price by verified completed task, not raw words.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">VOLUME 10 BLUEPRINT</span> · FOUR STRUCTURAL LEVERS BEAT COMMODITY PRICE HALVING</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">09 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 10: DARK-ESPRESSO CLOSING — WHERE PROFIT SURVIVES 2027–2031
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark" data-slide="10" data-title="Where Profit Survives 2027–2031">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">09 · CLOSING TAKEAWAYS · 2027–2031</span>
+              <span class="slide-tag">GROSS PROFIT KEPT PER $1 OF SALES</span>
+            </div>
+            <h1 class="slide-title">Where Profit Survives: <em>Neutral Control &amp; Note Fabrics Outlast Raw Rental</em></h1>
+            <p class="subtitle">
+              Every time chip competition cuts raw word prices by 50%, plain GPU rental shrinks toward 20¢–45¢ per $1 of sales—while chip-neutral control, shared chat-note fabrics, and task verifiers keep 68¢–88¢ per $1.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 10: Margin Durability Bar Chart (Dark Espresso) -->
+                <svg viewBox="0 0 920 144" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Projected gross profit kept per dollar of sales from 2027 to 2031 showing 75 to 88 cents for neutral control software, 72 to 85 cents for task verifiers, 68 to 80 cents for shared chat-note fabrics, and shrinking 20 to 45 cents for raw GPU rental">
+                  <rect width="920" height="144" fill="#2b231d" />
+                  <text x="16" y="19" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f" letter-spacing="1.2">PROJECTED GROSS PROFIT KEPT PER $1.00 OF SALES (2027–2031)</text>
+                  <line x1="16" y1="26" x2="904" y2="26" stroke="#54493f" stroke-width="0.9" />
+
+                  <!-- Bar 1 -->
+                  <text x="16" y="46" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#fbf8f2">1. Neutral Mixed-Chip Control &amp; Local Privacy (Inference North Star)</text>
+                  <rect x="386" y="34" width="400" height="16" rx="2" fill="#3a2e26" />
+                  <rect x="386" y="34" width="352" height="16" rx="2" fill="#e3b98f" />
+                  <text x="798" y="46" font-family="IBM Plex Mono, monospace" font-size="9.4" font-weight="600" fill="#e3b98f">75¢–88¢ / $1</text>
+
+                  <!-- Bar 2 -->
+                  <text x="16" y="74" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#fbf8f2">2. Agent Practice Rooms, Graders &amp; Verifiers (Collinear AI)</text>
+                  <rect x="386" y="62" width="400" height="16" rx="2" fill="#3a2e26" />
+                  <rect x="386" y="62" width="336" height="16" rx="2" fill="#9a4a22" />
+                  <text x="798" y="74" font-family="IBM Plex Mono, monospace" font-size="9.4" font-weight="600" fill="#e3b98f">72¢–85¢ / $1</text>
+
+                  <!-- Bar 3 -->
+                  <text x="16" y="102" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#e8dccb">3. Shared Chat-Note Fabrics (LMCache &amp; Tensormesh)</text>
+                  <rect x="386" y="90" width="400" height="16" rx="2" fill="#3a2e26" />
+                  <rect x="386" y="90" width="312" height="16" rx="2" fill="#c7b8a1" />
+                  <text x="798" y="102" font-family="IBM Plex Mono, monospace" font-size="9.4" fill="#d6c5b0">68¢–80¢ / $1</text>
+
+                  <!-- Bar 4 -->
+                  <text x="16" y="130" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#d6c5b0">4. Raw GPU Rental &amp; Thin Per-Word Hosting (Un-pooled)</text>
+                  <rect x="386" y="118" width="400" height="16" rx="2" fill="#3a2e26" />
+                  <rect x="386" y="118" width="152" height="16" rx="2" fill="#54493f" stroke="#c7b8a1" stroke-width="0.8" />
+                  <text x="798" y="130" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">20¢–45¢ (shrinking)</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">Takeaway 01 · Measure Tasks</span>
+                  <div class="card-title">Retire per-word spreadsheets</div>
+                  <p class="card-text">Benchmark every host on dollars per verified completed ticket and sub-blink (300 ms) time to first word.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Takeaway 02 · Cross the Wall</span>
+                  <div class="card-title">Own local mixed silicon</div>
+                  <p class="card-text">Use cloud routers for bursts, but run Inference North Star + live_connectors.py for 12 ms privacy and split chips.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Takeaway 03 · Pool Notes</span>
+                  <div class="card-title">Stop recomputing 41 GB</div>
+                  <p class="card-text">Pair LMCache/Tensormesh with ~14-home air-cooled racks to hold a $3.92/$1 loan cushion as word prices halve.</p>
+                </div>
+              </div>
+
+              <div class="callout-bar" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <span><strong>Open-Source Control Layer (Apache-2.0):</strong> Explore live_connectors.py, 410/410 passing checks, and all 10 plain-English research volumes.</span>
+                <span class="mono-pill">github.com/mehtama1234/inference-north-star</span>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">INFERENCE NORTH STAR</span> · SMART ROUTING · SHARED CHAT-NOTE FABRICS · SURVIVAL</span>
+              <span>VOLUME 10 KEYNOTE · 2026</span>
+              <span class="footer-num">10 / 10</span>
+            </footer>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Plain-English Guide Bar (ON by default, Toggle with H) -->
+    <aside class="plain-guide-drawer" id="plainGuideDrawer" aria-label="Plain-English Guide">
+      <div class="plain-guide-inner">
+        <span class="plain-guide-label" id="plainGuideLabel">PLAIN-ENGLISH GUIDE · SLIDE 01</span>
+        <span class="plain-guide-text" id="plainGuideBody"></span>
+      </div>
+      <span class="plain-guide-hint">PRESS [H] TO HIDE</span>
+    </aside>
+
+    <!-- Presenter Speaker Notes Drawer (Toggle with N) -->
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Presenter Speaker Notes">
+      <div class="notes-header">
+        <span id="notesTitle">SPEAKER NOTES · SLIDE 01</span>
+        <span>PRESS [N] TO HIDE</span>
+      </div>
+      <p class="notes-text" id="notesBody"></p>
+    </aside>
+
+    <!-- Bottom Presenter Controls & Jump Strip -->
+    <nav class="control-bar" aria-label="Slide Navigation Controls">
+      <div class="nav-group">
+        <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">← Prev</button>
+        <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">Next →</button>
+        <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
+        <button class="ctrl-btn active" id="btnPlainGuide" title="Toggle Plain-English Guide (H)">Plain Guide (H)</button>
+        <button class="ctrl-btn" id="btnPrint" title="Print / Export 10-Page Landscape PDF">PDF</button>
+      </div>
+
+      <div class="jump-strip" id="jumpStrip" aria-label="Jump to slide"></div>
+
+      <div class="slide-counter" id="slideCounter">01 / 10</div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const speakerNotes = [
+        "Slide 1 — Welcome to Volume 10. In ten slides we explain why multi-step AI agents break per-word pricing, where cloud API routers hit the physical API Wall, how shared chat-note fabrics save forty-one gigabytes—about ten HD movies—per book-length chat, and how operators survive fifty-percent yearly word-price drops.",
+        "Slide 2 — Standard AI models have no permanent memory between tool calls. A thirty-step agent re-sends the growing history on every turn, reading one point eight six million word-pieces—nearly nineteen three-hundred-page books—just to produce one short answer, while a one point five second delay stacks into forty-five seconds or one hundred fifty eye blinks of dead air.",
+        "Slide 3 — Because cheap models break tool formatting and fail forty percent of real tickets, the retry tax flips the price sheet upside down. On a fifteen-file bug fix, a fifty-cent model that finishes in seven clean steps ends up two point eight times cheaper per verified fix than a fifteen-cent bargain model needing twenty-eight steps.",
+        "Slide 4 — Five fast model hosts—Fireworks AI, Together AI, Baseten, DeepInfra, and Fal—use four-bit and eight-bit shrunk numbers, multi-word guessing, and strict structured tool outputs to push first-word waits under one eye blink (three hundred milliseconds). Yet raw per-word hosting alone remains vulnerable to ten-minute URL swaps.",
+        "Slide 5 — Six cloud routers—OpenRouter, Portkey, LiteLLM, Martian, TensorZero, and Unify—save fifty to seventy percent on easy internet prompts, but stop cold at the API Wall. Below the wall, Inference North Star and live_connectors.py control mixed Reading and Writing chips, twelve-millisecond local privacy locks, zero point two eight second failover, and shared chat-note fabrics.",
+        "Slide 6 — Comparing all six cloud routers side by side shows strong vendor switching above the wall and zero physical control below it. Because chipmakers spent over forty-five billion dollars—more than NASA's annual budget—buying AI software startups, neutral local control stays wide open.",
+        "Slide 7 — One three-hundred-page chat builds forty-one gigabytes—about ten HD movies—of saved chat notes. LMCache and Tensormesh pool those notes across cheaper server RAM and peer flash drives so Turn 20 starts in under one eye blink instead of recomputing eight hundred twenty gigabytes across isolated servers.",
+        "Slide 8 — When word prices fall fifty percent every year, a one-hundred-million-dollar liquid-cooled GPU loan drops from two dollars twenty per dollar owed in Year 1 down to seventy cents in Year 3—crossing below the one-dollar default line. Sixteen point seven two kilowatt (~14-home) air-cooled mixed racks with note pooling hold a three dollar ninety-two cushion.",
+        "Slide 9 — Stacking all four Volume 10 levers—shared chat-note pooling, split Reading and Writing chips, zero-retry task verifiers, and neutral local control—cuts effective cost per verified task by seventy-two percent, from one dollar down to twenty-eight cents.",
+        "Slide 10 — Through 2027 to 2031, raw GPU rental shrinks toward twenty to forty-five cents kept per dollar of sales as prices halve yearly, while neutral control software, task verifiers, and shared chat-note fabrics keep sixty-eight to eighty-eight cents per dollar. Explore everything Apache-2.0 open source on GitHub."
+      ];
+
+      const plainGuides = [
+        "Volume 10 covers three linked shifts: agent cost-per-task vs. per-word pricing, local mixed-silicon control past the API Wall, and shared chat-note fabrics that survive −50%/year price drops.",
+        "A 30-step AI agent re-reads up to 19 full 300-page books behind the scenes—turning a 1.5 s delay into 150 eye blinks of frozen screen and multiplying monthly bills up to 46×.",
+        "A '3.3× pricier' model that finishes in 7 clean steps ends up 2.8× cheaper per verified bug fix than a bargain model that burns 28 steps and fails 40% of the time.",
+        "Fireworks AI, Together AI, Baseten, DeepInfra, and Fal cut first-word waits under 1 eye blink (300 ms) using 4/8-bit math, multi-word guessing, and strict tool formatting.",
+        "Cloud routers (OpenRouter, Portkey, LiteLLM, Martian, TensorZero, Unify) stop at the API Wall; Inference North Star + live_connectors.py + LMCache control local mixed chips, 12 ms privacy, and 41 GB note pools.",
+        "Each of the 6 cloud routers excels at multi-vendor web switching, but none can split Reading/Writing across physical chips, scrub PII locally, or manage 16.72 kW cabinet power.",
+        "LMCache and Tensormesh pool 41 GB (~10 HD movies) of saved chat notes across server RAM and peer nodes—cutting Turn-20 waits from 8–15 eye blinks down to under 1 eye blink.",
+        "Fixed 11%–14% liquid-cooled chip loans break into default ($0.70/$1 owed) by Year 3 of −50%/year price cuts; 16.72 kW (~14-home) mixed air-cooled racks hold a $3.92/$1 cushion.",
+        "Combining note pooling, split Reading/Writing silicon, zero-retry task verifiers, and neutral local control cuts effective cost per verified agent task by 72% ($1.00 → $0.28).",
+        "Through 2027–2031, raw GPU rental shrinks toward 20¢–45¢ kept per $1 of sales, while neutral control, task verifiers, and chat-note fabrics keep 68¢–88¢ per $1."
+      ];
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const jumpStrip = document.getElementById('jumpStrip');
+      const counter = document.getElementById('slideCounter');
+      const notesTitle = document.getElementById('notesTitle');
+      const notesBody = document.getElementById('notesBody');
+      const plainGuideLabel = document.getElementById('plainGuideLabel');
+      const plainGuideBody = document.getElementById('plainGuideBody');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnPlainGuide = document.getElementById('btnPlainGuide');
+      const btnPrint = document.getElementById('btnPrint');
+
+      let current = 0;
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      slides.forEach((s, idx) => {
+        const pill = document.createElement('button');
+        pill.className = 'jump-pill' + (idx === 0 ? ' active' : '');
+        pill.textContent = pad(idx + 1);
+        pill.title = `${idx + 1}. ${s.dataset.title || ''}`;
+        pill.addEventListener('click', () => goTo(idx));
+        jumpStrip.appendChild(pill);
+      });
+
+      const pills = Array.from(jumpStrip.querySelectorAll('.jump-pill'));
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        pills.forEach((p, i) => p.classList.toggle('active', i === current));
+        counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        notesTitle.textContent = `SPEAKER NOTES · SLIDE ${pad(current + 1)} — ${(slides[current].dataset.title || '').toUpperCase()}`;
+        notesBody.textContent = speakerNotes[current] || '';
+        plainGuideLabel.textContent = `PLAIN-ENGLISH GUIDE · SLIDE ${pad(current + 1)}`;
+        plainGuideBody.textContent = plainGuides[current] || '';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+      }
+
+      function toggleNotes() {
+        document.body.classList.toggle('notes-open');
+        btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
+      }
+
+      function togglePlainGuide() {
+        document.body.classList.toggle('plain-guide-open');
+        btnPlainGuide.classList.toggle('active', document.body.classList.contains('plain-guide-open'));
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnPlainGuide.addEventListener('click', togglePlainGuide);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleNotes();
+        } else if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          togglePlainGuide();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
