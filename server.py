@@ -299,6 +299,7 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
         "/tech-deck": "/course/System-Architecture-and-Design-Deck.html",
         "/architecture": "/course/System-Architecture-and-Design-Deck.html",
         "/vision": "/course/Visionary-Master-Keynote-Deck.html",
+        "/landscape": "/research-series/07-full-startup-landscape-and-lean-canvas/Startup-Landscape-Lean-Canvas-Keynote-Deck.html",
         "/keynote": "/course/Conference-Keynote-Slide-Deck.html",
         "/whitepaper": "/course/First-Principles-AI-Inference-Whitepaper.html",
         "/course": "/course/course.html",

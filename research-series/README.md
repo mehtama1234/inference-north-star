@@ -1,6 +1,6 @@
-# Inference North Star — 6-Volume SOTA Research & Keynote Series (`v26.0.0`)
+# Inference North Star — 7-Volume SOTA Research & Keynote Series (`v30.0.0`)
 
-A complete, ground-zero research collection covering all **6 major trends** and **15 subtrends** shaping AI hardware, chip software, privacy locks, data-center electricity, hardware loans, and the 2027–2031 horizon. Every monograph and slide deck is written in plain everyday English (zero analogies, zero clichés, zero unexplained jargon) and styled in the **Sense-to-Silicon Coffee, Cream & Champagne** visual system (`0` green).
+A complete, ground-zero research collection covering all **6 core physical/market trends**, **15 subtrends**, and the **54-startup Lean Startup Landscape & Collinear AI Deep Dive**. Every monograph and slide deck is written in plain everyday English (zero analogies, zero clichés, zero unexplained jargon, every number anchored in real-world units) and styled in the **Sense-to-Silicon Coffee, Cream & Champagne** visual system (`0` green).
 
 ---
 
@@ -14,6 +14,7 @@ A complete, ground-zero research collection covering all **6 major trends** and 
 | **Volume 4** | **AI Writing Step-by-Step Chip Instructions & Safety Gates** | [4A · Automated 28-Hour Chip Code](04-ai-written-chip-instructions-and-safety-gates/4A-automated-28-hour-chip-code-generation.md)<br>[4B · Math Safety Checks & 5% Live Trials](04-ai-written-chip-instructions-and-safety-gates/4B-automated-math-safety-checks-and-5-percent-live-trials.md) | [Trend-04-Keynote-Deck.html](04-ai-written-chip-instructions-and-safety-gates/Trend-04-Keynote-Deck.html) | [Trend-04-Keynote.pdf](pdfs/Trend-04-Keynote.pdf) |
 | **Volume 5** | **Chipmaker Buyouts & The Neutral Control Layer** | [5A · The 2024–2026 Software Buyout Wave](05-chipmaker-buyouts-and-neutral-control-layer/5A-the-2024-to-2026-software-buyout-wave.md)<br>[5B · Self-Tuning Routers & Privacy Locks](05-chipmaker-buyouts-and-neutral-control-layer/5B-self-tuning-multi-chip-routers-and-privacy-locks.md) | [Trend-05-Keynote-Deck.html](05-chipmaker-buyouts-and-neutral-control-layer/Trend-05-Keynote-Deck.html) | [Trend-05-Keynote.pdf](pdfs/Trend-05-Keynote.pdf) |
 | **Volume 6** | **Data-Center Electricity, Heat, Chip Loans & 2027–2031 Horizon** | [6A · 120 kW Liquid vs. 20 kW Air Racks](06-power-heat-chip-loans-and-2027-2031-horizon/6A-120kw-liquid-racks-vs-20kw-air-cooled-mixed-racks.md)<br>[6B · Chip-Backed Loan Math & Financing](06-power-heat-chip-loans-and-2027-2031-horizon/6B-chip-backed-loan-math-and-hardware-financing.md)<br>[6C · 2027–2031 Optics, 3D Memory & Models](06-power-heat-chip-loans-and-2027-2031-horizon/6C-2027-to-2031-optical-links-3d-memory-and-commercial-models.md) | [Trend-06-Keynote-Deck.html](06-power-heat-chip-loans-and-2027-2031-horizon/Trend-06-Keynote-Deck.html) | [Trend-06-Keynote.pdf](pdfs/Trend-06-Keynote.pdf) |
+| **Volume 7** | **54-Startup Landscape, Lean Startup Canvas & Collinear AI Deep Dive** | [7A · 50+ Startup Lean Canvas & Collinear Labs](07-full-startup-landscape-and-lean-canvas/7A-50-Startup-Lean-Canvas-And-Collinear-Labs-Deep-Dive.md) | [Startup-Landscape-Lean-Canvas-Keynote-Deck.html](07-full-startup-landscape-and-lean-canvas/Startup-Landscape-Lean-Canvas-Keynote-Deck.html) | [Startup-Landscape-Lean-Canvas-Keynote.pdf](pdfs/Startup-Landscape-Lean-Canvas-Keynote.pdf) |
 
 ---
 

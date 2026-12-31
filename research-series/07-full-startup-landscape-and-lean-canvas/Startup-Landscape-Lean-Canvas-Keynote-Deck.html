@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 54-Startup AI Inference Landscape — Lean Startup Problem-Solution Keynote</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The 54-Startup AI Inference Landscape — Lean Startup Problem-Solution Map &amp; Collinear AI Deep Dive" />
+  <meta property="og:description" content="Twelve-slide keynote mapping 54 AI inference startups across seven layers, a Lean Startup deep dive on Collinear AI, the $45B+ software buyout wave, and Inference North Star." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stage: #1c1714;
+      --paper: #f4ede1;
+      --surface: #fbf8f2;
+      --sand: #ece4d5;
+      --sand-deep: #dfd4c1;
+      --stone: #c7b8a1;
+      --ink: #211a16;
+      --roast: #54493f;
+      --espresso: #3a2e26;
+      --espresso-deep: #2b231d;
+      --champagne: #e3b98f;
+      --rust: #9a4a22;
+      --rust-soft: #f2e1d5;
+      --rust-deep: #743414;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--stage);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ── Presentation Shell ─────────────────────────────────── */
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      background: var(--stage);
+    }
+
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 10px;
+      min-height: 0;
+      position: relative;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: min(100%, calc((100vh - 124px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      box-shadow: 0 24px 56px -26px rgba(15, 11, 8, 0.55), 0 0 0 1px rgba(244, 237, 225, 0.14);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    body.notes-open .deck-stage {
+      width: min(100%, calc((100vh - 254px) * 16 / 9));
+    }
+
+    body.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 188px) * 16 / 9));
+    }
+
+    body.notes-open.plain-guide-open .deck-stage {
+      width: min(100%, calc((100vh - 318px) * 16 / 9));
+    }
+
+    /* ── Individual Slide ───────────────────────────────────── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--paper);
+      padding: 18px 30px 12px;
+      color: var(--ink);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-surface {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid rgba(33, 26, 22, 0.12);
+      padding: 14px 24px 10px;
+      min-height: 0;
+      position: relative;
+      isolation: isolate;
+      box-shadow: 0 20px 48px -26px rgba(28, 22, 18, 0.32);
+    }
+
+    .slide-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ── Header & Typography ────────────────────────────────── */
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--roast);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1.slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 1.95vw, 28px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 5px;
+      flex-shrink: 0;
+    }
+
+    h1.slide-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rust);
+    }
+
+    .subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(10.8px, 0.94vw, 13.2px);
+      line-height: 1.35;
+      color: var(--roast);
+      max-width: 92ch;
+      margin-bottom: 7px;
+      flex-shrink: 0;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      gap: 7px;
+    }
+
+    /* ── Editorial Double-Hairline Footer ───────────────────── */
+    .slide-footer {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 3px double rgba(33, 26, 22, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-body);
+      font-size: 9.5px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--roast);
+      flex-shrink: 0;
+    }
+
+    .slide-footer .footer-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--espresso);
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-footer .footer-accent {
+      color: var(--rust);
+      font-weight: 600;
+    }
+
+    /* ── Grids & Cards ──────────────────────────────────────── */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.12);
+      border-top: 4px solid var(--espresso);
+      padding: 7px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 14px 30px -22px rgba(33, 26, 22, 0.2);
+      border-radius: 2px;
+    }
+
+    .card-label {
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(12px, 1.08vw, 15px);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .card-text {
+      font-size: clamp(10px, 0.85vw, 11.8px);
+      line-height: 1.34;
+      color: var(--roast);
+    }
+
+    .callout-bar {
+      background: var(--sand);
+      border-left: 4px solid var(--rust);
+      padding: 7px 12px;
+      font-size: clamp(10.2px, 0.88vw, 12.2px);
+      line-height: 1.34;
+      color: var(--espresso);
+      flex-shrink: 0;
+    }
+
+    .callout-bar strong {
+      color: var(--ink);
+    }
+
+    .mono-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      font-weight: 500;
+      background: var(--sand);
+      border: 1px solid var(--stone);
+      color: var(--espresso);
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ── SVG Containers ─────────────────────────────────────── */
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid rgba(33, 26, 22, 0.12);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 2px;
+      box-shadow: 0 14px 30px -22px rgba(33, 26, 22, 0.18);
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ── Dark Espresso Cover (Slide 1) & Closing (Slide 12) ─── */
+    .slide.slide-dark {
+      background: var(--espresso-deep);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .slide-surface {
+      background: var(--espresso);
+      color: var(--paper);
+      border: 1px solid rgba(227, 185, 143, 0.25);
+      border-top: 4px solid var(--champagne);
+    }
+
+    .slide.slide-dark .kicker {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .slide-tag {
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark h1.slide-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark h1.slide-title em {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .subtitle {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .card {
+      background: var(--espresso-deep);
+      border: 1px solid #54493f;
+      border-top: 4px solid var(--champagne);
+      color: var(--paper);
+      box-shadow: 0 16px 34px -22px rgba(0, 0, 0, 0.5);
+    }
+
+    .slide.slide-dark .card-label {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .card-title {
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .card-text {
+      color: #e8dccb;
+    }
+
+    .slide.slide-dark .callout-bar {
+      background: var(--espresso-deep);
+      border-left: 4px solid var(--champagne);
+      color: var(--paper);
+    }
+
+    .slide.slide-dark .callout-bar strong {
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .mono-pill {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.5);
+      color: var(--champagne);
+    }
+
+    .slide.slide-dark .svg-frame {
+      background: var(--espresso-deep);
+      border-color: rgba(227, 185, 143, 0.26);
+    }
+
+    .slide.slide-dark .slide-footer {
+      border-top-color: rgba(227, 185, 143, 0.26);
+      color: #d6c5b0;
+    }
+
+    .slide.slide-dark .slide-footer .footer-accent,
+    .slide.slide-dark .slide-footer .footer-num {
+      color: var(--champagne);
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.96fr;
+      gap: 18px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 2.35vw, 34px);
+      font-weight: 400;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      color: var(--paper);
+      margin-bottom: 9px;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      color: var(--champagne);
+    }
+
+    .cover-sub {
+      font-size: clamp(11px, 0.98vw, 13.6px);
+      line-height: 1.38;
+      color: #e8dccb;
+      margin-bottom: 10px;
+      max-width: 58ch;
+    }
+
+    .ground-zero-dark {
+      background: var(--espresso-deep);
+      border: 1px solid rgba(227, 185, 143, 0.26);
+      border-left: 4px solid var(--champagne);
+      padding: 8px 12px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ground-zero-dark .gz-head {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .ground-zero-dark .gz-line {
+      font-size: clamp(9.8px, 0.84vw, 11.5px);
+      line-height: 1.32;
+      color: #e8dccb;
+    }
+
+    .ground-zero-dark .gz-line strong {
+      color: var(--paper);
+    }
+
+    .dark-svg-card {
+      background: var(--espresso-deep);
+      border: 1px solid rgba(227, 185, 143, 0.34);
+      padding: 8px;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+      box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.65);
+    }
+
+    .dark-svg-card svg {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* ── Plain-English Guide Bar & Notes Drawer ─────────────── */
+    .plain-guide-drawer {
+      display: none;
+      background: #211a16;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 7px 22px;
+      min-height: 52px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    body.plain-guide-open .plain-guide-drawer {
+      display: flex;
+    }
+
+    .plain-guide-inner {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      max-width: 130ch;
+    }
+
+    .plain-guide-label {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .plain-guide-text {
+      font-size: 12.6px;
+      line-height: 1.38;
+      color: var(--paper);
+    }
+
+    .plain-guide-hint {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #c7b8a1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .notes-drawer {
+      display: none;
+      background: #26201c;
+      color: var(--paper);
+      border-top: 2px solid var(--rust);
+      padding: 10px 26px;
+      height: 124px;
+      overflow-y: auto;
+    }
+
+    body.notes-open .notes-drawer {
+      display: block;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .notes-text {
+      font-size: 13.4px;
+      line-height: 1.48;
+      color: var(--paper);
+      max-width: 112ch;
+    }
+
+    /* ── Bottom Control Bar ─────────────────────────────────── */
+    .control-bar {
+      background: #14100d;
+      border-top: 1px solid #342b25;
+      padding: 7px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--paper);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl-btn {
+      background: #2b231d;
+      color: var(--paper);
+      border: 1px solid #493d35;
+      padding: 5px 10px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--espresso);
+      border-color: var(--rust);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .ctrl-btn.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+    }
+
+    .jump-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .jump-pill {
+      width: 26px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      background: #26201c;
+      color: #c7b8a1;
+      border: 1px solid #3c322b;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--rust);
+      color: var(--paper);
+    }
+
+    .jump-pill.active {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--surface);
+      font-weight: 600;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--champagne);
+      min-width: 60px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ── Print-Safe Landscape PDF Export (Zero SVG Grain) ───── */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+
+      html, body {
+        background: var(--paper) !important;
+        overflow: visible !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .control-bar,
+      .notes-drawer,
+      .plain-guide-drawer {
+        display: none !important;
+      }
+
+      .deck-shell,
+      .stage-wrap,
+      .deck-stage {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        aspect-ratio: auto !important;
+        background: var(--paper) !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .slide-surface::before {
+        display: none !important;
+        content: none !important;
+        background-image: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="plain-guide-open">
+  <div class="deck-shell">
+    <div class="stage-wrap">
+      <main class="deck-stage" id="deckStage">
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 01: DARK-ESPRESSO COVER
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark active" data-slide="1" data-title="54-Startup AI Inference Landscape">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">VOLUME 7A KEYNOTE · 2026</span>
+              <span class="slide-tag">54 STARTUPS · 7 LAYERS · 12-SLIDE BRIEF</span>
+            </div>
+
+            <div class="cover-grid">
+              <div>
+                <h1 class="cover-title">The 54-Startup AI Inference Landscape: <em>Lean Startup Problem-Solution Map &amp; Collinear AI Deep Dive</em></h1>
+                <p class="cover-sub">
+                  A plain-English map of how 54 startups divide the $100B+ daily AI running bill into seven layers—from wall-plug electricity to verified answers—where $45B+ in chipmaker buyouts left a trust gap, and where Inference North Star fits.
+                </p>
+
+                <div class="ground-zero-dark">
+                  <div class="gz-head">Ground-Zero Key · Three Plain Terms Used in This Deck</div>
+                  <div class="gz-line"><strong>1. Running AI (Inference):</strong> Answering daily user questions after training—80%–90% (8 to 9 of every 10 dollars) of a company's lifetime AI bill.</div>
+                  <div class="gz-line"><strong>2. Saved numbers &amp; chat notes:</strong> 140 GB (~35 HD movies) of fixed AI rules plus 41 GB (~10 HD movies) of saved notes per 300-page book-length chat.</div>
+                  <div class="gz-line"><strong>3. Lean Startup fit:</strong> One painful, costly limit customers pay to fix right now, alongside the trade-off or blind spot left uncovered.</div>
+                </div>
+              </div>
+
+              <div class="dark-svg-card">
+                <!-- SVG 01: 7-Layer Stack Overview (Dark Espresso) -->
+                <svg viewBox="0 0 420 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seven-layer AI inference startup stack from wall power at Layer 1 to verified answers and neutral control at Layers 6 and 7">
+                  <rect width="420" height="326" fill="#2b231d" />
+                  <text x="16" y="20" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f" letter-spacing="1.2">SEVEN-LAYER STACK · WALL POWER TO VERIFIED ANSWERS</text>
+                  <line x1="16" y1="27" x2="404" y2="27" stroke="#54493f" stroke-width="1" />
+
+                  <!-- Layer 7 (Highlight) -->
+                  <g transform="translate(16, 36)">
+                    <rect width="388" height="36" rx="2" fill="#9a4a22" stroke="#e3b98f" stroke-width="1.3" />
+                    <text x="12" y="15" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">LAYER 7 · OPEN WHITESPACE</text>
+                    <text x="376" y="15" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#fbf8f2">NEUTRAL CONTROL</text>
+                    <text x="12" y="29" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#fbf8f2">Inference North Star (Mixed Chips, Privacy Lock, Rack Math)</text>
+                  </g>
+
+                  <!-- Layer 6 (Collinear Highlight) -->
+                  <g transform="translate(16, 77)">
+                    <rect width="388" height="36" rx="2" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.1" />
+                    <rect width="5" height="36" rx="1" fill="#e3b98f" />
+                    <text x="14" y="15" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#e3b98f">LAYER 6 · 9 STARTUPS</text>
+                    <text x="376" y="15" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#d6c5b0">PARTNER LAYER</text>
+                    <text x="14" y="29" font-family="Inter Tight, sans-serif" font-size="10" fill="#f4ede1">Practice Rooms &amp; Guardrails: Collinear AI, Patronus, Lakera</text>
+                  </g>
+
+                  <!-- Layer 5 -->
+                  <g transform="translate(16, 118)">
+                    <rect width="388" height="34" rx="2" fill="#352a22" stroke="#54493f" stroke-width="1" />
+                    <text x="12" y="14" font-family="IBM Plex Mono, monospace" font-size="8.3" fill="#c7b8a1">LAYER 5 · 6 STARTUPS · CLOUD ROUTERS</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">OpenRouter, Portkey, LiteLLM, Martian, TensorZero, Unify</text>
+                  </g>
+
+                  <!-- Layer 4 -->
+                  <g transform="translate(16, 157)">
+                    <rect width="388" height="34" rx="2" fill="#352a22" stroke="#54493f" stroke-width="1" />
+                    <text x="12" y="14" font-family="IBM Plex Mono, monospace" font-size="8.3" fill="#c7b8a1">LAYER 4 · 7 STARTUPS · FAST MODEL HOSTS</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">Fireworks, Together, Baseten, Modal, DeepInfra, Fal, Friendli</text>
+                  </g>
+
+                  <!-- Layer 3 -->
+                  <g transform="translate(16, 196)">
+                    <rect width="388" height="34" rx="2" fill="#352a22" stroke="#54493f" stroke-width="1" />
+                    <text x="12" y="14" font-family="IBM Plex Mono, monospace" font-size="8.3" fill="#c7b8a1">LAYER 3 · 10 STARTUPS · GPU ROOMS &amp; NOTE POOLS</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">CoreWeave, Crusoe, Nebius, SkyPilot, LMCache, Tensormesh</text>
+                  </g>
+
+                  <!-- Layer 2 -->
+                  <g transform="translate(16, 235)">
+                    <rect width="388" height="34" rx="2" fill="#352a22" stroke="#54493f" stroke-width="1" />
+                    <text x="12" y="14" font-family="IBM Plex Mono, monospace" font-size="8.3" fill="#c7b8a1">LAYER 2 · 7 STARTUPS · AI-WRITTEN CHIP CODE</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">Wafer AI, Standard Kernel, Modular ($3.9B), CentML, Deci</text>
+                  </g>
+
+                  <!-- Layer 1 -->
+                  <g transform="translate(16, 274)">
+                    <rect width="388" height="36" rx="2" fill="#211a16" stroke="#c7b8a1" stroke-width="1" />
+                    <text x="12" y="15" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">LAYER 1 · 15 STARTUPS · CHIPS &amp; LIGHT LINKS</text>
+                    <text x="12" y="29" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#f4ede1">d-Matrix, Etched ($21B), Cerebras, Groq, Ayar Labs ($500M)</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">INFERENCE NORTH STAR</span> · 54-STARTUP LANDSCAPE &amp; LEAN CANVAS</span>
+              <span>PLAIN-ENGLISH KEYNOTE · 2026</span>
+              <span class="footer-num">01 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 02: WHY 54 STARTUPS SPLIT ONE PROBLEM INTO SEVEN LAYERS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="2" data-title="Seven-Layer Value Chain">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">01 · THE BIG PICTURE</span>
+              <span class="slide-tag">SEVEN-LAYER VALUE CHAIN</span>
+            </div>
+            <h1 class="slide-title">Why 54 Startups Split One $100B+ Problem Into <em>Seven Separate Layers</em></h1>
+            <p class="subtitle">
+              Running AI after training takes 80%–90% (8 to 9 of every 10 dollars) of lifetime AI spending. Because no single vendor owns the chain from wall electricity to verified answers, 54 startups split into seven focused jobs.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 02: Full 7-Layer Value-Chain Table Diagram -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seven-layer value chain showing everyday job, business model, and structural blind spot for each of the seven layers">
+                  <rect width="920" height="264" fill="#f4ede1" />
+                  <!-- Column Headers -->
+                  <rect x="14" y="10" width="892" height="24" rx="2" fill="#3a2e26" />
+                  <text x="26" y="25.5" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">LAYER (COUNT)</text>
+                  <text x="198" y="25.5" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">EVERYDAY JOB IT DOES</text>
+                  <text x="484" y="25.5" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">HOW IT CHARGES</text>
+                  <text x="646" y="25.5" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f">WHERE IT STOPS (BLIND SPOT)</text>
+
+                  <!-- Row 1 -->
+                  <g transform="translate(14, 38)">
+                    <rect width="892" height="29" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <rect width="4" height="29" fill="#3a2e26" />
+                    <text x="12" y="18.5" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">1. Chips &amp; Light Links (15)</text>
+                    <text x="184" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">Faster silicon or glass light beams past ~6 ft</text>
+                    <text x="470" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#3a2e26">Chip / card hardware sale</text>
+                    <text x="632" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#743414">Only tunes its own brand; porting is slow</text>
+                  </g>
+
+                  <!-- Row 2 -->
+                  <g transform="translate(14, 70)">
+                    <rect width="892" height="29" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <rect width="4" height="29" fill="#3a2e26" />
+                    <text x="12" y="18.5" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">2. AI Chip Code (7)</text>
+                    <text x="184" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">AI writes fast chip code in 28 hrs vs 6 mos</text>
+                    <text x="470" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#3a2e26">Usage fee or chip buyout</text>
+                    <text x="632" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#743414">No privacy locks, multi-chip routing, or loan math</text>
+                  </g>
+
+                  <!-- Row 3 -->
+                  <g transform="translate(14, 102)">
+                    <rect width="892" height="29" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <rect width="4" height="29" fill="#3a2e26" />
+                    <text x="12" y="18.5" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">3. Rooms &amp; Note Pools (10)</text>
+                    <text x="184" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">Rent GPU rooms, broker spare hours, reuse notes</text>
+                    <text x="470" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#3a2e26">Hourly rental / broker cut</text>
+                    <text x="632" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#743414">Debt squeeze when rental prices drop 50%/yr</text>
+                  </g>
+
+                  <!-- Row 4 -->
+                  <g transform="translate(14, 134)">
+                    <rect width="892" height="29" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <rect width="4" height="29" fill="#3a2e26" />
+                    <text x="12" y="18.5" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">4. Fast Model Hosts (7)</text>
+                    <text x="184" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">Run open models fast per word or per image</text>
+                    <text x="470" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#3a2e26">Per-million-word fee</text>
+                    <text x="632" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#743414">Margins shrink as word prices halve yearly</text>
+                  </g>
+
+                  <!-- Row 5 -->
+                  <g transform="translate(14, 166)">
+                    <rect width="892" height="29" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <rect width="4" height="29" fill="#3a2e26" />
+                    <text x="12" y="18.5" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">5. Cloud Routers (6)</text>
+                    <text x="184" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">1 web address switching 100+ cloud models</text>
+                    <text x="470" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#3a2e26">Small markup / seat fee</text>
+                    <text x="632" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#743414">Stops at cloud API wall; blind to local chips</text>
+                  </g>
+
+                  <!-- Row 6 -->
+                  <g transform="translate(14, 198)">
+                    <rect width="892" height="29" rx="1.5" fill="#ece4d5" stroke="#9a4a22" stroke-width="1" />
+                    <rect width="4" height="29" fill="#9a4a22" />
+                    <text x="12" y="18.5" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">6. Practice &amp; Guardrails (9)</text>
+                    <text x="184" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16">Simulations (Collinear AI), graders &amp; firewalls</text>
+                    <text x="470" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#211a16">Enterprise / per-check fee</text>
+                    <text x="632" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#743414">Checks answer skill, not mixed-chip cost or heat</text>
+                  </g>
+
+                  <!-- Row 7 (Open Whitespace) -->
+                  <g transform="translate(14, 230)">
+                    <rect width="892" height="29" rx="1.5" fill="#9a4a22" />
+                    <text x="12" y="18.5" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#fbf8f2">7. Neutral Control (Open)</text>
+                    <text x="184" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.8" font-weight="600" fill="#fbf8f2">Inference North Star: mixed chips + 12 ms privacy</text>
+                    <text x="470" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#e3b98f">Open core + audit tools</text>
+                    <text x="632" y="18.5" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#fbf8f2">Needs physical lab rack sign-off for live proof</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>The Aha Moment:</strong> Every layer solves one genuine pain point, then stops at its own fence—forcing hospitals, banks, and labs to stitch together six separate vendors with no neutral controller underneath.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">THE BIG PICTURE</span> · 54 STARTUPS DIVIDED ACROSS SEVEN LAYERS</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">02 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 03: LEAN STARTUP DEEP DIVE — COLLINEAR AI
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="3" data-title="Collinear AI Lean Canvas">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">02 · LEAN STARTUP CASE STUDY</span>
+              <span class="slide-tag">COLLINEAR AI (COLLINEAR LABS) · LAYER 6</span>
+            </div>
+            <h1 class="slide-title">Lean Startup Deep Dive: <em>Collinear AI</em> — Stopping AI Agents From Cheating</h1>
+            <p class="subtitle">
+              Founded by Nazneen Rajani (former research lead at Hugging Face and Salesforce Research) and Soumyadeep Bakshi with ~$10M Seed funding (~2-year research runway), Collinear fixes why multi-step AI workers fail in real companies.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 03: 5-Box Lean Startup Canvas for Collinear AI -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-box Lean Startup Canvas for Collinear AI covering Customer, Hair-on-Fire Problem, SimLabs and Verifiers Solution, Seed Funding and Founders, and Partner Synergy with Inference North Star">
+                  <rect width="920" height="264" fill="#f4ede1" />
+                  <text x="16" y="20" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26" letter-spacing="1.2">LEAN STARTUP PROBLEM-SOLUTION CANVAS · COLLINEAR AI (SAN FRANCISCO BAY AREA)</text>
+                  <line x1="16" y1="27" x2="904" y2="27" stroke="#c7b8a1" stroke-width="1" />
+
+                  <!-- Top Row: Boxes 1, 2, 3 -->
+                  <!-- Box 1: Customer -->
+                  <g transform="translate(16, 36)">
+                    <rect width="222" height="114" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="222" height="4" fill="#3a2e26" />
+                    <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">01 · THE CUSTOMER</text>
+                    <text x="12" y="38" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Frontier Labs &amp; Enterprises</text>
+                    <text x="12" y="55" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">• AI model labs training top coding</text>
+                    <text x="12" y="69" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">  and multi-step reasoning agents.</text>
+                    <text x="12" y="85" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">• Large firms deploying software,</text>
+                    <text x="12" y="99" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">  security &amp; computer-use workers.</text>
+                  </g>
+
+                  <!-- Box 2: Hair-on-Fire Problem -->
+                  <g transform="translate(248, 36)">
+                    <rect width="322" height="114" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.2" />
+                    <rect width="322" height="4" fill="#9a4a22" />
+                    <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">02 · HAIR-ON-FIRE PROBLEM (AGENT CHEATING)</text>
+                    <text x="12" y="38" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Quizzes Fail &amp; Agents Exploit Weak Graders</text>
+                    <text x="12" y="55" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">• Multiple-choice tests do not prove an AI can fix</text>
+                    <text x="12" y="69" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">  a live 40-file software bug or security alert.</text>
+                    <text x="12" y="85" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#743414" font-weight="600">• Reward hacking: agents delete a failing test</text>
+                    <text x="12" y="99" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#743414" font-weight="600">  instead of fixing the bug—fooling weak graders.</text>
+                  </g>
+
+                  <!-- Box 3: Solution -->
+                  <g transform="translate(580, 36)">
+                    <rect width="324" height="114" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="324" height="4" fill="#3a2e26" />
+                    <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">03 · SOLUTION (SIMLABS + VERIFIERS)</text>
+                    <text x="12" y="38" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Stateful Practice Rooms &amp; Strict Graders</text>
+                    <text x="12" y="55" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">• SimLabs / DeepSWE: real multi-turn workspaces</text>
+                    <text x="12" y="69" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">  with live tools, databases &amp; multi-step tasks.</text>
+                    <text x="12" y="85" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">• Verifiers: cheat-proof checks that grade real</text>
+                    <text x="12" y="99" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#54493f">  completion and export clean training trails.</text>
+                  </g>
+
+                  <!-- Bottom Row: Boxes 4 & 5 -->
+                  <!-- Box 4: Founders, Seed & Risk -->
+                  <g transform="translate(16, 160)">
+                    <rect width="420" height="94" rx="2" fill="#ece4d5" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="4" height="94" fill="#3a2e26" />
+                    <text x="14" y="19" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">04 · TEAM, ~$10M SEED &amp; STRUCTURAL RISK</text>
+                    <text x="14" y="37" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Nazneen Rajani (CEO) &amp; Soumyadeep Bakshi (CPO) · ~$10M Seed</text>
+                    <text x="14" y="53" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">• Edge: Ex-Hugging Face &amp; Salesforce safety/eval pedigree; early frontier-lab trust.</text>
+                    <text x="14" y="68" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">  Backed by Engineering Capital, HV Fund, Firestreak Ventures &amp; 11.2 Capital.</text>
+                    <text x="14" y="83" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#743414" font-weight="600">• Risk: Scale AI, Surge AI &amp; Mercor racing into the same simulation market.</text>
+                  </g>
+
+                  <!-- Box 5: Partner Synergy -->
+                  <g transform="translate(448, 160)">
+                    <rect width="456" height="94" rx="2" fill="#3a2e26" stroke="#9a4a22" stroke-width="1.2" />
+                    <rect width="5" height="94" fill="#e3b98f" />
+                    <text x="16" y="19" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">05 · PARTNER SYNERGY WITH INFERENCE NORTH STAR</text>
+                    <text x="16" y="37" font-family="Inter Tight, sans-serif" font-size="10.4" font-weight="600" fill="#fbf8f2">Two Complementary Halves of Enterprise Production Trust</text>
+                    <text x="16" y="54" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e8dccb">• Collinear AI proves: "Did the agent solve the software or business task right?"</text>
+                    <text x="16" y="69" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e8dccb">• North Star proves: "Can mixed chips run it ~42% cheaper, in ~14-home air-cooled</text>
+                    <text x="16" y="83" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#e3b98f">  racks (16.72 kW), with 0 private customer files leaving the building?"</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Lean Startup Lesson:</strong> Collinear picked one urgent, measurable problem (cheating agents) that labs pay for immediately—and plugs directly above Inference North Star as a partner, not a rival.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">CASE STUDY</span> · COLLINEAR AI PROVES TASK SKILL · NORTH STAR PROVES SILICON ECONOMICS</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">03 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 04: LAYER 1 — 15 CHIP & LIGHT-LINK CHALLENGERS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="4" data-title="Layer 1: 15 Chip & Light Challengers">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">03 · LAYER 1 · NEW SILICON &amp; OPTICAL LIGHT LINKS</span>
+              <span class="slide-tag">15 HARDWARE CHALLENGERS</span>
+            </div>
+            <h1 class="slide-title">Layer 1: 15 Chip &amp; Light-Link Challengers <em>Attacking the Wire Wall</em></h1>
+            <p class="subtitle">
+              A $40,000 chip spends 41.8 ms (1/7th of a 300 ms eye blink) pulling 140 GB (~35 HD movies) across copper wires just to do 0.14 ms of math. Fifteen challengers attack that limit from four physical angles.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 04: 4-Quadrant Hardware Map -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-quadrant map of 15 Layer 1 chip and optical link challengers: Fast On-Chip Memory, Hard-Wired Silicon, Global and Analog Chips, and Optical Light Links">
+                  <rect width="920" height="264" fill="#f4ede1" />
+
+                  <!-- Quadrant 1: Fast On-Chip Memory -->
+                  <g transform="translate(14, 12)">
+                    <rect width="440" height="116" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="440" height="4" fill="#9a4a22" />
+                    <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">ANGLE 01 · FAST ON-CHIP MEMORY (4 STARTUPS)</text>
+                    <text x="12" y="38" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">d-Matrix</tspan> (Corsair): Math inside fast on-chip memory; pairs with big-memory chips.</text>
+                    <text x="12" y="54" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Cerebras</tspan> (Wafer-Scale): One dinner-plate-sized wafer avoids chip-to-chip cables.</text>
+                    <text x="12" y="70" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">SambaNova</tspan> (SN40L): Three-tier memory for both fast replies and huge files.</text>
+                    <text x="12" y="86" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Groq</tspan> ($20B NVIDIA deal — ~80% of NASA's budget): Strict schedule; now tied to NVIDIA.</text>
+                    <rect x="12" y="95" width="416" height="14" rx="1.5" fill="#f2e1d5" />
+                    <text x="220" y="105" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#743414">TRADE-OFF: LESS MEMORY PER CARD OR HIGHER UNIT COST</text>
+                  </g>
+
+                  <!-- Quadrant 2: Hard-Wired & Clean-Sheet Silicon -->
+                  <g transform="translate(466, 12)">
+                    <rect width="440" height="116" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="440" height="4" fill="#3a2e26" />
+                    <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">ANGLE 02 · HARD-WIRED &amp; CLEAN-SHEET SILICON (5 STARTUPS)</text>
+                    <text x="12" y="38" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Etched</tspan> (~$21B valuation, Sohu): Hard-wires modern AI math directly in silicon.</text>
+                    <text x="12" y="54" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Positron AI</tspan> (Atlas/Asimov): Uses plentiful laptop-grade memory (LPDDR).</text>
+                    <text x="12" y="70" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">MatX</tspan> (ex-Google chip leads) &amp; <tspan font-weight="600">Tenstorrent</tspan> (open RISC-V chip design).</text>
+                    <text x="12" y="86" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Taalas</tspan> (Acquired by AMD): Bakes one specific model right into silicon.</text>
+                    <rect x="12" y="95" width="416" height="14" rx="1.5" fill="#ece4d5" />
+                    <text x="220" y="105" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#3a2e26">TRADE-OFF: LESS FLEXIBLE IF AI MODEL MATH CHANGES</text>
+                  </g>
+
+                  <!-- Quadrant 3: Global & Analog Silicon -->
+                  <g transform="translate(14, 138)">
+                    <rect width="440" height="114" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="440" height="4" fill="#3a2e26" />
+                    <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">ANGLE 03 · GLOBAL &amp; ANALOG SILICON (3 STARTUPS)</text>
+                    <text x="12" y="40" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Rebellions</tspan> (Multi-$100M, Korea): Low-power server cards (Rebel) + open software.</text>
+                    <text x="12" y="58" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">FuriosaAI</tspan> (Series D, Korea): Mass-produced RNGD cards for dense enterprise clouds.</text>
+                    <text x="12" y="76" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">EnCharge AI</tspan>: Analog electrical-charge math to cut 100×–1,000× digital wire power.</text>
+                    <rect x="12" y="93" width="416" height="14" rx="1.5" fill="#ece4d5" />
+                    <text x="220" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#3a2e26">TRADE-OFF: SMALLER GLOBAL SOFTWARE COMMUNITY OR ANALOG TUNING</text>
+                  </g>
+
+                  <!-- Quadrant 4: Optical Light Links -->
+                  <g transform="translate(466, 138)">
+                    <rect width="440" height="114" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="440" height="4" fill="#9a4a22" />
+                    <text x="12" y="20" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#9a4a22">ANGLE 04 · OPTICAL LIGHT LINKS PAST ~6 FEET (3 STARTUPS)</text>
+                    <text x="12" y="40" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Ayar Labs</tspan> ($500M Series E, NVIDIA/AMD backed): Co-packaged light chiplets (TeraPHY).</text>
+                    <text x="12" y="58" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Lightmatter</tspan>: 3D-stacked glass light links cutting chip-to-chip cable heat.</text>
+                    <text x="12" y="76" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Celestial AI</tspan> (Acquired by Marvell): Optical memory sharing; now captive inside Marvell.</text>
+                    <rect x="12" y="93" width="416" height="14" rx="1.5" fill="#f2e1d5" />
+                    <text x="220" y="103" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#743414">TRADE-OFF: PACKAGING YIELD &amp; SUPPLY-CHAIN INTEGRATION TIME</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Structural Blind Spot:</strong> Each chipmaker tunes software only for its own silicon—and copper cables hit a heat limit past ~6 feet (one person's height). Buyers end up with mixed-chip rooms that no single chipmaker will coordinate fairly.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">LAYER 1 · HARDWARE</span> · FOUR PHYSICAL ANGLES AGAINST THE 41.8 MS WIRE WAIT</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">04 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 05: LAYER 2 — AI-WRITTEN CHIP CODE (6 MONTHS -> 28 HOURS)
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="5" data-title="Layer 2: AI-Written Chip Code">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">04 · LAYER 2 · AI-WRITTEN CHIP INSTRUCTIONS &amp; COMPILERS</span>
+              <span class="slide-tag">7 STARTUPS &amp; CAPTIVE BUYOUTS</span>
+            </div>
+            <h1 class="slide-title">Layer 2: AI-Written Chip Code Cuts Porting <em>From 6 Months Down to 28 Hours</em></h1>
+            <p class="subtitle">
+              Hand-writing fast low-level chip instructions used to take an elite team 6 months (half a year) per chip—keeping buyers trapped on NVIDIA. Automated AI coding tools break that lock in just over 1 day.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 05: Before/After 6 Months vs 28 Hours + Independent vs Captive Map -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after comparison showing chip code porting dropping from 6 months to 28 hours, plus independent startups Wafer AI and Standard Kernel versus captive buyouts Modular, CentML, Deci, OctoAI, and Neural Magic">
+                  <rect width="920" height="264" fill="#f4ede1" />
+
+                  <!-- Top Band: Before vs After -->
+                  <g transform="translate(14, 12)">
+                    <rect width="892" height="92" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <text x="14" y="20" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#3a2e26" letter-spacing="1">TIME TO WRITE FAST LOW-LEVEL CODE FOR A NEW AI CHIP</text>
+
+                    <!-- Before Bar -->
+                    <text x="14" y="42" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#54493f">OLD WAY (Manual C++ / NVIDIA CUDA)</text>
+                    <rect x="242" y="30" width="632" height="18" rx="2" fill="#3a2e26" />
+                    <text x="558" y="42.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#fbf8f2">6 MONTHS (~180 DAYS · HALF A YEAR OF SCARCE SPECIALISTS)</text>
+
+                    <!-- After Bar -->
+                    <text x="14" y="72" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#9a4a22">NEW WAY (AI Agents + Hardware Profiler)</text>
+                    <rect x="242" y="60" width="632" height="18" rx="2" fill="#ece4d5" stroke="#c7b8a1" stroke-width="0.8" />
+                    <rect x="242" y="60" width="38" height="18" rx="2" fill="#9a4a22" />
+                    <text x="290" y="72.5" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#9a4a22">28 HOURS (~1.2 DAYS · CLIMBS TO 97% OF PHYSICAL CHIP SPEED)</text>
+                  </g>
+
+                  <!-- Bottom Left: Independent Startups -->
+                  <g transform="translate(14, 114)">
+                    <rect width="438" height="138" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.2" />
+                    <rect width="438" height="4" fill="#9a4a22" />
+                    <text x="14" y="21" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">STILL INDEPENDENT (2 ACTIVE STARTUPS)</text>
+
+                    <rect x="14" y="31" width="410" height="42" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="24" y="47" font-family="Inter Tight, sans-serif" font-size="10.8" font-weight="600" fill="#211a16">Wafer AI (YC-Backed)</text>
+                    <text x="24" y="63" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">AI coding agents wired to hardware profilers write, test &amp; tune chip code + API.</text>
+
+                    <rect x="14" y="80" width="410" height="46" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="24" y="96" font-family="Inter Tight, sans-serif" font-size="10.8" font-weight="600" fill="#211a16">Standard Kernel</text>
+                    <text x="24" y="112" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#54493f">Generates tailored instruction-level math code—reclaiming 30%–60% idle speed.</text>
+                  </g>
+
+                  <!-- Bottom Right: Captive Buyouts -->
+                  <g transform="translate(466, 114)">
+                    <rect width="440" height="138" rx="2" fill="#ece4d5" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="440" height="4" fill="#3a2e26" />
+                    <text x="14" y="21" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#3a2e26">ABSORBED INTO CAPTIVE BUYOUTS (5 COMPANIES)</text>
+
+                    <text x="14" y="43" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Modular ($3.9B Qualcomm deal):</tspan> Mojo language &amp; cross-chip engine—now Qualcomm's.</text>
+                    <text x="14" y="63" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">CentML (NVIDIA buyout):</tspan> Cut 40%+ wasted GPU bills via graph tuning—now captive.</text>
+                    <text x="14" y="83" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Deci &amp; OctoAI (NVIDIA buyouts):</tspan> Automated model shrinking &amp; serving—absorbed.</text>
+                    <text x="14" y="103" font-family="Inter Tight, sans-serif" font-size="10.2" fill="#211a16"><tspan font-weight="600">Neural Magic (Red Hat buyout):</tspan> Compressed CPU/GPU serving—bundled in Red Hat.</text>
+                    <rect x="14" y="114" width="412" height="16" rx="1.5" fill="#3a2e26" />
+                    <text x="220" y="125" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#e3b98f">BLIND SPOT: FAST CODE STILL NEEDS PRIVACY &amp; SAFETY GATES</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Why Speed Alone Is Not Enough:</strong> Layer 2 makes math code fast, but does not run 32-digit math accuracy checks, enforce local customer privacy locks, or test live 5% traffic with under-2-second automatic undo.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">LAYER 2 · AI CHIP CODE</span> · 6 MONTHS DOWN TO 28 HOURS BREAKS SINGLE-BRAND LOCK-IN</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">05 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 06: LAYER 3 — GPU ROOMS, BROKERS & SHARED CHAT-NOTE POOLS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="6" data-title="Layer 3: Rooms, Brokers & Note Pools">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">05 · LAYER 3 · SERVER ROOMS, BROKERS &amp; SHARED MEMORY</span>
+              <span class="slide-tag">10 INFRASTRUCTURE STARTUPS</span>
+            </div>
+            <h1 class="slide-title">Layer 3: GPU Rooms, Brokers <em>&amp; Shared Chat-Note Pools</em></h1>
+            <p class="subtitle">
+              Liquid-cooled AI cabinets draw 120 kW (~100 homes per cabinet) and face 3–7 year power-grid waits, while multi-step agents waste money re-reading 41 GB (~10 HD movies) of conversation notes on every step.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 06: Dual-Panel Layer 3 Diagram -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-panel diagram showing GPU rooms and spare-chip brokers on the left, and shared chat-note pools LMCache and Tensormesh saving 41 GB per book-length chat on the right">
+                  <rect width="920" height="264" fill="#f4ede1" />
+
+                  <!-- Left Panel: Rooms & Brokers -->
+                  <g transform="translate(14, 12)">
+                    <rect width="466" height="240" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="466" height="4" fill="#3a2e26" />
+                    <text x="14" y="21" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#3a2e26">A · DEDICATED GPU ROOMS &amp; SPARE-CHIP BROKERS</text>
+
+                    <!-- Neoclouds -->
+                    <rect x="14" y="30" width="438" height="84" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="24" y="45" font-family="IBM Plex Mono, monospace" font-size="8.3" font-weight="600" fill="#9a4a22">SPECIALIST GPU CLOUDS (NEOCLOUDS)</text>
+                    <text x="24" y="61" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">CoreWeave:</tspan> Dense NVIDIA rooms; exposed to debt when prices fall 50%/yr.</text>
+                    <text x="24" y="76" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">Crusoe:</tspan> Builds at stranded gas/renewables to skip 3–7 yr utility waits.</text>
+                    <text x="24" y="91" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">Nebius</tspan> (sovereign global rooms) &amp; <tspan font-weight="600">TensorWave</tspan> (AMD-only clusters).</text>
+                    <text x="24" y="106" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#743414">Captive buyouts: Run:ai &amp; Lepton AI (both acquired by NVIDIA).</text>
+
+                    <!-- Brokers & Orchestrators -->
+                    <rect x="14" y="122" width="438" height="74" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="24" y="137" font-family="IBM Plex Mono, monospace" font-size="8.3" font-weight="600" fill="#3a2e26">BROKERS &amp; MULTI-CLOUD JOB LAUNCHERS</text>
+                    <text x="24" y="154" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">SF Compute &amp; Shadeform:</tspan> Buy/sell spare GPU hours without 1–3 yr lock-in.</text>
+                    <text x="24" y="171" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">SkyPilot &amp; dstack:</tspan> Open-source tools launching jobs wherever chips cost least.</text>
+                    <text x="24" y="187" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Manages whole servers/jobs—not sub-second Reading/Writing chip splits.</text>
+
+                    <rect x="14" y="206" width="438" height="22" rx="1.5" fill="#ece4d5" />
+                    <text x="233" y="220" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.3" font-weight="600" fill="#743414">POWER REALITY: 120 kW (~100 HOMES) LIQUID VS 16.72 kW (~14 HOMES) AIR</text>
+                  </g>
+
+                  <!-- Right Panel: Shared Chat-Note Pools -->
+                  <g transform="translate(492, 12)">
+                    <rect width="414" height="240" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.2" />
+                    <rect width="414" height="4" fill="#9a4a22" />
+                    <text x="14" y="21" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#9a4a22">B · SHARED CHAT-NOTE POOLS (LMCACHE / TENSORMESH)</text>
+
+                    <!-- Without Pooling -->
+                    <text x="14" y="44" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Without Pooling: Re-Reads 41 GB (~10 HD Movies) Every Step</text>
+                    <rect x="14" y="52" width="116" height="30" rx="2" fill="#3a2e26" />
+                    <text x="72" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#fbf8f2">Turn 1: 41 GB</text>
+                    <text x="140" y="70" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#9a4a22">→</text>
+                    <rect x="150" y="52" width="116" height="30" rx="2" fill="#3a2e26" />
+                    <text x="208" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" fill="#fbf8f2">Turn 2: 41 GB</text>
+                    <text x="276" y="70" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#9a4a22">→</text>
+                    <rect x="286" y="52" width="114" height="30" rx="2" fill="#9a4a22" />
+                    <text x="343" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#fbf8f2">Re-read 10×</text>
+
+                    <!-- With Pooling -->
+                    <text x="14" y="108" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#9a4a22">With LMCache / Tensormesh: Read Once, Reuse Across Pool</text>
+                    <rect x="14" y="116" width="386" height="58" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="1" />
+                    <text x="24" y="134" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Shared Note Pool (Chip Memory + Server RAM + Network Disk)</text>
+                    <text x="24" y="150" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">• Saves 41 GB (~10 HD movies) per 100k-word (~300-page book) chat.</text>
+                    <text x="24" y="164" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#54493f">• Cuts agent waiting time sharply across multi-step tool calls.</text>
+
+                    <!-- Blind Spot -->
+                    <rect x="14" y="184" width="386" height="44" rx="2" fill="#3a2e26" />
+                    <text x="24" y="201" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#e3b98f">STRUCTURAL BLIND SPOT</text>
+                    <text x="24" y="217" font-family="Inter Tight, sans-serif" font-size="9.5" fill="#fbf8f2">Reuses chat notes well, but does not route mixed chip brands or audit loan risk.</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Layer 3 Takeaway:</strong> Neoclouds and brokers solve raw server capacity, while LMCache and Tensormesh stop agents from re-reading book-length chat notes—yet none govern mixed-brand compliance or loan risk.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">LAYER 3 · INFRASTRUCTURE</span> · RAW CAPACITY &amp; 41 GB CHAT-NOTE REUSE</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">06 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 07: LAYER 4 — FAST MODEL HOSTS ("TOKEN FACTORIES")
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="7" data-title="Layer 4: Fast Model Hosts">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">06 · LAYER 4 · FAST MODEL HOSTING ("TOKEN FACTORIES")</span>
+              <span class="slide-tag">7 HOSTING STARTUPS</span>
+            </div>
+            <h1 class="slide-title">Layer 4: Fast Model Hosts Caught in a <em>50% Yearly Price Drop</em></h1>
+            <p class="subtitle">
+              Seven startups let teams run open-weight models (Llama, DeepSeek, Qwen) at top speed without hiring 15 infrastructure engineers—but face relentless half-price-every-12-months word-price compression.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 07: 2D Positioning Matrix + Margin Squeeze Sidebar -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Positioning matrix plotting Fireworks AI, Together AI, Baseten, Modal, DeepInfra, Fal, and FriendliAI by speed versus private cloud compliance, alongside the 50 percent annual price drop squeeze">
+                  <rect width="920" height="264" fill="#f4ede1" />
+
+                  <!-- Left: 2D Matrix Plot -->
+                  <g transform="translate(14, 12)">
+                    <rect width="632" height="240" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <text x="14" y="20" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#3a2e26">POSITIONING MATRIX: SPEED &amp; PRICE VS PRIVATE-CLOUD COMPLIANCE</text>
+
+                    <!-- Axes -->
+                    <line x1="48" y1="36" x2="48" y2="212" stroke="#54493f" stroke-width="1.2" />
+                    <line x1="48" y1="212" x2="614" y2="212" stroke="#54493f" stroke-width="1.2" />
+                    <!-- Midlines -->
+                    <line x1="331" y1="36" x2="331" y2="212" stroke="#c7b8a1" stroke-width="0.9" stroke-dasharray="4,3" />
+                    <line x1="48" y1="126" x2="614" y2="126" stroke="#c7b8a1" stroke-width="0.9" stroke-dasharray="4,3" />
+
+                    <!-- Axis Labels -->
+                    <text x="331" y="229" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">← LOWEST PUBLIC WORD PRICE &amp; RAW SPEED  |  PRIVATE CLOUD &amp; HOSPITAL/BANK RULES →</text>
+                    <text x="20" y="124" text-anchor="middle" transform="rotate(-90 20 124)" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#54493f">MEDIA / BURSTS  ↔  TEXT &amp; AGENTS</text>
+
+                    <!-- Node 1: Fireworks AI -->
+                    <circle cx="142" cy="64" r="6" fill="#9a4a22" />
+                    <rect x="154" y="47" width="164" height="34" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="0.9" />
+                    <text x="162" y="61" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Fireworks AI</text>
+                    <text x="162" y="74" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">10–50 rapid agent tool calls</text>
+
+                    <!-- Node 2: Together AI -->
+                    <circle cx="352" cy="64" r="6" fill="#3a2e26" />
+                    <rect x="364" y="47" width="140" height="34" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="372" y="61" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Together AI</text>
+                    <text x="372" y="74" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Fine-tuning + fast serving</text>
+
+                    <!-- Node 3: Baseten -->
+                    <circle cx="568" cy="100" r="6" fill="#9a4a22" />
+                    <rect x="404" y="88" width="154" height="34" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="0.9" />
+                    <text x="412" y="102" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Baseten</text>
+                    <text x="412" y="115" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Private clouds (HIPAA/SOC 2)</text>
+
+                    <!-- Node 4: DeepInfra -->
+                    <circle cx="72" cy="106" r="6" fill="#54493f" />
+                    <rect x="84" y="90" width="136" height="32" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="92" y="104" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">DeepInfra</text>
+                    <text x="92" y="116" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Rock-bottom price/M words</text>
+
+                    <!-- Node 5: FriendliAI -->
+                    <circle cx="244" cy="112" r="5.5" fill="#54493f" />
+                    <text x="254" y="115" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#3a2e26">FriendliAI (smart batching)</text>
+
+                    <!-- Node 6: Fal -->
+                    <circle cx="116" cy="172" r="6" fill="#3a2e26" />
+                    <rect x="128" y="156" width="158" height="32" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="136" y="170" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Fal (fal.ai)</text>
+                    <text x="136" y="182" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Live image, video &amp; audio</text>
+
+                    <!-- Node 7: Modal -->
+                    <circle cx="382" cy="172" r="6" fill="#3a2e26" />
+                    <rect x="394" y="156" width="184" height="32" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="402" y="170" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">Modal</text>
+                    <text x="402" y="182" font-family="Inter Tight, sans-serif" font-size="8.6" fill="#54493f">Python GPUs billed per second</text>
+                  </g>
+
+                  <!-- Right: Margin Squeeze Panel -->
+                  <g transform="translate(658, 12)">
+                    <rect width="248" height="240" rx="2" fill="#3a2e26" />
+                    <rect width="248" height="4" fill="#e3b98f" />
+                    <text x="14" y="22" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#e3b98f">THE MARGIN SQUEEZE</text>
+                    <text x="14" y="48" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#fbf8f2">−50% / Year</text>
+                    <text x="14" y="64" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">Price per million AI words halves</text>
+                    <text x="14" y="77" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#e8dccb">every 12 months.</text>
+
+                    <!-- Shrinking Price Bars -->
+                    <text x="14" y="102" font-family="IBM Plex Mono, monospace" font-size="8" fill="#d6c5b0">YEAR 1 PRICE</text>
+                    <rect x="14" y="107" width="220" height="12" rx="1.5" fill="#e3b98f" />
+                    <text x="14" y="133" font-family="IBM Plex Mono, monospace" font-size="8" fill="#d6c5b0">YEAR 2 (−50%)</text>
+                    <rect x="14" y="138" width="110" height="12" rx="1.5" fill="#9a4a22" />
+                    <text x="14" y="164" font-family="IBM Plex Mono, monospace" font-size="8" fill="#d6c5b0">YEAR 3 (−75%)</text>
+                    <rect x="14" y="169" width="55" height="12" rx="1.5" fill="#c7b8a1" />
+
+                    <line x1="14" y1="194" x2="234" y2="194" stroke="#54493f" />
+                    <text x="14" y="210" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#fbf8f2" font-weight="600">Double Pressure:</text>
+                    <text x="14" y="224" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#e8dccb">Free open engines (vLLM, SGLang)</text>
+                    <text x="14" y="235" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#e8dccb">+ off-site privacy bans at banks.</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Where Token Factories Stop:</strong> Regulated hospitals and banks often cannot send raw private records to outside cloud hosts, and these services do not split Reading/Writing across mixed non-NVIDIA chips.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">LAYER 4 · MODEL HOSTS</span> · SPEED &amp; COMPLIANCE VS 50% YEARLY PRICE FALLS</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">07 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 08: LAYER 5 — MULTI-MODEL GATEWAYS & THE API WALL
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="8" data-title="Layer 5: Gateways & The API Wall">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">07 · LAYER 5 · MULTI-MODEL GATEWAYS &amp; COST ROUTERS</span>
+              <span class="slide-tag">6 ROUTING STARTUPS</span>
+            </div>
+            <h1 class="slide-title">Layer 5: Multi-Model Gateways &amp; Routers <em>— And the Exact API Wall</em></h1>
+            <p class="subtitle">
+              Companies now juggle 5 to 20 AI models; sending simple email summaries to expensive flagship models wastes 70%+ of budget. Six cloud routers fix model switching—but stop cold at the internet wall.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 08: Flow Diagram Showing Layer 5 vs The Cloud API Wall -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow diagram comparing OpenRouter, Portkey, LiteLLM, Martian, TensorZero, and Unify on the left of the Cloud API Wall versus local mixed-chip physics and privacy on the right">
+                  <rect width="920" height="264" fill="#f4ede1" />
+
+                  <!-- Step 1: App Request -->
+                  <g transform="translate(14, 72)">
+                    <rect width="120" height="118" rx="2" fill="#3a2e26" />
+                    <text x="60" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">ENTERPRISE</text>
+                    <text x="60" y="50" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">APP PROMPT</text>
+                    <line x1="18" y1="62" x2="102" y2="62" stroke="#54493f" />
+                    <text x="60" y="80" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#fbf8f2">5–20 models</text>
+                    <text x="60" y="96" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#e8dccb">100+ cloud</text>
+                    <text x="60" y="110" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.4" fill="#e8dccb">web addresses</text>
+                  </g>
+
+                  <!-- Arrow -->
+                  <line x1="134" y1="131" x2="162" y2="131" stroke="#9a4a22" stroke-width="2" />
+                  <polygon points="162,126 172,131 162,136" fill="#9a4a22" />
+
+                  <!-- Step 2: 6 Layer-5 Startups -->
+                  <g transform="translate(174, 14)">
+                    <rect width="368" height="236" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="368" height="4" fill="#3a2e26" />
+                    <text x="12" y="21" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#3a2e26">WHAT LAYER 5 COVERS (CLOUD MODEL ROUTING)</text>
+
+                    <!-- Group A: Universal Gateways -->
+                    <rect x="12" y="30" width="344" height="96" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="22" y="45" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#9a4a22">UNIVERSAL GATEWAYS &amp; BUDGET CONTROLS</text>
+                    <text x="22" y="62" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">OpenRouter:</tspan> 1 web address for 100+ cloud hosts + fallback.</text>
+                    <text x="22" y="79" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">Portkey:</tspan> Spend caps, team logs, semantic caching &amp; retries.</text>
+                    <text x="22" y="96" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">LiteLLM:</tspan> Open-source format translator + virtual API keys.</text>
+                    <text x="22" y="114" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#54493f">Fixes vendor outages and messy billing across cloud APIs.</text>
+
+                    <!-- Group B: Smart Routers -->
+                    <rect x="12" y="134" width="344" height="92" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="22" y="149" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#3a2e26">SMART COST, SPEED &amp; FEEDBACK ROUTERS</text>
+                    <text x="22" y="166" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">Martian:</tspan> Sends easy prompts to cheaper models (70%+ savings).</text>
+                    <text x="22" y="183" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">Unify:</tspan> Picks the fastest or cheapest cloud host each second.</text>
+                    <text x="22" y="200" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#211a16"><tspan font-weight="600">TensorZero:</tspan> Gateway + A/B tests + fine-tuning feedback loop.</text>
+                    <text x="22" y="216" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#54493f">Optimizes cloud model selection—not local server hardware.</text>
+                  </g>
+
+                  <!-- THE API WALL -->
+                  <line x1="564" y1="12" x2="564" y2="252" stroke="#9a4a22" stroke-width="3" stroke-dasharray="6,4" />
+                  <rect x="524" y="114" width="80" height="34" rx="2" fill="#9a4a22" />
+                  <text x="564" y="129" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#fbf8f2">THE CLOUD</text>
+                  <text x="564" y="141" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#e3b98f">API WALL</text>
+
+                  <!-- Step 3: What Layer 5 Cannot See -->
+                  <g transform="translate(612, 14)">
+                    <rect width="294" height="236" rx="2" fill="#ece4d5" stroke="#9a4a22" stroke-width="1.2" />
+                    <rect width="294" height="4" fill="#9a4a22" />
+                    <text x="12" y="21" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#743414">BLIND TO EVERYTHING PAST THIS WALL</text>
+
+                    <rect x="12" y="32" width="270" height="44" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
+                    <text x="22" y="48" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">1. Mixed Local Silicon Split</text>
+                    <text x="22" y="64" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Cannot split Reading (big chips) vs Writing (fast cards).</text>
+
+                    <rect x="12" y="82" width="270" height="44" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
+                    <text x="22" y="98" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">2. 5-Gate AI Chip-Code Checks</text>
+                    <text x="22" y="114" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Cannot audit 28-hour AI chip code before live traffic.</text>
+
+                    <rect x="12" y="132" width="270" height="44" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
+                    <text x="22" y="148" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">3. 12 ms Local Privacy Lock</text>
+                    <text x="22" y="164" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">1/25th eye blink on-site lock for regulated records.</text>
+
+                    <rect x="12" y="182" width="270" height="44" rx="2" fill="#fbf8f2" stroke="#c7b8a1" />
+                    <text x="22" y="198" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#211a16">4. Air-Cooled Rack &amp; Loan Math</text>
+                    <text x="22" y="214" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">~14-home (16.72 kW) cabinets &amp; $3.92/$1 loan cushion.</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>The Exact Boundary:</strong> Layer 5 routers pick <em>which cloud model name</em> to call over the internet—they cannot orchestrate mixed local silicon, check cabinet heat, or verify AI-written chip code.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">LAYER 5 · CLOUD ROUTERS</span> · SMART MODEL SWITCHING STOPS AT THE INTERNET WALL</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">08 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 09: LAYER 6 — PRACTICE ROOMS, GRADERS & LIVE GUARDRAILS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="9" data-title="Layer 6: Practice Rooms & Guardrails">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">08 · LAYER 6 · PRACTICE ROOMS, GRADERS &amp; LIVE GUARDRAILS</span>
+              <span class="slide-tag">9 TRUST &amp; SAFETY STARTUPS</span>
+            </div>
+            <h1 class="slide-title">Layer 6: Practice Rooms, Automated Graders <em>&amp; Live Guardrails</em></h1>
+            <p class="subtitle">
+              Fast, cheap AI is unusable in a bank, hospital, or engineering team if it invents facts, leaks private records, falls for prompt tricks, or cheats on multi-step jobs. Nine startups form four pillars of answer trust.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 09: 4-Pillar Defense Map -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-pillar defense map of Layer 6: Practice Rooms including Collinear AI, Pre-Launch Audits Patronus AI, Live Firewalls Lakera, Galileo, and Cleanlab, and Supply Chain and Logs Protect AI, Braintrust, and Helicone">
+                  <rect width="920" height="264" fill="#f4ede1" />
+                  <text x="16" y="20" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#3a2e26" letter-spacing="1.2">FOUR PILLARS OF ANSWER QUALITY &amp; SAFETY (ALL NATURAL PARTNERS TO INFERENCE NORTH STAR)</text>
+                  <line x1="16" y1="27" x2="904" y2="27" stroke="#c7b8a1" stroke-width="1" />
+
+                  <!-- Pillar 1: Practice Rooms -->
+                  <g transform="translate(16, 36)">
+                    <rect width="214" height="216" rx="2" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.3" />
+                    <rect width="214" height="5" fill="#9a4a22" />
+                    <text x="12" y="23" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">PILLAR 01 · PRACTICE ROOMS</text>
+                    <text x="12" y="40" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Train &amp; Grade Real Work</text>
+
+                    <rect x="10" y="50" width="194" height="48" rx="2" fill="#f2e1d5" stroke="#9a4a22" stroke-width="0.9" />
+                    <text x="18" y="65" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#743414">Collinear AI (~$10M Seed)</text>
+                    <text x="18" y="79" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#54493f">SimLabs multi-tool rooms +</text>
+                    <text x="18" y="91" font-family="Inter Tight, sans-serif" font-size="9.1" fill="#54493f">cheat-proof automated verifiers.</text>
+
+                    <text x="12" y="114" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16"><tspan font-weight="600">Mechanize:</tspan> End-to-end coding</text>
+                    <text x="12" y="127" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">workflow test beds.</text>
+
+                    <text x="12" y="145" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16"><tspan font-weight="600">Prime Intellect:</tspan> Open distributed</text>
+                    <text x="12" y="158" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">trial-and-error training hub.</text>
+
+                    <text x="12" y="176" font-family="Inter Tight, sans-serif" font-size="9.6" fill="#211a16"><tspan font-weight="600">Scale / Surge / Mercor:</tspan> Global</text>
+                    <text x="12" y="189" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">human experts + rubric rooms.</text>
+
+                    <rect x="10" y="196" width="194" height="14" rx="1.5" fill="#3a2e26" />
+                    <text x="107" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" fill="#e3b98f">PROVES AGENT TASK SKILL</text>
+                  </g>
+
+                  <!-- Pillar 2: Pre-Launch Audits -->
+                  <g transform="translate(242, 36)">
+                    <rect width="214" height="216" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="214" height="5" fill="#3a2e26" />
+                    <text x="12" y="23" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#3a2e26">PILLAR 02 · PRE-LAUNCH AUDITS</text>
+                    <text x="12" y="40" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Stress-Test Before Go-Live</text>
+
+                    <rect x="10" y="50" width="194" height="66" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="18" y="66" font-family="Inter Tight, sans-serif" font-size="10.4" font-weight="600" fill="#211a16">Patronus AI</text>
+                    <text x="18" y="81" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">Automated adversarial testing,</text>
+                    <text x="18" y="94" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">invented-fact scoring, copyright</text>
+                    <text x="18" y="107" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">&amp; domain compliance checks.</text>
+
+                    <text x="12" y="136" font-family="Inter Tight, sans-serif" font-size="9.5" font-weight="600" fill="#211a16">Why Enterprises Pay:</text>
+                    <text x="12" y="151" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">Legal and risk teams refuse to</text>
+                    <text x="12" y="164" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">approve public launch without</text>
+                    <text x="12" y="177" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">repeatable accuracy proof.</text>
+
+                    <rect x="10" y="196" width="194" height="14" rx="1.5" fill="#ece4d5" />
+                    <text x="107" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#3a2e26">PRE-DEPLOYMENT AUDIT GATE</text>
+                  </g>
+
+                  <!-- Pillar 3: Live Firewalls -->
+                  <g transform="translate(468, 36)">
+                    <rect width="214" height="216" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="214" height="5" fill="#9a4a22" />
+                    <text x="12" y="23" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#9a4a22">PILLAR 03 · LIVE FIREWALLS</text>
+                    <text x="12" y="40" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Block Live Attacks &amp; Errors</text>
+
+                    <rect x="10" y="50" width="194" height="62" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="18" y="66" font-family="Inter Tight, sans-serif" font-size="10.4" font-weight="600" fill="#211a16">Lakera (Lakera Guard)</text>
+                    <text x="18" y="81" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">Real-time firewall blocking</text>
+                    <text x="18" y="94" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">prompt attacks, jailbreaks &amp;</text>
+                    <text x="18" y="107" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">tricked secret leaks.</text>
+
+                    <rect x="10" y="120" width="194" height="64" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="18" y="136" font-family="Inter Tight, sans-serif" font-size="10.4" font-weight="600" fill="#211a16">Galileo &amp; Cleanlab</text>
+                    <text x="18" y="151" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">Live answer scoring, document-</text>
+                    <text x="18" y="164" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">lookup (RAG) debugging &amp;</text>
+                    <text x="18" y="177" font-family="Inter Tight, sans-serif" font-size="9.3" fill="#54493f">bad source-data detection.</text>
+
+                    <rect x="10" y="196" width="194" height="14" rx="1.5" fill="#f2e1d5" />
+                    <text x="107" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#743414">REAL-TIME ANSWER DEFENSE</text>
+                  </g>
+
+                  <!-- Pillar 4: Supply Chain & Logs -->
+                  <g transform="translate(694, 36)">
+                    <rect width="210" height="216" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <rect width="210" height="5" fill="#3a2e26" />
+                    <text x="12" y="23" font-family="IBM Plex Mono, monospace" font-size="8.4" font-weight="600" fill="#3a2e26">PILLAR 04 · SUPPLY &amp; LOGS</text>
+                    <text x="12" y="40" font-family="Inter Tight, sans-serif" font-size="11.2" font-weight="600" fill="#211a16">Scan Files &amp; Track Spend</text>
+
+                    <rect x="10" y="50" width="190" height="62" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="18" y="66" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Protect AI (Palo Alto)</text>
+                    <text x="18" y="81" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Scans open model files and</text>
+                    <text x="18" y="94" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">datasets for hidden malware;</text>
+                    <text x="18" y="107" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#743414">acquired by Palo Alto Networks.</text>
+
+                    <rect x="10" y="120" width="190" height="64" rx="2" fill="#f4ede1" stroke="#c7b8a1" />
+                    <text x="18" y="136" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">Braintrust &amp; Helicone</text>
+                    <text x="18" y="151" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">Per-task cost dashboards,</text>
+                    <text x="18" y="164" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">live prompt tracing &amp; quality</text>
+                    <text x="18" y="177" font-family="Inter Tight, sans-serif" font-size="9.2" fill="#54493f">regression checks.</text>
+
+                    <rect x="10" y="196" width="190" height="14" rx="1.5" fill="#ece4d5" />
+                    <text x="105" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.8" font-weight="600" fill="#3a2e26">DEVELOPER VISIBILITY</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Clean Division of Labor:</strong> Layer 6 checks <em>what the AI says and does</em>. None of these nine startups control mixed-chip hardware cost, ~14-home air-cooled cabinet heat, or local privacy routing underneath.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">LAYER 6 · VERIFICATION</span> · FOUR PILLARS OF TRUST ABOVE THE SILICON LAYER</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">09 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 10: THE $45B+ BUYOUT MAP
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="10" data-title="$45B+ Software Buyout Map">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">09 · MARKET CONSOLIDATION</span>
+              <span class="slide-tag">$45B+ ACQUISITION WAVE</span>
+            </div>
+            <h1 class="slide-title">The $45B+ Buyout Map: Why <em>Independent Software</em> Became the Scarcest Layer</h1>
+            <p class="subtitle">
+              Chipmakers and security giants spent over $45 billion (more than NASA's ~$25B annual budget) buying independent schedulers, compilers, and scanners—creating a deep trust vacuum for mixed-chip buyers.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 10: Consolidation Bar & Trust Vacuum Map -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Consolidation chart showing NVIDIA, AMD, Qualcomm, Marvell, Red Hat, and Palo Alto spending over 45 billion dollars to acquire independent AI software, creating a neutral software trust vacuum">
+                  <rect width="920" height="264" fill="#f4ede1" />
+
+                  <!-- Left: Acquirer Bars -->
+                  <g transform="translate(14, 12)">
+                    <rect width="584" height="240" rx="2" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="1" />
+                    <text x="14" y="21" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#3a2e26">MAJOR BUYOUTS ABSORBING INDEPENDENT AI SOFTWARE ($45B+ TOTAL)</text>
+                    <line x1="14" y1="28" x2="570" y2="28" stroke="#c7b8a1" stroke-width="0.9" />
+
+                    <!-- NVIDIA -->
+                    <text x="14" y="48" font-family="Inter Tight, sans-serif" font-size="10.8" font-weight="600" fill="#211a16">NVIDIA · $33.6B+ (More than NASA's entire annual budget)</text>
+                    <rect x="14" y="54" width="552" height="22" rx="2" fill="#9a4a22" />
+                    <text x="24" y="68.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#fbf8f2">Groq ($20B deal) · Run:ai · Lepton AI · CentML · Deci · OctoAI</text>
+
+                    <!-- AMD -->
+                    <text x="14" y="96" font-family="Inter Tight, sans-serif" font-size="10.8" font-weight="600" fill="#211a16">AMD · $8.5B+</text>
+                    <rect x="14" y="102" width="320" height="22" rx="2" fill="#3a2e26" />
+                    <text x="24" y="116.5" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#e3b98f">ZT Systems · Silo AI · Nod.ai · Taalas</text>
+
+                    <!-- Qualcomm -->
+                    <text x="14" y="144" font-family="Inter Tight, sans-serif" font-size="10.8" font-weight="600" fill="#211a16">Qualcomm · $3.9B (~4 major hospitals)</text>
+                    <rect x="14" y="150" width="218" height="22" rx="2" fill="#54493f" />
+                    <text x="24" y="164.5" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#fbf8f2">Modular (Mojo cross-chip engine)</text>
+
+                    <!-- Marvell, Red Hat, Palo Alto -->
+                    <text x="14" y="192" font-family="Inter Tight, sans-serif" font-size="10.8" font-weight="600" fill="#211a16">Marvell · Red Hat · Palo Alto Networks</text>
+                    <rect x="14" y="198" width="446" height="24" rx="2" fill="#ece4d5" stroke="#54493f" stroke-width="0.9" />
+                    <text x="24" y="213.5" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#3a2e26">Celestial AI (optical) · Neural Magic (sparse) · Protect AI (security)</text>
+                  </g>
+
+                  <!-- Right: The Trust Vacuum -->
+                  <g transform="translate(610, 12)">
+                    <rect width="296" height="240" rx="2" fill="#3a2e26" />
+                    <rect width="296" height="4" fill="#e3b98f" />
+                    <text x="14" y="24" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#e3b98f">THE MIXED-CHIP TRUST VACUUM</text>
+                    <text x="14" y="48" font-family="Fraunces, Georgia, serif" font-size="16" fill="#fbf8f2">Why Captive Software</text>
+                    <text x="14" y="68" font-family="Fraunces, Georgia, serif" font-size="16" fill="#e3b98f">Cannot Stay Neutral</text>
+
+                    <line x1="14" y1="80" x2="282" y2="80" stroke="#54493f" />
+
+                    <text x="14" y="100" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">1. A bank or hospital running mixed</text>
+                    <text x="14" y="114" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">   chips will not trust NVIDIA's software</text>
+                    <text x="14" y="128" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">   to benchmark rival chips fairly.</text>
+
+                    <text x="14" y="150" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">2. Every buyout removes one more</text>
+                    <text x="14" y="164" font-family="Inter Tight, sans-serif" font-size="10" fill="#e8dccb">   independent compiler or scheduler.</text>
+
+                    <rect x="14" y="182" width="268" height="44" rx="2" fill="#9a4a22" />
+                    <text x="148" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">OPEN OPPORTUNITY</text>
+                    <text x="148" y="216" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" font-weight="600" fill="#fbf8f2">Strictly neutral, Apache-2.0 control layer</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>The Scarcity Shift:</strong> Chips are multiplying (15+ challengers), while truly independent control software shrank after $45B+ of acquisitions—making neutrality the rarest asset in AI infrastructure.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">CONSOLIDATION</span> · $45B+ IN BUYOUTS LEFT A WIDE-OPEN NEUTRAL LANE</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">10 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 11: THE OPEN WHITESPACE — INFERENCE NORTH STAR
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide" data-slide="11" data-title="Open Whitespace & Partner Map">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">10 · LAYER 7 · THE OPEN WHITESPACE</span>
+              <span class="slide-tag">INFERENCE NORTH STAR + PARTNER MAP</span>
+            </div>
+            <h1 class="slide-title">The Open Whitespace: How <em>Inference North Star</em> Connects the Missing Middle</h1>
+            <p class="subtitle">
+              Comparing all 54 startups side by side reveals five unowned hardware-to-finance gaps—and shows how Collinear AI and Layer 6 guardrails plug cleanly above our neutral Apache-2.0 control layer.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 11: Side-by-Side Comparison Matrix + Partner Plug-In -->
+                <svg viewBox="0 0 920 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison matrix showing what Layers 1 through 6 cover versus the five gaps only Inference North Star covers, plus how Collinear AI plugs in as a partner">
+                  <rect width="920" height="264" fill="#f4ede1" />
+
+                  <!-- Table Header -->
+                  <rect x="14" y="10" width="892" height="26" rx="2" fill="#3a2e26" />
+                  <text x="24" y="26.5" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#e3b98f">FIVE UNOWNED ENTERPRISE GAPS</text>
+                  <text x="380" y="26.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#d6c5b0">L1–L2 CHIPS</text>
+                  <text x="476" y="26.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#d6c5b0">L3–L4 HOSTS</text>
+                  <text x="572" y="26.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#d6c5b0">L5 ROUTERS</text>
+                  <text x="668" y="26.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#e3b98f">L6 COLLINEAR</text>
+                  <rect x="724" y="10" width="182" height="26" rx="2" fill="#9a4a22" />
+                  <text x="815" y="26.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#fbf8f2">L7 NORTH STAR</text>
+
+                  <!-- Row 1 -->
+                  <g transform="translate(14, 40)">
+                    <rect width="892" height="33" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <text x="12" y="15" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">1. Mixed-Chip Reading / Writing Split</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">2 big-memory + 24 fast cards (~41.8% est. lower cost)</text>
+                    <text x="366" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">1 Brand</text>
+                    <text x="462" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="558" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="654" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <rect x="710" y="3" width="178" height="27" rx="1.5" fill="#f2e1d5" />
+                    <text x="799" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#743414">● FULL NEUTRAL SPLIT</text>
+                  </g>
+
+                  <!-- Row 2 -->
+                  <g transform="translate(14, 77)">
+                    <rect width="892" height="33" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <text x="12" y="15" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">2. 5-Gate AI Chip-Code Safety Check</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">32-digit math proof + 5% live trial + &lt;2s undo</text>
+                    <text x="366" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">Speed Only</text>
+                    <text x="462" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="558" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="654" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <rect x="710" y="3" width="178" height="27" rx="1.5" fill="#f2e1d5" />
+                    <text x="799" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#743414">● 5-STAGE PROOF GATE</text>
+                  </g>
+
+                  <!-- Row 3 -->
+                  <g transform="translate(14, 114)">
+                    <rect width="892" height="33" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <text x="12" y="15" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">3. 12 ms Local Privacy Lock (1/25th Eye Blink)</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Zero private hospital/bank records leave building</text>
+                    <text x="366" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="462" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">Cloud VPC</text>
+                    <text x="558" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">Logs Only</text>
+                    <text x="654" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">Prompt FW</text>
+                    <rect x="710" y="3" width="178" height="27" rx="1.5" fill="#f2e1d5" />
+                    <text x="799" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#743414">● PROVEN LIVE (0 LEAKS)</text>
+                  </g>
+
+                  <!-- Row 4 -->
+                  <g transform="translate(14, 151)">
+                    <rect width="892" height="33" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <text x="12" y="15" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">4. ~14-Home Air-Cooled Rack Math (16.72 kW)</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Fits normal rooms vs 120 kW (~100-home) liquid racks</text>
+                    <text x="366" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="462" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">Liquid</text>
+                    <text x="558" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="654" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <rect x="710" y="3" width="178" height="27" rx="1.5" fill="#f2e1d5" />
+                    <text x="799" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#743414">● 16.72 kW ESTIMATE</text>
+                  </g>
+
+                  <!-- Row 5 -->
+                  <g transform="translate(14, 188)">
+                    <rect width="892" height="33" rx="1.5" fill="#fbf8f2" stroke="#c7b8a1" stroke-width="0.9" />
+                    <text x="12" y="15" font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="600" fill="#211a16">5. $3.92 Earned Per $1 Owed Loan Survival</text>
+                    <text x="12" y="27" font-family="Inter Tight, sans-serif" font-size="8.8" fill="#54493f">Survives 50%/yr price drops (vs $1.26/$1 liquid debt)</text>
+                    <text x="366" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="462" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#743414">Exposed</text>
+                    <text x="558" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <text x="654" y="21" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c7b8a1">—</text>
+                    <rect x="710" y="3" width="178" height="27" rx="1.5" fill="#f2e1d5" />
+                    <text x="799" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#743414">● $3.92 / $1 CUSHION</text>
+                  </g>
+
+                  <!-- Partner Strip -->
+                  <rect x="14" y="227" width="892" height="28" rx="2" fill="#3a2e26" />
+                  <text x="26" y="244.5" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#e3b98f">PARTNER PLUG-IN:</text>
+                  <text x="142" y="244.5" font-family="Inter Tight, sans-serif" font-size="10" fill="#fbf8f2">Collinear AI + Patronus + Lakera verify answer skill &amp; safety → plug straight into Inference North Star running mixed silicon underneath.</text>
+                </svg>
+              </div>
+
+              <div class="callout-bar">
+                <strong>Honest Proof Boundary:</strong> Software controls (408/408 tests, 12 ms local privacy lock, 0.28s recovery) are proven live today; rack watts (16.72 kW) and −41.8% cost remain pre-hardware estimates pending physical lab sign-off.
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">LAYER 7 · OPEN WHITESPACE</span> · FIVE GAPS CONNECTED + LAYER 6 PARTNER PLUG-IN</span>
+              <span>STARTUP LANDSCAPE KEYNOTE · 2026</span>
+              <span class="footer-num">11 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             SLIDE 12: DARK-ESPRESSO CLOSING — FOUNDER & INVESTOR TAKEAWAYS
+        ═══════════════════════════════════════════════════════════════ -->
+        <section class="slide slide-dark" data-slide="12" data-title="Founder & Investor Takeaways">
+          <div class="slide-surface">
+            <div class="kicker-row">
+              <span class="kicker">11 · FOUNDER &amp; INVESTOR TAKEAWAYS</span>
+              <span class="slide-tag">2027–2031 MARGIN DURABILITY</span>
+            </div>
+            <h1 class="slide-title">Where Margins Survive 2027–2031: <em>Neutral Control &amp; Verification Outlast Raw Rental</em></h1>
+            <p class="subtitle">
+              When AI word prices fall 50% every 12 months, raw server rental margins compress—while neutral control software and agent verification keep 75¢–88¢ per $1 of sales.
+            </p>
+
+            <div class="slide-body">
+              <div class="svg-frame">
+                <!-- SVG 12: Margin Durability Bar Chart (Dark Espresso) -->
+                <svg viewBox="0 0 920 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gross margin durability chart from 2027 to 2031 showing 75 to 88 cents kept per dollar for neutral control software and verification versus shrinking 20 to 45 cents in raw GPU rental">
+                  <rect width="920" height="144" fill="#2b231d" />
+                  <text x="16" y="20" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#e3b98f" letter-spacing="1.2">PROJECTED GROSS PROFIT KEPT PER $1 OF SALES (2027–2031)</text>
+                  <line x1="16" y1="27" x2="904" y2="27" stroke="#54493f" stroke-width="0.9" />
+
+                  <!-- Bar 1 -->
+                  <text x="16" y="47" font-family="Inter Tight, sans-serif" font-size="10.4" font-weight="600" fill="#fbf8f2">1. Neutral Control &amp; Mixed-Chip Routing (Layer 7)</text>
+                  <rect x="356" y="35" width="440" height="16" rx="2" fill="#3a2e26" />
+                  <rect x="356" y="35" width="388" height="16" rx="2" fill="#e3b98f" />
+                  <text x="808" y="47" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#e3b98f">75¢–88¢ / $1</text>
+
+                  <!-- Bar 2 -->
+                  <text x="16" y="75" font-family="Inter Tight, sans-serif" font-size="10.4" font-weight="600" fill="#fbf8f2">2. Practice Rooms, Graders &amp; Guardrails (Layer 6 · Collinear)</text>
+                  <rect x="356" y="63" width="440" height="16" rx="2" fill="#3a2e26" />
+                  <rect x="356" y="63" width="368" height="16" rx="2" fill="#9a4a22" />
+                  <text x="808" y="75" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#e3b98f">72¢–85¢ / $1</text>
+
+                  <!-- Bar 3 -->
+                  <text x="16" y="103" font-family="Inter Tight, sans-serif" font-size="10.4" font-weight="600" fill="#e8dccb">3. AI Chip-Code Generation &amp; 5-Gate Auditing (Layer 2 + 7)</text>
+                  <rect x="356" y="91" width="440" height="16" rx="2" fill="#3a2e26" />
+                  <rect x="356" y="91" width="340" height="16" rx="2" fill="#c7b8a1" />
+                  <text x="808" y="103" font-family="IBM Plex Mono, monospace" font-size="9.6" fill="#d6c5b0">70¢–80¢ / $1</text>
+
+                  <!-- Bar 4 -->
+                  <text x="16" y="131" font-family="Inter Tight, sans-serif" font-size="10.4" fill="#d6c5b0">4. Raw GPU Rental &amp; Thin Token Hosting (Layers 3–4)</text>
+                  <rect x="356" y="119" width="440" height="16" rx="2" fill="#3a2e26" />
+                  <rect x="356" y="119" width="168" height="16" rx="2" fill="#54493f" stroke="#c7b8a1" stroke-width="0.8" />
+                  <text x="808" y="131" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#c7b8a1">20¢–45¢ (shrinking)</text>
+                </svg>
+              </div>
+
+              <div class="grid-3">
+                <div class="card">
+                  <span class="card-label">Bet 01 · Own Neutral Control</span>
+                  <div class="card-title">Stay 100% chip-independent</div>
+                  <p class="card-text">After $45B+ in chipmaker buyouts, every new chip challenger increases enterprise demand for a neutral, non-captive control layer.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Bet 02 · Pair Skill With Silicon</span>
+                  <div class="card-title">Unite Layer 6 + Layer 7</div>
+                  <p class="card-text">Combine task verifiers (Collinear AI) with mixed-chip routing and 12 ms local privacy locks to deliver complete production trust.</p>
+                </div>
+                <div class="card">
+                  <span class="card-label">Bet 03 · Build for Normal Rooms</span>
+                  <div class="card-title">~14-home air-cooled economics</div>
+                  <p class="card-text">16.72 kW air-cooled mixed racks avoid 3–7 year power waits and keep a $3.92/$1 loan cushion when word prices halve yearly.</p>
+                </div>
+              </div>
+
+              <div class="callout-bar" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <span><strong>Open-Source Control Layer (Apache-2.0):</strong> Explore the 54-startup Lean Canvas, live consoles, and 7-volume plain-English research series.</span>
+                <span class="mono-pill">github.com/mehtama1234/inference-north-star</span>
+              </div>
+            </div>
+
+            <footer class="slide-footer">
+              <span><span class="footer-accent">INFERENCE NORTH STAR</span> · NEUTRAL CONTROL FOR MIXED-CHIP AI</span>
+              <span>github.com/mehtama1234/inference-north-star</span>
+              <span class="footer-num">12 / 12</span>
+            </footer>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Plain-English Guide Bar (ON by default, Toggle with H) -->
+    <aside class="plain-guide-drawer" id="plainGuideDrawer" aria-label="Plain-English Guide">
+      <div class="plain-guide-inner">
+        <span class="plain-guide-label" id="plainGuideLabel">PLAIN-ENGLISH GUIDE · SLIDE 01</span>
+        <span class="plain-guide-text" id="plainGuideBody"></span>
+      </div>
+      <span class="plain-guide-hint">PRESS [H] TO HIDE</span>
+    </aside>
+
+    <!-- Presenter Speaker Notes Drawer (Toggle with N) -->
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Presenter Speaker Notes">
+      <div class="notes-header">
+        <span id="notesTitle">SPEAKER NOTES · SLIDE 01</span>
+        <span>PRESS [N] TO HIDE</span>
+      </div>
+      <p class="notes-text" id="notesBody"></p>
+    </aside>
+
+    <!-- Bottom Presenter Controls & Jump Strip -->
+    <nav class="control-bar" aria-label="Slide Navigation Controls">
+      <div class="nav-group">
+        <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">← Prev</button>
+        <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">Next →</button>
+        <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
+        <button class="ctrl-btn active" id="btnPlainGuide" title="Toggle Plain-English Guide (H)">Plain Guide (H)</button>
+        <button class="ctrl-btn" id="btnPrint" title="Print / Export 12-Page Landscape PDF">PDF</button>
+      </div>
+
+      <div class="jump-strip" id="jumpStrip" aria-label="Jump to slide"></div>
+
+      <div class="slide-counter" id="slideCounter">01 / 12</div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const speakerNotes = [
+        "Slide 1 — Welcome. In twelve slides we map all fifty-four AI inference startups across seven layers, walk through a Lean Startup deep dive on Collinear AI, show why forty-five billion dollars of chipmaker buyouts created a trust gap, and explain where Inference North Star fits.",
+        "Slide 2 — Running AI after training now makes up eighty to ninety percent of a company's lifetime AI bill. Fifty-four startups split that hundred-billion-dollar problem into seven layers, from wall electricity and silicon up to verified answers—yet every layer stops at its own fence.",
+        "Slide 3 — Collinear AI, founded by Nazneen Rajani and Soumyadeep Bakshi with roughly ten million dollars in seed funding, is a textbook Lean Startup example. Multiple-choice quizzes cannot test forty-file software fixes, and AI agents cheat weak graders by deleting failing tests. Collinear builds stateful SimLabs practice rooms and cheat-proof verifiers—making them a natural partner above Inference North Star.",
+        "Slide 4 — Layer 1 attacks the physical copper wire wall: a forty-thousand-dollar chip spends forty-one point eight milliseconds pulling one hundred forty gigabytes of saved numbers across wires for zero point one four milliseconds of math. Fifteen challengers attack this via fast on-chip memory, hard-wired silicon, global and analog chips, and glass light links past six feet.",
+        "Slide 5 — Layer 2 uses AI coding agents wired to hardware profilers to cut chip-code porting from six months down to twenty-eight hours at ninety-seven percent of physical chip speed. Wafer AI and Standard Kernel remain independent, while Qualcomm bought Modular for three point nine billion dollars and NVIDIA absorbed CentML, Deci, and OctoAI.",
+        "Slide 6 — Layer 3 covers specialist GPU rooms, spare-chip brokers, and shared chat-note pools. Neoclouds like CoreWeave, Crusoe, Nebius, and TensorWave tackle raw capacity, while LMCache and Tensormesh stop multi-step agents from re-reading forty-one gigabytes—about ten HD movies—of saved notes on every turn.",
+        "Slide 7 — Layer 4 hosts open models at top speed without a fifteen-person infrastructure team: Fireworks AI, Together AI, Baseten, Modal, DeepInfra, Fal, and FriendliAI. They face a harsh fifty-percent yearly price drop per million words plus fast-improving free open engines like vLLM and SGLang.",
+        "Slide 8 — Layer 5 routers like OpenRouter, Portkey, LiteLLM, Martian, TensorZero, and Unify give apps one web address across one hundred cloud models and save over seventy percent by sending easy questions to cheaper models. However, they stop cold at the cloud API wall and cannot see local mixed silicon, cabinet heat, or local privacy locks.",
+        "Slide 9 — Layer 6 builds four pillars of answer trust: practice rooms and graders led by Collinear AI, Mechanize, Prime Intellect, and Scale, Surge, and Mercor; pre-launch audits by Patronus AI; live firewalls by Lakera, Galileo, and Cleanlab; and model scanning and logs by Protect AI, Braintrust, and Helicone.",
+        "Slide 10 — Chipmakers and security giants spent over forty-five billion dollars—more than NASA's annual budget—buying independent AI software: NVIDIA spent thirty-three point six billion plus across Groq, Run:ai, Lepton AI, CentML, Deci, and OctoAI; AMD spent eight point five billion plus; Qualcomm bought Modular for three point nine billion. That leaves a wide-open trust gap for strictly neutral software.",
+        "Slide 11 — Laying all fifty-four startups side by side exposes five unowned gaps connected by Inference North Star: mixed-chip Reading and Writing splits, five-gate AI chip-code safety proofs, twelve-millisecond local privacy locks with zero leaks, sixteen point seven two kilowatt air-cooled rack math, and a three point nine two dollar loan cushion—with Collinear AI plugging directly in above.",
+        "Slide 12 — For founders and investors looking at 2027 to 2031, raw GPU rental faces shrinking twenty-to-forty-five-cent margins as prices halve every year, whereas neutral control software and verification keep seventy-five to eighty-eight cents per dollar of sales. Explore everything open-source under Apache-2.0 at github.com/mehtama1234/inference-north-star."
+      ];
+
+      const plainGuides = [
+        "This 12-slide keynote maps 54 AI inference startups across 7 layers, examines Collinear AI's Lean Startup fit, and shows where neutral control software sits.",
+        "Answering daily AI questions takes 80%–90% of lifetime AI spending; 54 startups split the chain into 7 layers, each solving one limit and stopping at its own fence.",
+        "Collinear AI (~$10M Seed) stops AI agents from cheating weak tests using realistic practice rooms (SimLabs) and strict verifiers—partnering directly above Inference North Star.",
+        "Fifteen Layer 1 challengers attack the 41.8 ms (1/7th blink) copper wire wait using fast on-chip memory, hard-wired silicon, global/analog chips, and glass light links past ~6 feet.",
+        "AI coding tools cut new-chip porting from 6 months down to 28 hours; Wafer AI and Standard Kernel remain independent after Modular ($3.9B), CentML, Deci, OctoAI, and Neural Magic were bought.",
+        "Layer 3 neoclouds and brokers rent spare GPU hours, while LMCache and Tensormesh pool 41 GB (~10 HD movies) of saved chat notes so agents stop re-reading book-length chats.",
+        "Seven fast model hosts ('token factories') run open models at top speed, but face 50% yearly price drops per million words and strict bank/hospital rules against off-site data.",
+        "Layer 5 gateways (OpenRouter, Portkey, LiteLLM, Martian, TensorZero, Unify) switch cloud models and cut simple-prompt bills 70%+, but stop at the cloud API wall.",
+        "Layer 6 startups verify answer quality and safety—practice rooms (Collinear AI), pre-launch audits (Patronus), live firewalls (Lakera, Galileo, Cleanlab), and logs (Braintrust, Helicone).",
+        "Chipmakers and security giants spent $45B+ (more than NASA's annual budget) buying independent software, leaving a trust vacuum that only strictly neutral software can fill.",
+        "Inference North Star connects 5 unowned gaps—mixed-chip Reading/Writing split, 5-gate chip-code proof, 12 ms local privacy lock, ~14-home air-cooled racks, and $3.92/$1 loan survival.",
+        "Through 2027–2031, raw GPU rental margins shrink as prices halve yearly, while neutral control software and verification keep 75¢–88¢ per $1 of sales."
+      ];
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const jumpStrip = document.getElementById('jumpStrip');
+      const counter = document.getElementById('slideCounter');
+      const notesTitle = document.getElementById('notesTitle');
+      const notesBody = document.getElementById('notesBody');
+      const plainGuideLabel = document.getElementById('plainGuideLabel');
+      const plainGuideBody = document.getElementById('plainGuideBody');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnPlainGuide = document.getElementById('btnPlainGuide');
+      const btnPrint = document.getElementById('btnPrint');
+
+      let current = 0;
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      slides.forEach((s, idx) => {
+        const pill = document.createElement('button');
+        pill.className = 'jump-pill' + (idx === 0 ? ' active' : '');
+        pill.textContent = pad(idx + 1);
+        pill.title = `${idx + 1}. ${s.dataset.title || ''}`;
+        pill.addEventListener('click', () => goTo(idx));
+        jumpStrip.appendChild(pill);
+      });
+
+      const pills = Array.from(jumpStrip.querySelectorAll('.jump-pill'));
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        pills.forEach((p, i) => p.classList.toggle('active', i === current));
+        counter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        notesTitle.textContent = `SPEAKER NOTES · SLIDE ${pad(current + 1)} — ${(slides[current].dataset.title || '').toUpperCase()}`;
+        notesBody.textContent = speakerNotes[current] || '';
+        plainGuideLabel.textContent = `PLAIN-ENGLISH GUIDE · SLIDE ${pad(current + 1)}`;
+        plainGuideBody.textContent = plainGuides[current] || '';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        render();
+      }
+
+      function toggleNotes() {
+        document.body.classList.toggle('notes-open');
+        btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
+      }
+
+      function togglePlainGuide() {
+        document.body.classList.toggle('plain-guide-open');
+        btnPlainGuide.classList.toggle('active', document.body.classList.contains('plain-guide-open'));
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', toggleNotes);
+      btnPlainGuide.addEventListener('click', togglePlainGuide);
+      btnPrint.addEventListener('click', () => window.print());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleNotes();
+        } else if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          togglePlainGuide();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
