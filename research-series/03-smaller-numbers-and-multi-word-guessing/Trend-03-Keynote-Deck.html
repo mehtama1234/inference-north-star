@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volume 3: Moving Fewer Bytes &amp; Checking Multiple Words at Once — Sense-to-Silicon Keynote</title>
+  <title>Volume 3: Storing Smaller Numbers &amp; Checking 5 Words at Once — Sense-to-Silicon Keynote</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -748,56 +748,56 @@
         <!-- ═══════════════════════════════════════════════════════════════
              SLIDE 01 — DARK ESPRESSO COVER
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide slide-dark active" data-slide="1" data-title="Volume 3 Cover">
+        <section class="slide slide-dark active" data-slide="1" data-title="Smaller Numbers &amp; Multi-Word Checks">
           <div class="slide-surface" style="justify-content: space-between;">
             <div class="kicker-row">
               <span class="kicker">INFERENCE NORTH STAR · RESEARCH SERIES · VOLUME 03</span>
-              <span class="slide-tag">TREND 03 · 3A + 3B KEYNOTE</span>
+              <span class="slide-tag">TWO WAYS TO BEAT THE WIRE LIMIT</span>
             </div>
 
             <div class="grid-2-wide-left" style="flex:1; align-items:center; gap:24px;">
               <div style="display:flex; flex-direction:column; gap:14px;">
-                <h1 class="slide-title" style="font-size:clamp(28px, 3.1vw, 44px); line-height:1.06;">
-                  Moving Fewer Bytes &amp; <em>Checking Multiple Words</em> at Once
+                <h1 class="slide-title" style="font-size:clamp(28px, 3.0vw, 42px); line-height:1.06;">
+                  Storing <em>Smaller Numbers</em> &amp; Checking <em>5 Words</em> Per Trip
                 </h1>
                 <p class="subtitle" style="margin-bottom:0; max-width:56ch;">
-                  Two direct engineering attacks on the exact same copper-wire memory limit: shrinking saved weights from 16 bits down to 4 bits and 1.58 bits (3A), and verifying 5 guessed words in a single wire read before hitting the 32–64 user Busy-Chip Cliff (3B).
+                  Every word an AI writes forces a chip to carry 140 billion numbers across copper wires. Shrinking each number moves 4×–10× less data, and checking 5 guessed words during one trip delivers replies 2.5×–3.1× faster.
                 </p>
                 <div class="grid-2" style="gap:10px; margin-top:4px;">
                   <div class="card">
-                    <span class="card-label">Part 3A · Precision Physics</span>
+                    <span class="card-label">Part 3A · Smaller Numbers</span>
                     <div class="metric-champagne">140 → 14 GB</div>
-                    <p class="card-text">NVFP4 (16-num), MXFP4 (32-num), and native 1.58-bit BitNet cut wire transfers 3.6×–10×.</p>
+                    <p class="card-text">Storing each saved number with half a byte instead of 2 bytes moves 4× less data over copper wires—so replies arrive up to 4× faster.</p>
                   </div>
                   <div class="card">
-                    <span class="card-label">Part 3B · Multi-Word Verification</span>
+                    <span class="card-label">Part 3B · Multi-Word Checks</span>
                     <div class="metric-champagne">2.5× – 3.1×</div>
-                    <p class="card-text">Lossless 5-word verification at 1–8 users, with auto-OFF control at the 32–64 user cliff.</p>
+                    <p class="card-text">Checking 5 guessed words during one wire trip speeds up 1–8 users with identical answers, then switches OFF at 32+ users.</p>
                   </div>
                 </div>
               </div>
 
               <!-- SVG #1: Dual-Lever Copper Wire Emblem -->
               <div class="svg-frame" style="padding:14px;">
-                <svg viewBox="0 0 420 300" role="img" aria-label="Dual attack on the copper memory wire limit">
+                <svg viewBox="0 0 420 300" role="img" aria-label="Two ways to beat the copper wire limit: storing smaller numbers and checking 5 guessed words per trip">
                   <rect x="10" y="10" width="400" height="280" rx="4" fill="#211a16" stroke="#54493f" stroke-width="1.2"/>
-                  <text x="210" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e3b98f" letter-spacing="1.4">THE SINGLE COPPER WIRE LIMIT (3.35 TB/S)</text>
+                  <text x="210" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#e3b98f" letter-spacing="1.2">THE SINGLE COPPER WIRE LIMIT (3.35 TB/S)</text>
 
                   <!-- Top Lever: 3A -->
                   <rect x="28" y="54" width="364" height="88" rx="3" fill="#2b231d" stroke="#e3b98f" stroke-width="1.2"/>
-                  <text x="42" y="74" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#e3b98f">LEVER 3A · FEWER DIGITS PER NUMBER</text>
-                  <rect x="42" y="86" width="160" height="16" rx="2" fill="#54493f"/>
-                  <text x="122" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4ede1">16-BIT · 140 GB</text>
-                  <path d="M210 94 L236 94" stroke="#e3b98f" stroke-width="2" marker-end="url(#arrowGold)"/>
-                  <rect x="244" y="86" width="52" height="16" rx="2" fill="#9a4a22"/>
-                  <text x="270" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#fbf8f2">4-BIT</text>
-                  <rect x="304" y="86" width="30" height="16" rx="2" fill="#e3b98f"/>
-                  <text x="360" y="98" font-family="IBM Plex Mono, monospace" font-size="9" fill="#e3b98f">1.58b</text>
-                  <text x="42" y="124" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#d6c5b0">Shrink each wire read from 42 ms down to 11 ms (FP4) or 4.2 ms (1.58b).</text>
+                  <text x="42" y="74" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#e3b98f">LEVER 3A · STORE SMALLER NUMBERS</text>
+                  <rect x="42" y="86" width="152" height="16" rx="2" fill="#54493f"/>
+                  <text x="118" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#f4ede1">2-BYTE · 140 GB</text>
+                  <path d="M202 94 L228 94" stroke="#e3b98f" stroke-width="2" marker-end="url(#arrowGold)"/>
+                  <rect x="236" y="86" width="66" height="16" rx="2" fill="#9a4a22"/>
+                  <text x="269" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#fbf8f2">HALF-BYTE</text>
+                  <rect x="310" y="86" width="24" height="16" rx="2" fill="#e3b98f"/>
+                  <text x="364" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#e3b98f">3-CHOICE</text>
+                  <text x="42" y="124" font-family="Inter Tight, sans-serif" font-size="10.4" fill="#d6c5b0">Cuts each wire trip from 42 ms to 11 ms (half-byte) or 4.2 ms.</text>
 
                   <!-- Bottom Lever: 3B -->
                   <rect x="28" y="158" width="364" height="114" rx="3" fill="#2b231d" stroke="#9a4a22" stroke-width="1.4"/>
-                  <text x="42" y="178" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#e3b98f">LEVER 3B · CHECK 5 WORDS PER WIRE READ</text>
+                  <text x="42" y="178" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#e3b98f">LEVER 3B · CHECK 5 GUESSED WORDS IN ONE TRIP</text>
                   <rect x="42" y="190" width="58" height="24" rx="2" fill="#9a4a22"/>
                   <text x="71" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#fbf8f2">WORD 1</text>
                   <rect x="106" y="190" width="58" height="24" rx="2" fill="#9a4a22"/>
@@ -808,8 +808,8 @@
                   <text x="263" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e3b98f">WORD 4</text>
                   <rect x="298" y="190" width="58" height="24" rx="2" fill="#3a2e26" stroke="#c7b8a1" stroke-dasharray="3,2"/>
                   <text x="327" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#c7b8a1">WORD 5</text>
-                  <text x="42" y="236" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#d6c5b0">One 42 ms wire read verifies 5 guessed words using idle math circuits.</text>
-                  <text x="42" y="254" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e3b98f">AUTO-OFF AT 32–64 USERS · ZERO QUALITY LOSS</text>
+                  <text x="42" y="236" font-family="Inter Tight, sans-serif" font-size="10.4" fill="#d6c5b0">One 42 ms wire trip checks 5 guessed words using idle math circuits.</text>
+                  <text x="42" y="254" font-family="IBM Plex Mono, monospace" font-size="9.3" fill="#e3b98f">AUTO-OFF AT 32+ USERS · IDENTICAL ANSWERS</text>
 
                   <defs>
                     <marker id="arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -821,8 +821,8 @@
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">SENSE-TO-SILICON</span> · VOLUME 03 MONOGRAPH SERIES</span>
-              <span>3A QUANTIZATION + 3B SPECULATIVE DECODING</span>
+              <span><span class="footer-accent">SENSE-TO-SILICON</span> · VOLUME 03 RESEARCH SERIES</span>
+              <span>3A SMALLER NUMBERS + 3B MULTI-WORD CHECKS</span>
               <span class="footer-num">01 / 10</span>
             </footer>
           </div>
@@ -831,66 +831,66 @@
         <!-- ═══════════════════════════════════════════════════════════════
              SLIDE 02 — WIRE-DATA REDUCTION BARS (140 GB -> 14 GB)
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide" data-slide="2" data-title="One Copper Wire Limit, Fewer Bytes Per Weight">
+        <section class="slide" data-slide="2" data-title="Half-Byte Numbers Move 4x Less Data">
           <div class="slide-surface">
             <div class="kicker-row">
-              <span class="kicker">PART 3A · MEMORY-BANDWIDTH ARITHMETIC</span>
-              <span class="slide-tag">70B MODEL · H100 3.35 TB/S BASELINE</span>
+              <span class="kicker">PART 3A · WHY SMALLER NUMBERS MEAN FASTER REPLIES</span>
+              <span class="slide-tag">70-BILLION-NUMBER MODEL · ONE CHIP</span>
             </div>
-            <h1 class="slide-title">Shrinking Digits Directly Cuts <em>Copper Wire Time</em></h1>
+            <h1 class="slide-title">Half-Byte Numbers Move <em>4× Less Data</em>, So Replies Arrive 4× Faster</h1>
             <p class="subtitle">
-              Generating one word from a 70B model requires reading all 70 billion weights from off-chip memory. On a 3.35 TB/s H100 chip, every binary digit removed per weight directly shortens the wire read.
+              Storing each saved number with half a byte instead of 2 bytes moves 4× less data over copper wires—so replies arrive up to 4× faster. Every bit removed shrinks every single wire trip in exact proportion.
             </p>
 
             <div class="slide-body">
               <div class="grid-2-wide-left" style="flex:1; align-items:stretch;">
                 <!-- SVG #2: 140 GB -> 70 GB -> 35 GB -> 14 GB Wire-Data Bars -->
                 <div class="svg-frame rust-top">
-                  <svg viewBox="0 0 560 285" role="img" aria-label="Weight transfer volume per word from 140 GB down to 14 GB">
-                    <text x="16" y="22" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">BYTES READ ACROSS COPPER WIRES PER GENERATED WORD (70B MODEL)</text>
+                  <svg viewBox="0 0 560 285" role="img" aria-label="Data carried across copper wires per word from 140 GB down to 14 GB">
+                    <text x="16" y="22" font-family="IBM Plex Mono, monospace" font-size="10.6" font-weight="600" fill="#3a2e26">DATA CARRIED OVER COPPER WIRES TO WRITE 1 WORD (70B MODEL)</text>
 
-                    <!-- Row 1: BF16 -->
-                    <text x="16" y="56" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#211a16">BF16 (16-bit)</text>
+                    <!-- Row 1: 2 bytes -->
+                    <text x="16" y="56" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">2 bytes / num</text>
                     <rect x="148" y="40" width="320" height="28" rx="2" fill="#3a2e26"/>
-                    <text x="160" y="59" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#f4ede1">140.0 GB · 41.8 ms / word (1.0×)</text>
-                    <text x="476" y="59" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#54493f">~24 w/s</text>
+                    <text x="160" y="59" font-family="IBM Plex Mono, monospace" font-size="11.2" font-weight="600" fill="#f4ede1">140.0 GB · 41.8 ms / word (1.0×)</text>
+                    <text x="476" y="59" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#54493f">~24 w/s</text>
 
-                    <!-- Row 2: FP8 -->
-                    <text x="16" y="106" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#211a16">FP8 (8-bit)</text>
+                    <!-- Row 2: 1 byte -->
+                    <text x="16" y="106" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">1 byte / num</text>
                     <rect x="148" y="90" width="160" height="28" rx="2" fill="#54493f"/>
-                    <text x="160" y="109" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#f4ede1">70.0 GB · 20.9 ms</text>
-                    <text x="318" y="109" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#54493f">2.0× fewer bytes (~48 w/s)</text>
+                    <text x="160" y="109" font-family="IBM Plex Mono, monospace" font-size="11.2" font-weight="600" fill="#f4ede1">70.0 GB · 20.9 ms</text>
+                    <text x="318" y="109" font-family="IBM Plex Mono, monospace" font-size="10.2" fill="#54493f">2.0× less data (~48 w/s)</text>
 
-                    <!-- Row 3: NVFP4 / MXFP4 -->
-                    <text x="16" y="156" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9a4a22">NVFP4 / MXFP4</text>
+                    <!-- Row 3: Half-byte -->
+                    <text x="16" y="156" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#9a4a22">Half byte / num</text>
                     <rect x="148" y="140" width="84" height="28" rx="2" fill="#9a4a22"/>
-                    <text x="155" y="159" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf8f2">35–39 GB</text>
-                    <text x="242" y="159" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">10.4–11.8 ms · 3.6–4.0× (~85–96 w/s)</text>
+                    <text x="155" y="159" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#fbf8f2">35–39 GB</text>
+                    <text x="242" y="159" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#9a4a22">10.4–11.8 ms · 3.6–4.0× (~85–96 w/s)</text>
 
-                    <!-- Row 4: BitNet b1.58 -->
-                    <text x="16" y="206" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#743414">BitNet b1.58</text>
+                    <!-- Row 4: 3-choice -->
+                    <text x="16" y="206" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#743414">3-choice (-1,0,+1)</text>
                     <rect x="148" y="190" width="32" height="28" rx="2" fill="#e3b98f" stroke="#9a4a22" stroke-width="1.5"/>
-                    <text x="190" y="209" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#743414">14.0 GB · 4.2 ms · 10.0× fewer bytes (~238 w/s)</text>
+                    <text x="190" y="209" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="600" fill="#743414">14.0 GB · 4.2 ms · 10.0× less data (~238 w/s)</text>
 
                     <!-- Baseline note -->
                     <line x1="16" y1="242" x2="544" y2="242" stroke="#c7b8a1" stroke-width="1"/>
-                    <text x="16" y="262" font-family="IBM Plex Mono, monospace" font-size="9.8" fill="#54493f">WIRE LOWER BOUND AT 3.35 TB/S PEAK HBM3 · EXCLUDES KV-CACHE READS &amp; KERNEL OVERHEAD</text>
+                    <text x="16" y="262" font-family="IBM Plex Mono, monospace" font-size="9.6" fill="#54493f">PURE WIRE-TRANSFER TIME AT 3.35 TRILLION BYTES/SEC · EXCLUDES SAVED CHAT NOTES</text>
                   </svg>
                 </div>
 
                 <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
                   <div class="card accent-rust">
-                    <span class="card-label">Why 1-Word Decode Stalls</span>
-                    <div class="metric-big">295 : 1</div>
-                    <p class="card-text">An H100 needs <strong>295 math steps per byte</strong> to stay busy (`989 TFLOPS / 3.35 TB/s`), but writing 1 word does only ~1 math step per byte—leaving math circuits 99% idle.</p>
+                    <span class="card-label">Why 1-Word Writing Waits</span>
+                    <div class="metric-big">99% Idle</div>
+                    <p class="card-text">A modern chip can do <strong>295 math steps per byte carried</strong>, but writing 1 word uses only ~1 math step per byte—leaving math circuits 99% idle while waiting on wires.</p>
                   </div>
                   <div class="card">
-                    <span class="card-label">Cluster Capacity Bonus</span>
-                    <div class="card-title">Fewer Chips Per 70B Model</div>
-                    <p class="card-text">At 140 GB (BF16), a 70B model requires 2–4 GPUs just to hold weights. At 35–39 GB (FP4), it fits on a <strong>single 80 GB chip</strong> with room for saved chat notes.</p>
+                    <span class="card-label">Fewer Chips Needed</span>
+                    <div class="card-title">1 Chip Instead of 4</div>
+                    <p class="card-text">At 2 bytes per number (140 GB), a 70-billion-number model needs 2–4 chips just to fit. At half a byte (35–39 GB), it fits on a <strong>single 80 GB chip</strong> with room for chat notes.</p>
                   </div>
                   <div class="callout-bar">
-                    <strong>Key Principle:</strong> Every bit cut from weight storage cuts both memory capacity and wire-transfer time linearly.
+                    <strong>The Core Rule:</strong> Because copper wires set the speed limit, cutting number size in half doubles reply speed—and cutting it by 4× quadruples reply speed.
                   </div>
                 </div>
               </div>
@@ -898,36 +898,36 @@
 
             <footer class="slide-footer">
               <span><span class="footer-accent">3A · WIRE ARITHMETIC</span> · 140 GB → 70 GB → 35 GB → 14 GB</span>
-              <span>VOLUME 03 · TREND 03</span>
+              <span>VOLUME 03 · SMALLER NUMBERS</span>
               <span class="footer-num">02 / 10</span>
             </footer>
           </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════════
-             SLIDE 03 — OUTLIER TRAP & MICRO-BLOCK SCALING (NVFP4 / MXFP4)
+             SLIDE 03 — THE +24.0 GIANT NUMBER TRAP & 16-NUMBER RULERS
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide" data-slide="3" data-title="The +24.0 Outlier Trap & 16-Number Micro-Scaling">
+        <section class="slide" data-slide="3" data-title="Why One +24.0 Number Broke Old Shrinking">
           <div class="slide-surface">
             <div class="kicker-row">
-              <span class="kicker">PART 3A · WHY NAIVE 4-BIT FAILS &amp; HOW MICRO-SCALING SOLVES IT</span>
-              <span class="slide-tag">NVFP4 (16-NUM) · MXFP4 (32-NUM)</span>
+              <span class="kicker">PART 3A · WHY OLD SMALL-NUMBER SHRINKING FAILED &amp; HOW SMALL RULERS FIX IT</span>
+              <span class="slide-tag">16-NUMBER &amp; 32-NUMBER RULERS</span>
             </div>
-            <h1 class="slide-title">One <em>+24.0 Outlier</em> Zeroes Out 4,095 Normal Numbers</h1>
+            <h1 class="slide-title">One Giant <em>+24.0 Number</em> Forced 4,095 Normal Numbers to Zero</h1>
             <p class="subtitle">
-              Under a single shared 4-bit scale, one extreme channel value forces the rounding step to 3.43, wiping out every ordinary number in [-0.5, +0.5]. Giving every 16 or 32 numbers its own scale isolates the outlier for +0.25 to +0.5 bits.
+              Why old small-number shrinking failed: ONE giant number (+24.0) forced 4,095 normal numbers (-0.5 to +0.5) to round to zero. Giving every 16 numbers their own ruler fixes it with under 1% accuracy loss.
             </p>
 
             <div class="slide-body">
-              <!-- SVG #3: 1 Shared Scale vs. 16-Number NVFP4 Group Scaling -->
+              <!-- SVG #3: 1 Shared Ruler vs. 16-Number Group Rulers -->
               <div class="svg-frame" style="flex:1;">
-                <svg viewBox="0 0 880 265" role="img" aria-label="Comparison of one shared 4-bit scale versus 16-number NVFP4 micro-block scaling">
-                  <!-- Left Panel: 1 Shared Scale -->
+                <svg viewBox="0 0 880 265" role="img" aria-label="Comparison of one shared ruler for 4,096 numbers versus a separate ruler for every 16 numbers">
+                  <!-- Left Panel: 1 Shared Ruler -->
                   <rect x="12" y="10" width="414" height="244" rx="3" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.5"/>
                   <rect x="12" y="10" width="414" height="28" fill="#f2e1d5"/>
-                  <text x="24" y="29" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#743414">BROKEN: 1 SHARED SCALE FOR ALL 4,096 NUMBERS</text>
+                  <text x="24" y="29" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="600" fill="#743414">BROKEN: 1 SHARED RULER FOR ALL 4,096 NUMBERS</text>
 
-                  <text x="24" y="58" font-family="Inter Tight, sans-serif" font-size="11.5" fill="#211a16">Step size = 24.0 / 7 = <tspan font-family="IBM Plex Mono, monospace" font-weight="600" fill="#9a4a22">3.43 per step</tspan></text>
+                  <text x="24" y="58" font-family="Inter Tight, sans-serif" font-size="11.5" fill="#211a16">Ruler tick spacing = 24.0 / 7 = <tspan font-family="IBM Plex Mono, monospace" font-weight="600" fill="#9a4a22">3.43 per tick</tspan></text>
 
                   <!-- Row of numbers -->
                   <rect x="24" y="74" width="68" height="36" rx="2" fill="#ece4d5" stroke="#c7b8a1"/>
@@ -948,192 +948,192 @@
 
                   <rect x="328" y="74" width="84" height="36" rx="2" fill="#9a4a22"/>
                   <text x="370" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf8f2">+24.0</text>
-                  <text x="370" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e3b98f">OUTLIER</text>
+                  <text x="370" y="104" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e3b98f">GIANT</text>
 
-                  <!-- Single wide scale bracket -->
+                  <!-- Single wide ruler bracket -->
                   <path d="M24 122 L24 134 L412 134 L412 122" fill="none" stroke="#9a4a22" stroke-width="1.5"/>
-                  <text x="218" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#743414">ONE SHARED SCALE (s = 3.43) DESTROYS 99.98% OF VALUES</text>
+                  <text x="218" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#743414">ONE SHARED RULER (3.43 STEP) WIPES OUT 99.98% OF VALUES</text>
 
                   <rect x="24" y="172" width="388" height="68" rx="2" fill="#f4ede1" stroke="#c7b8a1"/>
-                  <text x="36" y="192" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#743414">Result: Severe Accuracy Collapse</text>
-                  <text x="36" y="210" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Ordinary weights in [-0.5, +0.5] divide by 3.43 to [-0.146, +0.146]</text>
-                  <text x="36" y="226" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">and round to exact zero—breaking coding, math, and recall.</text>
+                  <text x="36" y="192" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#743414">Result: Answers Break Down</text>
+                  <text x="36" y="210" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Normal numbers (-0.5 to +0.5) are far smaller than one 3.43 tick,</text>
+                  <text x="36" y="226" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">so they all round to exact zero—breaking math, code, and facts.</text>
 
-                  <!-- Right Panel: 16-Number NVFP4 Micro-Scaling -->
+                  <!-- Right Panel: 16-Number Rulers -->
                   <rect x="450" y="10" width="418" height="244" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.5"/>
                   <rect x="450" y="10" width="418" height="28" fill="#3a2e26"/>
-                  <text x="462" y="29" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#e3b98f">SOLVED: 16-NUMBER NVFP4 MICRO-BLOCK SCALING</text>
+                  <text x="462" y="29" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="600" fill="#e3b98f">FIXED: ONE SEPARATE RULER FOR EVERY 16 NUMBERS</text>
 
-                  <text x="462" y="58" font-family="Inter Tight, sans-serif" font-size="11.5" fill="#211a16">Overhead = 8-bit FP8 scale / 16 values = <tspan font-family="IBM Plex Mono, monospace" font-weight="600" fill="#3a2e26">+0.5 bits/weight</tspan></text>
+                  <text x="462" y="58" font-family="Inter Tight, sans-serif" font-size="11.5" fill="#211a16">Tiny cost = 1 small ruler per 16 numbers (<tspan font-family="IBM Plex Mono, monospace" font-weight="600" fill="#3a2e26">+12% extra space</tspan>)</text>
 
                   <!-- Group 1 -->
                   <rect x="462" y="74" width="116" height="58" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
                   <text x="520" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">GROUP 001 (16 #s)</text>
                   <text x="520" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">+0.38, -0.44, +0.21</text>
-                  <text x="520" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">s = 0.07 (EXACT)</text>
+                  <text x="520" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">Tick = 0.07 (SHARP)</text>
 
                   <!-- Group 2..255 -->
                   <rect x="588" y="74" width="136" height="58" rx="2" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2"/>
                   <text x="656" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">GROUPS 002–255</text>
-                  <text x="656" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">4,064 normal weights</text>
-                  <text x="656" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">s ≈ 0.07 (INTACT)</text>
+                  <text x="656" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">4,064 normal numbers</text>
+                  <text x="656" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#3a2e26">Tick ≈ 0.07 (INTACT)</text>
 
-                  <!-- Group 256 (Outlier Isolated) -->
+                  <!-- Group 256 (Giant Isolated) -->
                   <rect x="734" y="74" width="122" height="58" rx="2" fill="#3a2e26" stroke="#9a4a22" stroke-width="1.5"/>
                   <text x="795" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">GROUP 256 (16 #s)</text>
-                  <text x="795" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4ede1">contains +24.0</text>
-                  <text x="795" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">ISOLATED SCALE</text>
+                  <text x="795" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4ede1">holds +24.0</text>
+                  <text x="795" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#e3b98f">ISOLATED RULER</text>
 
-                  <text x="659" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">OUTLIER CONTAINED TO 16 NUMBERS · 4,080 NUMBERS PRESERVED</text>
+                  <text x="659" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#3a2e26">GIANT TRAPPED IN 16 NUMBERS · 4,080 NUMBERS SAVED</text>
 
                   <rect x="462" y="172" width="394" height="68" rx="2" fill="#f4ede1" stroke="#3a2e26"/>
-                  <text x="474" y="192" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Result: &lt; 0.5%–1.0% Accuracy Drop at 3.6×–3.8× Fewer Bytes</text>
-                  <text x="474" y="210" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f"><tspan font-weight="600" fill="#211a16">NVFP4 (Blackwell):</tspan> 16-num FP8 E4M3 scale (+0.5 bits, 4.5b eff.)</text>
-                  <text x="474" y="226" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f"><tspan font-weight="600" fill="#211a16">OCP MXFP4 (Blackwell/MI355X):</tspan> 32-num E8M0 scale (+0.25 bits, 4.25b eff.)</text>
+                  <text x="474" y="192" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Result: Under 1% Accuracy Loss With Nearly 4× Less Data</text>
+                  <text x="474" y="210" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f"><tspan font-weight="600" fill="#211a16">16-number rulers (2025–2026 chips):</tspan> sharpest accuracy (0.3–0.6% drop)</text>
+                  <text x="474" y="226" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f"><tspan font-weight="600" fill="#211a16">32-number rulers (open standard):</tspan> slightly less storage (0.5–1.0% drop)</text>
                 </svg>
               </div>
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">3A · MICRO-SCALING</span> · ISOLATING EXTREME OUTLIER CHANNELS</span>
-              <span>NVFP4 (+0.5b) · MXFP4 (+0.25b)</span>
+              <span><span class="footer-accent">3A · SMALL RULERS</span> · CONTAINING GIANT NUMBERS IN 16-NUMBER GROUPS</span>
+              <span>UNDER 1% ACCURACY LOSS</span>
               <span class="footer-num">03 / 10</span>
             </footer>
           </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════════
-             SLIDE 04 — BITNET B1.58 ADD-ONLY CIRCUITS
+             SLIDE 04 — 3-CHOICE NUMBERS (-1, 0, +1) ADD-ONLY CIRCUITS
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide" data-slide="4" data-title="BitNet b1.58: Replacing Multipliers with Additions">
+        <section class="slide" data-slide="4" data-title="Using Only -1, 0, and +1 Removes Multipliers">
           <div class="slide-surface">
             <div class="kicker-row">
-              <span class="kicker">PART 3A · BEYOND 4-BIT TO NATIVE 1.58-BIT TERNARY</span>
-              <span class="slide-tag">MICROSOFT BITNET B1.58 (2024–2025)</span>
+              <span class="kicker">PART 3A · GOING PAST HALF-BYTE STORAGE</span>
+              <span class="slide-tag">3-CHOICE NUMBERS (-1, 0, +1)</span>
             </div>
-            <h1 class="slide-title">Native <em>{-1, 0, +1}</em> Weights Eliminate Floating-Point Multipliers</h1>
+            <h1 class="slide-title">Using Only <em>-1, 0, and +1</em> Removes Heavy Multiplication Circuits</h1>
             <p class="subtitle">
-              When weights are trained from scratch to take only -1, 0, or +1 (1.58 bits per weight), a 70B model shrinks from 140 GB to 14 GB—and every floating-point multiply-accumulate collapses into a simple integer add or subtract.
+              If an AI is trained from day one so every saved number can only be -1, 0, or +1, a 70-billion-number model shrinks from 140 GB to 14 GB—and every power-hungry decimal multiplication turns into a simple add, subtract, or skip.
             </p>
 
             <div class="slide-body">
               <div class="grid-2-wide-right" style="flex:1; align-items:stretch;">
                 <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
                   <div class="card accent-rust">
-                    <span class="card-label">Wire Volume</span>
+                    <span class="card-label">Wire Data Cut</span>
                     <div class="metric-big">14.0 GB</div>
-                    <p class="card-text">70B parameters at 1.58 bits/weight cut HBM wire transfers <strong>10× vs. BF16</strong> (4.2 ms ideal wire read on H100).</p>
+                    <p class="card-text">Storing only -1, 0, or +1 cuts wire transfers <strong>10× vs. 2-byte numbers</strong> (4.2 ms ideal wire trip on a modern chip).</p>
                   </div>
                   <div class="card">
-                    <span class="card-label">Published Proof (2025)</span>
-                    <div class="card-title">BitNet b1.58 2B4T &amp; bitnet.cpp</div>
-                    <p class="card-text">Trained natively on 4T tokens, matching full-precision 2B open models while cutting CPU decode energy 2×–6× via add-only kernels.</p>
+                    <span class="card-label">Proven at Small Scale (2025)</span>
+                    <div class="card-title">2×–6× Less Power on Everyday CPUs</div>
+                    <p class="card-text">A 2-billion-number research model trained on 4 trillion words matched full-precision peers while cutting electricity 2×–6× using add-only math.</p>
                   </div>
                   <div class="callout-bar">
-                    <strong>Current Boundary:</strong> Requires training from scratch; 70B–1T frontier ternary checkpoints remain an open 2027–2031 target.
+                    <strong>Current Catch:</strong> You must train a model this way from scratch—scaling 3-choice training up to giant 70-billion-plus models is a 2027–2031 goal.
                   </div>
                 </div>
 
-                <!-- SVG #4: FP16 Multiply-Accumulate vs. BitNet b1.58 Add-Only Circuit -->
+                <!-- SVG #4: Decimal Multiplier vs. Add-Only Circuit -->
                 <div class="svg-frame">
-                  <svg viewBox="0 0 540 280" role="img" aria-label="Comparison of FP16 multiply-accumulate circuit versus BitNet b1.58 add-only circuit">
-                    <!-- Top Circuit: Standard FP16 MAC -->
+                  <svg viewBox="0 0 540 280" role="img" aria-label="Comparison of heavy decimal multiplier circuit versus simple add-only circuit for -1, 0, and +1 numbers">
+                    <!-- Top Circuit: Standard Decimal Multiplier -->
                     <rect x="14" y="14" width="512" height="114" rx="3" fill="#fbf8f2" stroke="#9a4a22" stroke-width="1.4"/>
-                    <text x="26" y="34" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#743414">STANDARD 16-BIT FLOATING-POINT (FP16 / BF16 MAC UNIT)</text>
+                    <text x="26" y="34" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#743414">STANDARD 2-BYTE DECIMAL MATH (HEAVY MULTIPLIER CIRCUIT)</text>
 
                     <rect x="26" y="48" width="94" height="36" rx="2" fill="#ece4d5" stroke="#54493f"/>
-                    <text x="73" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">Weight W</text>
-                    <text x="73" y="77" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#54493f">16 bits</text>
+                    <text x="73" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#211a16">Saved Num</text>
+                    <text x="73" y="77" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#54493f">2 bytes</text>
 
                     <rect x="26" y="90" width="94" height="28" rx="2" fill="#ece4d5" stroke="#54493f"/>
-                    <text x="73" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">Input X (16b)</text>
+                    <text x="73" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#211a16">Input (2 bytes)</text>
 
                     <path d="M120 66 L158 66 M120 104 L158 84" stroke="#54493f" stroke-width="1.6"/>
 
                     <rect x="158" y="48" width="154" height="58" rx="3" fill="#9a4a22"/>
-                    <text x="235" y="71" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fbf8f2">FP16 MULTIPLIER</text>
-                    <text x="235" y="88" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" fill="#f2e1d5">Exponent add + Mantissa mult</text>
-                    <text x="235" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#e3b98f">HIGH AREA · HIGH ENERGY</text>
+                    <text x="235" y="71" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#fbf8f2">DECIMAL MULTIPLIER</text>
+                    <text x="235" y="88" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#f2e1d5">Complex silicon grid</text>
+                    <text x="235" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#e3b98f">LARGE AREA · HIGH HEAT</text>
 
                     <path d="M312 77 L344 77" stroke="#54493f" stroke-width="1.6"/>
                     <rect x="344" y="54" width="100" height="46" rx="2" fill="#3a2e26"/>
-                    <text x="394" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">FP32 ADD</text>
-                    <text x="394" y="89" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">Accumulate</text>
+                    <text x="394" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.8" fill="#e3b98f">32-DIGIT ADD</text>
+                    <text x="394" y="89" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#d6c5b0">Running total</text>
 
                     <path d="M444 77 L470 77" stroke="#54493f" stroke-width="1.6"/>
-                    <text x="496" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#211a16">Y_out</text>
+                    <text x="498" y="81" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#211a16">Result</text>
 
-                    <!-- Bottom Circuit: BitNet b1.58 Add-Only -->
+                    <!-- Bottom Circuit: 3-Choice Add-Only -->
                     <rect x="14" y="144" width="512" height="122" rx="3" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.5"/>
-                    <text x="26" y="164" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f">BITNET B1.58 NATIVE TERNARY (ADD / SUBTRACT ONLY · ZERO MULTIPLIERS)</text>
+                    <text x="26" y="164" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#e3b98f">3-CHOICE NUMBERS: -1, 0, +1 (ADD OR SUBTRACT ONLY · ZERO MULTIPLIERS)</text>
 
                     <rect x="26" y="178" width="94" height="36" rx="2" fill="#2b231d" stroke="#e3b98f"/>
-                    <text x="73" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e3b98f">W ∈ {-1,0,+1}</text>
-                    <text x="73" y="207" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#d6c5b0">1.58 bits</text>
+                    <text x="73" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#e3b98f">-1, 0, or +1</text>
+                    <text x="73" y="207" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#d6c5b0">10× smaller</text>
 
                     <rect x="26" y="220" width="94" height="28" rx="2" fill="#2b231d" stroke="#c7b8a1"/>
-                    <text x="73" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4ede1">Input X (INT8)</text>
+                    <text x="73" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#f4ede1">Input (1 byte)</text>
 
                     <path d="M120 196 L158 196 M120 234 L158 214" stroke="#e3b98f" stroke-width="1.6"/>
 
                     <rect x="158" y="178" width="144" height="58" rx="3" fill="#2b231d" stroke="#e3b98f" stroke-width="1.4"/>
-                    <text x="230" y="199" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f">SIGN / ZERO GATE</text>
-                    <text x="230" y="215" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4ede1">+1: +X · 0: skip · -1: -X</text>
-                    <text x="230" y="229" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#d6c5b0">NO MULTIPLIER SILICON</text>
+                    <text x="230" y="199" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#e3b98f">SIGN / SKIP SWITCH</text>
+                    <text x="230" y="215" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" fill="#f4ede1">+1: add · 0: skip · -1: sub</text>
+                    <text x="230" y="229" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#d6c5b0">NO MULTIPLIER SILICON</text>
 
                     <path d="M302 207 L344 207" stroke="#e3b98f" stroke-width="1.6"/>
                     <rect x="344" y="184" width="100" height="46" rx="2" fill="#9a4a22"/>
-                    <text x="394" y="204" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#fbf8f2">INT ADD</text>
-                    <text x="394" y="219" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#f2e1d5">~10× less energy</text>
+                    <text x="394" y="204" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.6" font-weight="600" fill="#fbf8f2">SIMPLE ADD</text>
+                    <text x="394" y="219" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#f2e1d5">~10× less energy</text>
 
                     <path d="M444 207 L470 207" stroke="#e3b98f" stroke-width="1.6"/>
-                    <text x="496" y="211" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#e3b98f">Y_out</text>
+                    <text x="498" y="211" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#e3b98f">Result</text>
                   </svg>
                 </div>
               </div>
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">3A · NATIVE TERNARY</span> · MULTIPLY-FREE ARITHMETIC</span>
-              <span>10× WIRE REDUCTION · ~10× LESS COMPUTE ENERGY</span>
+              <span><span class="footer-accent">3A · 3-CHOICE NUMBERS</span> · ADD-ONLY SILICON WITHOUT MULTIPLIERS</span>
+              <span>10× LESS WIRE DATA · ~10× LESS MATH ENERGY</span>
               <span class="footer-num">04 / 10</span>
             </footer>
           </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════════
-             SLIDE 05 — 3A DEEP 5 WHYS & FORMAT TRADE-OFFS TABLE
+             SLIDE 05 — 3A FIVE WHYS & NUMBER-SIZE COMPARISON TABLE
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide" data-slide="5" data-title="3A Deep 5 Whys & Precision Trade-Offs">
+        <section class="slide" data-slide="5" data-title="Why Older Chips Lose Speed Unpacking Small Numbers">
           <div class="slide-surface">
             <div class="kicker-row">
-              <span class="kicker">PART 3A · PHYSICAL ROOT CAUSES &amp; 2024–2026 FORMAT MATRIX</span>
-              <span class="slide-tag">SMOOTHQUANT · AWQ · GPTQ · NVFP4 · BITNET</span>
+              <span class="kicker">PART 3A · FIVE CAUSE-AND-EFFECT STEPS &amp; NUMBER-SIZE MATRIX</span>
+              <span class="slide-tag">MATCH NUMBER SIZE TO THE CHIP</span>
             </div>
-            <h1 class="slide-title">Why Fewer Digits Need <em>Native Silicon Circuits</em></h1>
+            <h1 class="slide-title">Older Chips Lose Speed Because They Must <em>Unpack Small Numbers</em> First</h1>
 
             <div class="slide-body">
               <div class="grid-2-wide-left" style="flex:1; align-items:stretch;">
                 <div class="why-ladder" style="justify-content:space-between;">
                   <div class="why-step">
                     <span class="why-badge">Why 1</span>
-                    <span class="why-copy"><strong>Why can't we simply round 16-bit weights to 4 bits?</strong> Outlier channels (+24.0) force shared scales wide, rounding ordinary weights to zero.</span>
+                    <span class="why-copy"><strong>Why did early half-byte shrinking fail?</strong> One giant number (+24.0) stretched the shared ruler, rounding normal numbers to zero.</span>
                   </div>
                   <div class="why-step">
                     <span class="why-badge">Why 2</span>
-                    <span class="why-copy"><strong>Why do outlier channels form?</strong> Softmax attention sinks and deep residual streams concentrate high variance into &lt;1% of channels.</span>
+                    <span class="why-copy"><strong>Why do giant numbers appear at all?</strong> Deep AI layers naturally concentrate strong signals into less than 1% of their internal values.</span>
                   </div>
                   <div class="why-step">
                     <span class="why-badge">Why 3</span>
-                    <span class="why-copy"><strong>Why doesn't 4-bit give 4× speed on A100/H100?</strong> Older chips lack FP4 tensor cores and burn instructions unpacking 4-bit to BF16/FP8 in registers.</span>
+                    <span class="why-copy"><strong>Why isn't half-byte storage 4× faster on older chips?</strong> Older chips lack built-in half-byte math circuits, so they burn time converting numbers back to 2 bytes first.</span>
                   </div>
                   <div class="why-step">
                     <span class="why-badge">Why 4</span>
-                    <span class="why-copy"><strong>Why not ship 1.58-bit add-only chips immediately?</strong> 3-year tape-out cycles clash with unproven 100B+ frontier ternary training stability.</span>
+                    <span class="why-copy"><strong>Why not ship 3-choice (-1, 0, +1) chips today?</strong> Designing a new chip takes 3 years, while giant 3-choice models are still being proven.</span>
                   </div>
                   <div class="why-step root">
                     <span class="why-badge">Why 5</span>
-                    <span class="why-copy"><strong>Root Cause:</strong> Moving 1 bit off-chip costs 20–100× more energy than multiplying it—making native sub-8-bit silicon economically unavoidable.</span>
+                    <span class="why-copy"><strong>Root Physical Fact:</strong> Moving 1 bit across copper wires uses 20–100× more electricity than multiplying it—making built-in small-number chips unavoidable.</span>
                   </div>
                 </div>
 
@@ -1141,120 +1141,120 @@
                   <table class="keynote-table">
                     <thead>
                       <tr>
-                        <th>Format</th>
-                        <th>70B Size</th>
+                        <th>Number Size</th>
+                        <th>70B Data</th>
                         <th>Acc. Drop</th>
-                        <th>2026 Silicon</th>
+                        <th>Best Hardware</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td><strong>BF16</strong></td>
+                        <td><strong>2 bytes (standard)</strong></td>
                         <td class="mono">140 GB</td>
                         <td class="mono">0.0%</td>
-                        <td>All GPUs (Baseline)</td>
+                        <td>All AI chips (baseline)</td>
                       </tr>
                       <tr>
-                        <td><strong>FP8 (E4M3)</strong></td>
+                        <td><strong>1 byte</strong></td>
                         <td class="mono">70 GB</td>
                         <td class="mono">0.1–0.3%</td>
-                        <td>H100, Blackwell, MI300X</td>
+                        <td>2023–2026 AI chips</td>
                       </tr>
                       <tr>
-                        <td><strong>AWQ / GPTQ INT4</strong></td>
+                        <td><strong>Half-byte (software)</strong></td>
                         <td class="mono">~37 GB</td>
                         <td class="mono">0.5–1.5%</td>
-                        <td>Software unpack (stalls at high batch)</td>
+                        <td>Older chips (slows under load)</td>
                       </tr>
                       <tr>
-                        <td><strong>OCP MXFP4</strong></td>
+                        <td><strong>Half-byte (32-num ruler)</strong></td>
                         <td class="rust-cell">37.2 GB</td>
                         <td class="mono">0.5–1.0%</td>
-                        <td>Blackwell, AMD MI355X</td>
+                        <td>Newest 2025–2026 chips</td>
                       </tr>
                       <tr>
-                        <td><strong>NVIDIA NVFP4</strong></td>
+                        <td><strong>Half-byte (16-num ruler)</strong></td>
                         <td class="rust-cell">39.4 GB</td>
                         <td class="mono">0.3–0.6%</td>
-                        <td>Blackwell native (16-num FP8)</td>
+                        <td>Newest chips (sharpest built-in)</td>
                       </tr>
                       <tr>
-                        <td><strong>BitNet b1.58</strong></td>
+                        <td><strong>3-choice (-1, 0, +1)</strong></td>
                         <td class="rust-cell">14.0 GB</td>
-                        <td class="mono">~0% (2B)</td>
-                        <td>bitnet.cpp CPU / future NPUs</td>
+                        <td class="mono">~0% (small)</td>
+                        <td>CPUs today / future add-only chips</td>
                       </tr>
                     </tbody>
                   </table>
                   <div class="callout-bar">
-                    <strong>2026 Practical Rule:</strong> Use <strong>FP8</strong> on Hopper/MI300X; switch to native <strong>NVFP4 / MXFP4</strong> on Blackwell/MI355X for 3.5×+ wire relief without unpack stalls.
+                    <strong>Simple 2026 Rule:</strong> Use <strong>1-byte numbers</strong> on 2023–2024 chips; switch to built-in <strong>half-byte rulers</strong> on 2025–2026 chips for nearly 4× less wire data with zero unpacking delay.
                   </div>
                 </div>
               </div>
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">3A · SUMMARY</span> · MATCH BIT-WIDTH TO NATIVE TENSOR CIRCUITS</span>
-              <span>SMOOTHQUANT · AWQ · GPTQ · NVFP4 · MXFP4</span>
+              <span><span class="footer-accent">3A · SUMMARY</span> · MATCH NUMBER SIZE TO BUILT-IN CHIP CIRCUITS</span>
+              <span>2-BYTE · 1-BYTE · HALF-BYTE · 3-CHOICE</span>
               <span class="footer-num">05 / 10</span>
             </footer>
           </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════════
-             SLIDE 06 — 3B: GUESSING FIVE WORDS AHEAD (SINGLE-PASS VERIFY)
+             SLIDE 06 — 3B: CHECKING 5 GUESSED WORDS IN ONE WIRE TRIP
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide" data-slide="6" data-title="Guessing Five Words Ahead in One Wire Read">
+        <section class="slide" data-slide="6" data-title="Checking 5 Guessed Words in One 42 ms Trip">
           <div class="slide-surface">
             <div class="kicker-row">
-              <span class="kicker">PART 3B · PARALLEL VERIFICATION ON IDLE SILICON</span>
-              <span class="slide-tag">EAGLE-3 · DEEPSEEK MTP · LOSSLESS REJECTION</span>
+              <span class="kicker">PART 3B · USING IDLE MATH CIRCUITS DURING ONE WIRE TRIP</span>
+              <span class="slide-tag">GUESS 5 WORDS · CHECK ALL 5 AT ONCE</span>
             </div>
-            <h1 class="slide-title">Checking 5 Guessed Words Takes the <em>Exact Same 42 ms Read</em></h1>
+            <h1 class="slide-title">Checking 5 Guessed Words Takes the <em>Exact Same 42 ms Wire Trip</em></h1>
             <p class="subtitle">
-              Because a 70B chip sits 99% idle while reading 140 GB for one word, checking 5 guessed words in parallel reuses that exact same 140 GB wire read—delivering 2.5×–3.1× faster replies at 1–8 users with mathematically identical output.
+              Because a chip already spends 42 milliseconds carrying 140 billion numbers to check 1 word, checking 5 guessed words during that exact same trip makes replies 2.5×–3.1× faster—with identical final answers.
             </p>
 
             <div class="slide-body">
-              <!-- SVG #5: 5-Word Guess-and-Check Single-Pass Verification Diagram -->
+              <!-- SVG #5: 5-Word Guess-and-Check Single-Trip Diagram -->
               <div class="svg-frame rust-top" style="flex:1;">
-                <svg viewBox="0 0 880 235" role="img" aria-label="Five-word speculative draft and single-pass verification diagram">
-                  <!-- Step 1: Draft Head -->
+                <svg viewBox="0 0 880 235" role="img" aria-label="Five guessed words checked together during one 42 millisecond wire trip">
+                  <!-- Step 1: Fast Guesser -->
                   <rect x="14" y="22" width="196" height="190" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4"/>
                   <rect x="14" y="22" width="196" height="26" fill="#3a2e26"/>
-                  <text x="112" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">1. FAST DRAFT (~3 ms)</text>
-                  <text x="26" y="68" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">EAGLE-3 / MTP Head</text>
+                  <text x="112" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">1. FAST GUESSER (~3 ms)</text>
+                  <text x="26" y="68" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">Tiny Built-In Guesser</text>
                   <text x="26" y="84" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">Proposes 5 next words:</text>
 
                   <rect x="26" y="96" width="172" height="19" rx="2" fill="#ece4d5" stroke="#c7b8a1"/>
-                  <text x="34" y="109" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">w1: "copper"   (q=0.88)</text>
+                  <text x="34" y="109" font-family="IBM Plex Mono, monospace" font-size="9.3" fill="#211a16">w1: "copper"  (88% sure)</text>
                   <rect x="26" y="119" width="172" height="19" rx="2" fill="#ece4d5" stroke="#c7b8a1"/>
-                  <text x="34" y="132" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">w2: "wires"    (q=0.84)</text>
+                  <text x="34" y="132" font-family="IBM Plex Mono, monospace" font-size="9.3" fill="#211a16">w2: "wires"   (84% sure)</text>
                   <rect x="26" y="142" width="172" height="19" rx="2" fill="#ece4d5" stroke="#c7b8a1"/>
-                  <text x="34" y="155" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#211a16">w3: "limit"    (q=0.79)</text>
+                  <text x="34" y="155" font-family="IBM Plex Mono, monospace" font-size="9.3" fill="#211a16">w3: "limit"   (79% sure)</text>
                   <rect x="26" y="165" width="172" height="19" rx="2" fill="#f2e1d5" stroke="#9a4a22"/>
-                  <text x="34" y="178" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#743414">w4: "clock"    (q=0.51)</text>
+                  <text x="34" y="178" font-family="IBM Plex Mono, monospace" font-size="9.3" fill="#743414">w4: "clock"   (51% sure)</text>
                   <rect x="26" y="188" width="172" height="19" rx="2" fill="#f4ede1" stroke="#c7b8a1" stroke-dasharray="3,2"/>
-                  <text x="34" y="201" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">w5: "speed"    (q=0.45)</text>
+                  <text x="34" y="201" font-family="IBM Plex Mono, monospace" font-size="9.3" fill="#54493f">w5: "speed"   (45% sure)</text>
 
                   <!-- Arrow 1->2 -->
                   <path d="M210 117 L244 117" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arrowRust)"/>
 
-                  <!-- Step 2: 1x 70B Wire Read -->
+                  <!-- Step 2: 1x Full Wire Trip -->
                   <rect x="248" y="22" width="290" height="190" rx="3" fill="#3a2e26" stroke="#e3b98f" stroke-width="1.5"/>
                   <rect x="248" y="22" width="290" height="26" fill="#2b231d"/>
-                  <text x="393" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">2. ONE 70B WIRE READ (~42 ms)</text>
+                  <text x="393" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#e3b98f">2. ONE FULL WIRE TRIP (~42 ms)</text>
 
-                  <text x="393" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#f4ede1">140 GB READ ONCE</text>
-                  <text x="393" y="88" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#e8dccb">Checks all 5 words in parallel</text>
+                  <text x="393" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#f4ede1">140 GB CARRIED ONCE</text>
+                  <text x="393" y="88" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#e8dccb">Full model checks all 5 words together</text>
 
                   <rect x="266" y="102" width="254" height="44" rx="2" fill="#2b231d" stroke="#e3b98f"/>
-                  <text x="393" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">ARITHMETIC INTENSITY: 1 → 6 FLOP/B</text>
-                  <text x="393" y="136" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" fill="#d6c5b0">Still 50× below H100's 295 FLOP/B ceiling</text>
+                  <text x="393" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.8" fill="#e3b98f">MATH WORK: 1 → 6 STEPS PER BYTE</text>
+                  <text x="393" y="136" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#d6c5b0">Still 50× below the chip's 295-step limit</text>
 
                   <rect x="266" y="156" width="254" height="44" rx="2" fill="#9a4a22"/>
-                  <text x="393" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#fbf8f2">MODIFIED REJECTION SAMPLING</text>
-                  <text x="393" y="190" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" fill="#f2e1d5">Accepts with min(1, p/q) · Exact p(x) preserved</text>
+                  <text x="393" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.8" font-weight="600" fill="#fbf8f2">STRICT WORD-BY-WORD CHECK</text>
+                  <text x="393" y="190" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9.8" fill="#f2e1d5">Keeps matching words · fixes first mismatch</text>
 
                   <!-- Arrow 2->3 -->
                   <path d="M538 117 L572 117" stroke="#9a4a22" stroke-width="2.2" marker-end="url(#arrowRust)"/>
@@ -1262,19 +1262,19 @@
                   <!-- Step 3: Output -->
                   <rect x="576" y="22" width="290" height="190" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4"/>
                   <rect x="576" y="22" width="290" height="26" fill="#ece4d5"/>
-                  <text x="721" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#3a2e26">3. COMMITTED OUTPUT (4 WORDS)</text>
+                  <text x="721" y="39" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#3a2e26">3. FINAL OUTPUT (4 WORDS)</text>
 
                   <rect x="590" y="60" width="262" height="22" rx="2" fill="#3a2e26"/>
-                  <text x="602" y="75" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">✓ w1 "copper"   ACCEPTED</text>
+                  <text x="602" y="75" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">✓ w1 "copper"   KEPT</text>
                   <rect x="590" y="86" width="262" height="22" rx="2" fill="#3a2e26"/>
-                  <text x="602" y="101" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">✓ w2 "wires"    ACCEPTED</text>
+                  <text x="602" y="101" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">✓ w2 "wires"    KEPT</text>
                   <rect x="590" y="112" width="262" height="22" rx="2" fill="#3a2e26"/>
-                  <text x="602" y="127" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">✓ w3 "limit"    ACCEPTED</text>
+                  <text x="602" y="127" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e3b98f">✓ w3 "limit"    KEPT</text>
                   <rect x="590" y="138" width="262" height="22" rx="2" fill="#9a4a22"/>
-                  <text x="602" y="153" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fbf8f2">↻ w4 REPLACED → "decode" (from p-q)</text>
+                  <text x="602" y="153" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fbf8f2">↻ w4 FIXED → "decode" (w5 dropped)</text>
 
                   <text x="590" y="182" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Net Result: 4 Exact Words in ~45 ms</text>
-                  <text x="590" y="199" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#9a4a22">2.5× – 3.1× SPEEDUP AT 1–8 USERS</text>
+                  <text x="590" y="199" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#9a4a22">2.5× – 3.1× FASTER AT 1–8 USERS</text>
 
                   <defs>
                     <marker id="arrowRust" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -1285,13 +1285,13 @@
               </div>
 
               <div class="callout-bar">
-                <strong>Geometric Expectation Formula:</strong> E[words] = (1 − α<sup>k+1</sup>) / (1 − α). At acceptance rate α = 0.75 and k = 5, each wire read commits <strong>3.29 exact words</strong> instead of 1.0—mathematically lossless.
+                <strong>Why Quality Never Drops:</strong> The full model grades every guessed word during the same wire trip and replaces the first wrong guess with its own exact choice. When 75% of guesses match, each trip outputs <strong>3.3 exact words</strong> instead of 1.
               </div>
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">3B · PARALLEL VERIFICATION</span> · AMORTIZING THE 42 MS WIRE READ</span>
-              <span>LOSSLESS REJECTION SAMPLING</span>
+              <span><span class="footer-accent">3B · PARALLEL CHECKING</span> · REUSING THE 42 MS WIRE TRIP</span>
+              <span>IDENTICAL FINAL ANSWERS</span>
               <span class="footer-num">06 / 10</span>
             </footer>
           </div>
@@ -1300,23 +1300,23 @@
         <!-- ═══════════════════════════════════════════════════════════════
              SLIDE 07 — THE BUSY-CHIP CLIFF (1 -> 64 USERS)
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide" data-slide="7" data-title="The Busy-Chip Cliff at 32–64 Users">
+        <section class="slide" data-slide="7" data-title="Why 32+ Users Make Guessing Backfire">
           <div class="slide-surface">
             <div class="kicker-row">
-              <span class="kicker">PART 3B · COMPUTE SATURATION &amp; AUTO-OFF CONTROL</span>
-              <span class="slide-tag">THE BUSY-CHIP CLIFF (32–64 CONCURRENT USERS)</span>
+              <span class="kicker">PART 3B · WHEN MULTI-WORD GUESSING BACKFIRES</span>
+              <span class="slide-tag">THE BUSY-CHIP CLIFF (32–64 USERS AT ONCE)</span>
             </div>
-            <h1 class="slide-title">At 32–64 Users, Guessing <em>Slows Everyone Down</em> to 0.70–0.82×</h1>
+            <h1 class="slide-title">At 32–64 Users, Guessing <em>Fills the Math Circuits</em> and Slows Everyone Down</h1>
             <p class="subtitle">
-              Once 32 to 64 users run together, checking 32 × 5 = 160 to 64 × 5 = 320 draft words saturates the math circuits. Every rejected guess steals real compute cycles—forcing a load-aware controller to switch guessing OFF.
+              When 32 to 64 people use the chip at once, checking 5 guesses each means checking 160 to 320 words at once. That fills the math circuits completely—so wrong guesses steal real time until an automatic controller turns guessing OFF.
             </p>
 
             <div class="slide-body">
               <div class="grid-2-wide-left" style="flex:1; align-items:stretch;">
                 <!-- SVG #6: Busy-Chip Cliff Curve 1 -> 64 Users with Auto-OFF Controller -->
                 <div class="svg-frame">
-                  <svg viewBox="0 0 560 280" role="img" aria-label="Busy-Chip Cliff speedup curve from 1 to 64 concurrent users with auto-off controller">
-                    <text x="16" y="20" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">NET DECODE SPEEDUP VS. CONCURRENT USERS (k = 5 DRAFT WORDS)</text>
+                  <svg viewBox="0 0 560 280" role="img" aria-label="Reply speedup curve from 1 to 64 concurrent users showing slowdown past 32 users and auto-off protection">
+                    <text x="16" y="20" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#3a2e26">NET REPLY SPEEDUP VS. PEOPLE USING THE CHIP AT ONCE (5 GUESSES)</text>
 
                     <!-- Axes -->
                     <line x1="62" y1="36" x2="62" y2="230" stroke="#3a2e26" stroke-width="1.5"/>
@@ -1336,16 +1336,16 @@
                     <line x1="62" y1="205" x2="532" y2="205" stroke="#dfd4c1" stroke-dasharray="3,3"/>
                     <text x="54" y="209" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9a4a22">0.5×</text>
 
-                    <!-- Red/Rust danger zone below 1.0x -->
+                    <!-- Rust danger zone below 1.0x -->
                     <rect x="330" y="170" width="202" height="60" fill="#f2e1d5" opacity="0.7"/>
-                    <text x="431" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">BUSY-CHIP CLIFF (0.70–0.82×)</text>
+                    <text x="431" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.3" font-weight="600" fill="#743414">BUSY-CHIP CLIFF (0.70–0.82×)</text>
 
                     <!-- Auto-OFF threshold vertical line at ~24-32 users -->
                     <line x1="330" y1="36" x2="330" y2="230" stroke="#9a4a22" stroke-width="1.6" stroke-dasharray="4,3"/>
                     <rect x="262" y="38" width="138" height="20" rx="2" fill="#3a2e26"/>
                     <text x="331" y="51" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#e3b98f">AUTO-OFF AT 24–32 USERS</text>
 
-                    <!-- Static Speculation Curve (Always ON -> plunges below 1.0x) -->
+                    <!-- Always-ON Curve -->
                     <path d="M84 58 L164 74 L248 118 L330 162 L416 184 L512 194" fill="none" stroke="#9a4a22" stroke-width="2.6"/>
                     <circle cx="84" cy="58" r="4.5" fill="#9a4a22"/>
                     <circle cx="164" cy="74" r="4.5" fill="#9a4a22"/>
@@ -1353,7 +1353,7 @@
                     <circle cx="416" cy="184" r="4.5" fill="#9a4a22"/>
                     <circle cx="512" cy="194" r="4.5" fill="#9a4a22"/>
 
-                    <!-- Adaptive Controller Curve (Holds 1.0x after cutoff) -->
+                    <!-- Auto-OFF Curve -->
                     <path d="M330 162 L352 170 L512 170" fill="none" stroke="#3a2e26" stroke-width="2.8"/>
                     <circle cx="512" cy="170" r="4.5" fill="#3a2e26"/>
 
@@ -1362,7 +1362,7 @@
                     <text x="168" y="67" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#9a4a22">2.6×</text>
                     <text x="416" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">0.82×</text>
                     <text x="512" y="208" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">0.70×</text>
-                    <text x="466" y="162" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">ADAPTIVE: 1.0×</text>
+                    <text x="466" y="162" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#211a16">AUTO-OFF: 1.0×</text>
 
                     <!-- X-axis labels -->
                     <text x="84" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#211a16">1</text>
@@ -1371,129 +1371,129 @@
                     <text x="330" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#9a4a22">24–32</text>
                     <text x="416" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#211a16">48</text>
                     <text x="512" y="247" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#211a16">64 Users</text>
-                    <text x="297" y="268" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">Concurrent Active Users (Batch Size B)</text>
+                    <text x="297" y="268" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">People Using the Same Chip at Once</text>
                   </svg>
                 </div>
 
                 <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
                   <div class="card accent-rust">
-                    <span class="card-label">Why the Cliff Happens</span>
+                    <span class="card-label">Why the Slowdown Hits</span>
                     <div class="metric-big">160–320</div>
-                    <p class="card-text">At 32–64 users, `32 × 5 = 160` to `64 × 5 = 320` draft words push the chip past compute saturation. Rejected words now burn scarce FLOPs.</p>
+                    <p class="card-text">At 32–64 users, checking 32 × 5 = 160 to 64 × 5 = 320 guessed words fills the math circuits. Every rejected guess now burns real compute time.</p>
                   </div>
                   <div class="card">
-                    <span class="card-label">Hard Prompt Trap</span>
-                    <div class="card-title">Acceptance Collapse on Code &amp; Math</div>
-                    <p class="card-text">On boilerplate text, α ≈ 0.85. On hard coding or math proofs, α drops to <strong>0.35–0.50</strong>—making static speculation a net drag even sooner.</p>
+                    <span class="card-label">Hard-Question Trap</span>
+                    <div class="card-title">Guesses Miss More on Code &amp; Math</div>
+                    <p class="card-text">On predictable text, ~85% of guesses match. On hard coding or math proofs, only <strong>35%–50%</strong> match—so always-on guessing slows down even earlier.</p>
                   </div>
                   <div class="callout-bar">
-                    <strong>Control Rule:</strong> Trim draft depth k: 5 → 2 → 0 automatically as live batch crosses 24–32 users.
+                    <strong>Automatic Rule:</strong> Trim guesses from 5 → 2 → 0 automatically whenever active users cross 24–32.
                   </div>
                 </div>
               </div>
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">3B · BUSY-CHIP CLIFF</span> · LOAD-AWARE SPECULATION SWITCHING</span>
-              <span>PROTECTING PEAK-HOUR CLUSTER THROUGHPUT</span>
+              <span><span class="footer-accent">3B · BUSY-CHIP CLIFF</span> · AUTOMATIC LOAD-AWARE SHUTOFF</span>
+              <span>PROTECTING PEAK-HOUR SPEED</span>
               <span class="footer-num">07 / 10</span>
             </footer>
           </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════════
-             SLIDE 08 — 2024–2026 SPECULATIVE SYSTEMS COMPARISON
+             SLIDE 08 — 2024–2026 GUESSING DESIGNS COMPARED
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide" data-slide="8" data-title="2024–2026 State of the Art: Speculative Systems">
+        <section class="slide" data-slide="8" data-title="Built-In Guessers Replaced Two Separate Models">
           <div class="slide-surface">
             <div class="kicker-row">
-              <span class="kicker">PART 3B · 2024–2026 RESEARCH &amp; PRODUCTION LANDSCAPE</span>
-              <span class="slide-tag">MEDUSA · DEEPSEEK MTP · EAGLE-3 · ADAPTIVE</span>
+              <span class="kicker">PART 3B · HOW MULTI-WORD GUESSING EVOLVED (2024–2026)</span>
+              <span class="slide-tag">FROM TWO MODELS TO BUILT-IN GUESSERS</span>
             </div>
-            <h1 class="slide-title">From Separate Draft Models to <em>Multi-Layer Feature Heads</em></h1>
+            <h1 class="slide-title">Built-In Guessers Replaced <em>Running Two Separate AI Models</em></h1>
             <p class="subtitle">
-              Modern speculative serving eliminated the headache of hosting two separate models by attaching lightweight sequential draft heads directly to the target model's internal hidden states.
+              Early systems had to load a second smaller AI model just to make guesses. Modern systems attach a tiny guesser directly inside the main model—cutting extra memory and lifting 1–8 user speed up to 3–4×.
             </p>
 
             <div class="slide-body">
               <table class="keynote-table">
                 <thead>
                   <tr>
-                    <th>System / Paper</th>
-                    <th>Draft Mechanism</th>
+                    <th>Approach</th>
+                    <th>How It Guesses</th>
                     <th>Extra Memory</th>
-                    <th>1–8 User Speedup</th>
-                    <th>32–64 User Behavior</th>
-                    <th>Primary Trade-Off</th>
+                    <th>1–8 Users</th>
+                    <th>32–64 Users</th>
+                    <th>Main Catch</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>Standard 1-Word</strong></td>
-                    <td>None (autoregressive)</td>
+                    <td>No guessing (1 word/trip)</td>
                     <td class="mono">0%</td>
                     <td class="mono">1.0×</td>
-                    <td class="mono">1.0× (Peak)</td>
-                    <td>99% idle math circuits at low concurrency</td>
+                    <td class="mono">1.0× (Best)</td>
+                    <td>Leaves math circuits 99% idle for 1–8 users</td>
                   </tr>
                   <tr>
-                    <td><strong>Separate Draft Model</strong></td>
-                    <td>Smaller companion LLM</td>
+                    <td><strong>Second Small Model</strong></td>
+                    <td>Separate mini AI model</td>
                     <td class="mono">+5–15%</td>
                     <td class="mono">1.8–2.5×</td>
-                    <td class="rust-cell">0.65–0.80× (if ON)</td>
-                    <td>Two models to batch, serve, and match vocabularies</td>
+                    <td class="rust-cell">0.65–0.80× (ON)</td>
+                    <td>Hard to host and sync two separate models</td>
                   </tr>
                   <tr>
-                    <td><strong>Medusa (2024)</strong></td>
-                    <td>Parallel last-layer heads</td>
+                    <td><strong>Parallel Guess Heads</strong></td>
+                    <td>Independent last-layer guesses</td>
                     <td class="mono">+2–5%</td>
                     <td class="mono">1.9–2.4×</td>
-                    <td class="rust-cell">0.70–0.82× (if ON)</td>
-                    <td>Parallel heads cannot condition on each other's guesses</td>
+                    <td class="rust-cell">0.70–0.82× (ON)</td>
+                    <td>Guesses cannot see each other, so fewer match</td>
                   </tr>
                   <tr>
-                    <td><strong>DeepSeek MTP (2024–25)</strong></td>
-                    <td>Pre-trained sequential heads</td>
+                    <td><strong>Trained Multi-Word Ahead</strong></td>
+                    <td>Main model trained to look ahead</td>
                     <td class="mono">+3–6%</td>
                     <td class="mono">2.2–2.9×</td>
-                    <td class="rust-cell">0.75–0.85× (if ON)</td>
-                    <td>Native quality boost, but must be built into pre-training</td>
+                    <td class="rust-cell">0.75–0.85× (ON)</td>
+                    <td>Must be built in during initial model training</td>
                   </tr>
                   <tr>
-                    <td><strong>EAGLE-3 (2025–26)</strong></td>
-                    <td>Multi-layer feature fusion</td>
+                    <td><strong>Multi-Layer Built-In Guesser</strong></td>
+                    <td>Reads early, mid &amp; late layers</td>
                     <td class="mono">+3–6%</td>
                     <td class="rust-cell">2.8–4.5×</td>
-                    <td class="rust-cell">0.70–0.82× (if ON)</td>
-                    <td>Highest low-batch speed; needs per-target head training</td>
+                    <td class="rust-cell">0.70–0.82× (ON)</td>
+                    <td>Fastest for 1–8 users; needs a small add-on</td>
                   </tr>
                   <tr>
-                    <td><strong>Adaptive EAGLE-3 / MTP</strong></td>
-                    <td>Live batch + entropy cutoff</td>
+                    <td><strong>Auto-OFF Built-In Guesser</strong></td>
+                    <td>Switches OFF when chip fills</td>
                     <td class="mono">+3–6%</td>
                     <td class="rust-cell">2.5–3.8×</td>
                     <td class="mono"><strong>1.0× (Auto-OFF)</strong></td>
-                    <td>Captures full low-batch speed with zero peak-load cliff</td>
+                    <td>Full low-user speed with zero busy-chip penalty</td>
                   </tr>
                 </tbody>
               </table>
 
               <div class="grid-2" style="gap:14px;">
                 <div class="card">
-                  <span class="card-label">Why EAGLE-3 Leads Low-Batch Speed</span>
-                  <p class="card-text">Fuses low, middle, and high internal transformer layers into one lightweight draft layer, sustaining high acceptance rates (α ≈ 0.72–0.85) with only ~10–12% draft overhead.</p>
+                  <span class="card-label">Why Reading Multiple Layers Wins</span>
+                  <p class="card-text">Peeking at early, middle, and late layers of the main model lets a tiny guesser match 72%–85% of words while adding only ~10% extra work.</p>
                 </div>
                 <div class="card accent-rust">
-                  <span class="card-label">Why DeepSeek MTP Changes Pre-Training</span>
-                  <p class="card-text">Training native multi-token prediction heads alongside the base model improves base accuracy during pre-training and provides built-in speculative heads at serving time.</p>
+                  <span class="card-label">Why Training Ahead Pays Double</span>
+                  <p class="card-text">Teaching a model to predict multiple words during training improves base answer quality AND gives you a built-in guesser when serving users.</p>
                 </div>
               </div>
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">3B · STATE OF THE ART</span> · FEATURE-LEVEL DRAFTING + LOAD-AWARE SCHEDULING</span>
-              <span>VLLM · SGLANG · TENSORRT-LLM</span>
+              <span><span class="footer-accent">3B · DESIGN COMPARISON</span> · BUILT-IN GUESSERS + AUTOMATIC SHUTOFF</span>
+              <span>MODERN SERVING ENGINES</span>
               <span class="footer-num">08 / 10</span>
             </footer>
           </div>
@@ -1502,29 +1502,29 @@
         <!-- ═══════════════════════════════════════════════════════════════
              SLIDE 09 — COMPOUNDING 3A + 3B & 2027–2031 DIRECTION
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide" data-slide="9" data-title="Compounding 3A + 3B & 2027–2031 Frontier">
+        <section class="slide" data-slide="9" data-title="Stacking Both Levers Cuts Wait Time 10x">
           <div class="slide-surface">
             <div class="kicker-row">
-              <span class="kicker">SYNTHESIS · COMPOUNDING EFFECTS &amp; 2027–2031 ROADMAP</span>
-              <span class="slide-tag">10× SINGLE-USER SPEEDUP · OPEN PROBLEMS</span>
+              <span class="kicker">PUTTING BOTH TOGETHER · 2027–2031 HORIZON</span>
+              <span class="slide-tag">NEARLY 10× FASTER FOR 1–8 USERS</span>
             </div>
-            <h1 class="slide-title">Combining 3A + 3B Cuts 70B Latency from <em>42 ms to ~4 ms</em></h1>
+            <h1 class="slide-title">Stacking Half-Byte Numbers + 5-Word Checks Cuts Wait from <em>42 ms to ~4 ms</em></h1>
             <p class="subtitle">
-              Shrinking weights to NVFP4 cuts wire time 3.6×, and checking 5 words at once multiplies effective words per wire read another 2.5×–3×—while shifting the Busy-Chip Cliff earlier as compute density rises.
+              Half-byte rulers cut each wire trip 3.6× (41.8 ms → 11.8 ms), and checking 5 guessed words per trip divides the remaining wait another 2.8×—delivering nearly 10× faster replies for 1–8 users.
             </p>
 
             <div class="slide-body">
               <div class="grid-2-wide-left" style="flex:1; align-items:stretch;">
                 <!-- SVG #7: Compounding Latency Waterfall -->
                 <div class="svg-frame rust-top">
-                  <svg viewBox="0 0 560 270" role="img" aria-label="Compounding latency waterfall from 42 ms BF16 down to 4.2 ms with NVFP4 and Adaptive EAGLE-3">
-                    <text x="16" y="22" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">SINGLE-USER 70B DECODE LATENCY WATERFALL (IDEAL WIRE-BOUND MODEL)</text>
+                  <svg viewBox="0 0 560 270" role="img" aria-label="Wait time per word dropping from 41.8 ms to 11.8 ms with half-byte numbers and down to 4.2 ms with 5-word checks">
+                    <text x="16" y="22" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="600" fill="#3a2e26">SINGLE-USER WAIT TIME PER WORD (70-BILLION-NUMBER MODEL)</text>
 
                     <!-- Step 1 -->
                     <rect x="24" y="42" width="120" height="172" rx="2" fill="#3a2e26"/>
                     <text x="84" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#e3b98f">41.8 ms</text>
                     <text x="84" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#f4ede1">140 GB / word</text>
-                    <text x="84" y="232" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">BF16 Baseline</text>
+                    <text x="84" y="232" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">2-Byte Baseline</text>
                     <text x="84" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">1.0× (~24 w/s)</text>
 
                     <!-- Arrow -->
@@ -1535,7 +1535,7 @@
                     <rect x="190" y="164" width="120" height="50" rx="2" fill="#54493f"/>
                     <text x="250" y="187" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#f4ede1">11.8 ms</text>
                     <text x="250" y="204" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#e3b98f">39.4 GB / word</text>
-                    <text x="250" y="232" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">+ 3A: NVFP4</text>
+                    <text x="250" y="232" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#211a16">+ 3A: Half-Byte</text>
                     <text x="250" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#54493f">3.55× (~85 w/s)</text>
 
                     <!-- Arrow -->
@@ -1545,7 +1545,7 @@
                     <!-- Step 3 -->
                     <rect x="356" y="194" width="176" height="20" rx="2" fill="#9a4a22"/>
                     <text x="444" y="184" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="#9a4a22">~4.2 ms / word</text>
-                    <text x="444" y="232" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">+ 3B: Adaptive EAGLE-3</text>
+                    <text x="444" y="232" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" font-weight="600" fill="#9a4a22">+ 3B: Auto-OFF 5-Word</text>
                     <text x="444" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#743414">~9.9× (~238 w/s · 1–8 users)</text>
 
                     <defs>
@@ -1558,73 +1558,73 @@
 
                 <div style="display:flex; flex-direction:column; gap:9px; justify-content:space-between;">
                   <div class="card">
-                    <span class="card-label">2027–2031 Open Problem 1</span>
-                    <div class="card-title">Native 1-to-2-Bit Frontier Training</div>
-                    <p class="card-text">Scaling BitNet b1.58 from 2B to 70B–1T+ reasoning models without late-training quality plateaus.</p>
+                    <span class="card-label">2027–2031 Frontier 1</span>
+                    <div class="card-title">Giant 3-Choice Models</div>
+                    <p class="card-text">Training 70-billion to 1-trillion-number models using only -1, 0, and +1 without losing reasoning quality.</p>
                   </div>
                   <div class="card">
-                    <span class="card-label">2027–2031 Open Problem 2</span>
-                    <div class="card-title">Hardware Integer-Add Silicon</div>
-                    <p class="card-text">Dedicated ternary/bit-serial add-only arrays cutting compute energy 10× alongside wire energy.</p>
+                    <span class="card-label">2027–2031 Frontier 2</span>
+                    <div class="card-title">Add-Only Chips</div>
+                    <p class="card-text">New chips built around whole-number adders instead of decimal multipliers to cut math power 10× alongside wire energy.</p>
                   </div>
                   <div class="card accent-rust">
-                    <span class="card-label">2027–2031 Open Problem 3</span>
-                    <div class="card-title">Self-Tuning Tree Controllers</div>
-                    <p class="card-text">Per-request microsecond schedulers adapting draft depth k<sub>i</sub> ∈ {0..8} by live entropy and batch load.</p>
+                    <span class="card-label">2027–2031 Frontier 3</span>
+                    <div class="card-title">Per-Question Guess Control</div>
+                    <p class="card-text">Microsecond controllers that guess 6–8 words on easy text and 0 words on hard math or busy chips automatically.</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <footer class="slide-footer">
-              <span><span class="footer-accent">3A + 3B COMPOUNDING</span> · 2027–2031 SILICON &amp; CONTROLLER FRONTIER</span>
-              <span>ANALYTICAL ROOFLINE MODEL</span>
+              <span><span class="footer-accent">3A + 3B STACKED</span> · 2027–2031 HARDWARE &amp; CONTROL FRONTIER</span>
+              <span>WIRE-SPEED MODEL</span>
               <span class="footer-num">09 / 10</span>
             </footer>
           </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════════
-             SLIDE 10 — DARK ESPRESSO CLOSING & MEASUREMENT BOUNDARY
+             SLIDE 10 — DARK ESPRESSO CLOSING & HONEST BOUNDARY
         ═══════════════════════════════════════════════════════════════ -->
-        <section class="slide slide-dark" data-slide="10" data-title="Deployment Checklist & Measurement Boundary">
+        <section class="slide slide-dark" data-slide="10" data-title="Three Rules to Ship Faster Without Breaking Quality">
           <div class="slide-surface" style="justify-content:space-between;">
             <div class="kicker-row">
-              <span class="kicker">VOLUME 03 CLOSING · ENGINEERING PLAYBOOK</span>
-              <span class="slide-tag">EPISTEMIC BOUNDARY · ANALYTICAL VS. MEASURED</span>
+              <span class="kicker">VOLUME 03 CLOSING · PRACTICAL CHECKLIST</span>
+              <span class="slide-tag">HONEST BOUNDARY · MODEL VS. MEASURED</span>
             </div>
 
-            <h1 class="slide-title">Three Rules to Deploy <em>Trend 3</em> Without Quality or Throughput Regressions</h1>
+            <h1 class="slide-title">Three Rules to Get <em>4×–10× Faster Replies</em> Without Breaking Quality</h1>
             <p class="subtitle" style="margin-bottom:4px;">
-              Fewer digits per number and multi-word guessing compound cleanly only when matched to native silicon circuits and protected by closed-loop load control.
+              Smaller numbers and multi-word guessing only deliver reliable speed when matched to built-in chip circuits and guarded by an automatic busy-chip shutoff.
             </p>
 
             <div class="slide-body">
               <div class="grid-3">
                 <div class="card">
-                  <span class="card-label">Rule 01 · Precision</span>
-                  <div class="card-title">Match Bits to Native Tensor Cores</div>
-                  <p class="card-text">Deploy <strong>NVFP4 / MXFP4</strong> on Blackwell and MI355X for 3.6×–3.8× fewer wire bytes at &lt;1% accuracy delta. Stay on <strong>FP8</strong> on Hopper/MI300X to avoid software unpack stalls at mid-to-high batch sizes.</p>
+                  <span class="card-label">Rule 01 · Number Size</span>
+                  <div class="card-title">Match Size to Built-In Circuits</div>
+                  <p class="card-text">Use <strong>half-byte rulers</strong> (16- or 32-number groups) on 2025–2026 chips for nearly 4× less wire data at under 1% accuracy loss. Stay at <strong>1 byte</strong> on older chips to avoid unpacking slowdowns.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">Rule 02 · Speculation</span>
-                  <div class="card-title">Enforce the Busy-Chip Auto-OFF</div>
-                  <p class="card-text">Run <strong>EAGLE-3 or DeepSeek MTP</strong> at k = 4–5 for 1–8 users (2.5×–3.1× speedup), trim k at 16 users, and automatically switch guessing <strong>OFF above 24–32 users</strong> to prevent 0.70–0.82× slowdowns.</p>
+                  <span class="card-label">Rule 02 · Multi-Word Checks</span>
+                  <div class="card-title">Always Wire Up Auto-OFF</div>
+                  <p class="card-text">Check 4–5 guessed words per trip for 1–8 users (2.5×–3.1× faster), trim to 2 at 16 users, and automatically switch guessing <strong>OFF above 24–32 users</strong> so peak hours never slow down.</p>
                 </div>
                 <div class="card">
-                  <span class="card-label">Rule 03 · Verification</span>
-                  <div class="card-title">Audit Accuracy &amp; Live Acceptance</div>
-                  <p class="card-text">Track real-time per-prompt acceptance rate (α) and task-specific coding/math accuracy regressions continuously before promoting new 4-bit checkpoints or draft heads to 100% of live requests.</p>
+                  <span class="card-label">Rule 03 · Live Quality Watch</span>
+                  <div class="card-title">Check Match Rates &amp; Accuracy</div>
+                  <p class="card-text">Track how often guesses match on live prompts and test coding and math accuracy continuously before rolling out any smaller-number model to 100% of users.</p>
                 </div>
               </div>
 
               <div class="callout-bar">
-                <strong>Measurement Boundary:</strong> Wire-time lower bounds (41.8 ms → 11.8 ms → 4.2 ms) and Busy-Chip Cliff curves reflect analytical roofline models and published 2024–2026 benchmarks (<span class="mono-pill">checked_in_simulation: true</span> · <span class="mono-pill">measured_on_silicon: false</span>). Profile exact batch cutoffs on your target hardware and context lengths before production rollout.
+                <strong>Honest Measurement Note:</strong> Wire-time numbers (41.8 ms → 11.8 ms → 4.2 ms) and busy-chip curves come from wire-speed math and published 2024–2026 benchmarks (<span class="mono-pill">checked_in_simulation: true</span> · <span class="mono-pill">measured_on_silicon: false</span>). Always measure exact user cutoffs on your real chips before full rollout.
               </div>
 
               <div style="display:flex; align-items:center; justify-content:space-between; padding-top:8px; border-top:1px solid rgba(227, 185, 143, 0.28);">
                 <div style="font-family:var(--font-display); font-size:clamp(16px, 1.45vw, 21px); color:#f4ede1;">
-                  Volume 03 Complete · <em style="color:#e3b98f;">3A Smaller Numbers + 3B Multi-Word Verification</em>
+                  Volume 03 Complete · <em style="color:#e3b98f;">3A Smaller Numbers + 3B Multi-Word Checks</em>
                 </div>
                 <div style="font-family:var(--font-mono); font-size:11px; color:#d6c5b0;">
                   PRESS <strong style="color:#e3b98f;">CTRL+P</strong> FOR 10-PAGE LANDSCAPE PDF
@@ -1634,7 +1634,7 @@
 
             <footer class="slide-footer">
               <span><span class="footer-accent">INFERENCE NORTH STAR</span> · VOLUME 03 KEYNOTE</span>
-              <span>TREND 03 · MOVING FEWER BYTES &amp; CHECKING MULTIPLE WORDS</span>
+              <span>STORING SMALLER NUMBERS &amp; CHECKING 5 WORDS</span>
               <span class="footer-num">10 / 10</span>
             </footer>
           </div>
@@ -1680,29 +1680,29 @@
   <script>
     (function () {
       const speakerNotes = [
-        "Slide 1 — Welcome to Volume 3 of the Inference North Star research series. Today we examine two techniques that attack the exact same physical limit—copper memory wires inside AI chips. Part 3A shrinks each saved number from 16 binary digits down to 4 digits and 1.58 digits. Part 3B guesses 5 words ahead and checks all 5 during one single wire read, while switching off automatically before hitting the 32-to-64-user Busy-Chip Cliff.",
-        "Slide 2 — Start with exact byte arithmetic for a 70-billion-parameter model on an NVIDIA H100 with 3.35 terabytes per second of memory bandwidth. At 16 bits per weight, writing one single word reads 140 gigabytes across copper wires—about 42 milliseconds. Cutting to 8-bit FP8 halves that to 70 gigabytes. Cutting to 4-bit NVFP4 or MXFP4 drops it to 35 to 39 gigabytes, roughly 11 milliseconds. Native 1.58-bit BitNet drops it ten times to 14 gigabytes, or 4.2 milliseconds.",
-        "Slide 3 — Why did early 4-bit models fail? Picture 4,095 ordinary numbers between minus 0.5 and plus 0.5 sitting next to one extreme outlier equal to plus 24.0. Under a single shared 4-bit scale, the step size becomes 24 divided by 7, or 3.43—rounding all 4,095 normal numbers to exact zero. NVIDIA NVFP4 gives every 16 numbers its own 8-bit floating-point scale for just half a bit of overhead, and OCP MXFP4 scales every 32 numbers for a quarter bit, isolating the outlier and holding accuracy loss under 1 percent.",
-        "Slide 4 — Pushing past 4 bits changes the silicon arithmetic itself. Microsoft BitNet b1.58 trains weights natively to minus one, zero, or plus one. Multiplying an input by minus one, zero, or plus one requires zero floating-point multipliers—only integer additions and subtractions. That cuts wire data ten times versus 16-bit and cuts arithmetic energy by roughly an order of magnitude, though 70-billion-plus frontier ternary checkpoints remain an open research target.",
-        "Slide 5 — Five direct cause-and-effect steps connect outlier channels to silicon economics. Even if you solve outliers with micro-scaling, older chips like A100 and H100 lack native 4-bit tensor circuits and waste cycles unpacking 4-bit weights back to 16-bit in registers. The practical 2026 rule is simple: run FP8 on Hopper and MI300X, and switch to native NVFP4 or MXFP4 on Blackwell and MI355X.",
-        "Slide 6 — Now for Part 3B: guessing five words ahead. While a 70B chip reads 140 gigabytes across wires for one word, its math circuits sit 99 percent idle. If a fast draft head like EAGLE-3 or DeepSeek MTP guesses 5 words in 3 milliseconds, the 70B verifier checks all 5 words in that exact same 42-millisecond wire read. Modified rejection sampling proves mathematically that the output distribution is identical to standard decoding—giving a 2.5 to 3.1 times speedup for 1 to 8 users.",
-        "Slide 7 — Here is the trap that catches production teams: the Busy-Chip Cliff. At 1 to 8 users, checking 5 draft words per user still leaves plenty of math headroom. Once 32 to 64 users run together, 32 times 5 equals 160 draft words—and 64 times 5 equals 320—saturating the math circuits completely. Now every rejected guess steals real compute cycles and slows everyone down to 0.70 to 0.82 times normal speed. Load-aware control software must switch guessing off at 24 to 32 users.",
-        "Slide 8 — Between 2024 and 2026, speculative decoding moved away from hosting a second standalone draft model. Medusa added parallel heads, DeepSeek built Multi-Token Prediction directly into pre-training, and EAGLE-3 fused multiple internal transformer layers into one lightweight draft head for 2.8 to 4.5 times low-batch speedups. Pairing EAGLE-3 or MTP with an automatic high-batch cutoff captures the full low-batch gain with zero peak-load penalty.",
-        "Slide 9 — Combining Part 3A and Part 3B compounds directly: NVFP4 cuts single-user 70B wire time from 41.8 milliseconds to 11.8 milliseconds, and adaptive EAGLE-3 divides effective per-word time again to roughly 4.2 milliseconds—nearly a ten-times single-user speedup. Looking to 2027 through 2031, the three open frontiers are scaling 1-to-2-bit native training to frontier models, building add-only integer silicon, and deploying microsecond self-tuning tree controllers.",
-        "Slide 10 — We close with three operational rules and a clear measurement boundary. First, match weight bit-width to native tensor cores. Second, enforce an automatic speculation cutoff at 24 to 32 concurrent users. Third, monitor live acceptance rates and accuracy regressions continuously. All wire-time bounds and cliff curves shown here are analytical roofline models and published benchmarks—always profile exact batch cutoffs on your target silicon before full deployment."
+        "Slide 1 — Welcome to Volume 3. Every word an AI writes forces a chip to carry 140 billion saved numbers across copper wires. Today we look at two direct fixes: Part 3A shrinks each saved number from 2 bytes down to half a byte or 3 choices (-1, 0, +1). Part 3B guesses 5 words ahead and checks all 5 during one wire trip, then switches off automatically when 32 or more people use the chip at once.",
+        "Slide 2 — Start with simple wire math for a 70-billion-number model. At 2 bytes per number, writing one word moves 140 gigabytes across copper wires—about 42 milliseconds. At 1 byte per number, that drops in half to 70 gigabytes. Storing each saved number with half a byte instead of 2 bytes moves 4 times less data over copper wires—so replies arrive up to 4 times faster. Using only -1, 0, or +1 cuts data 10 times to 14 gigabytes.",
+        "Slide 3 — Why did old small-number shrinking fail? Picture 4,095 normal numbers between minus 0.5 and plus 0.5 sharing one tiny ruler with ONE giant number equal to plus 24.0. The giant number forces every ruler tick to be 3.43 wide, so all 4,095 normal numbers round to exact zero. Giving every 16 numbers their own ruler traps the giant inside 16 numbers and keeps accuracy loss under 1 percent.",
+        "Slide 4 — Going past half a byte changes the chip's math circuits themselves. If an AI is trained from scratch so every saved number is only minus one, zero, or plus one, you no longer need heavy decimal multipliers—every step becomes a simple add, subtract, or skip. That cuts wire data 10 times and math electricity roughly 10 times, though giant 70-billion-plus versions are still in research.",
+        "Slide 5 — Five simple cause-and-effect steps explain why hardware matters. Even with 16-number rulers, older chips lack built-in half-byte math circuits and waste time unpacking numbers back to 2 bytes. The practical rule for 2026: use 1-byte numbers on 2023–2024 chips, and switch to built-in half-byte rulers on 2025–2026 chips.",
+        "Slide 6 — Now for Part 3B: checking 5 guessed words at once. Because a chip already spends 42 milliseconds carrying 140 billion numbers to check 1 word—leaving its math circuits 99 percent idle—checking 5 guessed words during that exact same trip makes replies 2.5 to 3.1 times faster for 1 to 8 users. The main model grades every word and fixes the first mismatch, so the final answer is identical.",
+        "Slide 7 — Here is the trap that catches real teams: once 32 to 64 people use the chip at once, checking 5 guesses each means checking 160 to 320 words at once. That fills the math circuits completely, so every wrong guess steals time from real words and slows everyone down to 0.70 to 0.82 times normal speed. Automatic control software must switch guessing off above 24 to 32 users.",
+        "Slide 8 — Between 2024 and 2026, teams stopped loading a second separate AI model just to guess words. Newer systems attach a tiny guesser directly inside the main model—reading early, middle, and late layers—to hit 2.8 to 4.5 times speedup for 1 to 8 users while using very little extra memory. Adding an automatic busy-chip shutoff gives you the best of both worlds.",
+        "Slide 9 — Stacking Part 3A and Part 3B compounds directly: half-byte rulers cut each wire trip from 41.8 milliseconds to 11.8 milliseconds, and checking 5 guessed words per trip divides the remaining wait again to roughly 4.2 milliseconds—nearly 10 times faster for 1 to 8 users. Looking to 2027 through 2031, the frontier is giant 3-choice models, add-only chips, and per-question guess controllers.",
+        "Slide 10 — We close with three clear rules and an honest note. First, match number size to built-in chip circuits. Second, always wire up an automatic shutoff above 24 to 32 users. Third, watch live match rates and coding or math accuracy continuously. All wire-time numbers here come from wire-speed math and published benchmarks—always measure exact cutoffs on your real chips."
       ];
 
       const plainGuides = [
-        "Both ideas in this deck solve the same hardware limit: shrinking each saved number moves fewer bytes across copper wires, and guessing 5 words ahead checks 5 words during one single wire read.",
-        "Writing one word from a 70-billion-number AI moves 140 gigabytes at 16-bit precision (~42 ms), 70 gigabytes at 8-bit, 35 to 39 gigabytes at 4-bit (~11 ms), and just 14 gigabytes at 1.58-bit (~4.2 ms).",
-        "If one huge number (+24.0) shares a 4-bit scale with 4,095 small numbers (-0.5 to +0.5), all the small numbers round to zero; giving every 16 or 32 numbers its own scale isolates the outlier with under 1% accuracy loss.",
-        "BitNet b1.58 stores weights as only -1, 0, or +1, cutting 70B data ten times to 14 gigabytes and replacing heavy floating-point multiplications with simple integer additions and subtractions.",
-        "Older chips without native 4-bit math circuits lose speed unpacking 4-bit numbers back to 16-bit; in 2026, use FP8 on Hopper/MI300X and native NVFP4 or MXFP4 on Blackwell and MI355X.",
-        "A fast draft head guesses 5 next words and the big 70B model checks all 5 during one 42-millisecond wire read, delivering 2.5 to 3.1 times faster replies for 1 to 8 users with the exact same answer quality.",
-        "Once 32 to 64 users run together, checking 160 to 320 guessed words fills the chip's math circuits so wrong guesses slow everyone down to 0.70–0.82×; control software must switch guessing off above 24–32 users.",
-        "Modern systems like EAGLE-3 and DeepSeek MTP attach tiny draft heads directly to the main model's internal layers, delivering up to 3–4× low-batch speedups without hosting a second separate AI model.",
-        "Combining 4-bit NVFP4 with adaptive 5-word guessing cuts single-user 70B decode time from 42 ms toward ~4.2 ms (~10×), while 2027–2031 research targets frontier 1.58-bit training and add-only chips.",
-        "Deploy native FP4 on FP4-capable chips, switch multi-word guessing off automatically above 24–32 concurrent users, and verify exact batch cutoffs on real target silicon before scaling up."
+        "Storing smaller numbers moves 4×–10× less data over copper wires, and checking 5 guessed words during one wire trip makes replies 2.5×–3.1× faster for 1–8 users.",
+        "Storing each saved number with half a byte instead of 2 bytes moves 4× less data over copper wires (140 GB down to 35–39 GB)—so replies arrive up to 4× faster.",
+        "Why old small-number shrinking failed: ONE giant number (+24.0) forced 4,095 normal numbers (-0.5 to +0.5) to round to zero. Giving every 16 numbers their own ruler fixes it with under 1% accuracy loss.",
+        "Training a model using only -1, 0, or +1 cuts data 10× to 14 GB and replaces heavy decimal multipliers with simple add, subtract, or skip circuits.",
+        "Older chips lose speed unpacking half-byte numbers back to 2 bytes; use 1-byte numbers on older chips and built-in half-byte rulers on 2025–2026 chips.",
+        "Because a chip already spends 42 ms carrying 140 billion numbers to check 1 word, checking 5 guessed words during that exact same trip makes replies 2.5×–3.1× faster with identical answers.",
+        "At 32–64 users at once, checking 160–320 guessed words fills the chip's math circuits so wrong guesses slow everyone down to 0.70–0.82×; switch guessing OFF above 24–32 users.",
+        "Modern built-in guessers read the main model's internal layers instead of running a second model, delivering up to 3–4× low-user speed with almost no extra memory.",
+        "Stacking half-byte numbers with 5-word checks cuts single-user wait time from 42 ms to ~4.2 ms (~10×), while 2027–2031 targets giant 3-choice models and add-only chips.",
+        "Match number size to native chip circuits, switch multi-word guessing OFF above 24–32 users, and measure exact cutoffs on your real hardware before full rollout."
       ];
 
       const slides = Array.from(document.querySelectorAll('.slide'));
