@@ -298,6 +298,7 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
     SHORTCUT_REDIRECTS: dict[str, str] = {
         "/tech-deck": "/course/System-Architecture-and-Design-Deck.html",
         "/architecture": "/course/System-Architecture-and-Design-Deck.html",
+        "/vision": "/course/Visionary-Master-Keynote-Deck.html",
         "/keynote": "/course/Conference-Keynote-Slide-Deck.html",
         "/whitepaper": "/course/First-Principles-AI-Inference-Whitepaper.html",
         "/course": "/course/course.html",

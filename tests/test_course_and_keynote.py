@@ -70,6 +70,18 @@ def test_zero_analogies_and_zero_cliches_across_all_course_deliverables() -> Non
         assert match is None, f"Found banned analogy/cliche '{match.group(0)}' in {path.name}"
 
 
+def test_visionary_master_keynote_has_14_slides_zero_green_and_zero_jargon() -> None:
+    vision = COURSE_DIR / "Visionary-Master-Keynote-Deck.html"
+    assert vision.exists() and vision.stat().st_size > 40_000
+    html = vision.read_text(encoding="utf-8")
+    for i in range(1, 15):
+        assert f'data-slide="{i}"' in html
+    assert html.count("<svg") >= 10
+    css = _extract_css(html)
+    assert re.search(r"\bgreen\b", css, re.IGNORECASE) is None
+    assert "#9a4a22" in css and "#3a2e26" in css
+
+
 def test_live_server_serves_course_whitepaper_and_keynote() -> None:
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), NorthStarHandler)
     port = httpd.server_address[1]
