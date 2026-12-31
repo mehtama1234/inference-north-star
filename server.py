@@ -26,11 +26,14 @@ from compliance_auditor import run_compliance_audit
 from deploy_manifest import generate_deploy_pack
 from eval_harness import run_partner_eval
 from federation_contract import build_federation_descriptor, build_openapi_spec
+from financial_model import generate_seed_financial_model
 from fleet_federator import build_default_fleet
 from gateway_proxy import format_sse_stream, handle_chat_completion
+from hardware_bench_harness import run_hardware_benchmark
 from hardware_probe import probe_host_hardware
 from incident_notifier import SovereignWebhookViolationError, dispatch_incident_webhook
 from kv_tier_planner import plan_kv_tiering
+from live_connectors import Layer6PartnerHub, UpstreamConnectorRegistry
 from load_benchmark import run_concurrent_load_benchmark
 from mcp_server import handle_mcp_request
 from oidc_auth import AuthError, OIDCConfig, issue_hs256_jwt, verify_hs256_jwt
@@ -336,6 +339,22 @@ class NorthStarHandler(SimpleHTTPRequestHandler):
             return
         if path == "/api/hardware-probe":
             self._send_json(probe_host_hardware(write_receipt=False))
+            return
+        if path == "/api/hardware-bench":
+            self._send_json(run_hardware_benchmark(dry_run=True, write_receipt=False))
+            return
+        if path == "/api/connectors":
+            reg = UpstreamConnectorRegistry()
+            hub = Layer6PartnerHub()
+            self._send_json(
+                {
+                    "upstreams": reg.health_check_all(dry_run=True),
+                    "layer6_partners": [p.name for p in hub.plugins] if hasattr(hub, "plugins") else ["collinear", "patronus", "lakera"],
+                }
+            )
+            return
+        if path == "/api/financial-model":
+            self._send_json(generate_seed_financial_model(write_json=False))
             return
         if path == "/api/compliance-audit":
             self._send_json(run_compliance_audit(write_artifacts=False))

@@ -1,0 +1,82 @@
+{
+  "benchmarks": {
+    "baseline_all_big_memory": {
+      "capex_per_node_usd": 310000.0,
+      "chip_layout": "8x H100 SXM (700W each) + host/interconnect",
+      "config_id": "all_big_memory_8xh100",
+      "cost_per_million_words_usd": 17.2536,
+      "equivalent_us_homes": 30.72,
+      "fits_20kw_air_cooled_breaker": false,
+      "label": "All-Big-Memory Baseline (8x H100)",
+      "loan_coverage_ratio": -0.04,
+      "loan_coverage_unit": "$ earned per $1 owed",
+      "ms_per_word": 0.7937,
+      "node_it_power_kw": 7.2,
+      "nodes_per_rack": 4,
+      "pue": 1.28,
+      "rack_it_power_kw": 28.8,
+      "tokens_per_sec_per_node": 420.0,
+      "wall_plug_cabinet_kw": 36.86,
+      "words_per_sec": 1260.0
+    },
+    "mixed_reading_writing": {
+      "capex_per_node_usd": 195000.0,
+      "chip_layout": "2x H100 PCIe (350W each) + 24x fast-memory cards (120W each) + host",
+      "config_id": "mixed_reading_writing_2xh100_24xsram",
+      "cost_per_million_words_usd": 3.0692,
+      "equivalent_us_homes": 18.39,
+      "fits_20kw_air_cooled_breaker": true,
+      "label": "Mixed-Chip Reading+Writing (2x H100 + 24x Fast-Memory Cards)",
+      "loan_coverage_ratio": 0.25,
+      "loan_coverage_unit": "$ earned per $1 owed",
+      "ms_per_word": 0.2252,
+      "node_it_power_kw": 4.18,
+      "nodes_per_rack": 4,
+      "pue": 1.32,
+      "rack_it_power_kw": 16.72,
+      "tokens_per_sec_per_node": 1480.0,
+      "wall_plug_cabinet_kw": 22.07,
+      "words_per_sec": 4440.0
+    }
+  },
+  "comparison_summary": {
+    "cost_per_million_words_reduction_pct": 82.21,
+    "homes_power_saved": 12.33,
+    "loan_coverage_ratio_gain": 0.29,
+    "speedup_words_per_sec_ratio": 3.52,
+    "wall_plug_power_reduction_pct": 40.12
+  },
+  "epistemic_note": "Pre-hardware dry-run or incomplete physical gates: figures reflect modeled reference envelopes, NOT measured silicon.",
+  "evidence_status": "PRE_HARDWARE_DRY_RUN",
+  "generated_at_utc": "2026-12-31T06:24:37.879376+00:00",
+  "host_telemetry": {
+    "accelerators": [],
+    "cpu_logical_cores": 16,
+    "ipmitool_available": false,
+    "nvidia_smi_available": false,
+    "os_name": "Windows",
+    "physical_rack_attached": false,
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "rocm_smi_available": false,
+    "wall_plug_source": null,
+    "wall_plug_watts_measured": null
+  },
+  "measured_on_silicon": false,
+  "physical_gates": {
+    "all_gates_passed": false,
+    "four_specialist_signoffs": false,
+    "live_silicon_endpoints": false,
+    "missing_specialist_signoffs": [
+      "distributed_inference_lead",
+      "hardware_systems_architect",
+      "investor_or_qa_auditor",
+      "kernel_numerical_verifier"
+    ],
+    "real_wall_plug_telemetry": false
+  },
+  "receipt_sha256": "98fda8059433fb6aefab745096f1b42c077b0f3feba60c6e8ba76f046f5da6de",
+  "run_mode": "DRY_RUN",
+  "schema": "inference_north_star.hardware_bench_receipt.v1",
+  "wall_plug_meter_watts": null
+}
