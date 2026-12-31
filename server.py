@@ -2,7 +2,7 @@
 
 Serves:
   - Static UI: index.html, styles.css, app.js
-  - GET  /api/health    -> Live connection status for inferlens-bench, llm-router-xray, Sense-to-Silicon
+  - GET  /api/health    -> Live connection status for inferlens-bench, llm-router-xray, Drawing Set
   - POST /api/simulate  -> Runs bridge_engine.run_unified_simulation() across all connected repos
 """
 

@@ -1,7 +1,7 @@
 """Unified CLI for Inference North Star (`doctor`, `export-bundle`).
 
 Produces a single tamper-evident Eastlink Capital Release Bundle sealing:
-  - Cross-repo health (inferlens-bench, llm-router-xray, Sense-to-Silicon 52-pack ledger)
+  - Cross-repo health (inferlens-bench, llm-router-xray, Drawing Set 52-pack ledger)
   - All 4 AFD + Numerical Kernel Verification Receipts
   - 24-Tick Autonomous Replay & CapEx Underwriting Dossier
   - Live OpenAI-compatible /v1/chat/completions smoke verification (global + air_gapped)
@@ -31,13 +31,13 @@ EVIDENCE_DIR = APP_DIR / "evidence"
 def cmd_doctor() -> dict[str, Any]:
     health = get_ecosystem_health()
     repos = health["repos"]
-    s2s = repos["ai_hardware_analysis"]
+    guide = repos["ai_hardware_analysis"]
     print("=== Inference North Star Doctor ===")
     print(f"  [OK] inferlens-bench      : {repos['inferlens_bench']['module']}")
     print(f"  [OK] llm-router-xray      : {repos['llm_router_xray']['module']}")
     print(
-        f"  [OK] Sense-to-Silicon     : {s2s['pack_count']} packs / "
-        f"{s2s['grand_total_signed_runs']:,} signed runs ({s2s['evidence_rung']} · Pre-Silicon)"
+        f"  [OK] Drawing Set     : {guide['pack_count']} packs / "
+        f"{guide['grand_total_signed_runs']:,} signed runs ({guide['evidence_rung']} · Pre-Silicon)"
     )
     return health
 

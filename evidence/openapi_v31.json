@@ -13,7 +13,7 @@
   "paths": {
     "/api/health": {
       "get": {
-        "summary": "Cross-repo health (inferlens-bench, llm-router-xray, Sense-to-Silicon)"
+        "summary": "Cross-repo health (inferlens-bench, llm-router-xray, Drawing Set)"
       }
     },
     "/api/presets": {

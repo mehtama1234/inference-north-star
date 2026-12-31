@@ -10,9 +10,6 @@
   <meta property="og:description" content="Interactive OpenAPI 3.1.0 reference and command playground for testing live mixed-chip chat completions, hardware audits, and cryptographic receipts." />
   <meta property="og:image" content="/assets/bespoke_five_layer_stack.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f4ede1;
@@ -104,7 +101,7 @@
       color: var(--ink);
       text-decoration: none;
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.01em;
       transition: background var(--dur-motion) var(--ease-editorial), color var(--dur-motion) var(--ease-editorial), box-shadow var(--dur-motion) var(--ease-editorial);
@@ -123,7 +120,7 @@
       margin-left: 4px;
       font-family: var(--font-ui);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--ink);
@@ -151,7 +148,7 @@
       border: 1px solid var(--border);
       border-radius: 2px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-variant-numeric: tabular-nums;
       color: var(--espresso);
     }
@@ -179,40 +176,46 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      padding: 30px 34px;
+      padding: 32px 36px;
       margin-bottom: 18px;
-      background: var(--espresso);
-      color: #f4ede1;
-      border-top: 4px solid var(--champagne);
-      border-radius: 2px;
-      box-shadow: var(--shadow);
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--ink);
+      border-radius: 6px;
     }
 
     .page-kicker {
-      margin: 0 0 6px;
-      font-family: var(--font-ui);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--champagne);
+      color: var(--muted);
     }
 
     .page-header h1 {
-      margin: 0 0 8px;
+      margin: 0 0 12px;
       font-family: var(--font-display);
-      font-size: clamp(26px, 2.8vw, 34px);
-      font-weight: 400;
+      font-size: clamp(34px, 3.6vw, 52px);
+      font-weight: 300;
+      line-height: 1.06;
       letter-spacing: -0.02em;
-      color: #f4ede1;
+      color: var(--ink);
+    }
+
+    .page-header h1 em {
+      font-style: italic;
+      font-weight: 300;
     }
 
     .page-subtitle {
       margin: 0;
       max-width: 820px;
-      color: #e8dccb;
-      font-size: 14.5px;
-      line-height: 1.55;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
     }
 
     .meta-strip {
@@ -220,17 +223,65 @@
       flex-wrap: wrap;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: #e8dccb;
+      font-size: 14px;
+      color: var(--muted);
     }
 
     .meta-tag {
       padding: 4px 8px;
-      background: rgba(244, 237, 225, 0.08);
-      border: 1px solid rgba(227, 185, 143, 0.35);
-      border-radius: 2px;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
       font-variant-numeric: tabular-nums;
-      color: #f4ede1;
+      color: var(--ink);
+    }
+
+    /* the four steps, as words under the drawing */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px 20px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: flow;
+    }
+
+    .flow-steps li {
+      counter-increment: flow;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-strong);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .flow-steps li::before {
+      content: "Step " counter(flow);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .flow-steps b {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 4px 0 2px;
+    }
+
+    @media (max-width: 900px) {
+      .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .flow-steps { grid-template-columns: 1fr; }
     }
 
     /* Drop-In Flow Diagram Card */
@@ -269,7 +320,7 @@
       justify-content: space-between;
       gap: 8px;
       font-family: var(--font-ui);
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--muted);
     }
 
@@ -283,7 +334,7 @@
       align-items: center;
       gap: 12px;
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
     }
 
@@ -303,11 +354,10 @@
       margin-bottom: 16px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
       border-radius: 2px;
       box-shadow: var(--shadow);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       color: var(--ink);
     }
 
@@ -332,7 +382,7 @@
       background: var(--sand);
       border: 1px solid var(--border);
       border-radius: 2px;
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--espresso);
     }
@@ -402,7 +452,7 @@
     .panel-title {
       margin: 0;
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -411,7 +461,7 @@
 
     .panel-count {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
       white-space: nowrap;
@@ -436,7 +486,7 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .search-input:focus {
@@ -462,7 +512,7 @@
       background: var(--card);
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -486,7 +536,7 @@
     .btn-sm {
       height: 26px;
       padding: 0 9px;
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .btn.active {
@@ -555,7 +605,7 @@
       padding: 0 6px;
       border-radius: 2px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -574,7 +624,7 @@
 
     .endpoint-path {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink);
       word-break: break-all;
@@ -582,7 +632,7 @@
 
     .endpoint-summary {
       font-family: var(--font-ui);
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--muted);
       line-height: 1.4;
     }
@@ -592,7 +642,7 @@
       text-align: center;
       color: var(--muted);
       font-family: var(--font-ui);
-      font-size: 13px;
+      font-size: 14px;
     }
 
     /* Try-It-Now Runner */
@@ -635,7 +685,7 @@
     .selected-spec-note {
       margin: 4px 0 0;
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
     }
 
@@ -655,7 +705,7 @@
 
     .field-label {
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -664,7 +714,7 @@
 
     .field-hint {
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
     }
 
@@ -677,7 +727,7 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.45;
       resize: vertical;
       tab-size: 2;
@@ -718,7 +768,7 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .text-input:focus {
@@ -744,7 +794,7 @@
 
     .shortcut-hint {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 14px;
       color: var(--muted);
     }
 
@@ -760,7 +810,7 @@
       border: 1px solid var(--border);
       border-radius: 2px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -782,7 +832,7 @@
     .readout-label {
       color: var(--muted);
       text-transform: uppercase;
-      font-size: 11px;
+      font-size: 14px;
     }
 
     .status-badge {
@@ -811,7 +861,7 @@
       border: 1px solid var(--border);
       border-radius: 2px;
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 14px;
       font-variant-numeric: tabular-nums;
       line-height: 1.5;
       color: var(--ink);
@@ -825,7 +875,7 @@
       background: var(--sand);
       color: var(--espresso);
       font-family: var(--font-ui);
-      font-size: 12.5px;
+      font-size: 14px;
       border-radius: 2px;
       display: none;
     }
@@ -840,7 +890,23 @@
         animation: none !important;
       }
     }
+    /* house style: readable in light and dark, and a phone header that fits */
+    .btn-accent { color: var(--on-primary); }
+    .btn-accent:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--on-primary); }
+    .health-pill, .spec-pill { color: var(--ink); }
+    .back-link, .nav-link { min-height: 44px; height: auto; }
+    .btn-sm { min-width: 44px; }
+    .arch-body .hs-figure, .flow-body .hs-figure { max-width: 860px; margin: 0 auto; }
+    @media (max-width: 680px) {
+      .topbar { height: auto; min-height: 48px; }
+      .topbar-inner { flex-wrap: wrap; white-space: normal; padding-top: 6px; padding-bottom: 6px; row-gap: 6px; }
+      .topbar-left, .topbar-right { flex-wrap: wrap; }
+      .brand { display: none; }
+      .panel-head { flex-wrap: wrap; }
+      .panel-count { white-space: normal; overflow-wrap: anywhere; }
+    }
   </style>
+  <link rel="stylesheet" href="/assets/house/house.css" />
 </head>
 <body>
   <header class="topbar">
@@ -867,7 +933,7 @@
     <section class="page-header">
       <div>
         <p class="page-kicker">Drop-In Platform Commands · OpenAPI 3.1.0</p>
-        <h1 id="apiTitle">Live Platform Command Reference &amp; Tester</h1>
+        <h1 id="apiTitle">Live Platform Command <em>Reference &amp; Tester</em></h1>
         <p class="page-subtitle" id="apiDescription">
           This OpenAPI 3.1.0 catalog (a standard machine-readable list of web commands) covers every live command our neutral mixed-chip control platform supports—test any command right here against the running server. Pick a command on the left, review or edit its sample input, and send a real request to see the exact response and speed.
         </p>
@@ -883,72 +949,22 @@
       <div class="panel-head">
         <div class="panel-title-wrap">
           <svg class="section-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <rect x="1.75" y="4.25" width="4.5" height="9.5" rx="1" stroke="#9a4a22" stroke-width="1.5"/>
-            <rect x="11.75" y="4.25" width="4.5" height="9.5" rx="1" stroke="#9a4a22" stroke-width="1.5"/>
-            <path d="M6.25 9H11.75M9.75 6.75L11.75 9L9.75 11.25" stroke="#9a4a22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="1.75" y="4.25" width="4.5" height="9.5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="11.75" y="4.25" width="4.5" height="9.5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6.25 9H11.75M9.75 6.75L11.75 9L9.75 11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <h2 class="panel-title">How Any Existing App Connects — One URL Change</h2>
         </div>
         <span class="panel-count">Drop-In Compatible · /v1/chat/completions</span>
       </div>
       <div class="flow-body">
-        <svg class="flow-svg" viewBox="0 0 1120 176" role="img" aria-label="Four-step drop-in request flow: App Sends Standard Chat Request, Privacy and Spend Check, Neutral Mixed-Chip Router, Math-Checked Answer plus Signed Receipt">
-          <!-- Step 1 -->
-          <rect x="16" y="14" width="244" height="148" rx="3" fill="#fbf7f0" stroke="#3a2e26" stroke-opacity="0.42" stroke-width="1.25"/>
-          <rect x="30" y="28" width="56" height="20" rx="2" fill="#9a4a22"/>
-          <text x="58" y="42" text-anchor="middle" fill="#fbf7f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">STEP 1</text>
-          <rect x="226" y="30" width="16" height="14" rx="1.5" fill="none" stroke="#9a4a22" stroke-width="1.4"/>
-          <path d="M230 35H238M230 39H235" stroke="#9a4a22" stroke-width="1.4" stroke-linecap="round"/>
-          <text x="30" y="74" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">App Sends Standard</text>
-          <text x="30" y="93" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Chat Request</text>
-          <text x="30" y="118" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Change 1 web address in your app.</text>
-          <text x="30" y="135" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Keep your existing code unchanged.</text>
-
-          <!-- Arrow 1 -> 2 -->
-          <line x1="264" y1="88" x2="290" y2="88" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round"/>
-          <polyline points="284,82 291,88 284,94" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Step 2 -->
-          <rect x="296" y="14" width="244" height="148" rx="3" fill="#fbf7f0" stroke="#3a2e26" stroke-opacity="0.42" stroke-width="1.25"/>
-          <rect x="310" y="28" width="56" height="20" rx="2" fill="#9a4a22"/>
-          <text x="338" y="42" text-anchor="middle" fill="#fbf7f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">STEP 2</text>
-          <path d="M514 29L522 32V38C522 42 518.5 44.8 514 46C509.5 44.8 506 42 506 38V32L514 29Z" fill="none" stroke="#9a4a22" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M511 37.5L513.2 39.7L517.2 35.5" fill="none" stroke="#9a4a22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="310" y="74" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Privacy &amp;</text>
-          <text x="310" y="93" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Spend Check</text>
-          <text x="310" y="118" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Enforces data-region rules and</text>
-          <text x="310" y="135" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">per-customer budget limits.</text>
-
-          <!-- Arrow 2 -> 3 -->
-          <line x1="544" y1="88" x2="570" y2="88" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round"/>
-          <polyline points="564,82 571,88 564,94" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Step 3 -->
-          <rect x="576" y="14" width="244" height="148" rx="3" fill="#fbf7f0" stroke="#3a2e26" stroke-opacity="0.42" stroke-width="1.25"/>
-          <rect x="590" y="28" width="56" height="20" rx="2" fill="#9a4a22"/>
-          <text x="618" y="42" text-anchor="middle" fill="#fbf7f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">STEP 3</text>
-          <rect x="789" y="31" width="10" height="10" rx="1" fill="none" stroke="#9a4a22" stroke-width="1.4"/>
-          <path d="M792 28.5V31M796 28.5V31M792 41V43.5M796 41V43.5M786.5 34H789M786.5 38H789M799 34H801.5M799 38H801.5" stroke="#9a4a22" stroke-width="1.3" stroke-linecap="round"/>
-          <text x="590" y="74" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Neutral Mixed-Chip</text>
-          <text x="590" y="93" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Router</text>
-          <text x="590" y="118" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Picks the fastest, lowest-cost chip</text>
-          <text x="590" y="135" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">across any vendor with no lock-in.</text>
-
-          <!-- Arrow 3 -> 4 -->
-          <line x1="824" y1="88" x2="850" y2="88" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round"/>
-          <polyline points="844,82 851,88 844,94" fill="none" stroke="#9a4a22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Step 4 -->
-          <rect x="856" y="14" width="244" height="148" rx="3" fill="#fbf7f0" stroke="#9a4a22" stroke-width="1.5"/>
-          <rect x="870" y="28" width="56" height="20" rx="2" fill="#9a4a22"/>
-          <text x="898" y="42" text-anchor="middle" fill="#fbf7f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">STEP 4</text>
-          <circle cx="1074" cy="37" r="7.5" fill="none" stroke="#9a4a22" stroke-width="1.4"/>
-          <path d="M1070.8 37.2L1073 39.4L1077.5 34.8" fill="none" stroke="#9a4a22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="870" y="74" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">Math-Checked Answer</text>
-          <text x="870" y="93" fill="#2b2622" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700">+ Signed Receipt</text>
-          <text x="870" y="118" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Verifies numerical accuracy and</text>
-          <text x="870" y="135" fill="#5a5047" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">returns a tamper-evident audit record.</text>
-        </svg>
+<!-- house-figure:apidocs --><div class="hs-figure"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg><figure class="hk-figure hk-drawn "><div class="hk-stage" style="--ar:1.386"><svg class="dk" viewBox="-163.62 -80.55 552.40 398.55" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometric drawing: an existing app changes one web address; the gateway checks the request and returns an answer with a signed receipt"><title>Isometric drawing: an existing app changes one web address; the gateway checks the request and returns an answer with a signed receipt</title><polygon class="sh" points="-28.1,46.1 16.9,72.1 -39.4,104.7 -84.4,78.7"/><polygon class="sh" points="140.7,139.8 208.3,178.8 140.7,217.8 73.2,178.8"/><polygon class="sh" points="247.7,209.3 292.7,235.3 236.4,267.8 191.4,241.8"/><polygon class="ft e" points="0.0,-7.8 382.8,213.2 225.2,304.2 -157.6,83.2"/><polygon class="fl e" points="-157.6,91.0 225.2,312.0 225.2,304.2 -157.6,83.2"/><polygon class="fr e" points="382.8,221.0 225.2,312.0 225.2,304.2 382.8,213.2"/><polygon class="side-h" points="-157.6,91.0 225.2,312.0 225.2,304.2 -157.6,83.2"/><path class="gl" d="M22.5 5.2L-135.1 96.2M45.0 18.2L-112.6 109.2M67.5 31.2L-90.1 122.2M90.1 44.2L-67.5 135.2M112.6 57.2L-45.0 148.2M135.1 70.2L-22.5 161.2M157.6 83.2L0.0 174.2M180.1 96.2L22.5 187.2M202.6 109.2L45.0 200.2M225.2 122.2L67.5 213.2M247.7 135.2L90.1 226.2M270.2 148.2L112.6 239.2M292.7 161.2L135.1 252.2M315.2 174.2L157.6 265.2M337.7 187.2L180.1 278.2M360.3 200.2L202.6 291.2M-22.5 5.2L360.3 226.2M-45.0 18.2L337.7 239.2M-67.5 31.2L315.2 252.2M-90.1 44.2L292.7 265.2M-112.6 57.2L270.2 278.2M-135.1 70.2L247.7 291.2"/><path class="dash" d="M-16.9 72.8 L247.7 225.6"/><g data-sp="web address"><polygon class="halo" points="76.6,124.8 72.2,127.0 67.3,128.9 62.1,130.4 56.6,131.5 50.9,132.1 45.0,132.3 39.2,132.1 33.5,131.5 28.0,130.4 22.7,128.9 17.9,127.0 13.5,124.8 9.7,122.3 6.4,119.5 3.8,116.4 2.0,113.3 0.8,110.0 0.5,106.6 0.8,103.2 2.0,99.9 3.8,96.8 6.4,93.7 9.7,90.9 13.5,88.4 17.9,86.2 22.7,84.3 28.0,82.8 33.5,81.7 39.2,81.1 45.0,80.9 50.9,81.1 56.6,81.7 62.1,82.8 67.3,84.3 72.2,86.2 76.6,88.4 80.4,90.9 83.6,93.7 86.2,96.8 88.1,99.9 89.2,103.2 89.6,106.6 89.2,110.0 88.1,113.3 86.2,116.4 83.6,119.5 80.4,122.3"/></g><g data-sp="your app"><polygon class="ft e" points="-28.1,21.4 16.9,47.5 -39.4,80.0 -84.4,54.0"/><polygon class="fl e" points="-84.4,60.5 -39.4,86.5 -39.4,80.0 -84.4,54.0"/><polygon class="fr e" points="16.9,54.0 -39.4,86.5 -39.4,80.0 16.9,47.5"/></g><g data-sp="your app"><polygon class="ft e" points="-29.3,23.4 -20.3,28.6 -40.5,40.3 -49.5,35.1"/><polygon class="fl e" points="-49.5,53.3 -40.5,58.5 -40.5,40.3 -49.5,35.1"/><polygon class="fr e" points="-20.3,46.8 -40.5,58.5 -40.5,40.3 -20.3,28.6"/></g><g data-sp="your app"><polygon class="ft e" points="-20.3,-23.4 -2.3,-13.0 -49.5,14.3 -67.5,3.9"/><polygon class="fl e" points="-67.5,40.3 -49.5,50.7 -49.5,14.3 -67.5,3.9"/><polygon class="fr e" points="-2.3,23.4 -49.5,50.7 -49.5,14.3 -2.3,-13.0"/></g><g data-sp="web address"><polygon class="ft e" points="45.0,59.8 49.5,62.4 45.0,65.0 40.5,62.4"/><polygon class="fl e" points="40.5,106.6 45.0,109.2 45.0,65.0 40.5,62.4"/><polygon class="fr e" points="49.5,106.6 45.0,109.2 45.0,65.0 49.5,62.4"/></g><g data-sp="web address"><g class="focus"><polygon class="ft e" points="31.5,28.6 72.1,52.0 58.5,59.8 18.0,36.4"/><polygon class="fl e" points="18.0,54.6 58.5,78.0 58.5,59.8 18.0,36.4"/><polygon class="fr e" points="72.1,70.2 58.5,78.0 58.5,59.8 72.1,52.0"/></g></g><g data-sp="gateway"><polygon class="ft e" points="140.7,79.9 208.3,118.9 140.7,157.9 73.2,118.9"/><polygon class="fl e" points="73.2,157.9 140.7,196.9 140.7,157.9 73.2,118.9"/><polygon class="fr e" points="208.3,157.9 140.7,196.9 140.7,157.9 208.3,118.9"/></g><g data-sp="gateway"><polygon class="ft e" points="140.7,85.2 185.8,111.2 140.7,137.2 95.7,111.2"/><polygon class="fl e" points="95.7,118.9 140.7,144.9 140.7,137.2 95.7,111.2"/><polygon class="fr e" points="185.8,118.9 140.7,144.9 140.7,137.2 185.8,111.2"/></g><g data-sp="receipt"><polygon class="ft e" points="247.7,190.4 292.7,216.4 236.4,248.9 191.4,222.9"/><polygon class="fl e" points="191.4,226.2 236.4,252.2 236.4,248.9 191.4,222.9"/><polygon class="fr e" points="292.7,219.7 236.4,252.2 236.4,248.9 292.7,216.4"/></g><g data-sp="receipt"><polygon class="ft e" points="247.7,193.7 292.7,219.7 236.4,252.2 191.4,226.2"/><polygon class="fl e" points="191.4,229.4 236.4,255.4 236.4,252.2 191.4,226.2"/><polygon class="fr e" points="292.7,222.9 236.4,255.4 236.4,252.2 292.7,219.7"/></g><g data-sp="receipt"><path class="ln-fill" d="M245.4 202.7L277.0 220.9"/></g><g data-sp="receipt"><path class="ln-fill" d="M231.9 210.5L263.4 228.7"/></g><g data-sp="receipt"><path class="ln-fill" d="M218.4 218.3L249.9 236.5"/></g><path class="co-l" d="M-34.9 -4.5L-64.9 -44.5"/><circle class="co-d" cx="-34.9" cy="-4.5" r="2.6"/><path class="co-l co-f" d="M45.0 44.2L45.0 -5.8"/><circle class="co-d co-f" cx="45.0" cy="44.2" r="2.6"/><path class="co-l" d="M107.0 157.9L67.0 227.9"/><circle class="co-d" cx="107.0" cy="157.9" r="2.6"/><path class="co-l" d="M242.1 222.9L272.1 272.9"/><circle class="co-d" cx="242.1" cy="222.9" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="above" style="--x:17.87%;--y:9.03%"><span class="hk-co__k" aria-hidden="true">1</span><b>Your app</b><span class="hk-co__v">keeps its code</span></span><span class="hk-co" data-side="above" data-state="focus" style="--x:37.77%;--y:18.76%"><span class="hk-co__k" aria-hidden="true">2</span><b>One web address</b><span class="hk-co__v">the only change</span></span><span class="hk-co" data-side="below" style="--x:41.74%;--y:77.41%"><span class="hk-co__k" aria-hidden="true">3</span><b>Gateway</b><span class="hk-co__v">checks, then picks chips</span></span><span class="hk-co" data-side="below" style="--x:78.87%;--y:88.70%"><span class="hk-co__k" aria-hidden="true">4</span><b>Answer and receipt</b><span class="hk-co__v">signed record</span></span></div></div><ul class="hk-sr"><li>1: Your app, keeps its code</li><li>2: One web address, the only change</li><li>3: Gateway, checks, then picks chips</li><li>4: Answer and receipt, signed record</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">Connect an existing app by changing one web address.</span><span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure></div><!-- /house-figure:apidocs -->
+        <ol class="flow-steps">
+          <li><b>App Sends Standard Chat Request</b>Change 1 web address in your app. Keep your existing code unchanged.</li>
+          <li><b>Privacy &amp; Spend Check</b>Enforces data-region rules and per-customer budget limits.</li>
+          <li><b>Neutral Mixed-Chip Router</b>Picks the fastest, lowest-cost chip across any vendor with no lock-in.</li>
+          <li><b>Math-Checked Answer + Signed Receipt</b>Verifies numerical accuracy and returns a tamper-evident audit record.</li>
+        </ol>
         <div class="flow-caption">
           <span><strong>How to read the commands below:</strong> Every entry is a web address that software calls to ask for data or run a task. Inputs and answers use structured text (JSON).</span>
           <span class="method-legend">
@@ -977,7 +993,7 @@
         <div class="panel-head">
           <div class="panel-title-wrap">
             <svg class="section-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M3 4.5H15M3 9H15M3 13.5H11" stroke="#9a4a22" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M3 4.5H15M3 9H15M3 13.5H11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
             <h2 class="panel-title">All Live Commands</h2>
           </div>
@@ -1008,7 +1024,7 @@
         <div class="panel-head">
           <div class="panel-title-wrap">
             <svg class="section-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <polygon points="5,3.5 14.5,9 5,14.5" stroke="#9a4a22" stroke-width="1.6" stroke-linejoin="round"/>
+              <polygon points="5,3.5 14.5,9 5,14.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
             </svg>
             <h2 class="panel-title">Test Selected Command</h2>
           </div>

@@ -159,7 +159,7 @@ def test_architecture_deck_has_12_slides_svgs_zero_green_and_zero_banned_terms()
     assert re.search(r"\bgreen\b", css, re.IGNORECASE) is None, "Architecture deck CSS must contain zero 'green'"
     assert GREEN_HEX_RE.search(css) is None, "Architecture deck CSS must contain zero green hex colors"
     assert ("#f3ede2" in css or "#f4ede1" in css) and "#9a4a22" in css, (
-        "Architecture deck must use Sense-to-Silicon palette tokens"
+        "Architecture deck must use palette tokens"
     )
 
     # Strip <style> and <script> before checking prose for banned analogies/cliches

@@ -34,10 +34,10 @@
   "epistemic_boundary": {
     "checked_in_simulation": true,
     "measured_on_silicon": false,
-    "sense_to_silicon_rung": "R3_SPICE_GATE",
-    "sense_to_silicon_packs": 52,
-    "sense_to_silicon_runs": 18201,
-    "note": "Replay economics and CapEx underwriting are simulation-grounded planning estimates anchored to published d-Matrix/Etched ratios and Sense-to-Silicon R3_SPICE_GATE ledger."
+    "drawing_set_rung": "R3_SPICE_GATE",
+    "drawing_set_packs": 52,
+    "drawing_set_runs": 18201,
+    "note": "Replay economics and CapEx underwriting are simulation-grounded planning estimates anchored to published d-Matrix/Etched ratios and Drawing Set R3_SPICE_GATE ledger."
   },
   "tick_trace": [
     {

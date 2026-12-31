@@ -54,7 +54,7 @@ class TelemetryAndBanditRuntime:
     ) -> None:
         self._lock = threading.Lock()
         self._rng = random.Random(seed)
-        keys = presets or ["gpt-oss-120b", "kimi-k3-mla", "gpt-oss-20b", "s2s-32b-chiplet"]
+        keys = presets or ["gpt-oss-120b", "kimi-k3-mla", "gpt-oss-20b", "guide-32b-chiplet"]
         self._arms: dict[str, BanditArm] = {k: BanditArm(preset_key=k) for k in keys}
         self._tenants: dict[str, TenantRecord] = {}
         self.total_requests = 0

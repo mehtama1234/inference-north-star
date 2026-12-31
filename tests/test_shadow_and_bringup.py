@@ -92,7 +92,7 @@ def test_http_endpoints_and_mcp_tools_13_and_14() -> None:
 
         req2 = urllib.request.Request(
             f"http://127.0.0.1:{port}/api/bringup-gate",
-            data=json.dumps({"target_silicon": "S2S-Gen3"}).encode("utf-8"),
+            data=json.dumps({"target_silicon": "Guide-Gen3"}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )

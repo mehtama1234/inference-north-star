@@ -32,7 +32,7 @@ PLAIN_PRESET_DESCRIPTIONS: dict[str, tuple[str, str]] = {
         "20B Open Model (Compact)",
         "1 big-memory NVIDIA chip + 8 fast on-chip memory cards (d-Matrix)",
     ),
-    "s2s-32b-chiplet": (
+    "guide-32b-chiplet": (
         "32B Multi-Tile Model",
         "Custom multi-tile chip design from pre-hardware study packs 48 and 50",
     ),
@@ -131,7 +131,7 @@ def _svg_executive_summary(
 
 def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
     bundle = cmd_export_bundle(write_disk=True)
-    s2s = bundle["ecosystem_health"]["repos"]["ai_hardware_analysis"]
+    guide = bundle["ecosystem_health"]["repos"]["ai_hardware_analysis"]
     rep = bundle["replay_underwriting_summary"]
     spv = bundle["spv_credit_summary"]
     rack = bundle["rack_physics_summary"]
@@ -393,8 +393,8 @@ def generate_executive_one_pager(write_disk: bool = True) -> dict[str, Any]:
       </div>
       <div class="kpi">
         <div class="kpi-head">{ICON_CHIP}<span class="kpi-tag">Chip Ledger</span></div>
-        <div class="kpi-val">{s2s['pack_count']} packs</div>
-        <div class="kpi-lbl">Pre-hardware circuit study packs ({s2s['grand_total_signed_runs']:,} signed simulation runs)</div>
+        <div class="kpi-val">{guide['pack_count']} packs</div>
+        <div class="kpi-lbl">Pre-hardware circuit study packs ({guide['grand_total_signed_runs']:,} signed simulation runs)</div>
       </div>
     </div>
 

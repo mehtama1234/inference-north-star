@@ -38,7 +38,7 @@ def build_openapi_spec(base_url: str = "http://127.0.0.1:8765") -> dict[str, Any
         },
         "servers": [{"url": base_url}],
         "paths": {
-            "/api/health": {"get": {"summary": "Cross-repo health (inferlens-bench, llm-router-xray, Sense-to-Silicon)"}},
+            "/api/health": {"get": {"summary": "Cross-repo health (inferlens-bench, llm-router-xray, Drawing Set)"}},
             "/api/presets": {"get": {"summary": "List 4 mixed-silicon presets"}},
             "/api/telemetry": {"get": {"summary": "Live multi-tenant FinOps ledger & Thompson-Sampling bandit posteriors"}},
             "/api/federation": {"get": {"summary": "Deep-Tech Meta-Hub (:8300) federation descriptor"}},
@@ -90,7 +90,7 @@ def build_openapi_spec(base_url: str = "http://127.0.0.1:8765") -> dict[str, Any
 def build_federation_descriptor(write_disk: bool = True) -> dict[str, Any]:
     """Emit a Deep-Tech Meta-Hub (:8300) federation contract descriptor."""
     health = get_ecosystem_health()
-    s2s = health["repos"]["ai_hardware_analysis"]
+    guide = health["repos"]["ai_hardware_analysis"]
 
     descriptor: dict[str, Any] = {
         "schema": "deep_tech_meta_hub.federated_service.v1",
@@ -104,8 +104,8 @@ def build_federation_descriptor(write_disk: bool = True) -> dict[str, Any]:
         "epistemic_boundary": {
             "checked_in_simulation": True,
             "measured_on_silicon": False,
-            "sense_to_silicon_packs": s2s.get("pack_count", 0),
-            "sense_to_silicon_runs": s2s.get("grand_total_signed_runs", 0),
+            "drawing_set_packs": guide.get("pack_count", 0),
+            "drawing_set_runs": guide.get("grand_total_signed_runs", 0),
         },
         "connected_sibling_repos": [
             "inferlens-bench",
